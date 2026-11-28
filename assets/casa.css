@@ -46,8 +46,9 @@ body[data-int="forte"] .held, body[data-int="forte"] .limit { -webkit-box-decora
 .fonte blockquote { margin: 0; padding: 0; border: 0; max-width: none; font: 400 18px/1.62 var(--serif); font-style: normal; color: var(--ink); }
 .fonte blockquote p { margin: 0 0 .9em; max-width: none; width: auto; }
 .fonte blockquote p:last-child { margin-bottom: 0; }
-.fonte .key { background: linear-gradient(var(--casa-hl-dif), var(--casa-hl-dif)) 0 57% / 100% .74em no-repeat; padding: 0 .06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.fonte.lim .key { background: linear-gradient(var(--casa-hl), var(--casa-hl)) 0 57% / 100% .74em no-repeat; }
+/* 28/11 chairman: no pre-authored highlights ("how are we offering a highlighter tool if stuff is already highlighted"); emphasis = bold house colour by meaning */
+.fonte .key { background: none; font-weight: 600; color: var(--dif); }
+.fonte.lim .key { background: none; color: var(--conc); }
 .fonte blockquote[lang]:not([lang="pt"]):not([lang="pt-BR"]) { font-size: 17.5px; }
 .fonte .tr { margin: 14px 0 0; padding-top: 12px; border-top: 1px dotted var(--grid-major); color: var(--ink-2); font: 400 17px/1.58 var(--serif); }
 .fonte .tr[hidden] { display: none; }
