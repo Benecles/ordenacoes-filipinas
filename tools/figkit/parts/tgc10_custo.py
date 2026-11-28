@@ -7,6 +7,9 @@ TJSP Ap 1102157-74.2013.8.26.0100 (aviso desrespeitado: multa contratual); CC ar
 demanda, sem exigência: parágrafo único afastado). Params: none. Positions ordinal, no time scale.
 """
 from . import svg as S
+from .tgc01_hand import cord, rule, mark, name, gloss, bracket
+from .tgc10_arvore import strand
+from .tgc10_hand import options
 
 W, H = 1080, 440
 CH = [
@@ -31,33 +34,29 @@ ANS = {
 
 def build(p):
     o = [S.text(24, 30, 'Denúncia · quando produz efeito e o que custa · sem escala de tempo', size=13, family=S.MONO)]
-    for k, lab, cx in CH:
-        o.append(f'<g data-opt="{k}" tabindex="0" role="button" aria-label="{S.esc(lab)}">')
-        o.append(S.rect(cx - 125, 56, 250, 44, fill=S.PAPER, stroke=S.INK, stroke_width=1.6))
-        o.append(S.text(cx, 84, lab, size=13, family=S.SANS, weight='600', anchor='middle'))
-        o.append('</g>')
-    y = 190
-    # fixed axis
-    o.append(S.line(X0, y, 1020, y, stroke=S.GRID, stroke_width=3))
-    o.append(S.circle(X0, y, 9, fill=S.PAPER, stroke=S.INK, stroke_width=2))
-    o.append(S.text(X0, y - 24, 'notificação', size=14, family=S.SANS, weight='600', anchor='middle'))
-    o.append(S.line(XM, y - 20, XM, y + 20, stroke=S.CONC, stroke_width=2.5))
-    o.append(S.text(XM, y + 44, 'mínimo da cláusula', size=13, family=S.SERIF, fill=S.CONC, anchor='middle'))
+    o += options(CH)
+    y = 200
+    o.append(rule(f'M{X0},{y} H1020', S.MUTED, 1))
+    o.append(mark(X0, y, S.INK, r=6))
+    o.append(name(X0, y - 24, 'notificação', anchor='middle', size=12))
+    o.append(rule(f'M{XM},{y - 20} V{y + 20}', S.CONC, 1.6))
+    o.append(gloss(XM, y + 42, 'mínimo da cláusula', size=14, col=S.CONC, anchor='middle'))
     for k, lab, cx in CH:
         ex, col, ext, head, why, ok = ANS[k]
         c = S.DIF if col == 'dif' else S.CONC
         vc = S.DIF if ok else S.CONC
         o.append(f'<g data-ans="{k}"' + ('' if k == 'a' else ' display="none"') + '>')
-        o.append(S.line(X0 + 9, y, ex, y, stroke=c, stroke_width=7))
+        o.append(cord(X0 + 6, ex - 12, y, amp=7, half=22, taper=28, col=S.DIF))
         if k == 'b':
-            o.append(S.line(ex, y, XM, y, stroke=S.CONC, stroke_width=3, stroke_dasharray='4 7'))
+            o.append(rule(f'M{ex},{y} H{XM}', S.CONC, 1.6, '3 6'))
         if ext:
-            o.append(S.line(XM, y, ex, y, stroke=S.DIF, stroke_width=7))
-            o += S.hatch(XM, y - 16, ex - XM, 32, step=10, stroke=S.DIF, stroke_width=1)
-            o.append(S.text((XM + ex) / 2, y + 70, 'prazo compatível com o vulto dos investimentos', size=13, family=S.SERIF, fill=S.DIF, anchor='middle'))
-        o.append(S.circle(ex, y, 12, fill=c, stroke=S.INK, stroke_width=2))
-        o.append(S.text(ex, y - 28, 'efeito' , size=14, family=S.SANS, weight='600', anchor='middle', fill=c))
-        o.append(S.text(60, 332, head, size=21, family=S.SANS, weight='650', fill=vc))
+            o.append(bracket(XM, ex, y + 28, up=False, col=S.DIF))
+            o.append(gloss((XM + ex) / 2, y + 62, 'prazo compatível com o vulto dos investimentos', size=14, col=S.DIF, anchor='middle'))
+        o.append(strand(f'M{ex - 12},{y} C{ex - 4},{y} {ex + 2},{y - 8} {ex + 24},{y - 9}'))
+        o.append(strand(f'M{ex - 12},{y} C{ex - 4},{y} {ex + 2},{y + 8} {ex + 18},{y + 10}', light=True))
+        o.append(mark(ex + 28, y - 9, c, r=4)); o.append(mark(ex + 22, y + 10, c, r=4))
+        o.append(name(ex + 8, y - 26, 'efeito', anchor='middle', size=12, col=c))
+        o.append(name(60, 332, head, col=vc, size=14))
         for i, ln in enumerate(S.wrap(why, 100)):
             o.append(S.text(60, 366 + i * 24, ln, size=16, family=S.SERIF))
         o.append('</g>')

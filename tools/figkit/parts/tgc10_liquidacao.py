@@ -1,29 +1,30 @@
-"""Three states of paired strips: Venosa p.95; Caio Mário p.142.
+"""Three states of paired lines: Venosa p.95; Caio Mário p.142. Ink on paper, no boxes.
 
 The fold unwinds exchanged performances; a detached end preserves consumed use.
 No numerical scale. Narrow enough for the reading-side panel and a phone.
 """
 from . import svg as S
+from .tgc01_hand import cord, rule, mark, name, gloss
+from .tgc10_arvore import strand
 
 
 def build(p):
     state = p.get('state', 1)
     out = []
-    def t(x, y, text, **kw):
-        out.append(S.text(x, y, text, size=18, family=S.SERIF, **kw))
     if state in (1, 2):
         for y, label in [(88, 'Coisa recebida'), (182, 'Preço recebido')]:
-            t(22, y-22, label)
-            out.append(S.rect(22, y, 316, 30, fill=S.PAPER2, stroke=S.INK, stroke_width=1.5))
+            out.append(name(22, y - 22, label, size=12))
+            out.append(cord(22, 336, y + 12, amp=7, half=22, taper=28))
+            out.append(mark(22, y + 12, S.INK, r=5))
             if state == 2:
-                out.append(S.path(f'M322,{y+15} C352,{y+15} 352,{y+61} 320,{y+61} H46 Q22,{y+61} 22,{y+38}', fill='none', stroke=S.DIF, stroke_width=2.5))
-        t(22, 298, 'Troca recebida' if state == 1 else 'Restituir de ambos os lados', fill=S.INK if state == 1 else S.DIF)
+                out.append(S.path(f'M336,{y+12} C366,{y+12} 366,{y+60} 330,{y+60} H52 Q22,{y+60} 22,{y+34}', fill='none', stroke=S.DIF, stroke_width=1.6, stroke_dasharray='2 5'))
+        out.append(gloss(22, 298, 'Troca recebida' if state == 1 else 'Restituir de ambos os lados', size=18, col=S.INK if state == 1 else S.DIF))
     else:
-        t(22, 66, 'Relação continuada')
-        out.append(S.rect(22, 112, 183, 36, fill=S.PAPER2, stroke=S.INK, stroke_width=1.5))
-        out += S.hatch(23, 113, 181, 34, step=12, stroke=S.GRID)
-        out.append(S.rect(228, 132, 110, 36, fill='none', stroke=S.MUTED, stroke_dasharray='4 4'))
-        out.append(S.line(216, 95, 216, 184, stroke=S.CONC, stroke_width=2))
-        t(22, 218, 'Fruição passada preservada')
-        t(22, 262, 'Futuro encerrado', fill=S.CONC)
+        out.append(name(22, 66, 'Relação continuada', size=12))
+        out.append(cord(22, 190, 130, amp=7, half=22, taper=28))
+        out.append(mark(22, 130, S.INK, r=5))
+        out.append(rule('M216,100 V160', S.CONC, 2))
+        out.append(rule('M228,130 H338', S.MUTED, 1.2, '2 5'))
+        out.append(gloss(22, 218, 'Fruição passada preservada', size=18))
+        out.append(gloss(22, 262, 'Futuro encerrado', size=18, col=S.CONC))
     return S.svg(360, 330, 'Liquidação: estado ' + str(state), out), []
