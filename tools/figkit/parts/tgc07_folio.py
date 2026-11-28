@@ -82,7 +82,7 @@ def atos(phone=False):
     o = [name(12, 26, 'atos de execução', size=12.5), gloss(w - 12, 26, '4 registros', anchor='end'),
          cord(30, 620, 108, amp=8, half=26)]
     for i, nm in enumerate(names):
-        x = 70 + i * 170
+        x = 90 + i * 160
         up = i % 2 == 0
         o += [mark(x, 108, S.DIF, r=6.5, solid=True),
               rule(f'M{x},{108 - 12 if up else 108 + 12} V{108 - 34 if up else 108 + 34}', S.INK2, 1.0),

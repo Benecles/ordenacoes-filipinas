@@ -23,10 +23,10 @@ def build(p):
     y = 120
     xs = [90 + i * 128 for i in range(8)]
     cut = (xs[3] + xs[4]) / 2
-    base = [name(30, 78, 'carnê de parcelas', size=11.5), cord(60, 1030, y, amp=6, half=24)]
+    base = [name(30, 78, 'carnê de parcelas', size=13), cord(60, 1030, y, amp=6, half=24)]
     for i, x in enumerate(xs):
         base += [mark(x, y, S.INK, r=7.5, solid=i < 4), art(x, y - 20, str(i + 1), anchor='middle', size=12)]
-    base += [rule(f'M{cut},{y - 38} V{y + 24}', S.INK, 2.5), name(cut, y - 46, 'ingresso em juízo', anchor='middle', size=11),
+    base += [rule(f'M{cut},{y - 38} V{y + 24}', S.INK, 2.5), name(cut, y - 46, 'ingresso em juízo', anchor='middle', size=13),
              bracket(xs[0], xs[3], y + 44, up=True), gloss((xs[0] + xs[3]) / 2, y + 70, 'pagas antes da ação', anchor='middle', size=14, col=S.INK2),
              bracket(xs[4], xs[7], y + 44, up=True), gloss((xs[4] + xs[7]) / 2, y + 70, 'na pendência da lide', anchor='middle', size=14, col=S.INK2)]
     by = y + 96

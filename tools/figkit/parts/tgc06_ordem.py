@@ -26,12 +26,12 @@ ANS = {
 def build(p):
     o = []
     T = S.text
-    o.append(H.name(24, 30, 'Ordem ajustada das prestações · sem escala de tempo', anchor='start', size=12))
+    o.append(H.name(24, 30, 'Ordem ajustada das prestações · sem escala de tempo', anchor='start', size=14))
     y = 118
     o.append(H.cord(268, 792, y, amp=9, half=26))
     for x, lab, sub in [(260, 'A presta', 'vence primeiro'), (800, 'B presta', 'vence por último')]:
         o.append(H.mark(x, y, S.DIF, r=9))
-        o.append(H.name(x, y - 28, lab, anchor='middle'))
+        o.append(H.name(x, y - 28, lab, anchor='middle', size=14))
         o.append(H.gloss(x, y + 38, sub, S.INK2, anchor='middle', size=13))
     o.append(H.rule(f'M{810},{y} H1020 M1010,{y - 6} L1020,{y} L1010,{y + 6}', S.INK2, 1.0))
     for key, lab, cx in CHOICES:

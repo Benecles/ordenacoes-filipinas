@@ -138,11 +138,14 @@ def escala(cx, tilt, left_n, right_n, title, note, stop):
         for k in range(n):
             o.append(S.rect(px - 13 * n - 2 * (n - 1) + k * 30, py + 70 - 26, 26, 26,
                             fill=S.INK2 if who == 'dá o devedor' else S.DIF, stroke=S.INK, stroke_width=1))
-        o.append(gloss(px, py - 14, who, S.INK2, anchor='middle', size=14))
+        if who == 'dá o devedor':
+            o.append(gloss(px, py - 26, who, S.INK2, anchor='middle', size=14))
+        else:  # right pan: text stays inside the beam's box and above the beam, clear of its edge
+            o.append(gloss(px - 4, py - 28, who, S.INK2, anchor='end', size=14))
     if stop:  # the pan rests on the stop: the reading cannot sink further than what was given (art. 114)
         top = ry + 72
         o += [rule(f'M{rx - 52},{top} H{rx + 52}', S.CONC, 3.0), rule(f'M{rx},{top} V300', S.CONC, 1.0),
-              name(rx, top + (300 - top) / 2 + 5, 'art. 114', S.INK2, anchor='middle', size=12)]
+              name(rx + 10, top + (300 - top) / 2 + 5, 'art. 114', S.INK2, anchor='start', size=12)]
     o.append(label(cx - 230, 354, note, S.DIF if not stop else S.CONC, 17))
     return o
 

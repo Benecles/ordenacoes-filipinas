@@ -57,4 +57,5 @@ def build(p):
             o.append(H.gloss(XT, ROWS[0][1] + 28, 'recebe só as parcelas', S.DIF, anchor='middle', size=15))
         over[k] = o
     o = frame('o que acompanha a transferência do vendedor', CHOICES, ANS, base, over, 350, 430, HH)
+    o[0] = o[0].replace('font-size="12"', 'font-size="13"', 1)  # title renders at 10 px on the page
     return S.svg(W, HH, 'Alcance da transferência: o crédito, a posição e a posição sem anuência', o), []

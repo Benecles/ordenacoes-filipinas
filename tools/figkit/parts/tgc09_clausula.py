@@ -29,7 +29,7 @@ def _bond(x0, x1, y, col=None, clause=None):
 
 def build(p):
     y = 130
-    base = [name(40, 70, 'contrato', size=11.5), cord(40, 400, y, amp=6, half=24), mark(40, y, S.INK),
+    base = [name(40, 70, 'contrato', size=13), cord(40, 400, y, amp=6, half=24), mark(40, y, S.INK),
             rule(f'M220,{y - 22} V{y + 22}', S.CONC, 2.0), gloss(220, y - 34, 'cláusula abusiva', anchor='middle', size=14, col=S.CONC)]
     R = 500
     over = {}

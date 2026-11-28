@@ -98,7 +98,7 @@ def _pelicula():
     o.append(H.name(450, 24, 'REsp 356.383/SP · posição transmitida', S.INK2, anchor='middle', size=12.5))
     o.append(H.mark(xa, 170, S.INK))
     o.append(H.rule(f'M{xa + 8},170 H{xa + 80}', S.INK, 1.0))
-    o.append(H.name(xa, 214, 'arrendadora · cedida', S.INK, anchor='middle', size=12))
+    o.append(H.name(222, 214, 'arrendadora · cedida', S.INK, anchor='end', size=12))  # ends left of the film's vertical at x=230
     for y, w in zip(ys, ('créditos', 'débitos', 'defesas')):
         o.append(H.rule(f'M{xa + 80},170 V{y} H{xo}', S.MUTED, 1.0))
         o.append(H.gloss(430, y - 9, w, S.INK2, anchor='middle', size=13))

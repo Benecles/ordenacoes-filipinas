@@ -23,9 +23,9 @@ def build(p):
     mid = (ax + bx) / 2
     base = [rule(f'M30,{gy} H1050', S.INK2, 1.0), *S.hatch(30, gy, 1020, 9, step=10, stroke=S.GRID, stroke_width=1),
             cord(ax, bx, dy, amp=6, half=24), mark(ax, dy, S.INK), mark(bx, dy, S.INK),
-            name(ax - 18, dy + 4, 'uma parte', anchor='end', size=11.5), name(bx + 18, dy + 4, 'outra parte', size=11.5),
+            name(ax - 18, dy + 4, 'uma parte', anchor='end', size=13), name(bx + 18, dy + 4, 'outra parte', size=13),
             gloss(mid + 34, 146, 'circunstância que ambas as partes tinham por assente', size=14, col=S.INK2),
-            name(ax + 30, dy + 34, 'base comum da operação', size=11)]
+            name(ax + 30, dy + 34, 'base comum da operação', size=13)]
     for x in (ax, bx):
         base.append(rule(f'M{x - 7},{dy + 8} V{gy} M{x + 7},{dy + 8} V{gy}', S.INK, 1.0))
     base.append(rule(f'M{mid - 12},{dy + 8} V{gy} M{mid + 12},{dy + 8} V{gy}', S.INK, 1.0))

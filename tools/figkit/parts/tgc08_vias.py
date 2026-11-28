@@ -41,7 +41,7 @@ def _panel(y, h, col, verdict, lines):
          S.text(30, y + 32, verdict, size=21, family=S.SANS, weight='650', fill=col)]
     for i, (tag, line) in enumerate(lines):
         yy = y + 62 + i * 26
-        o.append(S.text(30, yy, tag, size=11.5, family=S.SANS, weight=600, fill=S.INK2, letter_spacing='0.08em'))
+        o.append(S.text(30, yy, tag, size=13, family=S.SANS, weight=600, fill=S.INK2, letter_spacing='0.08em'))
         o.append(S.text(150, yy, line, size=15, family=S.SERIF))
     return o
 
