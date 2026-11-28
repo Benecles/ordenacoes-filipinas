@@ -1,84 +1,54 @@
-"""Three-party assembly for cessão da posição contratual.
+"""Three-party assembly for cessão da posição contratual, in the course hand (nothing boxed).
 
-Luis Renato Ferreira da Silva, PDF pp. 3–4 and 6–7: the cedente and
-cessionário agree, while the cedido's consent completes the substitution.
-The same contract continues with the cessionário in the cedente's place.
+Luis Renato Ferreira da Silva, PDF pp. 3-4 and 6-7: the cedente and cessionário agree, while the cedido's
+consent completes the substitution. The same contract (the cord) continues with the cessionário in the
+cedente's place. Params: state = 1 | 2 | 3.
 """
 from . import svg as S
+from . import tgc01_hand as H
+
+
+def _ghost(x, y, r=6.5):
+    return S.circle(x, y, r, fill=S.PAPER, stroke=S.MUTED, stroke_width=1.6, stroke_dasharray='3 3')
 
 
 def build(p):
     state = int(p.get('state', 1))
     if state not in (1, 2, 3):
         raise ValueError('state must be 1, 2 or 3')
-    label = S.esc(p.get('label', 'Cedente, cessionário e cedido'))
-    out = []
-
-    def path(d, color=S.INK, width=1.7, **kw):
-        out.append(S.path(d, fill='none', stroke=color, stroke_width=width, **kw))
-
-    def line(x, y, xx, yy, color=S.INK, width=1.5, **kw):
-        out.append(S.line(x, y, xx, yy, stroke=color, stroke_width=width, **kw))
-
-    def dot(x, y, r=8, color=S.INK, hollow=True):
-        out.append(S.circle(x, y, r, fill=S.PAPER if hollow else color,
-                            stroke=color, stroke_width=1.8))
-
-    def text(x, y, words, **kw):
-        kw.setdefault('size', 19)
-        kw.setdefault('family', S.SANS)
-        out.append(S.text(x, y, words, **kw))
-
-    text(420, 28, 'o mesmo contrato-base', size=19, anchor='middle')
-    # The contract's two places and its connecting line stay fixed in every state.
-    if state < 3:
-        left_name = 'cedente'
-        left_color = S.INK
-    else:
-        left_name = 'cessionário'
-        left_color = S.DIF
-    line(190, 205, 650, 205, S.INK, 2.3)
-    dot(190, 205, 9, left_color)
-    dot(650, 205, 9, S.INK)
-    text(190, 244, left_name, anchor='middle', fill=left_color)
-    text(650, 244, 'cedido · permanece', anchor='middle')
-    # At first, the prospective holder is outside the relation.
+    label = p.get('label', 'Cedente, cessionário e cedido')
+    xl, xr, cy = 90, 510, 200
+    o = [H.gloss(300, 30, 'o mesmo contrato-base', S.INK2, anchor='middle', size=15)]
+    left_name, left_col = ('cedente', S.INK) if state < 3 else ('cessionário', S.DIF)
+    o.append(H.cord(xl + 8, xr - 8, cy))
+    o.append(H.mark(xl, cy, left_col))
+    o.append(H.mark(xr, cy, S.INK))
+    o.append(H.name(xl, cy + 38, left_name, left_col, anchor='middle', size=13))
+    o.append(H.name(xr, cy + 38, 'cedido · permanece', S.INK, anchor='middle', size=13))
     if state == 1:
-        dot(420, 94, 8, S.MUTED)
-        text(420, 72, 'cessionário · fora', anchor='middle', fill=S.INK2)
-        path('M420 107 V174', S.MUTED, 1.4, stroke_dasharray='4 5')
-        text(420, 326, 'dois contratantes na relação de origem', anchor='middle', fill=S.INK2)
+        o.append(_ghost(300, 100))
+        o.append(H.name(300, 76, 'cessionário · fora', S.INK2, anchor='middle', size=13))
+        o.append(H.rule(f'M300,112 V{cy - 20}', S.MUTED, 1.2, '4 5'))
+        o.append(H.gloss(300, 306, 'dois contratantes na relação de origem', S.INK2, anchor='middle', size=15))
     elif state == 2:
-        # A second line records the transfer agreement; the blocked square
-        # shows that the relation still awaits the cedido's assent.
-        line(190, 105, 420, 105, S.INK2, 1.8)
-        dot(190, 105, 7, S.INK2)
-        dot(420, 105, 7, S.DIF)
-        line(190, 113, 190, 195, S.MUTED, 1.2, stroke_dasharray='3 4')
-        text(190, 78, 'cedente', anchor='middle', fill=S.INK2)
-        text(420, 78, 'cessionário', anchor='middle', fill=S.DIF)
-        text(305, 137, 'ajuste da transferência', anchor='middle', fill=S.INK2)
-        line(650, 105, 650, 169, S.CONC, 1.8)
-        out.append(S.rect(641, 160, 18, 18, fill=S.PAPER,
-                          stroke=S.CONC, stroke_width=2))
-        text(650, 144, 'anuência pendente', anchor='middle', fill=S.CONC)
-        text(420, 326, 'o ajuste entre dois ainda aguarda quem permanece', anchor='middle', fill=S.INK2)
+        o.append(H.rule(f'M{xl + 8},100 H292', S.INK2, 1.8))
+        o.append(H.mark(xl, 100, S.INK2, r=5.5))
+        o.append(H.mark(300, 100, S.DIF, r=5.5))
+        o.append(H.rule(f'M{xl},{cy - 100 + 12} V{cy - 12}', S.MUTED, 1.2, '3 4'))
+        o.append(H.name(xl, 76, 'cedente', S.INK2, anchor='middle', size=13))
+        o.append(H.name(300, 76, 'cessionário', S.DIF, anchor='middle', size=13))
+        o.append(H.gloss(195, 126, 'ajuste da transferência', S.INK2, anchor='middle', size=14))
+        o.append(H.rule(f'M{xr},{cy - 100 + 6} V{cy - 56}', S.CONC, 1.4, '3 4'))
+        o.append(H.rule(f'M{xr},{cy - 40} V{cy - 14}', S.CONC, 2.0))
+        o.append(H.rule(f'M{xr - 8},{cy - 40} H{xr + 8}', S.CONC, 2.0))
+        o.append(H.gloss(xr, 100, 'anuência pendente', S.CONC, anchor='middle', size=14))
+        o.append(H.gloss(300, 306, 'o ajuste entre dois ainda aguarda quem permanece', S.INK2, anchor='middle', size=15))
     else:
-        # The departed holder remains as a pale trace; the newcomer now
-        # occupies the original endpoint and the cedido stays in place.
-        path('M190 218 V268', S.MUTED, 1.4, stroke_dasharray='3 4')
-        out.append(S.circle(190, 282, 8, fill=S.PAPER, stroke=S.MUTED,
-                            stroke_width=1.6, stroke_dasharray='3 4'))
-        text(190, 320, 'cedente · sai', anchor='middle', fill=S.INK2)
-        out.append(S.rect(641, 160, 18, 18, fill=S.CONC,
-                          stroke=S.CONC, stroke_width=1.8))
-        text(650, 144, 'consente', anchor='middle', fill=S.CONC)
-        text(420, 351, 'cessionário ocupa a posição · o contrato continua',
-             anchor='middle', fill=S.DIF)
-    # A drafting line and registration marks make the relation read as one
-    # continuing instrument rather than three free-standing person cards.
-    path('M112 185 H164 M676 185 H728', S.MUTED, 1.0)
-    for x in (112, 728):
-        line(x, 179, x, 191, S.MUTED, 1)
-    return (f'<svg viewBox="0 0 840 360" role="img" aria-label="{label}">'
-            + ''.join(out) + '</svg>', [])
+        o.append(H.rule(f'M{xl},{cy + 56} V{cy + 100}', S.MUTED, 1.2, '3 4'))
+        o.append(_ghost(xl, cy + 112))
+        o.append(H.name(xl, cy + 142, 'cedente · sai', S.INK2, anchor='middle', size=13))
+        o.append(H.rule(f'M{xr},{cy - 60} V{cy - 14}', S.CONC, 2.0))
+        o.append(H.rule(f'M{xr - 8},{cy - 60} H{xr + 8}', S.CONC, 2.0))
+        o.append(H.gloss(xr, cy - 74, 'consente', S.CONC, anchor='middle', size=14))
+        o.append(H.gloss(300, 330, 'cessionário ocupa a posição · o contrato continua', S.DIF, anchor='middle', size=15))
+    return S.svg(600, 350, label, o), []

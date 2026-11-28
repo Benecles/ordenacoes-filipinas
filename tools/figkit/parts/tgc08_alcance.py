@@ -1,17 +1,18 @@
-"""Aula 08, chapter 2: what travels when the vendedor of a compra e venda transfers something.
-Params: none. A clickable instrument (data-opt / data-ans, wired by casa.js).
-The comprador is a spine; each right the comprador holds hangs off it as a row and ends at whoever holds it.
+"""Aula 08, chapter 2: what travels when the vendedor of a compra e venda transfers something. In the course hand.
+Params: none. A clickable instrument (data-opt / data-ans, wired by casa.js; selection styled by the page).
+The comprador is a spine; each right the comprador holds is a rail from it and ends at whoever holds it.
 Choices: cedo as promissórias (only the crédito moves, the vendedor keeps the duties), cedo a posição
 (every row moves to the cessionário), cedo a posição sem a anuência do cedido (the ajuste waits, rows stay).
 Sources: Luis Renato Ferreira da Silva pp. 3-7 (cessão de crédito x cessão da posição, anuência do cedido).
 """
 from . import svg as S
+from . import tgc01_hand as H
+from .tgc04_instr import frame
 
-W, H = 1080, 560
+W, HH = 1080, 520
 XV, XC, XT = 150, 540, 930
-ROWS = (('crédito pelo preço', 190), ('vício redibitório', 258), ('evicção', 326))
+ROWS = (('crédito pelo preço', 150), ('vício redibitório', 215), ('evicção', 280))
 CHOICES = (('cred', 'Cedo as promissórias'), ('pos', 'Cedo a posição de vendedor'), ('sem', 'Cedo a posição sem o comprador'))
-# holder of each row per choice: V vendedor, T terceiro
 HOLD = {'cred': 'TVV', 'pos': 'TTT', 'sem': 'VVV'}
 ANS = {
     'cred': ('Só o crédito circula', 'O vendedor continua vinculado ao contrato e responde por vício redibitório e evicção.',
@@ -23,61 +24,37 @@ ANS = {
 }
 
 
-def _t(x, y, s, size=17, **kw):
-    return S.text(x, y, s, size=size, family=S.SANS, **kw)
-
-
-def _dot(x, y, col, r=8, fill=None, dash=None):
-    return S.circle(x, y, r, fill=fill or S.PAPER, stroke=col, stroke_width=2.2, stroke_dasharray=dash)
-
-
-def _actor(x, name, col, dashed=False):
-    return [S.rect(x - 80, 52, 160, 44, fill=S.PAPER, stroke=col, stroke_width=1.8, stroke_dasharray='5 4' if dashed else None),
-            _t(x, 80, name, 18, weight='600', anchor='middle', fill=col)]
+def _ghost(x, y):
+    return S.circle(x, y, 6.5, fill=S.PAPER, stroke=S.CONC, stroke_width=1.8, stroke_dasharray='3 3')
 
 
 def build(p):
-    base = [S.text(24, 28, 'o que acompanha a transferência do vendedor', size=13, family=S.MONO)]
-    base += _actor(XC, 'Comprador', S.INK)
-    base.append(S.line(XC, 96, XC, 340, stroke=S.MUTED, stroke_width=1.2, stroke_dasharray='2 5'))
+    base = [H.mark(XC, 84, S.INK), H.name(XC, 62, 'Comprador', S.INK, anchor='middle', size=15),
+            H.rule(f'M{XC},98 V{ROWS[-1][1] + 12}', S.MUTED, 1.2, '2 5')]
     for name, y in ROWS:
-        base += [S.rect(XC - 110, y - 22, 220, 44, fill=S.PAPER, stroke=S.INK, stroke_width=1.5),
-                 _t(XC, y + 6, name, 17, anchor='middle')]
-    o = list(base)
-    n = len(CHOICES)
-    cw = (W - 60 - 12 * (n - 1)) / n
-    yc, yb = 382, 442
-    for i, (k, lab) in enumerate(CHOICES):
-        x = 30 + i * (cw + 12)
-        o.append(f'<g data-opt="{k}" tabindex="0" role="button" aria-label="{S.esc(lab)}">')
-        o.append(S.rect(x, yc, cw, 44, fill=S.PAPER, stroke=S.INK, stroke_width=1.6))
-        o.append(S.text(x + cw / 2, yc + 27, lab, size=17, family=S.SANS, weight='600', anchor='middle'))
-        o.append('</g>')
-    for i, (k, lab) in enumerate(CHOICES):
-        verdict, l1, l2, ok = ANS[k]
-        col = S.DIF if ok else S.CONC
-        o.append(f'<g data-ans="{k}"' + ('' if i == 0 else ' display="none"') + '>')
-        held = HOLD[k]
-        v_out = k == 'pos'
-        t_wait = k == 'sem'
-        o += _actor(XV, 'Vendedor', S.CONC if v_out else S.INK, dashed=v_out)
-        o += _actor(XT, 'Terceiro', S.CONC if t_wait else S.DIF, dashed=t_wait)
+        base.append(H.gloss(XC + 14, y - 9, name, S.INK, size=16))
+        base.append(S.circle(XC, y, 4, fill=S.INK, stroke=S.INK, stroke_width=1))
+    over = {}
+    for k, _ in CHOICES:
+        o = []
+        v_out, t_wait = k == 'pos', k == 'sem'
         if v_out:
-            o.append(_t(XV, 118, 'sai do contrato', 16, anchor='middle', fill=S.CONC))
+            o += [_ghost(XV, 84), H.name(XV, 62, 'Vendedor', S.CONC, anchor='middle', size=15),
+                  H.gloss(XV, 112, 'sai do contrato', S.CONC, anchor='middle', size=15)]
+        else:
+            o += [H.mark(XV, 84, S.INK), H.name(XV, 62, 'Vendedor', S.INK, anchor='middle', size=15)]
         if t_wait:
-            o.append(_t(XT, 118, 'aguarda a anuência', 16, anchor='middle', fill=S.CONC))
-        for (name, y), h in zip(ROWS, held):
+            o += [_ghost(XT, 84), H.name(XT, 62, 'Terceiro', S.CONC, anchor='middle', size=15),
+                  H.gloss(XT, 112, 'aguarda a anuência', S.CONC, anchor='middle', size=15)]
+        else:
+            o += [H.mark(XT, 84, S.DIF), H.name(XT, 62, 'Terceiro', S.DIF, anchor='middle', size=15)]
+        for (name, y), h in zip(ROWS, HOLD[k]):
             if h == 'T':
-                o.append(S.line(XC + 110, y, XT, y, stroke=S.DIF, stroke_width=2.4))
-                o.append(_dot(XT, y, S.DIF, fill=S.DIF))
+                o += [H.rule(f'M{XC + 6},{y} H{XT - 8}', S.DIF, 2.0), S.circle(XT, y, 6.5, fill=S.DIF, stroke=S.DIF, stroke_width=1.8)]
             else:
-                o.append(S.line(XC - 110, y, XV, y, stroke=S.INK, stroke_width=2.4))
-                o.append(_dot(XV, y, S.INK, fill=S.INK))
+                o += [H.rule(f'M{XC - 6},{y} H{XV + 8}', S.INK, 2.0), S.circle(XV, y, 6.5, fill=S.INK, stroke=S.INK, stroke_width=1.8)]
         if k == 'cred':
-            o.append(_t(XT, 222, 'recebe só as parcelas', 16, anchor='middle', fill=S.DIF))
-        o.append(S.rect(30, yb, W - 60, 106, fill=S.PAPER, stroke=col, stroke_width=2))
-        o.append(S.text(54, yb + 38, verdict, size=24, family=S.SANS, weight='650', fill=col))
-        o.append(S.text(54, yb + 68, l1, size=18, family=S.SERIF))
-        o.append(S.text(54, yb + 92, l2, size=18, family=S.SERIF))
-        o.append('</g>')
-    return S.svg(W, H, 'Alcance da transferência: o crédito, a posição e a posição sem anuência', o), []
+            o.append(H.gloss(XT, ROWS[0][1] + 28, 'recebe só as parcelas', S.DIF, anchor='middle', size=15))
+        over[k] = o
+    o = frame('o que acompanha a transferência do vendedor', CHOICES, ANS, base, over, 350, 430, HH)
+    return S.svg(W, HH, 'Alcance da transferência: o crédito, a posição e a posição sem anuência', o), []

@@ -13,6 +13,7 @@ saida: the cedido's way to the person who answers, drawn as a circuit. Liberató
   Source: Luis Renato pp. 9-10.
 """
 from . import svg as S
+from . import tgc01_hand as H
 
 
 def build(p):
@@ -116,14 +117,16 @@ def _consentimento(small):
 
 
 def _cells(P, x0, n, cw, gap, y, filled, tail=None):
-    """n cells; the first `filled` are satisfied (solid ink), the rest hollow. tail = colour of the last hollow cell."""
+    """n prestações as marks on a hairline: the first `filled` satisfied (solid), the rest pending (hollow)."""
+    P.line(x0, y, x0 + n * (cw + gap) - gap, y, S.MUTED, 1.0)
+    r = 6 if cw < 40 else 7.5
     for i in range(n):
-        x = x0 + i * (cw + gap)
+        cx = x0 + i * (cw + gap) + cw / 2
         if i < filled:
-            P.out.append(S.rect(x, y - 10, cw, 20, fill=S.INK2, stroke=S.INK2, stroke_width=1))
+            P.out.append(S.circle(cx, y, r, fill=S.INK2, stroke=S.INK2, stroke_width=1.5))
         else:
             col = tail if (tail and i == n - 1) else S.INK
-            P.out.append(S.rect(x, y - 10, cw, 20, fill=S.PAPER, stroke=col, stroke_width=1.8))
+            P.out.append(S.circle(cx, y, r + (1.5 if tail and i == n - 1 else 0), fill=S.PAPER, stroke=col, stroke_width=1.8))
 
 
 def _marker(P, x, y, color, text, anchor='middle'):
@@ -145,7 +148,7 @@ def _janela(small):
             P.text(22, y + 6, name, size=19, family=S.SANS)
         # A: formation and performance, with the interval between them.
         y = ys[0]
-        P.path(f'M{x0} {y-10} H{end} V{y+10} H{x0} Z', S.INK, 1.8)
+        P.line(x0, y, end, y, S.INK, 1.8)
         P.dot(x0, y, 7)
         P.dot(end, y, 7)
         P.text(x0, y + 38, 'formação', anchor='middle')
@@ -179,7 +182,7 @@ def _janela(small):
     for y, name in zip(ys, rows):
         P.text(10, y - 56, name, size=16, family=S.SANS)
     y = ys[0]
-    P.path(f'M{x0} {y-10} H{end} V{y+10} H{x0} Z', S.INK, 1.8)
+    P.line(x0, y, end, y, S.INK, 1.8)
     P.dot(x0, y, 6)
     P.dot(end, y, 6)
     P.text(x0, y + 36, 'formação', anchor='start')
@@ -230,7 +233,7 @@ def _saida(small):
             P.text(22, y - 2, name, size=19, family=S.SANS)
             P.text(22, y + 22, sub, size=13, fill=S.INK2)
             if name == 'liberatória':
-                P.line(xd + 8, y, xs - 7, y)
+                out.append(H.cord(xd + 8, xs - 7, y, amp=5, half=18, taper=22))
                 P.dot(xd, y, 8)
                 P.dot(xs, y, 6)
                 P.out.append(S.circle(xe, y, 6, fill=S.PAPER, stroke=S.MUTED, stroke_width=1.4, stroke_dasharray='3 3'))
@@ -240,8 +243,8 @@ def _saida(small):
                 P.dot(xd, y, 8)
                 P.dot(xs, y, 6)
                 P.dot(xe, y, 6)
-                P.sq(690, y, 9)
-                P.text(690, y - 22, 'excussão', anchor='middle', size=13)
+                P.line(690, y - 11, 690, y + 11, S.CONC, 2.2)
+                P.text(690, y - 20, 'excussão', anchor='middle', size=13, fill=S.CONC)
             else:
                 P.path(f'M{xd+8} {y} H360 V{y-14} H{xs-7}', S.MUTED, 1.4)
                 P.path(f'M360 {y} V{y+14} H{xe-6}', S.MUTED, 1.4)
@@ -272,8 +275,8 @@ def _saida(small):
             P.dot(xd, y + 6, 8)
             P.dot(xs, y + 6, 6)
             P.dot(xe, y + 6, 6)
-            P.sq(236, y + 6, 8)
-            P.text(236, y + 34, 'excussão', anchor='middle')
+            P.line(236, y - 3, 236, y + 15, S.CONC, 2.2)
+            P.text(236, y + 34, 'excussão', anchor='middle', fill=S.CONC)
         else:
             P.path(f'M{xd+8} {y+6} H100 V{y-6} H{xs-7}', S.MUTED, 1.4)
             P.path(f'M100 {y+6} V{y+20} H{xe-6}', S.MUTED, 1.4)
