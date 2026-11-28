@@ -1,17 +1,16 @@
-"""Aula 06, chapter 4: who writes the content, from the paritário to the contrato coativo.
+"""Aula 06, chapter 4: who writes the content, from the paritário to the contrato coativo, in the course hand.
 
-Five rows, each a bar of twelve clause cells. An ink cell is a clause fixed by one side
-(the predisponente), a hollow cell is a clause the other side can still discuss, a hatched
-cell is a clause imposed by law or State (ink only: colour is kept for the limit and the answer). The count of each kind carries the
-classification. Facts: Venosa p.16 (contrato-tipo: cláusulas predispostas, mas da vontade
-paritária de ambas; adesão: elaboração unilateral), p.17 (contrato coativo: cláusulas
-totalmente predispostas, ambas as partes forçadas a contratar), Zanini p.9 (espaço
-estreito de negociação: preço, dados pessoais, objeto), Pereira p.69 (contrato-tipo:
-cláusulas alteráveis ou canceláveis por outras substitutivas). The dirigido row follows
-the lesson's text (o Estado impõe parte do conteúdo). Params: mobile (bool).
-Geometry is schematic: the twelve cells are a ruler, not a statistic.
+Five rows, each a rule of twelve marks. A filled dot is a clause fixed by one side (the predisponente), a hollow dot a
+clause the other side can still discuss, a short upright bar a clause imposed by law or State (ink only: colour is
+kept for the limit and the answer). The count of each kind carries the classification. Facts: Venosa p.16
+(contrato-tipo: cláusulas predispostas, mas da vontade paritária de ambas; adesão: elaboração unilateral), p.17
+(contrato coativo: cláusulas totalmente predispostas, ambas as partes forçadas a contratar), Zanini p.9 (espaço
+estreito de negociação: preço, dados pessoais, objeto), Pereira p.69 (contrato-tipo: cláusulas alteráveis ou
+canceláveis por outras substitutivas). The dirigido row follows the lesson's text (o Estado impõe parte do
+conteúdo). Params: mobile (bool). Geometry is schematic: the twelve marks are a ruler, not a statistic.
 """
 from . import svg as S
+from . import tgc01_hand as H
 
 N = 12
 ROWS = (  # (label, [ink, open, law])
@@ -23,44 +22,43 @@ ROWS = (  # (label, [ink, open, law])
 )
 
 
-def _cell(x, y, w, h, kind):
-    if kind == 'ink':
-        return S.rect(x, y, w, h, fill=S.INK, stroke=S.INK, stroke_width=1)
-    if kind == 'open':
-        return S.rect(x, y, w, h, fill=S.PAPER, stroke=S.INK, stroke_width=1.8)
-    return S.rect(x, y, w, h, fill=S.PAPER, stroke=S.INK, stroke_width=1.8) + ''.join(
-        S.hatch(x, y, w, h, step=8, stroke=S.INK, stroke_width=1.2))
-
-
 def _kinds(c):
-    # laid out left to right: what one side wrote, what stays open, what the law fixed
     return ['ink'] * c[0] + ['open'] * c[1] + ['law'] * c[2]
+
+
+def _mk(x, y, kind, r=8):
+    if kind == 'ink':
+        return S.circle(x, y, r, fill=S.INK, stroke=S.INK, stroke_width=1.5)
+    if kind == 'open':
+        return S.circle(x, y, r, fill=S.PAPER, stroke=S.INK, stroke_width=1.8)
+    return S.path(f'M{x},{y - r - 3} V{y + r + 3}', fill='none', stroke=S.INK, stroke_width=3.0, stroke_linecap='round')
 
 
 def build(p):
     if p.get('mobile', False):
-        w, cw, gap, x0, rowh = 340, 22, 4, 14, 62
+        w, gap, x0, rowh = 340, 26, 22, 62
         o = []
         for i, (lab, c) in enumerate(ROWS):
             y = 10 + i * rowh
-            o.append(S.text(x0, y + 16, lab, size=15, family=S.SANS, weight='600'))
+            o.append(H.name(x0 - 8, y + 14, lab, anchor='start', size=12.5))
+            o.append(H.rule(f'M{x0},{y + 38} H{x0 + 11 * gap}', S.INK2, 1.0))
             for j, k in enumerate(_kinds(c)):
-                o.append(_cell(x0 + j * (cw + gap), y + 26, cw, 24, k))
-        ly = 10 + 5 * rowh + 8
+                o.append(_mk(x0 + j * gap, y + 38, k, 7))
+        ly = 10 + 5 * rowh + 10
         for i, (k, t) in enumerate((('ink', 'fixada por um dos lados'), ('open', 'aberta à discussão'), ('law', 'imposta pela lei ou pelo Estado'))):
-            o.append(_cell(x0, ly + i * 24, 14, 14, k))
-            o.append(S.text(x0 + 24, ly + i * 24 + 12, t, size=13, family=S.SERIF))
-        return S.svg(w, ly + 3 * 24 + 6, 'Quem escreve as cláusulas em cada modo de contratar', o), []
-    w, cw, gap, x0, rowh = 900, 44, 6, 190, 54
+            o.append(_mk(x0 + 6, ly + i * 26, k, 6))
+            o.append(H.gloss(x0 + 24, ly + i * 26 + 4, t, size=13))
+        return S.svg(w, ly + 3 * 26 + 6, 'Quem escreve as cláusulas em cada modo de contratar', o), []
+    w, gap, x0, rowh = 900, 50, 220, 54
     o = []
     for i, (lab, c) in enumerate(ROWS):
-        y = 14 + i * rowh
-        o.append(S.text(24, y + 26, lab, size=16, family=S.SANS, weight='600'))
+        y = 30 + i * rowh
+        o.append(H.name(24, y + 5, lab, anchor='start', size=13))
+        o.append(H.rule(f'M{x0 - 14},{y} H{x0 + 11 * gap + 14}', S.INK2, 1.0))
         for j, k in enumerate(_kinds(c)):
-            o.append(_cell(x0 + j * (cw + gap), y + 6, cw, 30, k))
-    ly = 14 + 5 * rowh + 12
-    lx = x0
-    for k, t, dx in (('ink', 'cláusula fixada por um dos lados', 0), ('open', 'aberta à discussão', 270), ('law', 'imposta pela lei ou pelo Estado', 470)):
-        o.append(_cell(lx + dx, ly - 12, 14, 14, k))
-        o.append(S.text(lx + dx + 24, ly, t, size=13, family=S.SERIF))
-    return S.svg(w, ly + 14, 'Quem escreve as cláusulas em cada modo de contratar', o), []
+            o.append(_mk(x0 + j * gap, y, k))
+    ly = 30 + 5 * rowh + 6
+    for k, t, dx in (('ink', 'cláusula fixada por um dos lados', 0), ('open', 'aberta à discussão', 290), ('law', 'imposta pela lei ou pelo Estado', 490)):
+        o.append(_mk(x0 + dx, ly - 4, k, 6))
+        o.append(H.gloss(x0 + dx + 18, ly, t, size=13))
+    return S.svg(w, ly + 18, 'Quem escreve as cláusulas em cada modo de contratar', o), []

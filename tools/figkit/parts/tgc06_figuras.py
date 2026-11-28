@@ -6,6 +6,7 @@ schematic spatial comparison of exclusivity and competing product, not a facsimi
 risco encodes order, never a time scale. All positions follow the chosen mode's grid.
 """
 from . import svg as S
+from . import tgc01_hand as H
 
 
 def build(p):
@@ -42,21 +43,18 @@ def build(p):
     elif mode=='risco':
         w,h=760,325
         xs=(45,282,482,703)
-        txt(45,26,'Ordem de cumprimento · sem escala de tempo',size=14,family=S.SANS,weight='600')
+        txt(45,26,'ORDEM DE CUMPRIMENTO · SEM ESCALA DE TEMPO',size=12,family=S.SANS,weight=600,letter_spacing='0.08em')
         for y,label in ((104,'parte que presta antes'),(205,'contraprestação futura')):
-            line(xs[0],y,xs[-1],y,w=1.8)
-            txt(xs[0],y-22,label,size=15,family=S.SERIF)
-        o.append(S.circle(xs[0],104,6,fill=S.PAPER,stroke=S.INK,stroke_width=1.8))
-        o.append(S.circle(xs[0],205,6,fill=S.PAPER,stroke=S.INK,stroke_width=1.8))
-        line(xs[1],65,xs[1],230,S.CONC,2.4)
-        line(xs[1]-10,76,xs[1]+10,76,S.CONC,2.4)
-        txt(xs[1]+15,72,'risco superveniente',size=14,fill=S.CONC,family=S.SERIF)
-        o.append(S.rect(xs[2]-7,97,14,14,fill=S.PAPER,stroke=S.INK,stroke_width=2))
-        o.append(S.rect(xs[3]-7,198,14,14,fill=S.PAPER,stroke=S.INK,stroke_width=2))
-        txt(xs[2],142,'primeira prestação',size=13,anchor='middle')
-        txt(xs[3]-8,243,'segunda',size=13,anchor='end')
+            o.append(H.cord(xs[0]+8,xs[-1]-8,y,amp=7,half=22))
+            o.append(H.mark(xs[0],y,S.DIF)); o.append(H.mark(xs[-1]+4,y,S.DIF))
+            txt(xs[0],y-26,label,size=15,family=S.SERIF,font_style='italic')
+        o.append(H.rule(f'M{xs[1]},65 V230',S.CONC,2.0)); o.append(H.rule(f'M{xs[1]-8},65 H{xs[1]+8}',S.CONC,1.0))
+        txt(xs[1]+15,72,'risco superveniente',size=14,fill=S.CONC,family=S.SERIF,font_style='italic')
+        o.append(H.mark(xs[2],104,S.INK,r=5)); o.append(H.mark(xs[3]-8,205,S.INK,r=5))
+        txt(xs[2],142,'primeira prestação',size=13,anchor='middle',family=S.SERIF,font_style='italic')
+        txt(xs[3]-8,243,'segunda',size=13,anchor='end',family=S.SERIF,font_style='italic')
         o.append(S.path(f'M{xs[1]},266 C{xs[1]+60},295 {xs[2]+100},295 {xs[3]},266',fill='none',stroke=S.DIF,stroke_width=1.5))
-        txt(493,317,'cumprimento ou garantia bastante',size=13,anchor='middle',fill=S.DIF,family=S.SERIF)
+        txt(493,317,'cumprimento ou garantia bastante',size=13,anchor='middle',fill=S.DIF,family=S.SERIF,font_style='italic')
     elif mode=='adesao':
         w,h=860,400
         # The form as an object: one printed standard sheet (grey ruled clauses), a stack of identical copies behind it,
@@ -72,11 +70,11 @@ def build(p):
             y=300
             line(x0,y,x1,y,S.INK,1.2)
             o.append(S.path(f'M{x0+6},{y-6} q9,-13 17,-1 t17,-1 t17,0 t17,-2 t16,1',fill='none',stroke=S.INK,stroke_width=1.8))
-        txt(86,330,'dados',size=12,fill=S.INK); txt(300,330,'objeto',size=12,fill=S.INK); txt(470,330,'preço',size=12,fill=S.INK)
+        txt(86,332,'dados',size=13,fill=S.INK,family=S.SERIF,font_style='italic'); txt(300,332,'objeto',size=13,fill=S.INK,family=S.SERIF,font_style='italic'); txt(470,332,'preço',size=13,fill=S.INK,family=S.SERIF,font_style='italic')
         # brackets: printed block vs blanks
         o.append(S.path('M660,72 h10 v160 h-10',fill='none',stroke=S.INK,stroke_width=1.4))
         txt(684,148,'condições gerais',size=15,family=S.SERIF)
-        txt(684,167,'iguais em cada cópia',size=12,fill=S.MUTED)
+        txt(684,167,'iguais em cada cópia',size=13,fill=S.INK2,family=S.SERIF,font_style='italic')
         o.append(S.path('M660,284 h10 v38 h-10',fill='none',stroke=S.INK,stroke_width=1.4))
         txt(684,309,'ajuste particular',size=15,family=S.SERIF,fill=S.INK)
     elif mode=='rede':
