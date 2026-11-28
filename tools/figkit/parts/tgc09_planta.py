@@ -1,55 +1,56 @@
-"""Aula 09 planta: time and risk as categorical relations, never a value series.
+"""Aula 09 hero (DIRECTION.md, o vínculo): a strip chart of one cord over the life of the contract.
 
-Sources: CC 157, 317, 478–480, 421-A III; CDC 6 V; Venosa 68–76;
-Caio Mário 145, 148. The contract-life line is sequence only, not duration.
+The cord is the prestação pactuada, drawn in the course's two-strand hand. A hairline wanders around it inside a wash
+(álea normal, CC 421-A III); at the eventual change it climbs out of the wash and stays out (fato posterior,
+CC 317 / 478 / CDC 6 V); a lower lane keeps the two values already apart at the signing (lesão, CC 157).
+Sequence and distance are symbols: no scale of price, time or risk.
+Sources: CC 157, 317, 478-480, 421-A III; CDC 6 V; Venosa 68-76; Caio Mário 145, 148.
 """
 from . import svg as S
+from .tgc01_hand import cord, rule, mark, name, gloss, hit
+
+X0, X1, XM = 130, 880, 560
+CY = 160
 
 
 def build(p):
-    t = S.text
-    out = [
-        t(24, 28, 'CAUSAS AO LONGO DO CONTRATO', size=12),
-        t(24, 53, 'Sequência dos fatos · sem escala de preço, tempo ou risco', size=14, family=S.SERIF, fill=S.INK2),
-        S.line(142, 77, 954, 77, stroke=S.INK, stroke_width=1.2),
-        S.path('M946,72 L954,77 L946,82', fill='none', stroke=S.INK, stroke_width=1.2),
-    ]
-    for x, label in [(150, 'celebração'), (560, 'eventual mudança'), (925, 'execução')]:
-        out += [S.line(x, 68, x, 88, stroke=S.MUTED, stroke_width=1),
-                t(x, 65, label, size=12, anchor='middle', fill=S.INK2)]
+    o = []
+    # time marks: sequence only
+    o += [name(XM, 38, 'eventual mudança', anchor='middle', size=11, col=S.INK2), rule(f'M{XM},46 V{CY - 30}', S.MUTED),
+          name(X0 - 18, CY + 4, 'celebração', anchor='end', size=11, col=S.INK2),
+          name(X1 + 18, CY + 4, 'execução', size=11, col=S.INK2)]
 
-    # The three tracks distinguish when imbalance is present and whether it
-    # belongs to ordinary risk; relative offsets are symbols, not measured gaps.
-    tracks = [
-        ('lesao', 'Lesão', 'desproporção já na assinatura', 'CC 157', 130),
-        ('ordinario', 'Álea normal', 'oscilações incluídas no negócio', 'CC 421-A, III', 229),
-        ('posterior', 'Fato posterior', 'excesso fora do risco assumido', 'CC 317 / 478 · CDC 6º, V', 328),
-    ]
-    for key, title, summary, rule, y in tracks:
-        out.append(f'<g data-thread="{key}" data-fio="{key}" tabindex="0" role="link" aria-label="{S.esc(title + ": " + summary)}">')
-        out += [S.path(f'M142,{y} L954,{y}', fill='none', stroke=S.INK, stroke_width=14, opacity='0', pointer_events='stroke'),
-                t(24, y - 9, title, size=16, family=S.SERIF, weight='600'),
-                t(24, y + 14, rule, size=11, fill=S.INK2)]
-        if key == 'lesao':
-            out += [S.line(150, y - 8, 925, y - 8, stroke=S.INK2, stroke_width=1.8),
-                    S.line(150, y + 8, 925, y + 8, stroke=S.INK2, stroke_width=1.8),
-                    S.line(150, y - 8, 150, y + 8, stroke=S.CONC, stroke_width=2.3),
-                    t(925, y - 16, 'origem', size=11, anchor='end', fill=S.CONC)]
-        elif key == 'ordinario':
-            out += [S.rect(150, y - 14, 775, 28, fill=S.GRID, opacity='.6'),
-                    S.path(f'M150,{y} C230,{y-11} 300,{y+11} 385,{y} S540,{y-11} 625,{y} S780,{y+11} 925,{y}',
-                           fill='none', stroke=S.INK2, stroke_width=2),
-                    t(925, y - 20, 'faixa qualitativa', size=11, anchor='end', fill=S.INK2)]
-        else:
-            out += [S.rect(150, y - 14, 775, 28, fill=S.GRID, opacity='.6'),
-                    S.path(f'M150,{y} L555,{y} C600,{y} 605,{y-28} 655,{y-28} L925,{y-28}',
-                           fill='none', stroke=S.CONC, stroke_width=2.4),
-                    S.line(560, y - 21, 560, y + 20, stroke=S.MUTED, stroke_width=1, stroke_dasharray='2 4'),
-                    t(925, y - 41, 'mudança posterior', size=11, anchor='end', fill=S.CONC)]
-        out += [S.circle(150, y, 5, fill=S.PAPER, stroke=S.INK, stroke_width=1.5),
-                S.rect(919, y - (8 if key == 'posterior' else 5), 10, 10, fill=S.PAPER,
-                       stroke=S.CONC if key == 'posterior' else S.INK, stroke_width=1.5),
-                t(150, y + 31, summary, size=12, family=S.SERIF, fill=S.INK2)]
-        out.append('</g>')
+    # álea normal: the wash and the hairline that wanders inside it
+    o.append(f'<g data-thread="ordinario" data-fio="ordinario" tabindex="0" role="button" aria-pressed="false" '
+             f'aria-label="Álea normal: oscilações incluídas no negócio">')
+    o += [S.path(f'M{X0},{CY - 36} H{X1} V{CY + 36} H{X0}', fill=S.GRID, stroke='none', opacity='.32'),
+          rule(f'M{X0},{CY} C{X0 + 55},{CY - 40} {X0 + 105},{CY + 34} {X0 + 170},{CY + 10} S{X0 + 280},{CY - 34} {X0 + 340},{CY - 4} '
+               f'S{XM - 40},{CY + 30} {XM},{CY}', S.INK, 1.3),
+          rule(f'M{XM},{CY} H{X1}', S.INK2, 1.0, '1 4'),
+          name(X0, 230, 'álea normal · CC 421-A, III', size=11.5),
+          gloss(X0, 250, 'oscilações incluídas no negócio', size=12.5),
+          hit(X0, CY - 34, X1 - X0, 68), '</g>']
 
-    return S.svg(1000, 400, 'Três causas situadas na sequência contratual: lesão originária, álea normal e alteração posterior', out), []
+    # fato posterior: the same hairline leaves the wash and stays out
+    o.append(f'<g data-thread="posterior" data-fio="posterior" tabindex="0" role="button" aria-pressed="false" '
+             f'aria-label="Fato posterior: excesso fora do risco assumido">')
+    o += [rule(f'M{XM},{CY} C{XM + 40},{CY} {XM + 50},{CY - 76} {XM + 110},{CY - 76} H{X1 - 12}', S.CONC, 2.0),
+          rule(f'M{XM},{CY - 12} V{CY + 12}', S.CONC, 2.0),
+          rule(f'M{X1 - 22},{CY - 76} V{CY - 36} M{X1 - 27},{CY - 41} L{X1 - 22},{CY - 36} L{X1 - 17},{CY - 41}', S.CONC, 1.0),
+          name(X1, 70, 'fato posterior · CC 317, 478 · CDC 6º, V', anchor='end', size=11.5),
+          gloss(X1 - 36, 120, 'excesso fora do risco assumido', anchor='end', size=12.5),
+          hit(XM, CY - 90, X1 - XM, 56), '</g>']
+
+    # the cord itself: the prestação, tied at both ends
+    o += [cord(X0 + 8, X1 - 8, CY, amp=5.5, half=24),
+          mark(X0, CY, S.INK), S.rect(X1 - 6, CY - 6, 12, 12, fill=S.PAPER, stroke=S.INK, stroke_width=1.8)]
+
+    # lesão: the two values already apart at the signing
+    o.append(f'<g data-thread="lesao" data-fio="lesao" tabindex="0" role="button" aria-pressed="false" '
+             f'aria-label="Lesão: desproporção já na assinatura">')
+    o += [rule(f'M{X0},300 H{X1}', S.INK2, 1.0), rule(f'M{X0},322 H{X1}', S.INK2, 1.0),
+          rule(f'M{X0},292 V330', S.CONC, 2.0),
+          name(X0, 284, 'lesão · CC 157', size=11.5),
+          gloss(X1, 284, 'desproporção já na assinatura', anchor='end', size=12.5),
+          hit(X0 - 6, 270, X1 - X0 + 12, 56), '</g>']
+    return S.svg(1000, 346, 'Prestação, faixa da álea normal e fatos posteriores ao longo do contrato: lesão, álea normal e alteração posterior', o), []
