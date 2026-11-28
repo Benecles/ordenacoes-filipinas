@@ -28,10 +28,10 @@ def build(p):
                  fill='none', stroke=S.DIF, stroke_width=2, stroke_linecap='round'),
           S.path(f'M{x0},{Y} C{x0 + 70},{Y} {x0 + 110},{Y + 22} {x0 + 200},{Y + 24} S{W - 60},{Y + 28} {W},{Y + 34}',
                  fill='none', stroke=S.DIF, stroke_width=2, stroke_linecap='round', opacity='0.5')]
-    o += [H.name(0, 118, 'Aula 01 · Conceito de contrato'),
-          H.gloss(0, 140, 'o acordo que cria o vínculo', size=13.5),
+    o += [H.name(6, 118, 'Aula 01 · Conceito de contrato'),
+          H.gloss(6, 140, 'o acordo que cria o vínculo', size=13.5),
           '<a href="aula-02.html#liberdade">'
           + H.name(700, 118, 'Aula 02 · Princípios contratuais', col=S.DIF)
           + H.gloss(700, 140, 'a liberdade de construir o vínculo →', size=13.5)
           + H.rule('M700,147 H905', S.DIF, 1.0) + '</a>']
-    return S.svg(W, HT, 'A corda da Aula 01 atada à abertura da Aula 02', o), []
+    return S.svg(W, HT, 'A corda da Aula 01 atada à abertura da Aula 02', o).replace(f'viewBox="0 0 {W} {HT}"', f'viewBox="0 -8 {W} {HT + 20}"', 1), []

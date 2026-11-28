@@ -21,7 +21,7 @@ def build(p):
         o += _strands(0, 250, 20, 72, Y)
         o += [H.cord(250, W, Y, taper=24), H.mark(250, Y),
               H.name(262, 24, 'Negócio jurídico'), H.gloss(262, 82, 'acordo de vontades com efeitos jurídicos'),
-              H.name(0, 90, 'vontade', col=S.INK2, size=11.5)]
+              H.name(6, 90, 'vontade', col=S.INK2, size=11.5)]
         t = 'Negócio jurídico: duas vontades convergem num acordo'
     elif m == 'historia':
         o += [H.cord(0, W, Y, taper=24)]
@@ -42,7 +42,7 @@ def build(p):
     elif m == 'norma':
         o += [H.rule(f'M0,16 H{W}', S.INK, 1.0), H.rule(f'M0,{HT - 14} H{W}', S.INK, 1.0),
               H.cord(0, W, 46, amp=7, taper=24),
-              H.name(0, 10, 'Ordem jurídica', col=S.INK2, size=11.5),
+              H.name(6, 10, 'Ordem jurídica', col=S.INK2, size=11.5),
               H.rule(f'M660,{HT - 14} V{HT - 28}', S.CONC, 2.0),
               H.name(672, HT - 2, 'Limite', col=S.CONC), H.gloss(752, HT - 2, 'o acordo corre entre limites')]
         t = 'Ordem jurídica: o acordo corre entre limites'
@@ -59,4 +59,5 @@ def build(p):
               H.name(500, 82, 'Cobertura', col=S.CONC, anchor='middle'),
               H.name(656, 28, 'Destinatária final'), H.gloss(656, 82, 'consumidora, dentro dos limites da cobertura')]
         t = 'Destinatária final: o vínculo termina na consumidora, com limite de cobertura'
-    return S.svg(W, HT, t, o), []
+    # 28/11 CEO: 12px of air above and below so top/bottom labels stay inside the drawing (edges.cjs)
+    return S.svg(W, HT, t, o).replace(f'viewBox="0 0 {W} {HT}"', f'viewBox="0 -12 {W} {HT + 24}"', 1), []
