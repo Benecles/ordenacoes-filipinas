@@ -479,7 +479,7 @@ header.front-title .front-deck { max-width: 80ch; font-size: clamp(17px, 1.3vw, 
 .front-bibliografia > .front-bib-group:nth-of-type(2) { grid-column: 3 / -1; }
 .front-bibliografia > .front-bib-group:nth-of-type(2) ul { columns: 2; column-gap: clamp(24px, 3vw, 48px); }
 .front-bibliografia > .front-bib-group li { break-inside: avoid; max-width: none; }
-@media (max-width: 900px) {
+@media (max-width: 900px) and (orientation:portrait) {
   .front-exam-card, .front-exam .exam-card, .front-bibliografia { grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
   .front-exam-card h2, .vida-review, .vida-resume, .front-bibliografia > h2, .front-bibliografia > .front-bib-group { grid-column: 1 !important; }
   .vida-review { grid-template-columns: minmax(0, 1fr); }
