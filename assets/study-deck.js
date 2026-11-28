@@ -23,9 +23,9 @@
   style.textContent = [
     '.of-prog{position:fixed;top:0;left:0;height:2.5px;width:0;background:var(--dif,#2b5597);z-index:95;pointer-events:none;transition:width .08s linear}',
     '.of-dock{position:fixed;right:14px;bottom:56px;z-index:81;display:flex;flex-direction:column;align-items:flex-end;gap:7px}',
-    '.of-btn{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--ink,#1d2530);background:var(--paper,#f2eee3);color:var(--ink,#1d2530);box-shadow:3px 3px 0 var(--grid-major,#c9c1aa);padding:7px 11px;font:500 11px/1.2 var(--mono,monospace);letter-spacing:.07em;text-transform:uppercase;cursor:pointer;transition:transform .12s ease,border-color .12s ease}',
-    '.of-btn:hover,.of-btn:focus-visible{border-color:var(--dif,#2b5597);color:var(--dif,#2b5597);transform:translate(-1px,-1px);outline:none}',
-    '.of-btn kbd{font:600 10px/1 var(--mono,monospace);padding:2px 5px;border:1px solid var(--rule,#c9c1aa);color:var(--ink-2,#4d5662)}',
+    '.of-btn{display:inline-flex;align-items:center;gap:7px;border:0;border-bottom:1px solid transparent;background:transparent;color:var(--ink-2,#4d5662);box-shadow:none;padding:3px 2px;font:500 10.5px/1 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;opacity:.55;transition:opacity .2s,border-color .2s}.of-btn:hover,.of-btn:focus-visible{opacity:1;border-bottom-color:var(--ink-2,#4d5662);outline:none}', /* 28/11 CEO: quiet corner marks (chairman 25/09 'hidden features ... not in your face'; HOUSE T5.9 no boxes or shadows) */
+    '.of-btn:hover,.of-btn:focus-visible{color:var(--dif,#2b5597)}',
+    '.of-btn kbd{font:500 10px/1 var(--mono,monospace);padding:0;border:0;color:inherit;opacity:.8}',
     '.of-backdrop{position:fixed;inset:0;z-index:120;background:rgba(12,15,22,.46);display:grid;place-items:start center;padding:min(10vh,84px) 16px 24px}',
     '.of-backdrop[hidden],.of-toc[hidden]{display:none}',
     '.of-modal{width:min(680px,100%);max-height:min(76dvh,640px);display:flex;flex-direction:column;background:var(--paper,#f2eee3);color:var(--ink,#1d2530);border:1.5px solid var(--ink,#1d2530);box-shadow:7px 7px 0 var(--grid-major,#c9c1aa);overflow:hidden}',
