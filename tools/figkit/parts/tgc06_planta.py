@@ -41,7 +41,7 @@ def build(p):
     o.append(H.wire('476', 'Rastrear o art. 476: a falta relevante obsta a exigência', [
         H.rule(f'M{xc},{cy - 54} V{cy + 54}', S.CONC, 2.0),
         H.rule(f'M{xc - 6},{cy - 54} H{xc + 6} M{xc - 6},{cy + 54} H{xc + 6}', S.CONC, 1.0),
-        H.art(xc, cy - 84, '476', S.CONC, anchor='middle'),
+        H.art(xc, cy - 84, '476', S.INK, anchor='middle'),
         H.gloss(xc, cy - 66, 'falta relevante obsta a exigência', S.CONC, anchor='middle')]))
     ys = cy + 150
     o.append(H.wire('477', 'Rastrear o art. 477: o risco superveniente permite suspender', [
@@ -63,7 +63,7 @@ def _mobile():
     o.append(H.wire('sinalagma', 'Rastrear a reciprocidade das prestações', [_lock(cx, yl),
         H.name(cx + 70, yl - 8, 'Sinalagma'), H.gloss(cx + 70, yl + 12, 'reciprocidade das prestações', size=14)]))
     o.append(H.wire('476', 'Rastrear o art. 476', [H.rule(f'M{cx - 12},{yl - 118} H{cx + 12}', S.CONC, 2.0),
-        H.art(cx + 30, yl - 114, '476', S.CONC), H.gloss(cx + 66, yl - 114, 'falta relevante obsta a exigência', S.CONC, size=13)]))
+        H.art(cx + 30, yl - 114, '476', S.INK), H.gloss(cx + 66, yl - 114, 'falta relevante obsta a exigência', S.CONC, size=13)]))
     o.append(H.wire('477', 'Rastrear o art. 477', [H.art(cx + 30, yl + 100, '477', S.INK2),
         H.gloss(cx + 66, yl + 100, 'risco superveniente:', S.INK2, size=13),
         H.gloss(cx + 66, yl + 118, 'suspender até cumprimento', S.INK2, size=13), H.gloss(cx + 66, yl + 136, 'ou garantia', S.INK2, size=13)]))
