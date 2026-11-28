@@ -1,0 +1,39 @@
+/* o vínculo: the page as one cord (DIRECTION.md). Opt in with data-vinculo on the lesson's <main>.
+   Spine, chapter vignettes, glossed folios. Ink on paper: no boxes, no shadows, no washes. */
+.vinheta{margin:-14px 0 30px;padding:0;border:0}
+.vinheta svg{display:block;width:100%;height:auto;max-height:120px}
+[data-vinculo] .chapter{scroll-margin-top:72px}
+.vinculo-spine{display:none}
+@media (min-width:1100px){
+  .vinculo-spine{display:block;position:fixed;left:0;top:104px;bottom:56px;width:var(--vm,98px);z-index:5;pointer-events:none}
+  .vinculo-spine svg{position:absolute;left:0;top:0;width:34px;height:100%;overflow:visible}
+  .vinculo-spine svg path{fill:none;stroke:var(--dif);stroke-width:1.2;stroke-linecap:round;opacity:.6}
+  .vinculo-spine svg path.halo{stroke:var(--paper);stroke-width:4;opacity:1}
+  .vinculo-spine svg path.under{opacity:.5}
+  .vinculo-spine svg circle.here{fill:var(--ink);stroke:none}
+  .vinculo-knot{position:absolute;left:0;width:var(--vm,98px);height:24px;margin-top:-12px;padding:0;border:0;background:none;
+    pointer-events:auto;cursor:pointer;text-align:left;color:var(--ink-2);font:600 11px/24px var(--sans);
+    letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+  .vinculo-knot .dot{position:absolute;left:calc(var(--cx,16px) - 5px);top:7px;width:10px;height:10px;box-sizing:border-box;border:1.8px solid var(--dif);
+    border-radius:50%;background:var(--paper)}
+  .vinculo-knot .lab{position:absolute;right:calc(var(--vm,98px) - var(--cx,16px) + 12px);top:0;opacity:0;transition:opacity .4s}
+  .vinculo-knot.on .lab,.vinculo-knot:hover .lab,.vinculo-knot:focus-visible .lab{opacity:1}
+  .vinculo-knot.on{color:var(--ink)}
+  .vinculo-knot.on .dot{background:var(--dif)}
+  .vinculo-knot:focus-visible{outline:1px dotted var(--ink);outline-offset:2px}
+  .vinculo-knot:hover .dot{background:var(--dif)}
+  /* glossed folio: the quote keeps its page, the glossator's column stands beside it */
+  main.tgc-body aside.fonte.glosada{display:grid;grid-template-columns:minmax(0,1fr) 224px;column-gap:46px;position:relative}
+  aside.fonte.glosada footer{grid-column:1/-1}
+  aside.fonte.glosada blockquote{grid-column:1;grid-row:2}
+  aside.fonte.glosada .glosa{display:block;grid-column:2;grid-row:2;align-self:start;margin:var(--gy,0) 0 0;font:italic 400 15.5px/1.5 var(--serif);color:var(--ink-2)}
+  aside.fonte.glosada .glosa .gtag{display:none;font:600 11.5px var(--sans);font-style:normal;letter-spacing:.07em;text-transform:uppercase;color:var(--dif);display:block;margin-bottom:3px}
+  aside.fonte.glosada > svg.gl-ink{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+  svg.gl-ink path{fill:none;stroke:var(--dif);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+}
+.glosa{display:none}
+@media (max-width:760px) and (orientation:portrait){.vinheta{display:none}}
+
+/* interlude: one line of large serif, centred, much air (CRAFT vocabulary; max 2 a lesson) */
+.reading p.lede.interlude{font:400 clamp(26px,2.7vw,34px)/1.38 var(--serif);text-align:center;margin:84px 0 92px;letter-spacing:-.01em;text-wrap:balance}
+@media (min-width:1100px){.reading p.lede.interlude{margin-inline:-120px}}

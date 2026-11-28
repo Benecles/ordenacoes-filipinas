@@ -5,6 +5,7 @@ be determinate); Venosa p. 71. Categorical positions, no scale. Params: none.
 """
 from . import svg as S
 from .tgc04_instr import W, label, frame
+from .tgc01_hand import cord, rule, mark, name, gloss, art, bracket
 
 H = 476
 CH = [('a', 'Devedor pede resolução'), ('b', 'Réu oferece modificação'), ('c', 'Só uma parte deve'),
@@ -18,63 +19,39 @@ AN = {
 }
 
 
-def _stub(x, y, w, h, paid, col=S.INK):
-    o = [S.rect(x, y, w, h, fill=S.INK if paid else S.PAPER, stroke=col, stroke_width=1.8, stroke_dasharray=None if paid else '4 3'),
-         S.line(x + 16, y, x + 16, y + h, stroke=S.PAPER if paid else S.GRID, stroke_width=1.4, stroke_dasharray='2 3'),
-         S.circle(x + 8, y + h / 2, 3, fill=S.PAPER, stroke=S.PAPER if paid else S.GRID, stroke_width=1.2)]
-    return o
-
-
 def build(p):
-    y, h, w = 92, 64, 108
-    xs = [50 + i * 122 for i in range(8)]
-    cut = xs[4] - 7
-    base = ['<g transform="translate(0,14)">', label(24, 42, 'carnê de parcelas', 13, weight='600')]
+    y = 120
+    xs = [90 + i * 128 for i in range(8)]
+    cut = (xs[3] + xs[4]) / 2
+    base = [name(30, 78, 'carnê de parcelas', size=13), cord(60, 1030, y, amp=6, half=24)]
     for i, x in enumerate(xs):
-        base += _stub(x, y, w, h, i < 4)
-        base.append(label(x + w / 2 + 6, y + h / 2 + 5, str(i + 1), 16, anchor='middle', weight='600', fill=S.PAPER if i < 4 else S.INK))
-    base += [S.line(cut, y - 30, cut, y + h + 14, stroke=S.INK, stroke_width=3),
-             label(cut, y - 40, 'ingresso em juízo', 13, anchor='middle', weight='600'),
-             label(xs[0], y + h + 32, 'pagas antes da ação', 13, fill=S.INK2),
-             label(xs[4], y + h + 32, 'na pendência da lide', 13, fill=S.INK2),
-             S.line(xs[0], y + h + 40, cut - 12, y + h + 40, stroke=S.INK, stroke_width=1.4),
-             S.line(xs[4], y + h + 40, xs[7] + w, y + h + 40, stroke=S.INK, stroke_width=1.4, stroke_dasharray='4 3'), '</g>']
-    by = y + h + 62
-    end = xs[7] + w
+        base += [mark(x, y, S.INK, r=7.5, solid=i < 4), art(x, y - 20, str(i + 1), anchor='middle', size=12)]
+    base += [rule(f'M{cut},{y - 38} V{y + 24}', S.INK, 2.5), name(cut, y - 46, 'ingresso em juízo', anchor='middle', size=13),
+             bracket(xs[0], xs[3], y + 44, up=True), gloss((xs[0] + xs[3]) / 2, y + 70, 'pagas antes da ação', anchor='middle', size=14, col=S.INK2),
+             bracket(xs[4], xs[7], y + 44, up=True), gloss((xs[4] + xs[7]) / 2, y + 70, 'na pendência da lide', anchor='middle', size=14, col=S.INK2)]
+    by = y + 96
+    end = xs[7]
+    def cross(x):
+        return rule(f'M{x - 9},{y - 9} L{x + 9},{y + 9} M{x - 9},{y + 9} L{x + 9},{y - 9}', S.DIF, 2.2)
     over = {
-        # a: resolution runs back to the citation and ends the bond
-        'a': [S.line(cut, by, end, by, stroke=S.DIF, stroke_width=3), S.path(f'M{cut + 10},{by - 7} L{cut},{by} L{cut + 10},{by + 7}', fill='none', stroke=S.DIF, stroke_width=3),
-              *[S.line(x + 8, y + 8, x + w - 8, y + h - 8, stroke=S.DIF, stroke_width=2.4) for x in xs[4:]],
-              *[S.line(x + 8, y + h - 8, x + w - 8, y + 8, stroke=S.DIF, stroke_width=2.4) for x in xs[4:]],
-              label(end, by + 20, 'o vínculo se extingue', 13, anchor='end', fill=S.DIF),
-              label(cut + 14, by + 20, 'retroage à citação', 13, fill=S.DIF)],
-        # b: the defendant offers a new schedule, laid under the old one
-        'b': [*[S.rect(x + 14, by - 6, w - 28, 30, fill=S.PAPER, stroke=S.DIF, stroke_width=2, stroke_dasharray='5 3') for x in xs[4:]],
-              *[S.line(x + w / 2, y + h + 2, x + w / 2, by - 8, stroke=S.DIF, stroke_width=1.4) for x in xs[4:]],
-              label(xs[4], by + 42, 'oferta do réu: nova condição para as parcelas abertas', 13, fill=S.DIF)],
-        # c: only one party owes; its single instalment is cut down, or its mode changed
-        'c': [S.rect(xs[6], y + 18, w, h - 18, fill=S.PAPER, stroke=S.DIF, stroke_width=2.4),
-              S.rect(xs[6], y - 4, w, 22, fill='none', stroke=S.DIF, stroke_width=1.6, stroke_dasharray='3 3'),
-              S.line(xs[6] + w / 2, y + h + 6, xs[6] + w / 2, by - 6, stroke=S.DIF, stroke_width=1.4),
-              label(xs[6] + w / 2, by + 8, 'redução da prestação', 13, anchor='middle', fill=S.DIF),
-              S.path(f'M{xs[4]},{by + 30} H{xs[5] + w}', fill='none', stroke=S.DIF, stroke_width=2.4, stroke_dasharray='2 5'),
-              S.path(f'M{xs[5] + w - 10},{by + 23} L{xs[5] + w},{by + 30} L{xs[5] + w - 10},{by + 37}', fill='none', stroke=S.DIF, stroke_width=2.4),
-              label(xs[4], by + 52, 'ou novo modo de execução', 13, fill=S.DIF)],
-        # d: what the sentence can still modify, and what stays out of reach
-        'd': [S.rect(xs[0] - 8, y - 8, xs[3] + w - xs[0] + 16, h + 16, fill='none', stroke=S.CONC, stroke_width=2.4),
-              label(xs[0], by + 8, 'parcelas já pagas: fora do alcance', 13, fill=S.CONC),
-              S.rect(xs[4] - 8, y - 8, xs[7] + w - xs[4] + 16, h + 16, fill='none', stroke=S.DIF, stroke_width=2.4),
-              S.line(xs[4], by, xs[7] + w, by, stroke=S.DIF, stroke_width=2.4),
-              label(xs[4], by + 28, 'modificáveis na execução da sentença', 13, fill=S.DIF)],
-        # e: art. 317, the nominal sum against the real one
-        'e': [S.rect(xs[6], y - 30, w, h + 30, fill='none', stroke=S.DIF, stroke_width=2.4),
-              S.line(xs[6], y, xs[6] + w, y, stroke=S.INK, stroke_width=1.4, stroke_dasharray='4 3'),
-              S.line(xs[6] + w + 14, y, xs[6] + w + 14, y - 30, stroke=S.DIF, stroke_width=2.4),
-              S.path(f'M{xs[6] + w + 8},{y - 22} L{xs[6] + w + 14},{y - 30} L{xs[6] + w + 20},{y - 22}', fill='none', stroke=S.DIF, stroke_width=2.4),
-              label(xs[6] + w / 2, by + 8, 'valor real da prestação', 13, anchor='middle', fill=S.DIF),
-              S.line(xs[6] + w / 2, y + h + 6, xs[6] + w / 2, by - 8, stroke=S.DIF, stroke_width=1.4),
-              label(xs[4], by + 36, 'por motivos imprevisíveis, a desproporção manifesta é corrigida', 13, fill=S.DIF)],
+        'a': [S.path(f'M{end},{by} H{cut + 4}', fill='none', stroke=S.DIF, stroke_width=2.2),
+              rule(f'M{cut + 12},{by - 6} L{cut + 4},{by} L{cut + 12},{by + 6}', S.DIF, 2.2),
+              *[cross(x) for x in xs[4:]],
+              gloss(cut + 14, by + 22, 'retroage à citação', size=14, col=S.DIF), gloss(end, by + 22, 'o vínculo se extingue', anchor='end', size=14, col=S.DIF)],
+        'b': [*[mark(x, by, S.DIF, r=6) for x in xs[4:]], *[rule(f'M{x},{y + 82} V{by - 8}', S.DIF, 1.0) for x in xs[4:]],
+              rule(f'M{xs[4]},{by} H{end}', S.DIF, 1.0, '5 4'),
+              gloss(xs[4], by + 28, 'oferta do réu: nova condição para as parcelas abertas', size=14, col=S.DIF)],
+        'c': [S.circle(xs[6], y, 13, fill='none', stroke=S.DIF, stroke_width=2.2), rule(f'M{xs[6]},{y + 16} V{by - 8}', S.DIF, 1.0),
+              mark(xs[6], by, S.DIF, r=4),
+              gloss(xs[6] + 14, by + 4, 'redução da prestação', size=14, col=S.DIF),
+              rule(f'M{xs[4]},{by + 30} H{xs[5] + 40}', S.DIF, 2.2, '2 5'), rule(f'M{xs[5] + 30},{by + 24} L{xs[5] + 40},{by + 30} L{xs[5] + 30},{by + 36}', S.DIF, 2.2),
+              gloss(xs[4], by + 54, 'ou novo modo de execução', size=14, col=S.DIF)],
+        'd': [rule(f'M{xs[0]},{y + 44} H{xs[3]}', S.CONC, 2.2), gloss(xs[0], by, 'parcelas já pagas: fora do alcance', size=14, col=S.CONC),
+              rule(f'M{xs[4]},{y + 44} H{xs[7]}', S.DIF, 2.2), gloss(xs[4], by, 'modificáveis na execução da sentença', size=14, col=S.DIF)],
+        'e': [rule(f'M{xs[6] - 24},{y - 4} H{xs[6] + 24}', S.INK, 1.0, '4 3'),
+              rule(f'M{xs[6]},{y - 16} V{y - 56} M{xs[6] - 6},{y - 50} L{xs[6]},{y - 56} L{xs[6] + 6},{y - 50}', S.DIF, 2.2),
+              gloss(xs[6] + 18, y - 38, 'valor real da prestação', size=14, col=S.DIF),
+              gloss(xs[4], by, 'por motivos imprevisíveis, a desproporção manifesta é corrigida', size=14, col=S.DIF)],
     }
-    over = {k: ['<g transform="translate(0,14)">'] + v + ['</g>'] for k, v in over.items()}
     return S.svg(W, H, 'Pedidos do art. 478 ao art. 480 e ao art. 317 sobre o carnê de parcelas',
                  frame('Revisão e resolução · o que cada pedido alcança', CH, AN, base, over, 296, 352, H)), []

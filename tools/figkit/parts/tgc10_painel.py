@@ -5,6 +5,7 @@ parameters beyond the count the source gives (ten crates, one lost). Params: nar
 Source: Pontes de Miranda, Tratado, t. XXV, p. 401 (trechos 4, p. 11).
 """
 from . import svg as S
+from .tgc01_hand import rule, name, gloss, bracket
 
 
 def _tile(x, y, t):
@@ -15,7 +16,7 @@ def _tile(x, y, t):
          f'M{x+t:g},{y+t-q:g} A{q:g},{q:g} 0 0 0 {x+t-q:g},{y+t:g} '
          f'M{x:g},{y+t-q:g} A{q:g},{q:g} 0 0 1 {x+q:g},{y+t:g} '
          f'M{x+h-t*.1:g},{y+h:g} a{t*.1:g},{t*.1:g} 0 1 0 {t*.2:g},0 a{t*.1:g},{t*.1:g} 0 1 0 {-t*.2:g},0')
-    return S.path(d, fill='none', stroke=S.INK, stroke_width=1)
+    return S.path(d, fill='none', stroke=S.INK2, stroke_width=1)
 
 
 def build(p):
@@ -42,20 +43,20 @@ def build(p):
                     out.append(_tile(x0 + k * c + a * t, y0 + r * c + b * t, t))
     for r in range(rows):
         for k in range(cols):
+            lx, ly = x0 + k * c, y0 + r * c
             if (k, r) == lost:
-                out.append(S.rect(x0 + k * c, y0 + r * c, c, c, fill='none', stroke=S.MUTED, stroke_width=1.5, stroke_dasharray='4 4'))
-                lx, ly = x0 + k * c, y0 + r * c
+                out.append(rule(f'M{lx},{ly+8} V{ly} H{lx+8} M{lx+c-8},{ly} H{lx+c} V{ly+8} M{lx},{ly+c-8} V{ly+c} H{lx+8} M{lx+c-8},{ly+c} H{lx+c} V{ly+c-8}', S.MUTED, 1))
                 for (ax, ay, bx, by, cx2, cy2) in [(.18, .74, .34, .62, .30, .88), (.52, .80, .70, .70, .66, .90), (.78, .60, .90, .74, .74, .86)]:
                     out.append(S.path(f'M{lx+ax*c:g},{ly+ay*c:g} L{lx+bx*c:g},{ly+by*c:g} L{lx+cx2*c:g},{ly+cy2*c:g} Z',
-                                      fill=S.PAPER2, stroke=S.INK, stroke_width=1))
+                                      fill='none', stroke=S.CONC, stroke_width=1.4))
             else:
-                out.append(S.rect(x0 + k * c, y0 + r * c, c, c, fill='none', stroke=S.INK, stroke_width=2))
+                out.append(rule(f'M{lx},{ly} h{c} v{c} h{-c} Z', S.INK, 1))
     lx = x0 + 2.5 * c
-    out.append(S.line(lx, y0 - 8, lx, y0 - 28, stroke=S.INK, stroke_width=1.2))
-    out.append(S.text(lx, y0 - 36, 'caiu, sem culpa do devedor, antes da tradição', size=14, family=S.SERIF, anchor='middle'))
+    out.append(rule(f'M{lx},{y0 - 8} V{y0 - 26}', S.INK2, 1))
+    out.append(gloss(lx, y0 - 36, 'caiu, sem culpa do devedor, antes da tradição', size=14, anchor='middle'))
     if narrow:
         ty = y0 + rows * c + 34
-        out.append(S.text(x0, ty, 'O credor escolhe', size=14, family=S.SANS, weight='600'))
+        out.append(name(x0, ty, 'O credor escolhe', size=12))
         out.append(S.line(x0, ty + 14, x0 + cols * c, ty + 14, stroke=S.GRID, stroke_width=1))
         out.append(S.text(x0, ty + 38, 'resolver o contrato', size=16, family=S.SERIF))
         out.append(S.text(x0 + cols * c, ty + 38, 'ou', size=14, family=S.SERIF, fill=S.MUTED, anchor='end', font_style='italic'))
@@ -65,7 +66,7 @@ def build(p):
     else:
         rx = x0 + cols * c + 36
         ty = y0 + 36
-        out.append(S.text(rx, ty, 'O credor escolhe', size=14, family=S.SANS, weight='600'))
+        out.append(name(rx, ty, 'O credor escolhe', size=12))
         out.append(S.line(rx, ty + 14, W - 18, ty + 14, stroke=S.GRID, stroke_width=1))
         out.append(S.text(rx, ty + 42, 'resolver o contrato', size=17, family=S.SERIF))
         out.append(S.text(W - 18, ty + 68, 'ou', size=14, family=S.SERIF, fill=S.MUTED, anchor='end', font_style='italic'))

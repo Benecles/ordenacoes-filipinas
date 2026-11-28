@@ -8,8 +8,9 @@ por último pode adiar enquanto o outro não cumpre; a exceção não cabe diant
 descumprimento parcial e mínimo). Params: none. Positions are ordinal, not a time scale.
 """
 from . import svg as S
+from . import tgc01_hand as H
 
-W, H = 1080, 400
+W, H_ = 1080, 390
 CHOICES = [
     ('a', 'A recusa antes de B vencer', 150),
     ('b', 'B recusa, e A ainda não cumpriu', 520),
@@ -25,30 +26,29 @@ ANS = {
 def build(p):
     o = []
     T = S.text
-    o.append(T(24, 30, 'Ordem ajustada das prestações · sem escala de tempo', size=13, family=S.MONO))
-    # axis
+    o.append(H.name(24, 30, 'Ordem ajustada das prestações · sem escala de tempo', anchor='start', size=14))
     y = 118
-    o.append(S.line(60, y, 1020, y, stroke=S.INK, stroke_width=2))
+    o.append(H.cord(268, 792, y, amp=9, half=26))
     for x, lab, sub in [(260, 'A presta', 'vence primeiro'), (800, 'B presta', 'vence por último')]:
-        o.append(S.circle(x, y, 9, fill=S.PAPER, stroke=S.INK, stroke_width=2))
-        o.append(T(x, y - 26, lab, size=16, family=S.SERIF, anchor='middle'))
-        o.append(T(x, y + 36, sub, size=13, family=S.SERIF, anchor='middle', fill=S.MUTED))
-    o.append(S.path('M1010,112 L1020,118 L1010,124', fill='none', stroke=S.INK, stroke_width=2))
-    # choices
+        o.append(H.mark(x, y, S.DIF, r=9))
+        o.append(H.name(x, y - 28, lab, anchor='middle', size=14))
+        o.append(H.gloss(x, y + 38, sub, S.INK2, anchor='middle', size=13))
+    o.append(H.rule(f'M{810},{y} H1020 M1010,{y - 6} L1020,{y} L1010,{y + 6}', S.INK2, 1.0))
     for key, lab, cx in CHOICES:
         o.append(f'<g data-opt="{key}" tabindex="0" role="button" aria-label="{S.esc(lab)}">')
-        o.append(S.rect(cx - 150, 168, 300, 44, fill=S.PAPER, stroke=S.INK, stroke_width=1.6))
-        o.append(T(cx, 196, lab, size=14, family=S.SANS, weight='600', anchor='middle'))
+        o.append(H.hit(cx - 150, 160, 300, 56))
+        o.append(H.mark(cx - 140, 190, S.INK, r=5.5))
+        o.append(T(cx - 126, 195, lab, size=14, family=S.SANS, weight='600'))
+        o.append(H.rule(f'M{cx - 146},206 H{cx + 146}', S.INK2, 1.0))
         o.append('</g>')
-    # answers
     for key, lab, cx in CHOICES:
         verdict, why, ok = ANS[key]
         col = S.DIF if ok else S.CONC
         disp = None if key == 'a' else 'none'
         o.append(f'<g data-ans="{key}"' + ('' if disp is None else ' display="none"') + '>')
-        o.append(S.line(cx, 212, cx, 262, stroke=col, stroke_width=2))
-        o.append(S.rect(60, 262, 960, 100, fill=S.PAPER, stroke=col, stroke_width=2))
-        o.append(T(84, 304, 'A exceção ' + verdict, size=22, family=S.SANS, weight='650', fill=col))
-        o.append(T(84, 338, why[0].upper() + why[1:] + '.', size=16, family=S.SERIF))
+        o.append(H.rule(f'M{cx},216 V250', col, 1.0))
+        o.append(H.rule(f'M60,262 V372', col, 2.0))
+        o.append(T(84, 292, 'A exceção ' + verdict, size=22, family=S.SANS, weight='650', fill=col))
+        o.append(H.gloss(84, 330, why[0].upper() + why[1:] + '.', S.INK, size=17))
         o.append('</g>')
-    return S.svg(W, H, p.get('title', 'Ordem das prestações: quem pode recusar e quando'), o), []
+    return S.svg(W, H_, p.get('title', 'Ordem das prestações: quem pode recusar e quando'), o), []

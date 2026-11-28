@@ -153,7 +153,9 @@ def rope(u0, u1, amp_at, spans=None, y=0.0):
             for i, (a, b) in enumerate(spans):
                 if a <= mid_ < b:
                     n_les = f' data-n="{i + 1:02d}"'
-        out.append(f'<g class="seg"{n_les}>{body}</g>')
+            if not n_les and mid_ >= spans[-1][1]:
+                n_les = f' data-n="{len(spans):02d}"'
+        out.append(f'<g class="seg it"{n_les}>{body}</g>')
     return ''.join(out)
 
 
@@ -171,19 +173,18 @@ def scene(k, spans, ext):
     # --- the loose strands that come in (proposta, aceitação) and join the twist
     for sgn, cls in ((-1, 'ra'), (1, 'rb')):
         y0 = sgn * (AMP + 24)
-        out.append(f'<path class="{cls} loose" d="M{-LOOSE} {y0}C{-LOOSE * .45} {y0} {-LOOSE * .4} {sgn * AMP} 0 {sgn * AMP}"/>')
+        out.append(f'<path class="{cls} loose it" data-n="01" d="M{-LOOSE} {y0}C{-LOOSE * .45} {y0} {-LOOSE * .4} {sgn * AMP} 0 {sgn * AMP}"/>')
     # --- boa-fé: a hairline band along the formation, 03 and 04
     bf0, bf1 = spans[2][0] - 10, spans[3][1] + 10
-    out.append(f'<path class="band" d="M{num(bf0)} -22H{num(bf1)}M{num(bf0)} 22H{num(bf1)}M{num(bf0)} -26V-18M{num(bf1)} -26V-18M{num(bf0)} 18V26M{num(bf1)} 18V26"/>')
+    out.append(f'<path class="band it" data-n="03 04" d="M{num(bf0)} -22H{num(bf1)}M{num(bf0)} 22H{num(bf1)}M{num(bf0)} -26V-18M{num(bf1)} -26V-18M{num(bf0)} 18V26M{num(bf1)} 18V26"/>')
     out.append(f'<g class="cord">{rope(0, L + ext, amp_at, spans)}</g>')
-    stitches = ''.join(f'M{num(u)} -12V12' for u in sorted({s[0] for s in spans[1:]}))
-    out.append(f'<path class="stitch" d="{stitches}"/>')
+    out.extend(f'<path class="stitch it" data-n="{i + 1:02d}" d="M{num(s[0])} -12V12"/>' for i, s in enumerate(spans) if i)
     # --- P1 | P2: one fine orange cut at the half
     cut = spans[5][0]
-    out.append(f'<path class="cut" d="M{num(cut)} -34V34"/>')
+    out.append(f'<path class="cut it" data-n="06" d="M{num(cut)} -34V34"/>')
     # --- loose ends: hollow dots
     for sgn, nm in ((-1, 'a'), (1, 'b')):
-        out.append(f'<circle class="dot {nm}" cx="{-LOOSE}" cy="{sgn * (AMP + 24)}" r="4.6"/>')
+        out.append(f'<circle class="dot {nm} it" data-n="01" cx="{-LOOSE}" cy="{sgn * (AMP + 24)}" r="4.6"/>')
     return '', ''.join(out), None, L
 
 
@@ -277,46 +278,45 @@ def spans_for(rows, k):
 
 
 def build_desktop(rows):
-    W, H, X0, CY = 1100, 520, 162, 212
+    H, X0, CY = 500, 162, 212
     k, PITCH = 1.36, 19
+    VX, VW = X0 - LOOSE - 6, 1040          # the drawing is cropped to its own content: its left edge is PROPOSTA's
+    BAND, HB = 66, 446                      # the cord band (every lesson's own stretch) and the bottom of the tag zone
     spans = spans_for(rows, k)
     lights, body, wl, L = scene(k, spans, 84)
     side = lambda i: 1 if i % 2 == 0 else -1          # side of the MARK; the tag takes the other
     mk = marks(spans, side)
     fan_svg, ends = fan(L, 'desk', 84)
     g = lambda u, v: (X0 + u, CY + v)
-    o = []
-    mark_svg = ''.join(m[1] for m in mk)
-    o.append(f'<g class="scene" transform="translate({X0} {CY})">{lights}{body}{fan_svg}{mark_svg}</g>')
+    it = lambda n, inner, cls='': f'<g class="it {cls}" data-n="{n}">{inner}</g>'
+    mark_svg = ''.join(it(m[0], m[1]) for m in mk)
+    o = [f'<g class="scene" transform="translate({X0} {CY})">{lights}{body}{it("10", fan_svg)}{mark_svg}</g>']
     # words on the marks and loose ends
-    words = []
-    words.append(t(X0 - LOOSE, CY - 24 - AMP - 14, 'PROPOSTA', 11.5, SANS, 700, 'middle', 'var(--dif)', track=.1))
-    words.append(t(X0 - LOOSE, CY + 24 + AMP + 22, 'ACEITAÇÃO', 11.5, SANS, 700, 'middle', 'var(--ink)', track=.1))
+    words = [it('01', t(VX + 5, CY - 24 - AMP - 14, 'PROPOSTA', 11.5, SANS, 700, 'start', 'var(--dif)', track=.1)
+                + t(VX + 5, CY + 24 + AMP + 22, 'ACEITAÇÃO', 11.5, SANS, 700, 'start', 'var(--ink)', track=.1))]
     gl = {'02': 'função social', '04': 'arras', '05': 'evicção', '06': 'exceção', '08': 'cedente → cessionário'}
     for nn, _svg, anchor in mk:
         if nn in gl and anchor:
             u, v = anchor
-            s = 1 if v > 0 else -1
-            words.append(t(X0 + u, CY + v + (13 if s > 0 else -5), gl[nn], 12.5, SERIF, 400, 'middle', 'var(--ink-2)', italic=True))
-    words.append(t(X0 + (spans[2][0] - 10), CY + 40, 'BOA-FÉ', 11.5, SANS, 700, 'start', 'var(--dif)', track=.1))
-    # P1 | P2 at the cut
-    cx = X0 + spans[5][0]
-    words.append(t(cx, CY + 50, 'P1 | P2', 11.5, MONO, 600, 'middle', 'var(--conc)'))
+            sg = 1 if v > 0 else -1
+            words.append(it(nn, t(X0 + u, CY + v + (13 if sg > 0 else -5), gl[nn], 12.5, SERIF, 400, 'middle', 'var(--ink-2)', italic=True)))
+    words.append(it('03 04', t(X0 + (spans[2][0] - 10), CY + 40, 'BOA-FÉ', 11.5, SANS, 700, 'start', 'var(--dif)', track=.1)))
+    words.append(it('06', t(X0 + spans[5][0], CY + 50, 'P1 | P2', 11.5, MONO, 600, 'middle', 'var(--conc)')))
     o.append(''.join(words))
     # ends
     end_words = []
-    ex = max(g(eu, ev)[0] for _n, _g, (eu, ev) in ends) + 14
+    ex = max(g(eu, ev)[0] for _n, _g, (eu, ev) in ends)
     for nm, gloss, (eu, ev) in ends:
         x, y = g(eu, ev)
-        x = ex - 14
-        end_words.append(t(x + 14, y - 1, nm.upper(), 11.5, SANS, 700, 'start', 'var(--conc)' if nm == 'Resolução' else 'var(--ink)', track=.08))
-        end_words.append(t(x + 14, y + 14, gloss, 13, SERIF, 400, 'start', 'var(--ink-2)', italic=True))
-    # tags
-    tags, does = [], []
+        end_words.append(t(ex, y - 1, nm.upper(), 11.5, SANS, 700, 'start', 'var(--conc)' if nm == 'Resolução' else 'var(--ink)', track=.08))
+        end_words.append(t(ex, y + 14, gloss, 13, SERIF, 400, 'start', 'var(--ink-2)', italic=True))
+    o.append(it('10', ''.join(end_words)))
+    # tags (visual only) and the hit zones (one link per lesson, drawn last and on top)
+    tags, does, cxs = [], [], []
     for i, r in enumerate(rows):
         a, b = spans[i]
-        u = (a + b) / 2
-        x = X0 + u
+        x = X0 + (a + b) / 2
+        cxs.append(x)
         sd = -side(i)               # tag side: -1 above
         STEM = 74 if (i // 2) % 2 == 0 else 134
         title = wrap(r['title'], 21)
@@ -327,35 +327,44 @@ def build_desktop(rows):
             y = CY - STEM
             for kline in reversed(lines):
                 txt.append((kline, y))
-                y -= PITCH if kline[4] != 'lab-n' else PITCH
+                y -= PITCH
             txt = txt[::-1]
             stem = f'M{num(x)} {CY - 16}V{CY - STEM + 6}'
-            hit = (x - 72, y + 4, 144, CY - 10 - (y + 4))
         else:
             y = CY + STEM + 12
             for kline in lines:
                 txt.append((kline, y))
                 y += PITCH
             stem = f'M{num(x)} {CY + 16}V{CY + STEM - 2}'
-            hit = (x - 72, CY + 10, 144, y - CY - 10 - 6)
         svg_t = ''.join(t(x, yy, ln[0], ln[1], ln[2], ln[3], 'middle', 'var(--ink-2)' if ln[4] != 'lab-t' else 'var(--ink)', track=ln[5], cls=ln[4])
                         for ln, yy in txt)
-        tags.append(
-            f'<a class="tag" href="{r["href"]}" data-n="{r["n"]:02d}" aria-label="{esc(aria(r))}">'
-            f'<rect class="hit" x="{num(hit[0])}" y="{num(hit[1])}" width="{num(hit[2])}" height="{num(hit[3])}"/>'
-            f'<path class="stem" d="{stem}"/>{svg_t}</a>')
+        tags.append(it(f'{r["n"]:02d}', f'<path class="stem" d="{stem}"/>{svg_t}', 'tg'))
         does.append(
             f'<g class="does" data-n="{r["n"]:02d}" aria-hidden="true">'
-            + t(W / 2, H - 46, f'AULA {r["n"]:02d} · {r["title"]} · {r["min"]} MIN', 12, SANS, 700, 'middle', 'var(--dif)', track=.06)
-            + t(W / 2, H - 22, r['does'], 16, SERIF, 400, 'middle', 'var(--ink)', italic=True) + '</g>')
-    idle = ('<g class="idle" aria-hidden="true">' + t(W / 2, H - 30, 'Obligatio est iuris vinculum', 17, SERIF, 400, 'middle', 'var(--ink-2)', italic=True)
-            + t(W / 2 + 142, H - 30, 'Inst. 3.13', 11.5, MONO, 400, 'start', 'var(--ink-2)') + '</g>')
-    ends_g = f'<g class="tag-ends">{"".join(end_words)}</g>'
-    # the end words belong to the last tag: put them inside its link
-    tags[-1] = tags[-1].replace('</a>', ends_g + '</a>')
-    return (f'<svg class="cord-svg" viewBox="0 0 {W} {H}" role="group" aria-label="O vínculo: um cordão de duas fios, proposta e aceitação, '
+            + t(VX, H - 44, f'AULA {r["n"]:02d} · {r["title"]} · {r["min"]} MIN', 12, SANS, 700, 'start', 'var(--dif)', track=.06)
+            + t(VX, H - 20, r['does'], 16, SERIF, 400, 'start', 'var(--ink)', italic=True) + '</g>')
+    idle = ('<g class="idle" aria-hidden="true">' + t(VX, H - 24, 'Obligatio est iuris vinculum', 16, SERIF, 400, 'start', 'var(--ink-2)', italic=True)
+            + t(VX + 236, H - 24, 'Inst. 3.13', 11.5, MONO, 400, 'start', 'var(--ink-2)') + '</g>')
+    # zones: the band by each lesson's own stretch; above and below it, by the nearest tag on that side. No overlap, no gap.
+    zones = [[] for _ in rows]
+    for i in range(len(rows)):
+        x0 = VX if i == 0 else X0 + spans[i][0]
+        x1 = VX + VW if i == len(rows) - 1 else X0 + spans[i][1]
+        zones[i].append((x0, CY - BAND, x1 - x0, 2 * BAND))
+    for sgn in (-1, 1):
+        idx = [i for i in range(len(rows)) if -side(i) == sgn]
+        y0, y1 = (0, CY - BAND) if sgn < 0 else (CY + BAND, HB)
+        for j, i in enumerate(idx):
+            x0 = cxs[i] - 90 if j == 0 else (cxs[idx[j - 1]] + cxs[i]) / 2
+            x1 = cxs[i] + 90 if j == len(idx) - 1 else (cxs[i] + cxs[idx[j + 1]]) / 2
+            zones[i].append((x0, y0, x1 - x0, y1 - y0))
+    hz = ''.join(
+        f'<a class="hz" href="{r["href"]}" data-n="{r["n"]:02d}" aria-label="{esc(aria(r))}"><desc>Aula {r["n"]:02d} · {esc(r["title"])}</desc>'
+        + ''.join(f'<rect class="hit" x="{num(z[0])}" y="{num(z[1])}" width="{num(z[2])}" height="{num(z[3])}"/>' for z in zones[i]) + '</a>'
+        for i, r in enumerate(rows))
+    return (f'<svg class="cord-svg" viewBox="{VX} 0 {VW} {H}" role="group" aria-label="O vínculo: um cordão de duas fios, proposta e aceitação, '
             f'torcidos em um só; as dez aulas são os trechos do cordão, cada um do tamanho do seu tempo de leitura, e o cordão termina em distrato, '
-            f'resolução ou resilição.">' + ''.join(o) + ''.join(tags) + idle + ''.join(does) + '</svg>')
+            f'resolução ou resilição.">' + ''.join(o) + ''.join(tags) + idle + ''.join(does) + hz + '</svg>')
 
 
 def build_phone(rows):
@@ -415,14 +424,17 @@ def build_phone(rows):
 
 
 CSS = """
-header.front-title { padding-block: clamp(20px, 3vh, 34px) 6px; }
-header.front-title h1 { max-width: none; font-size: clamp(34px, 4.25vw, 58px); margin-block: 10px 8px; }
-header.front-title .front-deck { max-width: 68ch; }
-.front-drawing { padding-top: 0; padding-bottom: 14px; }
-.cord-fig { margin: 0; padding: 4px 0 0; border: 0; box-shadow: none; }
+/* one grid: title, cord and everything below share the same edges (the cord's left edge is PROPOSTA's) */
+header.front-title, .front-main > section, .endnote { width: min(100%, 1680px); padding-inline: clamp(16px, 4vw, 64px); }
+header.front-title { padding-block: clamp(20px, 3.2vh, 36px) 0; }
+header.front-title h1 { max-width: none; font-size: clamp(34px, 4.4vw, 82px); margin-block: 8px 6px; }
+header.front-title .front-deck { max-width: 80ch; font-size: clamp(17px, 1.3vw, 23px); }
+.front-drawing { padding-top: 0; padding-bottom: 8px; }
+.cord-fig { margin: 0; padding: clamp(6px, 1.2vh, 14px) 0 0; border: 0; box-shadow: none; }
 .cord-svg { display: block; width: 100%; height: auto; overflow: visible; }
 .cord-fig .ra, .cord-fig .rb { fill: none; stroke: var(--dif); stroke-width: 2; stroke-linecap: round; }
 .cord-fig .rb { opacity: .5; }
+.cord-fig .halo { fill: none; stroke: var(--paper); stroke-width: 5; stroke-linecap: butt; }
 .cord-fig .hair, .cord-fig .ring, .cord-fig .turn, .cord-fig .stem, .cord-fig .stitch { fill: none; stroke: var(--ink); stroke-width: 1; }
 .cord-fig .stitch { stroke: var(--ink-2); opacity: .55; }
 .cord-fig .ring { fill: var(--paper); }
@@ -439,35 +451,62 @@ header.front-title .front-deck { max-width: 68ch; }
 .cord-fig .cutline { stroke-width: 2; }
 .cord-fig .cut { fill: none; stroke: var(--conc); stroke-width: 1; }
 .cord-fig .band { fill: none; stroke: var(--dif); stroke-width: 1; opacity: .7; }
+.cord-fig .it, .cord-fig .does, .cord-fig .idle { transition: opacity .15s ease; }
+.cord-fig .ra, .cord-fig .rb, .cord-fig .stem, .cord-fig .tag text { transition: stroke .15s ease, stroke-width .15s ease, opacity .15s ease, fill .15s ease; }
+.cord-fig .stem { stroke: var(--ink-2); }
+/* hit zones: desktop owns one link per lesson, drawn on top; nothing else takes the pointer */
+.cord-fig:not(.phone-fig) .cord-svg { pointer-events: none; }
+.cord-fig .hz { cursor: pointer; outline: none; }
+.cord-fig .hz .hit { fill: transparent; stroke: none; pointer-events: all; }
+.cord-fig .does { opacity: 0; pointer-events: none; }
+/* phone: the old tag links */
 .cord-fig .tag { cursor: pointer; outline: none; }
 .cord-fig .tag .hit { fill: transparent; stroke: none; pointer-events: all; }
-.cord-fig .tag .stem { transition: stroke .2s; }
-.cord-fig .tag text { transition: fill .2s; }
 .cord-fig .tag:is(:hover, :focus-visible) .stem { stroke: var(--dif); stroke-width: 1.6; }
 .cord-fig .tag:is(:hover, :focus-visible) :is(.lab-n, .lab-t, .lab-a) { fill: var(--dif) !important; }
-.cord-fig .tag:focus-visible .lab-t { text-decoration: underline; text-underline-offset: 3px; }
-.cord-fig .does { opacity: 0; transition: opacity .2s ease; pointer-events: none; }
-.cord-fig .idle { transition: opacity .2s ease; }
-.cord-fig:has(.tag:is(:hover, :focus-visible)) .idle { opacity: 0; }
-/* below the drawing, the same hand: hairline-ruled sections, no boxes, no shadows */
-.front-exam-card, .front-exam .exam-card { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 18px 0 0 !important; border-top: 1px solid var(--ink) !important; width: 100% !important; max-width: none !important; }
+/* below the drawing: hairline rules on the same grid, no boxes, no shadows */
+.front-exam { display: block; padding-top: 18px; padding-bottom: 52px; }
 .front-exam-content { display: block; }
-.front-exam-card h2 { font: 700 23px/1.15 var(--sans); margin: 0 0 8px; }
-.vida-review { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; max-width: 820px; }
-.vida-review .front-review { font-size: 16px; }
-.vida-resume { margin-top: 12px; }
-@media (max-width: 560px) { .vida-review { grid-template-columns: minmax(0, 1fr); } }
+.front-exam-card, .front-exam .exam-card { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(24px, 3vw, 48px); align-items: start; border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 18px 0 0 !important; border-top: 1px solid var(--ink) !important; width: 100% !important; max-width: none !important; }
+.front-exam-card h2 { grid-column: 1; font: 700 clamp(21px, 1.7vw, 28px)/1.15 var(--sans); margin: 0; }
+.vida-review { grid-column: 2 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 48px); }
+.vida-review .front-review { grid-column: span 1; font-size: 16px; }
+.vida-resume { grid-column: 2 / -1; margin-top: 12px; }
+.front-bibliografia { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(24px, 3vw, 48px); align-items: start; padding-top: 18px; padding-bottom: 36px; border-top: 0; background: linear-gradient(var(--ink), var(--ink)) no-repeat; background-size: calc(100% - 2 * clamp(16px, 4vw, 64px)) 1px; background-position: clamp(16px, 4vw, 64px) 0; }
+.front-bibliografia > h2 { grid-column: 1; margin: 0; font-size: clamp(21px, 1.7vw, 28px); }
+.front-bibliografia > .front-bib-group { margin-top: 0; }
+.front-bibliografia > .front-bib-group:nth-of-type(1) { grid-column: 2; }
+.front-bibliografia > .front-bib-group:nth-of-type(2) { grid-column: 3 / -1; }
+.front-bibliografia > .front-bib-group:nth-of-type(2) ul { columns: 2; column-gap: clamp(24px, 3vw, 48px); }
+.front-bibliografia > .front-bib-group li { break-inside: avoid; max-width: none; }
+@media (max-width: 900px) and (orientation:portrait) {
+  .front-exam-card, .front-exam .exam-card, .front-bibliografia { grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
+  .front-exam-card h2, .vida-review, .vida-resume, .front-bibliografia > h2, .front-bibliografia > .front-bib-group { grid-column: 1 !important; }
+  .vida-review { grid-template-columns: minmax(0, 1fr); }
+  .front-bibliografia > .front-bib-group:nth-of-type(2) ul { columns: 1; }
+}
 @media (prefers-reduced-motion: reduce) { .cord-fig * { transition: none !important; } }
 """ + ''.join(
-    f'.cord-fig:has(.tag[data-n="{n:02d}"]:is(:hover,:focus-visible)) .seg[data-n="{n:02d}"] :is(.ra,.rb){{stroke-width:3.4;opacity:1}}'
-    f'.cord-fig:has(.tag[data-n="{n:02d}"]:is(:hover,:focus-visible)) .does[data-n="{n:02d}"]{{opacity:1}}\n' for n in range(1, 11))
+    (lambda S, n: (
+        f'{S} .it:not([data-n~="{n}"]){{opacity:.24}}\n'
+        f'{S} .it[data-n~="{n}"] :is(.ra,.rb),{S} .it.ra[data-n~="{n}"],{S} .it.rb[data-n~="{n}"]{{stroke:var(--dif);stroke-width:3.2;opacity:1}}\n'
+        f'{S} .tg[data-n="{n}"] .stem{{stroke:var(--ink);stroke-width:1.6}}\n'
+        f'{S} .tg[data-n="{n}"] :is(.lab-n,.lab-a){{fill:var(--ink)}}\n'
+        f'{S} .tg[data-n="{n}"] .lab-t{{fill:var(--dif)}}\n'
+        f'{S} .does[data-n="{n}"]{{opacity:1}}\n'
+        f'{S} .idle{{opacity:0}}\n'))(f'.cord-fig[data-on="{n:02d}"]', f'{n:02d}') for n in range(1, 11))
 
 
 def main():
     data = json.loads(DATA.read_text(encoding='utf-8'))
     rows = lesson_rows(data)
     assert [r['href'] for r in rows] == [f'aula-{i:02d}.html' for i in range(1, 11)]
-    desk = '<figure id="aulas" class="cord-fig" aria-label="Índice das aulas">' + build_desktop(rows) + '</figure>'
+    desk = ('<figure id="aulas" class="cord-fig" aria-label="Índice das aulas">' + build_desktop(rows) + '</figure>'
+            '<script>(function(){var f=document.getElementById("aulas");if(!f)return;'
+            'function on(n){if(n)f.setAttribute("data-on",n);else f.removeAttribute("data-on");}'
+            'function z(e){var a=e.target.closest&&e.target.closest("a.hz");return a?a.getAttribute("data-n"):"";}'
+            'f.addEventListener("pointerover",function(e){on(z(e));});f.addEventListener("pointerleave",function(){on("");});'
+            'f.addEventListener("focusin",function(e){on(z(e));});f.addEventListener("focusout",function(){on("");});})();</script>')
     phone = '<figure class="cord-fig phone-fig" aria-label="Índice das aulas">' + build_phone(rows) + '</figure>'
     data['drawing'] = {'html': desk, 'phone_html': phone, 'css': CSS}
     data['index'] = 'drawing'
