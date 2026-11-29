@@ -116,14 +116,72 @@ document.querySelectorAll('.switcher').forEach(function (box) {
 });
 
 /* CASA-7 (27/11): a drawing that follows its text holds at the screen's vertical centre, never pinned to the top; one
-   taller than the screen (less 64px) stays still. A follower with no drawing in it stays still too (text never follows). */
+   taller than the screen (less 64px) stays still. A follower with no drawing in it stays still too (text never follows).
+   On portrait phones (MOBILE.md §2), nothing is sticky. */
 (() => {
+  const isPhone = () => matchMedia('(max-width: 760px) and (orientation: portrait)').matches;
   const place = () => document.querySelectorAll('.margin-run > figure, .spread > figure').forEach(f => {
     f.classList.remove('casa-still'); f.style.removeProperty('--stick');
+    if (isPhone()) { f.classList.add('casa-still'); return; }
     const h = f.getBoundingClientRect().height, vh = innerHeight;
     if (h > vh - 64 || !f.querySelector('svg, img, canvas')) { f.classList.add('casa-still'); return; }
     f.style.setProperty('--stick', Math.max(32, Math.round((vh - h) / 2)) + 'px');
   });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place); else place();
   addEventListener('load', place); let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(place, 120); });
+})();
+
+/* MOBILE-1 (29/11): tap equivalent for .term[data-def] tooltips, >3-col table card labels, and keyboard-scrollable pan frames. */
+(() => {
+  const init = () => {
+    // 1. Tap-to-toggle .term[data-def] (no hover-only definitions)
+    const terms = [].slice.call(document.querySelectorAll('.term[data-def]'));
+    const closeTerms = (except) => terms.forEach(el => {
+      if (el !== except) { el.classList.remove('open'); el.setAttribute('aria-expanded', 'false'); }
+    });
+    terms.forEach(el => {
+      if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+      if (!el.hasAttribute('role')) el.setAttribute('role', 'button');
+      el.setAttribute('aria-expanded', 'false');
+      const toggle = (e) => {
+        e.stopPropagation();
+        const willOpen = !el.classList.contains('open');
+        closeTerms(el);
+        el.classList.toggle('open', willOpen);
+        el.setAttribute('aria-expanded', String(willOpen));
+      };
+      el.addEventListener('click', toggle);
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(e); } });
+    });
+    if (terms.length) {
+      document.addEventListener('click', () => closeTerms(null));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeTerms(null); });
+    }
+
+    // 2. Wide tables (> 3 columns) get data-mobile-cards + data-col labels for stacked phone entries (MOBILE.md §2)
+    document.querySelectorAll('table.ledger, table.reference-table, table.compare').forEach(tbl => {
+      const ths = [].slice.call(tbl.querySelectorAll('thead tr:first-child th'));
+      if (ths.length <= 3) return;
+      const labels = ths.map(th => th.textContent.trim());
+      tbl.setAttribute('data-mobile-cards', '');
+      tbl.querySelectorAll('tbody tr').forEach(tr => {
+        [].forEach.call(tr.children, (cell, idx) => {
+          if (cell.tagName === 'TD' && labels[idx] && !(idx === 0 && !tr.querySelector('th'))) {
+            cell.setAttribute('data-col', labels[idx]);
+          }
+        });
+      });
+    });
+
+    // 3. Keyboard-scrollable region semantics for [data-mobile="pan"] figures
+    document.querySelectorAll('figure[data-mobile="pan"]').forEach(fig => {
+      if (!fig.hasAttribute('tabindex')) fig.setAttribute('tabindex', '0');
+      if (!fig.hasAttribute('role')) fig.setAttribute('role', 'region');
+      if (!fig.hasAttribute('aria-label')) {
+        const cap = fig.querySelector('figcaption');
+        fig.setAttribute('aria-label', cap ? cap.textContent.trim().slice(0, 120) : 'Diagrama com rolagem horizontal');
+      }
+    });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

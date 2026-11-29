@@ -217,3 +217,93 @@ aside.fonte.wide-source footer { column-span: all; }
 
 /* BUGS.md mobile table row-label guard (house-wide): prevent auto-width .compare th from collapsing to 1 char/line on phones */
 .compare tbody th, .compare thead th:first-child { overflow-wrap: normal; hyphens: manual; }
+
+/* MOBILE-1: House phone forms (MOBILE.md §2–3; 29/11). Same object, folded to fit a hand.
+   Desktop-only / mobile-only figure swap (.d-only / .m-only) and pan container. */
+.m-only { display: none; }
+.term.open::after {
+  content: attr(data-def); position: absolute; left: 0; top: calc(100% + 8px); z-index: 20; width: max-content; max-width: min(30ch, 86vw);
+  padding: 8px 11px; background: var(--paper); border: 1.5px solid var(--ink); box-shadow: 3px 3px 0 var(--grid-major);
+  font: 400 14px/1.4 var(--serif); letter-spacing: 0; text-transform: none; color: var(--ink); font-style: normal; white-space: normal;
+}
+.triptych { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 32px 0; align-items: start; }
+
+@media (max-width: 760px) and (orientation: portrait) {
+  html { scroll-padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px)); }
+  body { overflow-wrap: break-word; font-size: 17.5px; line-height: 1.56; }
+  :where(a, code) { overflow-wrap: anywhere; }
+  .d-only { display: none !important; }
+  .m-only { display: block !important; }
+
+  /* Spread: stack drawing first, then text; never sticky */
+  .spread, .spread.wide-right { grid-template-columns: 1fr; gap: 22px; }
+  .spread > figure, .spread > figure.instrument { order: -1; position: static !important; top: auto !important; }
+  .spread > aside:not(.fonte) { position: static !important; top: auto !important; }
+
+  /* Margin run: glosses move inline as indented serif italic with a left hairline, no box */
+  .margin-run { grid-template-columns: 1fr; gap: 18px; }
+  .margin-run > figure, .margin-run > aside.gloss, .margin-run > aside.source-note, .margin-run > .rail { position: static !important; top: auto !important; }
+  .margin-run > aside.gloss, .margin-run > .rail > aside.gloss, aside.gloss {
+    background: none; border: 0; border-left: 1.5px solid var(--rule); padding: 4px 0 4px 16px;
+    margin: 12px 0 18px !important; font: italic 400 16.5px/1.55 var(--serif); color: var(--ink-2);
+  }
+
+  /* Folio & glossed quotes: one column; gloss follows the quote */
+  .folio, aside.fonte.glosada, [data-vinculo] aside.fonte.glosada { display: block !important; grid-template-columns: 1fr !important; }
+  aside.fonte.glosada > svg.gl-ink { display: none !important; }
+  aside.fonte.glosada .glosa {
+    display: block !important; margin: 14px 0 0 !important; padding: 6px 0 6px 14px;
+    border-left: 1.5px solid var(--dif); font: italic 400 16px/1.55 var(--serif); color: var(--ink-2);
+  }
+  aside.fonte.glosada .glosa .gtag {
+    display: block; font: 600 11.5px/1.4 var(--sans); font-style: normal;
+    letter-spacing: .07em; text-transform: uppercase; color: var(--dif); margin-bottom: 3px;
+  }
+
+  /* Docket strip: vertical list, one decision per row */
+  .docket { grid-template-columns: 1fr; gap: 0; }
+
+  /* Triptych & stacked small multiples: vertical stack at full width */
+  .triptych, [data-mobile="stack"] { display: grid; grid-template-columns: 1fr; gap: 20px; }
+
+  /* Interlude: centred, 24–26px */
+  .interlude, .reading p.lede.interlude { font-size: clamp(24px, 6.2vw, 26px) !important; line-height: 1.38; text-align: center; margin: 48px 0 54px !important; margin-inline: 0 !important; }
+
+  /* Instruments & switchers: full-width touch rows >= 44px tall, >= 8px apart */
+  .switcher-tabs { flex-direction: column; gap: 10px; }
+  .switcher-tabs button[data-pick] { width: 100%; min-height: 44px; text-align: left; padding: 10px 14px; }
+  .xq-opts { gap: 8px; }
+  .xq-opts button { min-height: 44px; padding: 10px 12px; }
+  .xq-show, .xq-hide, .fonte footer button { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; padding: 8px 12px; }
+  .topbar a, .endnav a, .theme-toggle { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+
+  /* Ledgers & wide tables (> 3 cols tagged [data-mobile-cards] by casa.js): stacked entries */
+  table[data-mobile-cards], table[data-mobile-cards] thead, table[data-mobile-cards] tbody,
+  table[data-mobile-cards] tr, table[data-mobile-cards] th, table[data-mobile-cards] td { display: block; width: 100%; box-sizing: border-box; }
+  table[data-mobile-cards] thead { display: none; }
+  table[data-mobile-cards] tr { padding: 14px 0; border-bottom: 1.5px solid var(--rule); }
+  table[data-mobile-cards] tbody th, table[data-mobile-cards] td:first-child:not([data-col]) {
+    padding: 0 0 6px; border: 0; font: 600 13px/1.4 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink);
+  }
+  table[data-mobile-cards] td { padding: 4px 0; border: 0; font: 400 16px/1.5 var(--serif); color: var(--ink); }
+  table[data-mobile-cards] td[data-col]::before {
+    content: attr(data-col) " · "; font: 600 11.5px/1.4 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2);
+  }
+
+  /* Figure pan strategy: horizontal scroll strictly inside the figure frame, never the page */
+  figure[data-mobile="pan"] { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; padding-bottom: 8px; }
+  figure[data-mobile="pan"]::before {
+    content: "arraste →"; display: block; text-align: right; margin: 0 0 6px;
+    font: 500 11px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2);
+  }
+  figure[data-mobile="pan"] svg { width: auto; min-width: 640px; max-width: none; }
+
+  /* Keep .term definition tooltip inside the phone viewport */
+  .term.open::after { position: fixed; left: 16px; right: 16px; top: auto; bottom: max(16px, env(safe-area-inset-bottom, 0px)); width: auto; max-width: none; }
+
+  /* No sticky/fixed figures or scrolly stages on portrait phones */
+  .stage { position: static !important; height: auto !important; }
+  .stage figure { position: relative; aspect-ratio: auto; max-height: none; }
+  .steps { padding: 24px 0; }
+  .step { min-height: 0; margin-bottom: 24px; }
+}
