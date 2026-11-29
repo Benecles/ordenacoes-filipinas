@@ -43,6 +43,7 @@
     '.cu-hlbar .rm{border-left:1px solid var(--grid-major,#c9c1aa);margin-left:2px;width:32px;color:var(--ink-2,#4a4f55)}' +
     '.cu-hlbar .rm:hover{color:var(--conc,#b4432a)}.cu-hlbar .rm[hidden]{display:none}' +
     '.cu-hlbar button:focus-visible{outline:2px solid var(--dif,#2b5597);outline-offset:-2px}' +
+    '@media (max-width:760px) and (orientation:portrait){.cu-hlbar{gap:6px;padding:6px}.cu-hlbar button{min-width:44px;min-height:44px;width:44px;height:44px}}' +
     '@media (prefers-reduced-motion:reduce){mark.cu-hl.hl-new,.cu-hlbar{animation:none}}' +
     '@media print{.cu-hlbar{display:none!important}}';
   document.head.appendChild(css);
