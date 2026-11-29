@@ -21,14 +21,14 @@ def build(p):
         o += _strands(0, 250, 20, 72, Y)
         o += [H.cord(250, W, Y, taper=24), H.mark(250, Y),
               H.name(262, 24, 'Negócio jurídico'), H.gloss(262, 82, 'acordo de vontades com efeitos jurídicos'),
-              H.name(6, 90, 'vontade', col=S.INK2, size=11.5)]
+              H.name(6, 90, 'vontade', col=S.INK2, size=12.5)]
         t = 'Negócio jurídico: duas vontades convergem num acordo'
     elif m == 'historia':
         o += [H.cord(0, W, Y, taper=24)]
         for x in range(70, 440, 74):
             o.append(H.mark(x, Y, r=4.5, solid=True))
         o += [H.name(70, 24, 'Forma · XII Tábuas'), H.gloss(70, 82, 'cada nó é uma palavra solene'),
-              H.rule(f'M560,{Y - 17} V{Y + 17}', S.INK, 1.4), H.art(572, 30, '1804'),
+              H.rule(f'M560,{Y - 17} V{Y + 17}', S.INK, 1.4), H.art(572, 30, '1804', size=12.5),
               H.name(572, 82, 'Consentimento'), H.gloss(700, 82, 'a obrigação nasce do acordo')]
         t = 'Da cordas com nós de forma ao cordão liso do consentimento'
     elif m == 'operacao':
@@ -42,15 +42,15 @@ def build(p):
     elif m == 'norma':
         o += [H.rule(f'M0,16 H{W}', S.INK, 1.0), H.rule(f'M0,{HT - 14} H{W}', S.INK, 1.0),
               H.cord(0, W, 46, amp=7, taper=24),
-              H.name(6, 10, 'Ordem jurídica', col=S.INK2, size=11.5),
+              H.name(6, 10, 'Ordem jurídica', col=S.INK2, size=12.5),
               H.rule(f'M660,{HT - 14} V{HT - 28}', S.CONC, 2.0),
               H.name(672, HT - 2, 'Limite', col=S.CONC), H.gloss(752, HT - 2, 'o acordo corre entre limites')]
         t = 'Ordem jurídica: o acordo corre entre limites'
     elif m == 'consumo':
         o += [H.cord(100, 700, Y, taper=24), H.mark(100, Y), H.mark(700, Y, solid=True),
               H.bracket(100, 700, 16, up=True),
-              H.name(100, 82, 'Fornecedor'), H.art(100 + 120, 82, 'art. 3º'),
-              H.name(700, 82, 'Consumidor', anchor='end', col=S.DIF), H.art(712, 82, 'art. 2º'),
+              H.name(100, 82, 'Fornecedor'), H.art(100 + 120, 82, 'art. 3º', size=12.5),
+              H.name(700, 82, 'Consumidor', anchor='end', col=S.DIF), H.art(712, 82, 'art. 2º', size=12.5),
               H.gloss(400, 12, 'relação de consumo', anchor='middle')]
         t = 'Relação de consumo: fornecedor e consumidor'
     else:
