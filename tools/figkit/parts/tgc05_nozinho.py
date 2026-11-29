@@ -28,10 +28,10 @@ def build(p):
                  fill='none', stroke=S.DIF, stroke_width=2, stroke_linecap='round'),
           S.path(f'M{x0},{Y} C{x0 + 70},{Y} {x0 + 110},{Y + 22} {x0 + 200},{Y + 24} S{W - 60},{Y + 28} {W},{Y + 34}',
                  fill='none', stroke=S.DIF, stroke_width=2, stroke_linecap='round', opacity='0.5')]
-    o += [H.name(6, 118, 'Aula 05 · Classificação dos contratos I'),
-          H.gloss(6, 140, 'vantagem, álea e tempo do vínculo', size=13.5),
+    o += [H.name(6, 118, 'Aula 05 · Classificação dos contratos I', size=15),
+          H.gloss(6, 140, 'vantagem, álea e tempo do vínculo', size=15.5),
           '<a href="aula-06.html">'
-          + H.name(700, 118, 'Aula 06 · Classificação dos contratos II', col=S.DIF)
-          + H.gloss(700, 140, 'quem exige, enquanto o outro não cumpriu →', size=13.5)
-          + H.rule('M700,147 H905', S.DIF, 1.0) + '</a>']
+          + H.name(640, 118, 'Aula 06 · Classificação dos contratos II', col=S.DIF, size=15)
+          + H.gloss(640, 140, 'quem exige, enquanto o outro não cumpriu →', size=15.5)
+          + H.rule('M640,147 H960', S.DIF, 1.0) + '</a>']
     return S.svg(W, HT, 'A corda da Aula 05 atada à abertura da Aula 06', o).replace(f'viewBox="0 0 {W} {HT}"', f'viewBox="0 -8 {W} {HT + 20}"', 1), []

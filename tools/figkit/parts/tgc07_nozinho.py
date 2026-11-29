@@ -13,10 +13,10 @@ def build(p):
          ring(W - 300, None), ring(W - 262, '0.55'),
          S.path(f'M{W - 238},{Y} H{W}', fill='none', stroke=S.DIF, stroke_width=2, stroke_linecap='round', opacity='0.55'),
          H.rule(f'M{W - 3},{Y - 6} V{Y + 6}', S.DIF, 2.0)]
-    o += [H.name(6, 118, 'Aula 07 · Interpretação dos contratos'),
+    o += [H.name(6, 118, 'Aula 07 · Interpretação dos contratos', size=14.5),
           H.gloss(6, 140, 'o sentido do que foi prometido', size=13.5),
           '<a href="aula-08.html#circulacao">'
-          + H.name(W - 380, 118, 'Aula 08 · Cessão da posição contratual', col=S.DIF, anchor=None)
-          + H.gloss(W - 380, 140, 'a posição contratual passa a um terceiro →', size=13.5)
-          + H.rule(f'M{W - 380},147 H{W - 100}', S.DIF, 1.0) + '</a>']
+          + H.name(W - 470, 118, 'Aula 08 · Cessão da posição contratual', col=S.DIF, anchor=None, size=14.5)
+          + H.gloss(W - 470, 140, 'a posição contratual passa a um terceiro →', size=13.5)
+          + H.rule(f'M{W - 470},147 H{W - 100}', S.DIF, 1.0) + '</a>']
     return S.svg(W, HT, 'A corda da Aula 07 passada pelo anel à Aula 08', o).replace(f'viewBox="0 0 {W} {HT}"', f'viewBox="0 -8 {W} {HT + 20}"', 1), []

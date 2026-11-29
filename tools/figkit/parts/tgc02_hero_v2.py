@@ -18,8 +18,8 @@ def frame(i, x, y, fw, k, narrow=False):
           gloss(x + fw / 2, y + 96 * k, note, anchor='middle', size=13.5)]
     if i == 0:      # liberdade: hollow marks, the cord chosen; the case is named here once, at reference weight
         o += [cord(a + 8, b - 8, y, amp=8 * k, half=18, taper=18), mark(a, y, S.INK, r=6.5), mark(b, y, S.INK, r=6.5),
-              T(a, y + 28 * k, 'NOVA SCHIN', size=11, family=S.SANS, weight=500, fill=S.INK2, anchor='middle', letter_spacing='0.08em'),
-              T(b, y + 28 * k, 'ZECA', size=11, family=S.SANS, weight=500, fill=S.INK2, anchor='middle', letter_spacing='0.08em')]
+              T(a, y + 28 * k, 'NOVA SCHIN', size=13.5, family=S.SANS, weight=500, fill=S.INK2, anchor='middle', letter_spacing='0.08em'),
+              T(b, y + 28 * k, 'ZECA', size=13.5, family=S.SANS, weight=500, fill=S.INK2, anchor='middle', letter_spacing='0.08em')]
     elif i == 1:    # força obrigatória: taut, pulled
         o += [cord(a + 8, b - 8, y, amp=5 * k, half=15, taper=18), mark(a, y, S.INK, solid=True), mark(b, y, S.INK, solid=True),
               rule(f'M{b + 12},{y - 13 * k} l13,{13 * k} l-13,{13 * k}', S.INK2, 1.0), rule(f'M{a - 12},{y - 13 * k} l-13,{13 * k} l13,{13 * k}', S.INK2, 1.0)]
@@ -27,7 +27,7 @@ def frame(i, x, y, fw, k, narrow=False):
         cy = y - 22 * k
         o += [cord(a + 8, b - 8, cy, amp=7 * k, half=15, taper=18), mark(a, cy, S.INK, solid=True), mark(b, cy, S.INK, solid=True),
               mark(x + fw / 2, y + 44 * k, S.CONC, r=6), rule(f'M{x + fw / 2},{y + 36 * k} V{cy + 12 * k}', S.CONC, 1.5, dash='2 5'),
-              name(x + fw / 2 + 14, y + 49 * k, 'África', col=S.CONC, size=11.5)]
+              name(x + fw / 2 + 14, y + 49 * k, 'África', col=S.CONC, size=13.5)]
     elif i == 3:    # função social: between limits, orange stop
         o += [rule(f'M{x},{y - 34 * k} H{x + fw}', S.INK2, 0.6), rule(f'M{x},{y + 34 * k} H{x + fw}', S.INK2, 0.6),
               cord(x + 10, b - 8, y, amp=8 * k, half=17, taper=18), mark(b, y, S.INK, solid=True),

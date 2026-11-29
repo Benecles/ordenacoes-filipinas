@@ -56,7 +56,7 @@ def _sucessoes():
     # morte
     x = xs[0]
     o += [H.cord(x + 14, x + 300, y, taper=24), H.mark(x + 14, y, S.MUTED), H.mark(x + 300, y, S.DIF, solid=True),
-          H.name(x + 14, y - 22, 'Falecido', S.INK2, size=11.5), H.name(x + 300, y - 22, 'Herdeiros', S.DIF, anchor='end', size=11.5),
+          H.name(x + 14, y - 22, 'Falecido', S.INK2, size=13.5), H.name(x + 300, y - 22, 'Herdeiros', S.DIF, anchor='end', size=13.5),
           H.gloss(x, 226, 'a herança passa com a abertura da sucessão', size=14),
           S.path(f'M{x + 150},{y + 4} V{y + 32}', fill='none', stroke=S.DIF, stroke_width=1.2, stroke_linecap='round', opacity='0.55'),
           H.rule(f'M{x + 140},{y + 36} H{x + 160}', S.CONC, 2.0),
@@ -65,19 +65,19 @@ def _sucessoes():
     x = xs[1]
     o += S.hatch(x + 150, y - 26, 110, 52, step=8, stroke=S.INK2, stroke_width=0.5, opacity='0.55')
     o += [H.cord(x + 14, x + 300, y, taper=24), H.mark(x + 14, y, S.MUTED), H.mark(x + 300, y, S.DIF, solid=True),
-          H.name(x + 14, y - 40, 'Alienante', S.INK2, size=11.5), H.name(x + 300, y - 40, 'Adquirente', S.DIF, anchor='end', size=11.5),
+          H.name(x + 14, y - 40, 'Alienante', S.INK2, size=13.5), H.name(x + 300, y - 40, 'Adquirente', S.DIF, anchor='end', size=13.5),
           H.gloss(x, 226, 'o adquirente se sub-roga nos contratos', size=14),
           H.bracket(x + 150, x + 260, y + 40, up=False, col=S.CONC),
           H.gloss(x + 205, 184, 'terceiros rescindem em noventa dias', S.CONC, anchor='middle', size=14)]
     # locação
     x = xs[2]
     o += [H.cord(x + 14, x + 76, y, taper=16), H.mark(x + 14, y, S.MUTED),
-          H.name(x + 14, y - 40, 'Locatário', S.INK2, size=11.5)]
+          H.name(x + 14, y - 40, 'Locatário', S.INK2, size=13.5)]
     for dy, nm, art in ((-44, 'Herdeiros', 'art. 10'), (0, 'Cônjuge que permanece', 'art. 12'), (44, 'Adquirente', 'art. 8º')):
-        o.append(S.path(f'M{x + 76},{y} C{x + 98},{y} {x + 98},{y + dy} {x + 120},{y + dy}', fill='none', stroke=S.DIF,
+        o.append(S.path(f'M{x + 76},{y} C{x + 98},{y} {x + 98},{y + dy} {x + 106},{y + dy}', fill='none', stroke=S.DIF,
                         stroke_width=2 if dy == 0 else 1.2, stroke_linecap='round', opacity=None if dy == 0 else '0.7'))
-        o += [H.mark(x + 120, y + dy, S.DIF, r=4.5, solid=True), H.name(x + 134, y + dy - 1, nm, S.INK, size=11),
-              H.art(x + 134, y + dy + 14, art, size=12)]
+        o += [H.mark(x + 106, y + dy, S.DIF, r=4.5, solid=True), H.name(x + 120, y + dy - 1, nm, S.INK, size=13.5),
+              H.art(x + 120, y + dy + 14, art, size=12)]
     o.append(H.gloss(x, 226, 'a lei prevê as modalidades de continuidade', size=14))
     return S.svg(1080, 244, 'Três sucessões determinadas pela lei: morte, estabelecimento e locação', o).replace('viewBox="0 0 1080 244"', 'viewBox="-10 0 1100 244"', 1)
 

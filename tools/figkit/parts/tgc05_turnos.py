@@ -11,7 +11,7 @@ def _remedios():
     W = 320
     for x, nm, g in [(xs[0], 'Redibir', 'desfaz o contrato'), (xs[1], 'Quanti minoris', 'conserva a coisa'),
                      (xs[2], 'Perdas e danos', 'se conhecia o defeito')]:
-        o += [H.name(x + 6, 24, nm, size=12.5), H.gloss(x + 6, 46, g), H.rule(f'M{x + 6},58 H{x + W}', S.INK, 1.0)]
+        o += [H.name(x + 6, 24, nm, size=14.5), H.gloss(x + 6, 46, g), H.rule(f'M{x + 6},58 H{x + W}', S.INK, 1.0)]
     # redibir: the cord goes out and comes back (coisa e preço restituídos)
     a, b, y = 12, 300, 112
     o += [H.cord(a, b, y, taper=24), H.mark(a, y), H.mark(b, y),
@@ -25,7 +25,7 @@ def _remedios():
     # perdas e danos: the same cord, an orange bracket over its end, art. 443
     a, b = xs[2] + 12, xs[2] + 300
     o += [H.cord(a, b, y, taper=24), H.mark(a, y), H.mark(b, y, solid=True),
-          H.bracket(b - 120, b, y - 34, up=True, col=S.CONC), H.art(b - 60, y - 44, 'art. 443', col=S.CONC, anchor='middle'),
+          H.bracket(b - 120, b, y - 34, up=True, col=S.CONC), H.art(b - 60, y - 44, 'art. 443', col=S.CONC, anchor='middle', size=14.5),
           H.gloss(b - 60, y + 40, 'só quando o alienante conhecia', anchor='middle')]
     return S.svg(1083, 224, 'Três remédios do vício redibitório: redibir, abater e indenizar', o)
 
@@ -33,7 +33,7 @@ def _remedios():
 def _exame():
     o = []
     X0, X1, X2 = 250, 320, 660
-    o += [H.name(X1, 26, 'Vício redibitório', size=12.5), H.name(X2, 26, 'Evicção', size=12.5),
+    o += [H.name(X1, 26, 'Vício redibitório', size=14.5), H.name(X2, 26, 'Evicção', size=14.5),
           H.cord(X1, X1 + 260, 46, amp=5, half=22, taper=20), H.cord(X2, X2 + 260, 46, amp=5, half=22, taper=20)]
     rows = [('o que se examina', 'o defeito material da coisa', 'o vício do título, causa jurídica anterior'),
             ('quando', 'na tradição', 'na formalização do negócio')]

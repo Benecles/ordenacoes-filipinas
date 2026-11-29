@@ -12,16 +12,16 @@ def build(p):
             ('7ª regra', 'a dúvida contra quem estipulou', 'art. 113, § 1º, IV', 'a favor de quem não redigiu', False),
             ('Lei de 2019', 'sem regra de Pothier', 'art. 113, § 1º, I e § 2º', 'comportamento posterior e regras pactuadas', True)]
     xa, xb = 330, 700
-    o = [H.name(6, 18, 'Regra de Pothier', col=S.INK2), H.name(xb + 28, 18, 'Onde reaparece', col=S.INK2),
+    o = [H.name(6, 18, 'Regra de Pothier', col=S.INK2, size=14.5), H.name(xb + 28, 18, 'Onde reaparece', col=S.INK2, size=14.5),
          H.rule(f'M0,28 H{W}', S.INK, 1.0)]
     for i, (a, g, art, gl, new) in enumerate(rows):
         y = Y0 + i * RH + 22
-        o += [H.name(6, y - 4, a), H.gloss(6, y + 16, g)]
+        o += [H.name(6, y - 4, a, size=14.5), H.gloss(6, y + 16, g)]
         if new:
             o += [H.rule(f'M{xa - 40},{y - 12} V{y + 12}', S.CONC, 2.0), H.cord(xa - 24, xb, y, taper=24), H.mark(xb + 8, y, solid=True)]
         else:
             o += [H.mark(xa, y), H.cord(xa + 14, xb - 8, y, taper=24), H.mark(xb + 8, y, solid=True)]
-        o += [H.art(xb + 28, y - 4, art, col=S.INK), H.gloss(xb + 28, y + 16, gl),
+        o += [H.art(xb + 28, y - 4, art, col=S.INK, size=14.5), H.gloss(xb + 28, y + 16, gl),
               H.rule(f'M0,{y + 34} H{W}', S.INK2, 0.5)]
     h = Y0 + len(rows) * RH + 14
     return S.svg(W, h, 'Regras de Pothier e os artigos em que reaparecem', o), []
