@@ -54,7 +54,7 @@ def build(p):
               S.path(f'M380,{Y} C440,{Y} 450,{Y + 22} 510,{Y + 22} H1000', fill='none', stroke=S.DIF, stroke_width=2, stroke_linecap='round'),
               H.rule(f'M650,{Y + 12} V{Y + 32}', S.INK, 1.2), H.rule(f'M664,{Y + 12} V{Y + 32}', S.INK, 1.2),
               H.name(716, Y - 18, 'Resolução'), H.art(812, Y - 18, 'art. 478'),
-              H.name(676, 88, 'Modificação equitativa'), H.art(860, 88, 'art. 479')]
+              H.name(676, 88, 'Modificação equitativa'), H.art(894, 88, 'art. 479')]
         t = 'O vínculo se bifurca em resolução e modificação equitativa'
     else:                  # base: the cord runs on a base; the base is lost at one point
         o += [H.cord(60, 900, Y - 6, amp=6, taper=24), H.mark(60, Y - 6), H.mark(900, Y - 6, solid=True),

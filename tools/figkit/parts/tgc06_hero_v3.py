@@ -31,4 +31,4 @@ def build(p):
     o += [H.rule(f'M{x0},{y2 + 100} H{x1}', S.INK2, 0.5), H.rule(f'M{x1 - 8},{y2 + 95} L{x1},{y2 + 100} L{x1 - 8},{y2 + 105}', S.INK2, 0.5),
           H.gloss(x1, y2 + 118, 'sem escala de tempo', anchor='end', col=S.MUTED)]
     o = ['<g transform="translate(34 0)">' + ''.join(o) + '</g>']   # clear of the page spine in the left margin
-    return S.svg(1080, 340, 'Sinalagma em duas faixas: comprador e empreendedora; o art. 476 corta as duas, o art. 477 vem depois de concluído o contrato', o), []
+    return S.svg(1080, 366, 'Sinalagma em duas faixas: comprador e empreendedora; o art. 476 corta as duas, o art. 477 vem depois de concluído o contrato', o), []

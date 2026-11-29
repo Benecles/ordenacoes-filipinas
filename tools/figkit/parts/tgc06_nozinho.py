@@ -29,8 +29,8 @@ def build(p):
                  fill='none', stroke=S.DIF, stroke_width=2, stroke_linecap='round'),
           S.path(f'M{x0},{Y} C{x0 + 70},{Y} {x0 + 110},{Y + 22} {x0 + 200},{Y + 24} S{W - 60},{Y + 28} {W},{Y + 34}',
                  fill='none', stroke=S.DIF, stroke_width=2, stroke_linecap='round', opacity='0.5')]
-    o += [H.name(6, 118, 'Aula 06 · Classificação dos contratos II'),
-          H.gloss(6, 140, 'a exigência pode parar sem romper a dívida', size=13.5),
+    o += [H.name(120, 118, 'Aula 06 · Classificação dos contratos II'),
+          H.gloss(120, 140, 'a exigência pode parar sem romper a dívida', size=13.5),
           '<a href="aula-07.html">' + H.name(700, 118, 'Aula 07 · Interpretação dos contratos', col=S.DIF)
           + H.gloss(700, 140, 'cláusulas ambíguas e a leitura favorável ao consumidor →', size=13.5)
           + H.rule('M700,147 H1010', S.DIF, 1.0) + '</a>']
