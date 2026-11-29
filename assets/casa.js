@@ -174,6 +174,17 @@ document.querySelectorAll('.switcher').forEach(function (box) {
     });
 
     // 3. Keyboard-scrollable region semantics for [data-mobile="pan"] figures
+    const panSize = () => document.querySelectorAll('figure[data-mobile="pan"]').forEach(fig => {
+      const col = fig.clientWidth || fig.parentElement.clientWidth; let pans = false;
+      fig.querySelectorAll('svg').forEach(sv => {
+        const vb = (sv.getAttribute('viewBox') || '').split(/[\s,]+/).map(Number);
+        const w = vb.length === 4 && vb[2] > 0 ? Math.round(Math.min(Math.max(vb[2], col), 2.2 * col)) : col;
+        sv.style.setProperty('--pan-w', w + 'px'); if (w > col + 8) pans = true;
+      });
+      fig.classList.toggle('pans', pans);
+    });
+    if (matchMedia('(max-width: 760px) and (orientation: portrait)').matches) panSize();
+    addEventListener('resize', () => { if (matchMedia('(max-width: 760px) and (orientation: portrait)').matches) panSize(); });
     document.querySelectorAll('figure[data-mobile="pan"]').forEach(fig => {
       if (!fig.hasAttribute('tabindex')) fig.setAttribute('tabindex', '0');
       if (!fig.hasAttribute('role')) fig.setAttribute('role', 'region');

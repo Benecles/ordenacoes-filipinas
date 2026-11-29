@@ -24,11 +24,11 @@ def build(p):
         H.rule(f'M{CX - 16},170 V278 M{CX + 16},170 V278', S.INK, 2.0),
         H.rule(f'M{CX - 16},170 H{CX + 16} M{CX - 16},278 H{CX + 16}', S.INK, 1.4),
         H.leader(CX + 18, 192, 114, 192, S.DIF),
-        H.name(120, 196, 'Créditos', col=S.DIF, portrait=True),
+        H.name(120, 196, 'Direitos', col=S.DIF, portrait=True),
         H.leader(CX + 18, 224, 114, 224, S.INK),
-        H.name(120, 228, 'Débitos', col=S.INK, portrait=True),
+        H.name(120, 228, 'Deveres', col=S.INK, portrait=True),
         H.leader(CX + 18, 256, 114, 256, S.INK2),
-        H.name(120, 260, 'Potestativos', col=S.INK2, portrait=True),
+        H.name(120, 260, 'Exceções', col=S.INK2, portrait=True),
         H.gloss(120, 286, 'a posição passa como unidade', col=S.DIF, portrait=True),
 
         # Cedido at the foot with anuência gate

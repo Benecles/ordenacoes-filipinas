@@ -294,11 +294,12 @@ aside.fonte.wide-source footer { column-span: all; }
   figure[data-mobile="redraw"] { max-width: 100% !important; overflow-x: visible !important; }
   figure[data-mobile="redraw"] .m-only svg { width: 100% !important; min-width: 0 !important; max-width: 100% !important; height: auto !important; }
   figure[data-mobile="pan"] { display: block !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; max-width: 100% !important; width: 100% !important; min-width: 0 !important; box-sizing: border-box; padding-bottom: 8px; }
-  figure[data-mobile="pan"]::before {
+  figure[data-mobile="pan"].pans::before {
     content: "arraste →"; display: block; text-align: right; margin: 0 0 6px;
     font: 500 11px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2);
   }
-  figure[data-mobile="pan"] svg { width: 1120px !important; min-width: 1120px !important; max-width: none !important; height: auto !important; }
+  /* each drawing at its own width (casa.js sets --pan-w from the viewBox): never under the column, never over 2.2 columns (MOBILE.md §3) */
+  figure[data-mobile="pan"] svg { width: var(--pan-w, 100%) !important; min-width: 0 !important; max-width: none !important; height: auto !important; }
   .reading p.branch { font-size: 16px !important; }
 
   /* Keep .term definition tooltip inside the phone viewport */
