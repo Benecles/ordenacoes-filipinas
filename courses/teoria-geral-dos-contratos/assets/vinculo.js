@@ -57,9 +57,15 @@
   }
   function measure() {
     if (!nav || !wide.matches) return;
-    var mr = root.getBoundingClientRect();
-    VM = Math.max(40, Math.round(mr.left));
+    /* the margin is what lies left of the leftmost content, not of <main> (pages differ: .tgc-body, .lesson-body) */
+    var lx = Infinity;
+    [].forEach.call(root.querySelectorAll('.chapter p, .chapter h2, .chapter figure, .chapter aside, .chapter table'), function (e) {
+      var r = e.getBoundingClientRect(); if (r.width > 40 && r.left < lx) lx = r.left;
+    });
+    if (!isFinite(lx)) lx = root.getBoundingClientRect().left;
+    VM = Math.max(40, Math.round(lx) - 16);
     nav.style.setProperty('--vm', VM + 'px');
+    nav.classList.toggle('narrow', VM < 130);  /* no room left of the cord: knots only, names stay in aria-label */
     CX = Math.max(14, VM - 18);
     nav.style.setProperty('--cx', CX + 'px');
     H = nav.clientHeight;
@@ -72,6 +78,7 @@
   }
   function update() {
     if (!nav || !wide.matches) return;
+    nav.classList.toggle('away', chs[0].getBoundingClientRect().top > innerHeight * 0.55);  /* clear of the hero until the first chapter */
     var line = window.scrollY + innerHeight * 0.35;
     var yp = Math.max(0, Math.min(H, line / docH * H));
     var on = -1;

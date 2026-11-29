@@ -22,11 +22,14 @@ def build(p):
         x_end = COLS[max(on)][2]
         body = [mark(24, y), name(40, y + 4, lab, size=12.5), gloss(40, y + 22, note, size=13.5)]
         if ident == 'doacao':
-            body.append(S.path(f'M300,{y} H{x_end}', fill='none', stroke=S.DIF, stroke_width=2, stroke_linecap='round'))
+            body.append(S.path(f'M440,{y} H{x_end}', fill='none', stroke=S.DIF, stroke_width=2, stroke_linecap='round'))
         else:
-            body.append(cord(300, x_end, y, amp=6.5, half=24, taper=30))
+            body.append(cord(440, x_end, y, amp=6.5, half=24, taper=30))
         for k in on:
             body.append(mark(COLS[k][2], y, S.CONC if k == 3 else S.INK, 5, solid=True))
         o.append(f'<g data-thread="{ident}" data-fio="{ident}" tabindex="0" role="button" aria-label="Traçar {lab}" aria-pressed="false">'
                  + S.rect(14, y - 24, 1050, 54, fill='none', pointer_events='all') + ''.join(body) + '</g>')
+    # the classification survives: a hairline bracket in the left margin groups the rows (V1/V3 structure)
+    for y0, y1, lab in [(96, 96, 'gratuito'), (158, 220, 'oneroso · sem álea'), (282, 344, 'oneroso · com álea')]:
+        o += [rule(f'M252,{y0 - 20} H246 V{y1 + 20} H252', S.INK2, 1.0), name(262, (y0 + y1) / 2 + 4, lab, col=S.INK2, size=11.5)]
     return S.svg(1080, 380, 'Registro: cada contrato tem sua corda até os regimes que aciona', o), []
