@@ -51,7 +51,7 @@ def gloss(x, y, s, col=S.INK2, anchor=None, size=13):
     return T(x, y, s, size=size, family=S.SERIF, fill=col, anchor=anchor, font_style='italic')
 
 
-def art(x, y, s, col=S.INK2, anchor=None, size=11.5):
+def art(x, y, s, col=S.INK2, anchor=None, size=12.5):
     return T(x, y, s, size=size, family=S.MONO, fill=col, anchor=anchor)
 
 
