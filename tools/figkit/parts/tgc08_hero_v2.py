@@ -16,8 +16,8 @@ def build(p):
     # the ghost lane (the ajuste) and the cord that stays
     o += [rule(f'M{XG + 10},{Y} H{XC - 10}', S.MUTED, 1.0, '4 5'), cord(XC + 8, XD - 8, Y, amp=7, half=24, taper=30),
           mark(XG, Y, S.MUTED), mark(XC, Y, S.DIF, solid=True), mark(XD, Y, S.INK, solid=True),
-          name(XG, Y - 34, 'cedente · sai', S.INK2, anchor='middle', size=13.5), name(XC - 16, Y + 30, 'cessionário · entra', S.DIF, anchor='end', size=13.5),
-          name(XD, Y - 34, 'cedido', S.INK, anchor='middle', size=13.5), gloss(720, Y - 38, 'o mesmo contrato', S.INK2, anchor='middle', size=13)]
+          name(XG, Y - 34, 'cedente · sai', S.INK2, anchor='middle', size=13.3), name(XC - 16, Y + 30, 'cessionário · entra', S.DIF, anchor='end', size=13.3),
+          name(XD, Y - 34, 'cedido', S.INK, anchor='middle', size=13.3), gloss(720, Y - 38, 'o mesmo contrato', S.INK2, anchor='middle', size=13)]
     # ghost sleeve at the cedente, real sleeve on the cord; the arc is the passage, and the orange cut sits on it
     SX = XC + 76
     o += [_sleeve(XG + 40, Y, S.MUTED, 1.2, '3 3'), rule(f'M{XG + 50},{Y - 24} C240,{Y - 78} 420,{Y - 78} {XC + 66},{Y - 24}', S.INK2, 1.0),
@@ -30,6 +30,6 @@ def build(p):
     for w, sx, yl in (('direitos', SX + 16, 214), ('deveres', SX, 244), ('exceções', SX - 16, 274)):
         o.append(f'<g data-thread="{w}" data-fio="{w}" tabindex="0" role="button" aria-pressed="false" aria-label="Traçar {w}">'
                  + rule(f'M{sx},{Y + 28} L{XL},{yl}', S.DIF if w == 'deveres' else S.INK2, 1.0) + mark(XL, yl, S.DIF, 3.5, solid=True)
-                 + name(XL + 14, yl + 4, w, S.INK, size=13.5) + S.rect(sx - 4, Y + 28, XL - sx + 110, yl - Y - 20, fill='none', stroke='none', pointer_events='all') + '</g>')
+                 + name(XL + 14, yl + 4, w, S.INK, size=13.3) + S.rect(sx - 4, Y + 28, XL - sx + 110, yl - Y - 20, fill='none', stroke='none', pointer_events='all') + '</g>')
     o.append(gloss(SX + 150, Y + 48, 'a posição passa como unidade', S.DIF, size=13))
     return S.svg(1000, 296, 'A posição é uma luva na corda: passa do cedente ao cessionário pela anuência do cedido, e o contrato fica o mesmo', o), []
