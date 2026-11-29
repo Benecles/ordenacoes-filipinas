@@ -6,6 +6,8 @@ W, HT, Y = 1083, 160, 62
 
 
 def build(p):
+    if p.get("portrait"):
+        return H.nozinho_portrait('Aula 02 · Princípios contratuais', 'liberdade, força obrigatória e terceiros', 'Aula 03 · Boa-fé e formação', 'a confiança passa a exigir condutas →', 'aula-03.html')
     o = [H.cord(0, 470, Y, amp=7, half=16, taper=20), H.mark(490, Y, S.DIF), H.mark(520, Y, S.DIF, solid=True)]
     x0 = 530
     o += [S.path(f'M{x0},{Y} C{x0 + 80},{Y} {x0 + 120},{Y - 22} {x0 + 220},{Y - 24} S{W - 60},{Y - 28} {W},{Y - 34}',

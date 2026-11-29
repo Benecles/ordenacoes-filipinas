@@ -87,3 +87,85 @@ def wire(key, label, body):
 def hit(x, y, w, h):
     """Invisible click target (fill=none + pointer-events=all so boxes.cjs skips it)."""
     return S.rect(x, y, w, h, fill='none', stroke='none', pointer_events='all')
+
+
+def nozinho_portrait(cur, cur_sub, nxt, nxt_sub, href, title=None):
+    """Portrait closing knot (350x194): folds any horizontal nozinho cleanly to column width (MOBILE.md §3)."""
+    W, HT, CX = PORTRAIT_W, 194, 28
+    o = [
+        cord(22, 88, CX, amp=5.0, half=18, taper=14, portrait=True),
+        S.circle(CX, 98, 10, fill=S.PAPER, stroke=S.DIF, stroke_width=2.0),
+        S.circle(CX, 98, 4, fill=S.DIF, stroke='none'),
+        cord(108, 170, CX, amp=5.0, half=18, taper=14, portrait=True),
+        mark(CX, 22, S.INK, r=5.0),
+        name(52, 28, cur, size=15.5, portrait=True),
+        gloss(52, 50, cur_sub, size=15.5, portrait=True),
+        f'<g data-go="{href}" style="cursor:pointer">'
+        + mark(CX, 170, S.DIF, r=5.0, solid=True)
+        + name(52, 144, nxt, col=S.DIF, size=15.5, portrait=True)
+        + gloss(52, 166, nxt_sub, col=S.DIF, size=15.5, portrait=True)
+        + '</g>',
+    ]
+    return S.svg(W, HT, title or f'{cur} → {nxt}', o), []
+
+
+def _wrap(s, width=36):
+    words, lines, cur = str(s).split(), [], []
+    for w in words:
+        if cur and len(' '.join(cur + [w])) > width:
+            lines.append(' '.join(cur))
+            cur = [w]
+        else:
+            cur.append(w)
+    if cur:
+        lines.append(' '.join(cur))
+    return lines or ['']
+
+
+def portrait_plate(aria_title, rows, head=None, footer=None, spine=True):
+    """Drafting-table portrait plate (350px wide, MOBILE.md §3): vertical cord or hairline rows, zero boxes.
+    rows: list of dicts {title, sub?, art?, col? ('ink'|'dif'|'conc'), solid?} using strictly verbatim desktop words."""
+    W = PORTRAIT_W
+    COL = {'ink': S.INK, 'dif': S.DIF, 'conc': S.CONC}
+    x_txt = 44 if spine else 12
+    wrap_w = 34 if spine else 38
+    y = 22
+    o = []
+    if head:
+        for ln in _wrap(head, 34):
+            o.append(name(12, y, ln, col=S.INK2, size=14.5, portrait=True))
+            y += 20
+        o.append(rule(f'M12,{y - 6} H{W - 12}', S.INK, 1.2))
+        y += 18
+    ys = []
+    for idx, r in enumerate(rows):
+        if idx > 0:
+            o.append(rule(f'M{x_txt},{y - 14} H{W - 12}', S.GRID, 0.9))
+        col = COL.get(r.get('col', 'ink'), S.INK)
+        ys.append((y - 4, col, bool(r.get('solid'))))
+        if r.get('title'):
+            for ln in _wrap(r['title'], wrap_w - 2):
+                o.append(name(x_txt, y, ln, col=col, size=14.5, portrait=True))
+                y += 19
+        if r.get('art'):
+            o.append(art(x_txt, y, r['art'], col=col if col != S.INK else S.INK2, size=14.0, portrait=True))
+            y += 19
+        if r.get('sub'):
+            sub_col = S.CONC if r.get('sub_col') == 'conc' else (S.DIF if r.get('sub_col') == 'dif' else S.INK2)
+            for ln in _wrap(r['sub'], wrap_w):
+                o.append(gloss(x_txt, y, ln, col=sub_col, size=14.5, portrait=True))
+                y += 19
+        y += 14
+    if spine and len(ys) >= 2:
+        y0, y1 = ys[0][0], ys[-1][0]
+        o.insert(0, cord(y0, y1, 22, amp=4.5, half=20, taper=16, portrait=True))
+    if spine:
+        for yy, col, solid in ys:
+            o.append(mark(22, yy, col, r=5.0, solid=solid))
+    if footer:
+        o.append(rule(f'M12,{y - 8} H{W - 12}', S.GRID, 0.9))
+        y += 10
+        for ln in _wrap(footer, 38):
+            o.append(gloss(12, y, ln, col=S.INK2, size=14.5, portrait=True))
+            y += 19
+    return S.svg(W, y + 6, aria_title, o), []

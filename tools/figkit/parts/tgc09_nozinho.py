@@ -6,6 +6,8 @@ W, HT, Y = 1083, 160, 62
 
 
 def build(p):
+    if p.get("portrait"):
+        return H.nozinho_portrait('Aula 09 · Revisão dos contratos', 'a revisão modifica ou resolve o vínculo', 'Aula 10 · Extinção dos contratos', 'como o vínculo termina →', 'aula-10.html#c3')
     bx = 420
     o = [H.cord(0, bx - 30, Y, amp=6, half=16, taper=20),
          H.rule(f'M{bx - 30},{Y - 12} V{Y + 12}', S.INK, 1.2), H.rule(f'M{bx - 16},{Y - 12} V{Y + 12}', S.INK, 1.2),

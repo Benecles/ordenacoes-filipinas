@@ -11,6 +11,8 @@ def _s(d, light=False):
 
 
 def build(p):
+    if p.get("portrait"):
+        return H.nozinho_portrait('Aula 10 · Extinção dos contratos', 'desatado, cortado ou solto, chega ao fim', 'Teoria Geral dos Contratos', 'voltar ao início do curso →', '../../courses/teoria-geral-dos-contratos/index.html')
     o = [_s(f'M0,{Y - 24} C60,{Y - 24} 60,{Y} 110,{Y}'), _s(f'M0,{Y + 24} C60,{Y + 24} 60,{Y} 110,{Y}', True),
          H.cord(110, 560, Y, amp=7, half=16, taper=20)]
     # three ends: untied (distrato), cut (resolucao), let go (resilicao)

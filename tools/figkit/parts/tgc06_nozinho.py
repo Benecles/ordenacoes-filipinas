@@ -17,6 +17,8 @@ def _arc(cx, a0, a1, **kw):
 
 
 def build(p):
+    if p.get("portrait"):
+        return H.nozinho_portrait('Aula 06 · Classificação II', 'a exigência para sem romper a dívida', 'Aula 07 · Interpretação', 'cláusulas ambíguas e leitura favorável →', 'aula-07.html')
     o = [H.cord(0, 300, Y, amp=7, half=16, taper=20), H.rule(f'M300,{Y - 14} V{Y + 14}', S.CONC, 2.0),
          '<g opacity="0.4">' + H.cord(312, 460, Y, amp=7, half=16, taper=20) + '</g>', H.rule(f'M460,{Y} H{CL - RX}', S.DIF, 2.0)]
     ring = lambda cx, op: S.path(f'M{cx - RX},{Y} A{RX},{RY} 0 1 0 {cx + RX},{Y} A{RX},{RY} 0 1 0 {cx - RX},{Y}', fill='none',

@@ -9,6 +9,8 @@ EX = 640   # the eye
 
 
 def build(p):
+    if p.get("portrait"):
+        return H.nozinho_portrait('Aula 08 · Cessão da posição', 'o contrato continua com outro titular', 'Aula 09 · Revisão dos contratos', 'se as prestações podem ser revistas →', 'aula-09.html')
     o = [H.cord(0, 330, Y, amp=7, half=16, taper=20), H.mark(330, Y, S.MUTED), H.mark(384, Y, S.DIF, solid=True),
          H.rule(f'M336,{Y - 10} C350,{Y - 30} 366,{Y - 30} 378,{Y - 10}', S.INK2, 1.0),
          H.cord(384, EX - 40, Y, amp=7, half=16, taper=20)]
