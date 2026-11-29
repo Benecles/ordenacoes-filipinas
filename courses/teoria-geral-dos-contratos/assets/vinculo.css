@@ -6,6 +6,7 @@
 .vinculo-spine{display:none}
 @media (min-width:1100px){
   .vinculo-spine{display:block;position:fixed;left:0;top:104px;bottom:56px;width:var(--vm,98px);z-index:5;pointer-events:none}
+  .vinculo-spine{transition:opacity .5s}.vinculo-spine.away{opacity:0;visibility:hidden}.vinculo-spine.narrow .lab{display:none}
   .vinculo-spine svg{position:absolute;left:0;top:0;width:34px;height:100%;overflow:visible}
   .vinculo-spine svg path{fill:none;stroke:var(--dif);stroke-width:1.2;stroke-linecap:round;opacity:.6}
   .vinculo-spine svg path.halo{stroke:var(--paper);stroke-width:4;opacity:1}
@@ -23,7 +24,7 @@
   .vinculo-knot:focus-visible{outline:1px dotted var(--ink);outline-offset:2px}
   .vinculo-knot:hover .dot{background:var(--dif)}
   /* glossed folio: the quote keeps its page, the glossator's column stands beside it */
-  main.tgc-body aside.fonte.glosada{display:grid;grid-template-columns:minmax(0,1fr) 224px;column-gap:46px;position:relative}
+  [data-vinculo] aside.fonte.glosada{display:grid;grid-template-columns:minmax(0,1fr) 224px;column-gap:46px;position:relative}
   aside.fonte.glosada footer{grid-column:1/-1}
   aside.fonte.glosada blockquote{grid-column:1;grid-row:2}
   aside.fonte.glosada .glosa{display:block;grid-column:2;grid-row:2;align-self:start;margin:var(--gy,0) 0 0;font:italic 400 15.5px/1.5 var(--serif);color:var(--ink-2)}
