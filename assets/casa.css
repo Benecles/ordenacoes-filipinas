@@ -273,7 +273,8 @@ aside.fonte.wide-source footer { column-span: all; }
   figure.m-has-inst { overflow-x: visible !important; }
   figure.m-has-inst > svg, figure.m-has-inst.pans::before { display: none !important; }
   .m-inst { border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 14px 0 16px; }
-  .m-inst-head { font: 600 12px/1.4 var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 12px; }
+  .m-inst-head { font: 600 12px/1.4 var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 8px; }
+  .m-inst-pic { display: block; width: 100% !important; min-width: 0 !important; max-width: 100% !important; height: auto !important; margin: 0 0 12px; }
   .m-inst-list { display: flex; flex-direction: column; gap: 10px; }
   .m-inst-btn {
     width: 100%; min-height: 44px; padding: 10px 14px; text-align: left;
