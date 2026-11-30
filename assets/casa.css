@@ -318,7 +318,11 @@ aside.fonte.wide-source footer { column-span: all; }
   }
   /* each drawing at its own width (casa.js sets --pan-w from the viewBox): never under the column, never over 2.2 columns (MOBILE.md §3) */
   figure[data-mobile="pan"] svg { width: var(--pan-w, 100%) !important; min-width: 0 !important; max-width: none !important; height: auto !important; }
-  .reading p.branch { font-size: 16px !important; }
+  .reading p.branch, .position-note, p.return, .step p, p.label, p.exam-label { font-size: 16px !important; }
+  svg:not(figure[data-mobile="pan"] svg) { max-width: 100%; height: auto; }
+  aside.fonte footer .loc { white-space: normal !important; }
+  table.reference-table, table.compare { max-width: 100%; font-size: 14.5px; }
+  table.reference-table th, table.reference-table td { padding: 8px 8px 8px 0; overflow-wrap: break-word; }
 
   /* Keep .term definition tooltip inside the phone viewport */
   .term.open::after { position: fixed; left: 16px; right: 16px; top: auto; bottom: max(16px, env(safe-area-inset-bottom, 0px)); width: auto; max-width: none; }
