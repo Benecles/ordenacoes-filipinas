@@ -261,7 +261,7 @@ document.querySelectorAll('.switcher').forEach(function (box) {
   addEventListener('load', place); let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(place, 120); });
 })();
 
-/* MOBILE-1 (29/11): tap equivalent for .term[data-def] tooltips, >3-col table card labels, and keyboard-scrollable pan frames. */
+/* MOBILE-1 (29/11): tap equivalent for .term[data-def] tooltips and keyboard-scrollable pan frames. */
 (() => {
   const init = () => {
     // 1. Tap-to-toggle .term[data-def] (no hover-only definitions)
@@ -288,22 +288,7 @@ document.querySelectorAll('.switcher').forEach(function (box) {
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeTerms(null); });
     }
 
-    // 2. Wide tables (> 3 columns) get data-mobile-cards + data-col labels for stacked phone entries (MOBILE.md §2)
-    document.querySelectorAll('table.ledger, table.reference-table, table.compare').forEach(tbl => {
-      const ths = [].slice.call(tbl.querySelectorAll('thead tr:first-child th'));
-      if (ths.length <= 3) return;
-      const labels = ths.map(th => th.textContent.trim());
-      tbl.setAttribute('data-mobile-cards', '');
-      tbl.querySelectorAll('tbody tr').forEach(tr => {
-        [].forEach.call(tr.children, (cell, idx) => {
-          if (cell.tagName === 'TD' && labels[idx] && !(idx === 0 && !tr.querySelector('th'))) {
-            cell.setAttribute('data-col', labels[idx]);
-          }
-        });
-      });
-    });
-
-    // 3. Keyboard-scrollable region semantics for [data-mobile="pan"] figures
+    // 2. Keyboard-scrollable region semantics for [data-mobile="pan"] figures
     const panSize = () => document.querySelectorAll('figure[data-mobile="pan"]').forEach(fig => {
       const col = fig.clientWidth || fig.parentElement.clientWidth; let pans = false;
       fig.querySelectorAll('svg').forEach(sv => {

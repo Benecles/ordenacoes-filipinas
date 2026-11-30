@@ -1,0 +1,21 @@
+@media (max-width: 760px) and (orientation: portrait) {
+  /* Tables with at least three columns: stacked entries on portrait phones. */
+  table[data-mobile-cards], table[data-mobile-cards] thead, table[data-mobile-cards] tbody,
+  table[data-mobile-cards] tr { display: block; width: 100%; box-sizing: border-box; }
+  table[data-mobile-cards] tr > :is(th, td) {
+    display: block;
+    width: 100% !important;
+    min-width: 0;
+    box-sizing: border-box;
+    white-space: normal;
+  }
+  table[data-mobile-cards] thead { display: none; }
+  table[data-mobile-cards] tr { padding: 14px 0; border-bottom: 1.5px solid var(--rule, currentColor); }
+  table[data-mobile-cards] tbody th, table[data-mobile-cards] td:first-child:not([data-col]) {
+    padding: 0 0 6px; border: 0; font: 600 13px/1.4 var(--sans, system-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--ink);
+  }
+  table[data-mobile-cards] tbody td { padding: 4px 0; border: 0; font: 400 16px/1.5 var(--serif, Georgia); color: var(--ink); }
+  table[data-mobile-cards] td[data-col]::before {
+    content: attr(data-col) " · "; font: 600 11.5px/1.4 var(--mono, monospace); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2);
+  }
+}
