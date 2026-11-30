@@ -148,7 +148,7 @@ def portrait_plate(aria_title, rows, head=None, footer=None, spine=True):
                 o.append(name(x_txt, y, ln, col=col, size=14.5, portrait=True))
                 y += 19
         if r.get('art'):
-            o.append(art(x_txt, y, r['art'], col=col if col != S.INK else S.INK2, size=14.0, portrait=True))
+            o.append(art(x_txt, y, r['art'], col=S.INK2, size=14.0, portrait=True))  # article numbers and dates stay ink (colored-svg-text)
             y += 19
         if r.get('sub'):
             sub_col = S.CONC if r.get('sub_col') == 'conc' else (S.DIF if r.get('sub_col') == 'dif' else S.INK2)
