@@ -1,6 +1,7 @@
 """Shared portrait hand helper for Metodologia Jurídica (MOBILE.md §3): archival folio rail,
 hairline dividers, 15.5px portrait labels, dates/articles strictly in ink."""
 from __future__ import annotations
+import re
 from . import svg as S
 
 PORTRAIT_W = 350
@@ -67,7 +68,8 @@ def portrait_plate(aria_title, rows, head=None, footer=None, spine=True):
         ys.append((y - 4, col, bool(r.get('solid'))))
         if r.get('title'):
             for ln in _wrap(r['title'], wrap_w - 2):
-                o.append(name(x_txt, y, ln, col=col, size=15.5))
+                tcol = S.INK if re.search(r"\b(séc|art|\d{3,4}|lei|código|digesto)", ln, re.I) else col
+                o.append(name(x_txt, y, ln, col=tcol, size=15.5))
                 y += 20
         if r.get('art'):
             o.append(art(x_txt, y, r['art'], size=15.0))
