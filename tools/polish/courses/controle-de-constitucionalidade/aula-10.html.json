@@ -484,10 +484,6 @@
 "after": "não obrigando) já fica à direita da publicação, no lado repressivo do eixo.</p>\n      "
 },
 {
-"before": "<div class=\"scrolly\">\n  <div class=\"stage\" aria-hidden=\"true\">\n    <figure>\n      <svg id=\"p10-defs\" class=\"panel fig on figkit\" viewBox=\"0 0 600 600\" role=\"img\" aria-label=\"A vida de uma lei num eixo: à esquerda da publicação, o processo legislativo e o controle preventivo; à direita, a lei existente e o controle repressivo\"><text x=\"40\" y=\"44\" style=\"font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.12em;fill:var(--ink)\">PREVENTIVO × REPRESSIVO",
-"after": "<div class=\"scrolly\">\n  <div class=\"stage\" aria-hidden=\"true\">\n    <figure>\n      <svg id=\"p10-defs\" class=\"panel fig figkit on\" viewBox=\"0 0 600 600\" role=\"img\" aria-label=\"A vida de uma lei num eixo: à esquerda da publicação, o processo legislativo e o controle preventivo; à direita, a lei existente e o controle repressivo\"><text x=\"40\" y=\"44\" style=\"font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.12em;fill:var(--ink)\">PREVENTIVO × REPRESSIVO"
-},
-{
 "before": "da lei.</text></svg>\n      <svg id=\"p10-linha\" class=\"panel fig on figkit\" viewBox=\"0 0 600 600\" role=\"img\" aria-label=\"O mesmo eixo com a publicação destacada: ela separa o controle preventivo do repressivo\"><text x=\"40\" y=\"44\" style=\"font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.12em;fill:var(--ink)\">A PUBLICAÇÃO DIVIDE",
 "after": "da lei.</text></svg>\n      <svg id=\"p10-linha\" class=\"panel fig figkit\" viewBox=\"0 0 600 600\" role=\"img\" aria-label=\"O mesmo eixo com a publicação destacada: ela separa o controle preventivo do repressivo\"><text x=\"40\" y=\"44\" style=\"font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.12em;fill:var(--ink)\">A PUBLICAÇÃO DIVIDE"
 },
@@ -504,7 +500,11 @@
 "after": "No controle repressivo, um eixo interno separa a <em>regra</em>, o Judiciário, das <em>exceções</em> a essa"
 },
 {
-"before": "Constitucionalidade</title>\n<meta name=\"description\" content=\"Aula 10 · Momentos do controle de constitucionalidade: o controle repressivo, exercido em regra pelo Judiciário (difuso e concentrado), com as exceções da Justiça Eleitoral, do Legislativo e do poder regulamentar.\">\n<link rel=\"stylesheet\" href=\"../../assets/casa.css\"><link rel=\"stylesheet\" href=\"assets/controle.css?v=c011ba948d\">\n</head>\n<body>\n\n<nav class=\"topbar\">",
-"after": "Constitucionalidade</title>\n<meta name=\"description\" content=\"Aula 10 · Momentos do controle de constitucionalidade: o controle repressivo, exercido em regra pelo Judiciário (difuso e concentrado), com as exceções da Justiça Eleitoral, do Legislativo e do poder regulamentar.\">\n<link rel=\"stylesheet\" href=\"../../assets/casa.css\"><link rel=\"stylesheet\" href=\"assets/controle.css?v=aba0252ce6\">\n</head>\n<body>\n\n<nav class=\"topbar\">"
+"before": " · REPRESSIVO</text><path d=\"M304 184 V192 H400 V184\" style=\"fill:none;stroke:var(--conc);stroke-width:1.8\"/><text x=\"350\" y=\"216\" text-anchor=\"middle\" style=\"font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--conc)\">VACATIO LEGIS</text><line x1=\"400\" y1=\"164\" x2=\"400\" y2=\"176\" style=\"stroke:var(--ink);stroke-width:1.2\"/><text x=\"408\" y=\"232\" style=\"font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)\">",
+"after": " · REPRESSIVO</text><path d=\"M304 184 V192 H400 V184\" style=\"fill:none;stroke:var(--conc);stroke-width:1.8\"/><text x=\"350\" y=\"216\" text-anchor=\"middle\" style=\"font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink)\">VACATIO LEGIS</text><line x1=\"400\" y1=\"164\" x2=\"400\" y2=\"176\" style=\"stroke:var(--ink);stroke-width:1.2\"/><text x=\"408\" y=\"232\" style=\"font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)\">"
+},
+{
+"before": "intervalo é repressivo.</text><text x=\"40\" y=\"388\" style=\"font-family:var(--serif,serif);font-size:16px;fill:var(--conc);font-style:italic\">A vigência é ",
+"after": "intervalo é repressivo.</text><text x=\"40\" y=\"388\" style=\"font-family:var(--serif,serif);font-size:16px;fill:var(--ink);font-style:italic\">A vigência é "
 }
 ]
