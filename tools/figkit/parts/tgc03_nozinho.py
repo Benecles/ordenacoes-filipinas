@@ -6,6 +6,8 @@ W, HT, Y = 1083, 160, 62
 
 
 def build(p):
+    if p.get("portrait"):
+        return H.nozinho_portrait('Aula 03 · Boa-fé e formação', 'o acordo se forma entre oferta e aceitação', 'Aula 04 · Incidentes da formação', 'celebrar depois outro contrato →', 'aula-04.html#c1')
     o = [H.cord(0, 470, Y, amp=7, half=16, taper=20)]
     # the cord splits: one strand goes on to Aula 04, the other makes a bight and ends open (the point left open)
     o += [S.path(f'M470,{Y} C560,{Y} 640,{Y - 10} {W},{Y - 14}', fill='none', stroke=S.DIF, stroke_width=2, stroke_linecap='round'),

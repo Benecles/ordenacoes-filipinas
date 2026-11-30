@@ -7,6 +7,8 @@ W, HT, Y = 1083, 150, 56
 
 
 def build(p):
+    if p.get("portrait"):
+        return H.nozinho_portrait('Aula 04 · Incidentes da formação', 'cada abertura se resolve no contrato', 'Aula 05 · Classificação I', 'a forma exigida pelo art. 108 →', 'aula-05.html#forma')
     cx, r = 540, 30
     o = [H.cord(0, cx - r - 4, Y, amp=7, half=16, taper=20),
          S.path(f'M{cx - r},{Y} A{r},{r} 0 1 1 {cx + r},{Y} A{r},{r} 0 1 1 {cx - r},{Y}', fill='none', stroke=S.DIF, stroke_width=2),

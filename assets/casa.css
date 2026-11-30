@@ -269,12 +269,29 @@ aside.fonte.wide-source footer { column-span: all; }
   /* Interlude: centred, 24–26px */
   .interlude, .reading p.lede.interlude { font-size: clamp(24px, 6.2vw, 26px) !important; line-height: 1.38; text-align: center; margin: 48px 0 54px !important; margin-inline: 0 !important; }
 
-  /* Instruments & switchers: full-width touch rows >= 44px tall, >= 8px apart */
+  /* Instruments & switchers: full-width touch rows >= 44px tall, >= 8px apart (MOBILE.md §2) */
+  figure.m-has-inst { overflow-x: visible !important; }
+  figure.m-has-inst > svg, figure.m-has-inst.pans::before { display: none !important; }
+  .m-inst { border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 14px 0 16px; }
+  .m-inst-head { font: 600 12px/1.4 var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 12px; }
+  .m-inst-list { display: flex; flex-direction: column; gap: 10px; }
+  .m-inst-btn {
+    width: 100%; min-height: 44px; padding: 10px 14px; text-align: left;
+    font: 500 15px/1.38 var(--sans); color: var(--ink); background: var(--paper);
+    border: 1px solid var(--rule); border-left: 2.5px solid var(--ink-2); cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .m-inst-btn[aria-pressed="true"] { border-color: var(--dif); border-left-color: var(--dif); color: var(--dif); font-weight: 600; background: var(--paper-2); }
+  .m-inst-ans { padding: 10px 12px 12px 14px; margin: 4px 0 6px; border-left: 2px solid var(--dif); font: 400 16px/1.55 var(--serif); color: var(--ink); }
+  .m-inst-ans[hidden] { display: none; }
+  .m-inst-ans p { margin: 0 0 4px; font: inherit; }
+  .m-inst-ans p:last-child { margin-bottom: 0; }
+  .m-inst-ans p.m-inst-lead { font: 600 15px/1.4 var(--sans); color: var(--dif); margin-bottom: 6px; }
   .switcher-tabs { flex-direction: column; gap: 10px; }
   .switcher-tabs button[data-pick] { width: 100%; min-height: 44px; text-align: left; padding: 10px 14px; }
   .xq-opts { gap: 8px; }
   .xq-opts button { min-height: 44px; padding: 10px 12px; }
-  .xq-show, .xq-hide, .fonte footer button { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; padding: 8px 12px; }
+  .xq-show, .xq-hide, .fonte footer button, main button { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; padding: 8px 12px; }
   .topbar a, .endnav a, .theme-toggle { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
 
   /* Ledgers & wide tables (> 3 cols tagged [data-mobile-cards] by casa.js): stacked entries */
@@ -291,17 +308,22 @@ aside.fonte.wide-source footer { column-span: all; }
   }
 
   /* Figure pan strategy: horizontal scroll strictly inside the figure frame, never the page */
-  figure[data-mobile="pan"] { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; padding-bottom: 8px; }
-  figure[data-mobile="pan"]::before {
+  figure[data-mobile="redraw"] { max-width: 100% !important; overflow-x: visible !important; }
+  figure[data-mobile="redraw"] .m-only svg { width: 100% !important; min-width: 0 !important; max-width: 100% !important; height: auto !important; }
+  figure[data-mobile="pan"] { display: block !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; max-width: 100% !important; width: 100% !important; min-width: 0 !important; box-sizing: border-box; padding-bottom: 8px; }
+  figure[data-mobile="pan"].pans::before {
     content: "arraste →"; display: block; text-align: right; margin: 0 0 6px;
     font: 500 11px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2);
   }
-  figure[data-mobile="pan"] svg { width: auto; min-width: 640px; max-width: none; }
+  /* each drawing at its own width (casa.js sets --pan-w from the viewBox): never under the column, never over 2.2 columns (MOBILE.md §3) */
+  figure[data-mobile="pan"] svg { width: var(--pan-w, 100%) !important; min-width: 0 !important; max-width: none !important; height: auto !important; }
+  .reading p.branch { font-size: 16px !important; }
 
   /* Keep .term definition tooltip inside the phone viewport */
   .term.open::after { position: fixed; left: 16px; right: 16px; top: auto; bottom: max(16px, env(safe-area-inset-bottom, 0px)); width: auto; max-width: none; }
 
-  /* No sticky/fixed figures or scrolly stages on portrait phones */
+  /* No sticky/fixed figures, captions, or scrolly stages on portrait phones */
+  figcaption { position: static !important; top: auto !important; }
   .stage { position: static !important; height: auto !important; }
   .stage figure { position: relative; aspect-ratio: auto; max-height: none; }
   .steps { padding: 24px 0; }

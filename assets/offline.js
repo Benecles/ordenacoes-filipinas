@@ -30,6 +30,7 @@
     '.cu-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
     '@media (prefers-reduced-motion:reduce){.cu-pop .idle,.cu-ring circle{transition:none}}' +
     '.cu-pop small{display:block;color:var(--muted,#7a7566);font:11px/1.4 Menlo,monospace;margin-top:6px}' +
+    '@media (max-width:760px) and (orientation:portrait){.cu-plane{width:44px;height:44px;bottom:max(10px,env(safe-area-inset-bottom,0px))}.cu-plane svg.cu-ring{width:44px;height:44px}.cu-pop button{min-height:44px;min-width:44px}}' +
     '@media print{.cu-plane,.cu-pop{display:none!important}}';
   document.head.appendChild(css);
 

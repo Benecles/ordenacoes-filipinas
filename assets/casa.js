@@ -97,14 +97,19 @@ document.querySelectorAll('.switcher').forEach(function (box) {
 /* CASA-6 (26/11): every choose-instrument wires itself. A figure holding [data-opt] choices and [data-ans] answers
    shows the answer whose key matches the chosen option, marks the choice pressed, and works by keyboard. No page
    script is needed (Aula 04 shipped four instruments whose page script named the wrong ids). Page scripts that do the
-   same are harmless: picking is idempotent. Exam options (.xq-opts) are not figures and are left alone. */
+   same are harmless: picking is idempotent. Exam options (.xq-opts) are not figures and are left alone.
+   MOBILE-2 (29/11): on portrait phones, SVG choose-instruments get native full-width HTML touch rows (>=44px, >=8px apart)
+   carrying the exact verbatim desktop words, with each answer appearing directly under its chosen row. */
 [].forEach.call(document.querySelectorAll('figure'), function (f) {
-  var opts = [].slice.call(f.querySelectorAll('[data-opt]')), ans = f.querySelectorAll('[data-ans]');
+  var opts = [].slice.call(f.querySelectorAll('[data-opt]')), ans = [].slice.call(f.querySelectorAll('[data-ans]'));
   if (!opts.length || !ans.length || f.hasAttribute('data-casa6')) return;
   f.setAttribute('data-casa6', '');
+  var mBtns = [], mAns = [];
   var pick = function (k) {
-    [].forEach.call(ans, function (a) { a.setAttribute('display', a.getAttribute('data-ans') === k ? 'inline' : 'none'); });
+    ans.forEach(function (a) { a.setAttribute('display', a.getAttribute('data-ans') === k ? 'inline' : 'none'); });
     opts.forEach(function (o) { o.setAttribute('aria-pressed', o.getAttribute('data-opt') === k ? 'true' : 'false'); });
+    mBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-m-opt') === k ? 'true' : 'false'); });
+    mAns.forEach(function (d) { d.hidden = d.getAttribute('data-m-ans') !== k; });
   };
   opts.forEach(function (o) {
     o.style.cursor = 'pointer';
@@ -113,6 +118,75 @@ document.querySelectorAll('.switcher').forEach(function (box) {
     o.addEventListener('click', function () { pick(o.getAttribute('data-opt')); });
     o.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(o.getAttribute('data-opt')); } });
   });
+  // Build portrait phone HTML instrument from the SVG's own verbatim text (only for SVG-based choose-instruments)
+  var svg = f.querySelector('svg');
+  if (svg && opts[0].closest('svg')) {
+    var cleanText = function (el) {
+      var ts = [].slice.call(el.querySelectorAll('text'));
+      if (ts.length) return ts.map(function (t) { return t.textContent.trim(); }).filter(Boolean).join(' · ');
+      return (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim();
+    };
+    var ansLines = function (el) {
+      var ts = [].slice.call(el.querySelectorAll('text'));
+      return ts.map(function (t) { return t.textContent.trim(); }).filter(Boolean);
+    };
+    var wrap = document.createElement('div');
+    wrap.className = 'm-only m-inst';
+    // Optional verbatim header from top-level SVG <text> outside [data-opt]/[data-ans]
+    var headTexts = [].slice.call(svg.querySelectorAll('text')).filter(function (t) {
+      return !t.closest('[data-opt],[data-ans]');
+    }).map(function (t) { return t.textContent.trim(); }).filter(Boolean);
+    if (headTexts.length) {
+      var hd = document.createElement('div');
+      hd.className = 'm-inst-head';
+      hd.textContent = headTexts.slice(0, 2).join(' — ');
+      wrap.appendChild(hd);
+    }
+    var list = document.createElement('div');
+    list.className = 'm-inst-list';
+    var activeKey = null;
+    opts.forEach(function (o) {
+      var k = o.getAttribute('data-opt');
+      var isOn = o.getAttribute('aria-pressed') === 'true';
+      if (isOn) activeKey = k;
+      var item = document.createElement('div');
+      item.className = 'm-inst-item';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'm-inst-btn';
+      btn.setAttribute('data-m-opt', k);
+      btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+      btn.textContent = cleanText(o);
+      btn.addEventListener('click', function () { pick(k); });
+      item.appendChild(btn);
+      mBtns.push(btn);
+      var matching = ans.filter(function (a) { return a.getAttribute('data-ans') === k; });
+      var lines = [];
+      matching.forEach(function (a) { lines = lines.concat(ansLines(a)); });
+      var box = document.createElement('div');
+      box.className = 'm-inst-ans';
+      box.setAttribute('data-m-ans', k);
+      box.hidden = !isOn;
+      lines.forEach(function (ln, idx) {
+        var p = document.createElement('p');
+        if (idx === 0) p.className = 'm-inst-lead';
+        p.textContent = ln;
+        box.appendChild(p);
+      });
+      item.appendChild(box);
+      mAns.push(box);
+      list.appendChild(item);
+    });
+    if (!activeKey && opts.length) {
+      var firstVis = ans.find(function (a) { return a.getAttribute('display') !== 'none'; });
+      activeKey = firstVis ? firstVis.getAttribute('data-ans') : opts[0].getAttribute('data-opt');
+      pick(activeKey);
+    }
+    wrap.appendChild(list);
+    var cap = f.querySelector('figcaption');
+    if (cap) f.insertBefore(wrap, cap); else f.appendChild(wrap);
+    f.classList.add('m-has-inst');
+  }
 });
 
 /* CASA-7 (27/11): a drawing that follows its text holds at the screen's vertical centre, never pinned to the top; one
@@ -174,6 +248,17 @@ document.querySelectorAll('.switcher').forEach(function (box) {
     });
 
     // 3. Keyboard-scrollable region semantics for [data-mobile="pan"] figures
+    const panSize = () => document.querySelectorAll('figure[data-mobile="pan"]').forEach(fig => {
+      const col = fig.clientWidth || fig.parentElement.clientWidth; let pans = false;
+      fig.querySelectorAll('svg').forEach(sv => {
+        const vb = (sv.getAttribute('viewBox') || '').split(/[\s,]+/).map(Number);
+        const w = vb.length === 4 && vb[2] > 0 ? Math.round(Math.min(Math.max(vb[2], col), 2.2 * col)) : col;
+        sv.style.setProperty('--pan-w', w + 'px'); if (w > col + 8) pans = true;
+      });
+      fig.classList.toggle('pans', pans);
+    });
+    if (matchMedia('(max-width: 760px) and (orientation: portrait)').matches) panSize();
+    addEventListener('resize', () => { if (matchMedia('(max-width: 760px) and (orientation: portrait)').matches) panSize(); });
     document.querySelectorAll('figure[data-mobile="pan"]').forEach(fig => {
       if (!fig.hasAttribute('tabindex')) fig.setAttribute('tabindex', '0');
       if (!fig.hasAttribute('role')) fig.setAttribute('role', 'region');
@@ -181,6 +266,10 @@ document.querySelectorAll('.switcher').forEach(function (box) {
         const cap = fig.querySelector('figcaption');
         fig.setAttribute('aria-label', cap ? cap.textContent.trim().slice(0, 120) : 'Diagrama com rolagem horizontal');
       }
+    });
+    // 4. Portrait closing-knot navigation ([data-go])
+    document.querySelectorAll('[data-go]').forEach(el => {
+      el.addEventListener('click', () => { const u = el.getAttribute('data-go'); if (u) location.href = u; });
     });
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

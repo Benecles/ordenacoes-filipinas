@@ -7,6 +7,8 @@ W, HT, Y = 1083, 160, 62
 
 
 def build(p):
+    if p.get("portrait"):
+        return H.nozinho_portrait('Aula 07 · Interpretação', 'o sentido do que foi prometido', 'Aula 08 · Cessão da posição', 'a posição contratual passa a terceiro →', 'aula-08.html#circulacao')
     ring = lambda cx, op: S.circle(cx, Y, 24, fill='none', stroke=S.DIF, stroke_width=2, opacity=op)
     o = [H.cord(0, 440, Y, amp=7, half=16, taper=20), H.mark(450, Y, solid=True),
          H.rule(f'M456,{Y} H{W - 330}', S.DIF, 2.0),
