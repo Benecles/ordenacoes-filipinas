@@ -1,6 +1,6 @@
 {
-"version":"35c905df2767",
-"bytes":61785407,
+"version":"7bcb1ca3207d",
+"bytes":61785186,
 "reader":273,
 "files":[
 "assets/backstage-egg.js",
@@ -1725,7 +1725,7 @@
 "courses/teoria-geral-dos-contratos/assets/vinculo.js":"df6db728ce",
 "courses/teoria-geral-dos-contratos/aula-01-consumo.html":"8067aad236",
 "courses/teoria-geral-dos-contratos/aula-01-elementos.html":"cf703ac4d0",
-"courses/teoria-geral-dos-contratos/aula-01.html":"514c51ff97",
+"courses/teoria-geral-dos-contratos/aula-01.html":"4432130160",
 "courses/teoria-geral-dos-contratos/aula-02.html":"6eae1f74fc",
 "courses/teoria-geral-dos-contratos/aula-03-continuidade.html":"98915ba5fa",
 "courses/teoria-geral-dos-contratos/aula-03-informacao.html":"b427071bdf",
@@ -1738,7 +1738,7 @@
 "courses/teoria-geral-dos-contratos/aula-06.html":"90fd19dd8d",
 "courses/teoria-geral-dos-contratos/aula-07.html":"7bee99b4ab",
 "courses/teoria-geral-dos-contratos/aula-08.html":"9a233a6b67",
-"courses/teoria-geral-dos-contratos/aula-09.html":"a45e952a04",
+"courses/teoria-geral-dos-contratos/aula-09.html":"5616904d2b",
 "courses/teoria-geral-dos-contratos/aula-10-fundamentos.html":"5267980cc0",
 "courses/teoria-geral-dos-contratos/aula-10.html":"a22ec94833",
 "courses/teoria-geral-dos-contratos/cartoes.html":"c2e6ff08f3",
