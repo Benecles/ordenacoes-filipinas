@@ -446,3 +446,15 @@ b.gmark{display:inline-block;margin-right:6px;font-style:normal;vertical-align:1
 
 /* Paper: pinned on desktop and landscape (the page slides over the drafting table); in portrait it scrolls with the text (written on the paper). Chairman 07/10. iOS ignores fixed backgrounds, which is how this started. */
 @media (orientation:portrait) and (max-width:1099px){body{background-attachment:scroll}}
+
+/* MOBILE-2 (30/11): portrait phone swap (.d-only/.m-only) and >=44x44 touch targets (MOBILE.md §2–3) */
+.m-only{display:none}
+@media (max-width:760px) and (orientation:portrait){
+  .d-only{display:none!important}
+  .m-only{display:block!important}
+  .topbar a,.theme-toggle,.endnav a,.chapter-pagination a{min-height:44px;min-width:44px;display:inline-flex;align-items:center}
+  .theme-toggle{justify-content:center}
+  .endnav a{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+  figure[data-mobile="redraw"] .m-only svg{width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important}
+  svg:not(figure[data-mobile="pan"] svg){max-width:100%;height:auto}
+}
