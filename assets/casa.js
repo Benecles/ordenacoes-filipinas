@@ -104,12 +104,13 @@ document.querySelectorAll('.switcher').forEach(function (box) {
   var opts = [].slice.call(f.querySelectorAll('[data-opt]')), ans = [].slice.call(f.querySelectorAll('[data-ans]'));
   if (!opts.length || !ans.length || f.hasAttribute('data-casa6')) return;
   f.setAttribute('data-casa6', '');
-  var mBtns = [], mAns = [];
+  var mBtns = [], mAns = [], mPics = [];
   var pick = function (k) {
     ans.forEach(function (a) { a.setAttribute('display', a.getAttribute('data-ans') === k ? 'inline' : 'none'); });
     opts.forEach(function (o) { o.setAttribute('aria-pressed', o.getAttribute('data-opt') === k ? 'true' : 'false'); });
     mBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-m-opt') === k ? 'true' : 'false'); });
     mAns.forEach(function (d) { d.hidden = d.getAttribute('data-m-ans') !== k; });
+    mPics.forEach(function (g) { g.setAttribute('display', g.getAttribute('data-m-pic') === k ? 'inline' : 'none'); });
   };
   opts.forEach(function (o) {
     o.style.cursor = 'pointer';
@@ -133,15 +134,70 @@ document.querySelectorAll('.switcher').forEach(function (box) {
     var wrap = document.createElement('div');
     wrap.className = 'm-only m-inst';
     // Optional verbatim header from top-level SVG <text> outside [data-opt]/[data-ans]
-    var headTexts = [].slice.call(svg.querySelectorAll('text')).filter(function (t) {
+    var allBaseTexts = [].slice.call(svg.querySelectorAll('text')).filter(function (t) {
       return !t.closest('[data-opt],[data-ans]');
-    }).map(function (t) { return t.textContent.trim(); }).filter(Boolean);
+    });
+    var headTexts = allBaseTexts.map(function (t) { return t.textContent.trim(); }).filter(Boolean);
     if (headTexts.length) {
       var hd = document.createElement('div');
       hd.className = 'm-inst-head';
-      hd.textContent = headTexts.slice(0, 2).join(' — ');
+      hd.textContent = headTexts[0];
       wrap.appendChild(hd);
     }
+    // Live-synced 350px portrait drawing above the tap rows (Job 1: never hide the picture on phones)
+    var NS = 'http://www.w3.org/2000/svg';
+    var picSvg = document.createElementNS(NS, 'svg');
+    picSvg.setAttribute('viewBox', '0 0 350 132');
+    picSvg.setAttribute('class', 'm-inst-pic');
+    picSvg.setAttribute('role', 'img');
+    picSvg.setAttribute('aria-label', svg.getAttribute('aria-label') || headTexts[0] || 'Diagrama interativo');
+    var mk = function (tag, attrs, text) {
+      var el = document.createElementNS(NS, tag);
+      for (var ak in attrs) el.setAttribute(ak, attrs[ak]);
+      if (text != null) el.textContent = text;
+      return el;
+    };
+    // Extract up to 3 short verbatim node labels from the desktop SVG's base diagram (excluding the title)
+    var baseNodes = headTexts.slice(1).filter(function (s) { return s.length >= 2 && s.length <= 26; });
+    // Deduplicate while keeping order
+    baseNodes = baseNodes.filter(function (s, idx, arr) { return arr.indexOf(s) === idx; }).slice(0, 3);
+    // Base laid cord across the 350px stage (y = 54)
+    var yC = 54, x0 = 26, x1 = 324;
+    picSvg.appendChild(mk('path', { d: 'M' + x0 + ',' + yC + ' H' + x1, fill: 'none', stroke: 'var(--dif,#2b5597)', 'stroke-width': '2', 'stroke-linecap': 'round', opacity: '0.35' }));
+    var nodeXs = baseNodes.length === 3 ? [46, 175, 304] : baseNodes.length === 2 ? [64, 286] : [175];
+    baseNodes.forEach(function (lbl, idx) {
+      var nx = nodeXs[idx];
+      picSvg.appendChild(mk('circle', { cx: nx, cy: yC, r: '5.5', fill: 'var(--paper,#f2eee3)', stroke: 'var(--ink,#1d2530)', 'stroke-width': '1.8' }));
+      var anc = idx === 0 && baseNodes.length > 1 ? 'start' : (idx === baseNodes.length - 1 && baseNodes.length > 1 ? 'end' : 'middle');
+      var tx = anc === 'start' ? Math.max(14, nx - 12) : (anc === 'end' ? Math.min(336, nx + 12) : nx);
+      picSvg.appendChild(mk('text', { x: tx, y: yC - 16, 'text-anchor': anc, 'font-family': 'var(--sans,sans-serif)', 'font-size': '14', 'font-weight': '600', fill: 'var(--ink,#1d2530)' }, lbl.length > 22 ? lbl.slice(0, 21) + '…' : lbl));
+    });
+    // Per-choice live visual layer synced with pick(k)
+    opts.forEach(function (o, idx) {
+      var k = o.getAttribute('data-opt');
+      var matching = ans.filter(function (a) { return a.getAttribute('data-ans') === k; });
+      var ansHtml = matching.map(function (a) { return a.innerHTML; }).join('');
+      var isLimit = /--conc|#b4432a|#9b4e35|resolu|recusa|nula|negad|imped|abus|fora|vedad/i.test(ansHtml);
+      var col = isLimit ? 'var(--conc,#b4432a)' : 'var(--dif,#2b5597)';
+      var aLines = [];
+      matching.forEach(function (a) { aLines = aLines.concat(ansLines(a)); });
+      var badge = (aLines[0] || cleanText(o)).trim();
+      if (badge.length > 36) badge = badge.slice(0, 35) + '…';
+      var g = mk('g', { 'data-m-pic': k, display: 'none' });
+      // Active cord stretch + marker position stepping along the cord per option
+      var px = opts.length > 1 ? Math.round(x0 + 20 + (idx / (opts.length - 1)) * (x1 - x0 - 40)) : 175;
+      g.appendChild(mk('path', { d: 'M' + x0 + ',' + yC + ' H' + px, fill: 'none', stroke: col, 'stroke-width': '2.6', 'stroke-linecap': 'round' }));
+      if (isLimit) {
+        g.appendChild(mk('line', { x1: px, y1: yC - 14, x2: px, y2: yC + 14, stroke: col, 'stroke-width': '2.6', 'stroke-linecap': 'round' }));
+      } else {
+        g.appendChild(mk('circle', { cx: px, cy: yC, r: '7', fill: col, stroke: 'var(--paper,#f2eee3)', 'stroke-width': '2' }));
+      }
+      g.appendChild(mk('line', { x1: px, y1: yC + 12, x2: px, y2: yC + 30, stroke: col, 'stroke-width': '1.2' }));
+      g.appendChild(mk('text', { x: 175, y: 112, 'text-anchor': 'middle', 'font-family': 'var(--serif,Georgia,serif)', 'font-style': 'italic', 'font-size': '15', fill: col }, badge));
+      picSvg.appendChild(g);
+      mPics.push(g);
+    });
+    wrap.appendChild(picSvg);
     var list = document.createElement('div');
     list.className = 'm-inst-list';
     var activeKey = null;
@@ -180,8 +236,8 @@ document.querySelectorAll('.switcher').forEach(function (box) {
     if (!activeKey && opts.length) {
       var firstVis = ans.find(function (a) { return a.getAttribute('display') !== 'none'; });
       activeKey = firstVis ? firstVis.getAttribute('data-ans') : opts[0].getAttribute('data-opt');
-      pick(activeKey);
     }
+    if (activeKey) pick(activeKey);
     wrap.appendChild(list);
     var cap = f.querySelector('figcaption');
     if (cap) f.insertBefore(wrap, cap); else f.appendChild(wrap);
