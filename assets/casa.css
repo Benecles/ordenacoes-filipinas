@@ -295,19 +295,6 @@ aside.fonte.wide-source footer { column-span: all; }
   .xq-show, .xq-hide, .fonte footer button, main button { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; padding: 8px 12px; }
   .topbar a, .endnav a, .theme-toggle { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
 
-  /* Ledgers & wide tables (> 3 cols tagged [data-mobile-cards] by casa.js): stacked entries */
-  table[data-mobile-cards], table[data-mobile-cards] thead, table[data-mobile-cards] tbody,
-  table[data-mobile-cards] tr, table[data-mobile-cards] th, table[data-mobile-cards] td { display: block; width: 100%; box-sizing: border-box; }
-  table[data-mobile-cards] thead { display: none; }
-  table[data-mobile-cards] tr { padding: 14px 0; border-bottom: 1.5px solid var(--rule); }
-  table[data-mobile-cards] tbody th, table[data-mobile-cards] td:first-child:not([data-col]) {
-    padding: 0 0 6px; border: 0; font: 600 13px/1.4 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink);
-  }
-  table[data-mobile-cards] td { padding: 4px 0; border: 0; font: 400 16px/1.5 var(--serif); color: var(--ink); }
-  table[data-mobile-cards] td[data-col]::before {
-    content: attr(data-col) " · "; font: 600 11.5px/1.4 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2);
-  }
-
   /* Figure pan strategy: horizontal scroll strictly inside the figure frame, never the page */
   figure[data-mobile="redraw"] { max-width: 100% !important; overflow-x: visible !important; }
   figure[data-mobile="redraw"] .m-only svg { width: 100% !important; min-width: 0 !important; max-width: 100% !important; height: auto !important; }

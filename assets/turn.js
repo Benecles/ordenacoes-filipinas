@@ -12,6 +12,16 @@
   var here = location.href.split(/[?#]/)[0];
   var path = here.indexOf(base) === 0 ? here.slice(base.length) : '';
   var back = /^backstage\//.test(path);
+
+  // Legacy reader pages also use the common phone table treatment.
+  if (/^courses\//.test(path)) {
+    var tablesCss = document.createElement('link');
+    tablesCss.rel = 'stylesheet';
+    tablesCss.href = base + 'assets/mobile-tables.css';
+    var tablesJs = document.createElement('script');
+    tablesJs.src = base + 'assets/mobile-tables.js';
+    document.head.append(tablesCss, tablesJs);
+  }
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var crossDoc = 'PageRevealEvent' in window;
   var BP = '#15386a';
