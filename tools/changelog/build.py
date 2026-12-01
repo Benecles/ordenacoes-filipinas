@@ -110,6 +110,12 @@ def tile_markup(tile: dict) -> str:
 
 
 def build_markup(data: dict) -> str:
+    """Retired 01/12/2026: the home no longer carries patch notes (they had gone stale under the course shelf);
+    the site's history lives in backstage/log. Kept so the markers stay valid."""
+    return ""
+
+
+def _old_build_markup(data: dict) -> str:
     periods = []
     for period in data["periods"]:
         tiles = "".join(tile_markup(tile) for tile in period["tiles"])

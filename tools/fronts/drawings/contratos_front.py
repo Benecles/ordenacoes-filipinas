@@ -508,8 +508,8 @@ def main():
             'f.addEventListener("pointerover",function(e){on(z(e));});f.addEventListener("pointerleave",function(){on("");});'
             'f.addEventListener("focusin",function(e){on(z(e));});f.addEventListener("focusout",function(){on("");});})();</script>')
     phone = '<figure class="cord-fig phone-fig" aria-label="Índice das aulas">' + build_phone(rows) + '</figure>'
-    data['drawing'] = {'html': desk, 'phone_html': phone, 'css': CSS}
-    data['index'] = 'drawing'
+    data['drawing'] = {'html': desk, 'phone_html': phone, 'css': CSS, 'map': True}
+    data.pop('index', None)          # the register stays below the drawing (map template, 01/12)
     DATA.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'Updated the contract cord in {DATA.name}')
 
