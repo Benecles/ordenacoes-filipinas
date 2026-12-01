@@ -201,7 +201,7 @@ def main():
             'f.addEventListener("pointerover",function(e){on(z(e));});f.addEventListener("pointerleave",function(){on("");});'
             'f.addEventListener("focusin",function(e){on(z(e));});f.addEventListener("focusout",function(){on("");});})();</script>')
     phone = '<figure class="vias-fig phone-fig" aria-label="Mapa do curso">' + build_phone(rows) + '</figure>'
-    css = BASE.split('""" + ')[0] if '""" + ' in BASE else BASE
+    css = BASE
     data['drawing'] = {'html': desk, 'phone_html': phone, 'css': css + CSS_EXTRA, 'map': True}
     data.pop('index', None)
     DATA.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
