@@ -1,6 +1,6 @@
 {
-"version":"0e1cce99238a",
-"bytes":61821292,
+"version":"b5bb3da2f7f4",
+"bytes":61825277,
 "reader":275,
 "files":[
 "assets/backstage-egg.js",
@@ -1502,7 +1502,7 @@
 "assets/motion.js":"81dbcb664c",
 "assets/offline.js":"d0c763a9eb",
 "assets/plate.css":"b064b71b4f",
-"assets/search-index.json":"f90bce7194",
+"assets/search-index.json":"933a2cb94d",
 "assets/study-deck.js":"a76ae61a52",
 "assets/theme-toggle.js":"4a98d3aa29",
 "assets/turn.js":"7819d1d228",
@@ -1710,7 +1710,7 @@
 "courses/teoria-do-delito/unidade-08.html":"26c6856bd0",
 "courses/teoria-do-delito/unidade-09-casos.html":"3eed1077e5",
 "courses/teoria-do-delito/unidade-09.html":"3bf1a83762",
-"courses/teoria-do-delito/unidade-10-excesso.html":"a9d131a43d",
+"courses/teoria-do-delito/unidade-10-excesso.html":"5b77c31230",
 "courses/teoria-do-delito/unidade-10.html":"f3f817df06",
 "courses/teoria-do-delito/unidade-11-reprovacao.html":"0913da8e0b",
 "courses/teoria-do-delito/unidade-11.html":"d38ceda4fd",
