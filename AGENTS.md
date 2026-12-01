@@ -1,5 +1,7 @@
 # Notes for coding agents
 
+> **Front wall:** read the opening section of `IMPORTANT_CONTEXT.md` in this repo ("why this site exists", chairman, 01/12/2026) before any work. It is the project's reason for being; when in doubt, it decides.
+
 Before changing anything in this repository, read the workshop's `CEO.md` (private repo `Benecles/ordenacoes-filipinas-workshop`), the newest entries in its `FLIGHT-LOG.md`, and its open GitHub Issues. They say who owns what, what is in progress and what must not be redone. The workshop's `archive/Relay Baton.md` is frozen history (coordination moved to Issues on 01/10); only its "Build-process lessons" section is still required reading.
 
 - Work that happens in Claude Code **cloud** sessions is mirrored in the private workshop repository (formerly `benecles/study-lab-private`; same home-relative paths as the owner's Mac, text only). Bring its newest entries into your picture before starting new work.
