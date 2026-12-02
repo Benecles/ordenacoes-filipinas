@@ -74,10 +74,10 @@ def coast(portrait, variant):
         place, date = name.split(" · ")
         if portrait:
             out.extend((label(80, y-10, place, size=15), S.text(148, y-10, date, size=14),
-                        target(42, y-29, 190, 39)))
+                        leader_target(x, y, ex, ey)))
         else:
             out.extend((label(x-9, y-14, place, anchor="end", size=15),
-                        S.text(x+2, y-14, date, size=14), target(x-80, y-34, 153, ey-y+48)))
+                        S.text(x+2, y-14, date, size=14), leader_target(x, y, ex, ey)))
         out.append("</g>")
     x, y = code_start
     ex, ey = code_end
@@ -86,18 +86,18 @@ def coast(portrait, variant):
     if portrait:
         out.extend((stroke("M63,299 H111", S.CONC), stroke("M111,299 Q180,299 213,278", S.DIF, 2),
                     label(16, 354, "código", size=15), label(116, 314, "Gény / Altamira", italic=True, size=15),
-                    target(15, 277, 220, 47)))
+                    leader_target(63, 299, 213, 299)))
     else:
         out.extend((stroke(f"M{x+50},{y} V{y+26}", S.CONC), stroke(f"M{x+50},{y+26} Q{ex-52},171 {ex},181", S.DIF, 2),
                     label(ex, y-13, "código", anchor="end", size=15),
                     label(ex, 211, "Gény / Altamira", italic=True, anchor="end", size=15),
-                    target(x, y-30, 151, 158)))
+                    leader_target(x, y, ex, ey)))
     out.append("</g>")
     return S.svg(width, height, "Carta de sondagem: quatro casos e a ruptura do código", out).replace('role="img"', 'role="group"')
 
 
-def target(x, y, width, height):
-    return S.rect(x, y, width, height, fill=S.PAPER, opacity=0)
+def leader_target(x, y, ex, ey):
+    return S.line(x, y, ex, ey, stroke="transparent", stroke_width=26)
 
 
 def thread(key, name):
@@ -119,6 +119,57 @@ def branches():
         label(77, 236, "reconhecimento judicial", anchor="middle", italic=True),
         label(302, 236, "práticas observadas", anchor="middle", italic=True),
     ]
+
+
+def displacement():
+    return [
+        label(24, 53, "costume", italic=True, size=16),
+        stroke("M25,72 H100 Q131,72 148,95 T214,123 H273", weight=2),
+        stroke("M100,72 Q131,72 148,50 T215,22 H344", S.MUTED),
+        port(100, 72), port(344, 22),
+        label(344, 52, "Escola Histórica", anchor="end", size=16),
+        stroke("M24,161 H344", weight=2),
+        stroke("M273,114 V132", S.CONC, 2),
+        S.line(281, 128, 304, 181, stroke=S.MUTED, stroke_width=1),
+        label(356, 203, "código", anchor="end", size=16),
+        label(24, 205, "fonte reconhecida só por remissão", italic=True, size=15),
+    ]
+
+
+def seabed():
+    return [
+        label(24, 48, "normas gerais", size=16),
+        stroke("M24,65 C94,65 108,82 168,72 S272,61 354,67", weight=2),
+        stroke("M24,143 C69,120 98,124 135,159 S211,140 236,126 S308,141 354,136", S.DIF, 2),
+        stroke("M24,159 C79,132 99,145 135,176 S211,155 236,143 S308,161 354,152", S.MUTED),
+        stroke("M24,177 C84,149 99,162 135,194 S210,173 236,160 S313,181 354,169", S.MUTED),
+        S.line(135, 77, 135, 146, stroke=S.MUTED, stroke_width=1),
+        S.line(236, 66, 236, 113, stroke=S.MUTED, stroke_width=1),
+        port(135, 159, S.DIF), port(236, 126, S.DIF),
+        label(354, 211, "usos e poderes locais", italic=True, anchor="end", size=16),
+    ]
+
+
+def don(state):
+    origins = (72, 125, 178)
+    out = [label(24, 42, "usos do título Don", italic=True, size=16)]
+    for y in origins:
+        out.append(port(34, y))
+        if state == 1:
+            out.append(stroke(f"M39,{y} C119,{y} 181,125 260,125", S.CONC, 2))
+        else:
+            out.append(stroke(f"M39,{y} Q127,{y-28} 213,{y} T345,{y}", S.DIF, 2))
+            out.append(port(345, y, S.DIF))
+    if state < 3:
+        if state == 2:
+            out.append(stroke("M178,202 L207,219 M178,219 L207,202", S.CONC, 2))
+        out.extend((port(270, 125, S.CONC), label(350, 218, "cobrança única", anchor="end",
+                                                 italic=True, tone=S.CONC, size=16)))
+        if state == 1:
+            out.append(S.line(278, 130, 326, 201, stroke=S.MUTED, stroke_width=1))
+    else:
+        out.append(label(350, 218, "usos preservados", anchor="end", italic=True, size=16))
+    return out
 
 
 def tide(state):
@@ -150,13 +201,16 @@ def beruti():
         stroke("M63,137 L101,115", S.MUTED), port(107, 114, S.DIF),
         label(153, 193, "Buenos Aires", size=15),
         stroke("M153,180 V158", S.MUTED), port(153, 151, S.CONC),
-        label(283, 98, "Cádiz", size=15),
-        stroke("M284,86 L273,73", S.MUTED), port(270, 69, S.DIF),
-        label(314, 44, "Madri", size=15),
-        stroke("M307,42 H294", S.MUTED), port(290, 44),
-        label(210, 30, "consulta", italic=True, size=15),
-        label(245, 116, "restituição", italic=True, size=15),
-        label(249, 158, "uso mercantil", italic=True, size=15),
+        label(317, 98, "Cádiz", size=15),
+        S.line(311, 87, 273, 73, stroke=S.MUTED, stroke_width=1), port(270, 69, S.DIF),
+        label(320, 44, "Madri", size=15),
+        S.line(313, 42, 294, 44, stroke=S.MUTED, stroke_width=1), port(290, 44),
+        label(170, 16, "consulta", italic=True, size=15),
+        S.line(196, 21, 218, 61, stroke=S.MUTED, stroke_width=1),
+        label(25, 233, "restituição", italic=True, size=15),
+        S.line(99, 221, 180, 126, stroke=S.MUTED, stroke_width=1),
+        label(290, 233, "uso mercantil", italic=True, size=15),
+        S.line(284, 221, 211, 139, stroke=S.MUTED, stroke_width=1),
     ]
     return out
 
@@ -184,6 +238,9 @@ def build(params):
         return coast(params.get("portrait", False), params.get("variant", "shoal")), []
     plates = {
         "branches": ("Genealogia da volta do costume", branches),
+        "displacement": ("O código e a resistência da Escola Histórica", displacement),
+        "seabed": ("Normas gerais e fundo consuetudinário local", seabed),
+        "don": ("Percursos do expediente sobre o título Don", lambda: don(params["state"])),
         "tide": ("Marégrafo da relação entre costume e lei", lambda: tide(params.get("state", 1))),
         "beruti": ("Percursos documentados no caso Beruti", beruti),
         "territories": ("Relações entre ordens indígenas e jurisdição da Coroa", territories),
