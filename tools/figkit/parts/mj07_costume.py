@@ -1,0 +1,192 @@
+"""Carta e pranchas do costume no Direito indiano."""
+from . import svg as S
+
+
+def label(x, y, value, *, italic=False, anchor=None, tone=S.INK, size=14):
+    return S.text(x, y, value, size=size, family=S.SERIF if italic else S.SANS,
+                  font_style="italic" if italic else None, anchor=anchor, fill=tone)
+
+
+def stroke(d, tone=S.INK, weight=1, **kwargs):
+    return S.path(d, fill="none", stroke=tone, stroke_width=weight, **kwargs)
+
+
+def port(x, y, tone=S.INK, radius=4):
+    return S.circle(x, y, radius, fill=S.PAPER, stroke=tone, stroke_width=1.5)
+
+
+def compass(x, y):
+    return [
+        stroke(f"M{x-15},{y} H{x+15} M{x},{y-16} V{y+16}", S.MUTED),
+        S.path(f"M{x-18},{y} L{x},{y-4} L{x},{y+4} Z", fill=S.INK),
+        label(x-23, y+4, "caso", italic=True, anchor="end"),
+        label(x+23, y+4, "sistema", italic=True),
+    ]
+
+
+def coast(portrait, variant):
+    """An oblique survey or one of its two study compositions."""
+    marks = (
+        ("lima", "Lima · 1685", S.CONC),
+        ("don", "Don · 1777", S.INK),
+        ("beruti", "Beruti · 1790", S.DIF),
+        ("salta", "Salta · 1806", S.DIF),
+    )
+    if portrait:
+        width, height = 340, 365
+        coast_line = "M48,48 C64,73 48,117 56,138 S69,182 57,208 S50,237 63,267 L63,337"
+        top = [(56, 91), (56, 138), (57, 208), (63, 267)]
+        bottom = [(167, 91), (208, 138), (171, 208), (218, 267)]
+        code_start, code_end = (63, 267), (63, 337)
+        sea = [(152, 57), (180, 296)]
+        out = [label(15, 31, "lei escrita"), label(165, 31, "costume", italic=True),
+               *compass(234, 332)]
+    else:
+        width, height = 860, 266
+        if variant == "transect":
+            coast_line = "M24,96 H624 L661,96 H835"
+            top = [(116, 96), (275, 96), (448, 96), (624, 96)]
+            bottom = [(116, 187), (275, 203), (448, 166), (624, 200)]
+        elif variant == "embayment":
+            coast_line = "M24,125 Q91,72 145,92 T285,114 T440,78 T616,116 L672,116 H835"
+            top = [(145, 92), (285, 114), (440, 78), (616, 116)]
+            bottom = [(119, 163), (262, 183), (463, 180), (642, 201)]
+        else:
+            coast_line = "M24,103 Q76,85 118,96 T282,100 T442,78 T608,99 L655,94 H835"
+            top = [(118, 96), (282, 100), (442, 78), (608, 99)]
+            bottom = [(118, 159), (282, 190), (442, 173), (608, 204)]
+        code_start, code_end = (686, top[-1][1] if variant == "embayment" else (96 if variant == "transect" else 94)), (835, 0)
+        code_end = (code_end[0], code_start[1])
+        sea = [(28, 206), (825, 156)]
+        out = [label(24, 40, "lei escrita"), label(24, 244, "costume", italic=True),
+               *compass(757, 32)]
+    out.append(stroke(coast_line))
+    for offset in (0, 13, 26):
+        (x1, y1), (x2, y2) = sea
+        if portrait:
+            contour = f"M{x1+offset},{y1} C{x1+85+offset},120 {x1-42+offset},204 {x2+offset},{y2}"
+        else:
+            contour = f"M{x1},{y1+offset} C245,{138+offset} 366,{235+offset} 565,{175+offset} S750,{147+offset} {x2},{y2+offset}"
+        out.append(stroke(contour, S.MUTED, .65, opacity=.63))
+    for (key, name, tone), (x, y), (ex, ey) in zip(marks, top, bottom):
+        out.append(thread(key, name))
+        out.extend((stroke(f"M{x},{y} L{ex},{ey}", tone, 2), port(x, y, tone), port(ex, ey, tone, 5)))
+        place, date = name.split(" · ")
+        if portrait:
+            out.extend((label(80, y-10, place, size=15), S.text(148, y-10, date, size=14),
+                        target(42, y-29, 190, 39)))
+        else:
+            out.extend((label(x-9, y-14, place, anchor="end", size=15),
+                        S.text(x+2, y-14, date, size=14), target(x-80, y-34, 153, ey-y+48)))
+        out.append("</g>")
+    x, y = code_start
+    ex, ey = code_end
+    out.append(thread("codigo", "Código; Gény e Altamira"))
+    out.append(stroke(f"M{x},{y} L{ex},{ey}", S.CONC, 2))
+    if portrait:
+        out.extend((stroke("M63,299 H111", S.CONC), stroke("M111,299 Q180,299 213,278", S.DIF, 2),
+                    label(16, 354, "código", size=15), label(116, 314, "Gény / Altamira", italic=True, size=15),
+                    target(15, 277, 220, 47)))
+    else:
+        out.extend((stroke(f"M{x+50},{y} V{y+26}", S.CONC), stroke(f"M{x+50},{y+26} Q{ex-52},171 {ex},181", S.DIF, 2),
+                    label(ex, y-13, "código", anchor="end", size=15),
+                    label(ex, 211, "Gény / Altamira", italic=True, anchor="end", size=15),
+                    target(x, y-30, 151, 158)))
+    out.append("</g>")
+    return S.svg(width, height, "Carta de sondagem: quatro casos e a ruptura do código", out).replace('role="img"', 'role="group"')
+
+
+def target(x, y, width, height):
+    return S.rect(x, y, width, height, fill=S.PAPER, opacity=0)
+
+
+def thread(key, name):
+    return (f'<g class="mj07-thread" data-thread="{key}" data-fio="{key}" data-lk="{key}" '
+            f'tabindex="0" role="button" aria-pressed="false" aria-label="{S.esc(name)}">')
+
+
+def branches():
+    return [
+        label(190, 34, "força jurídica do costume", italic=True, anchor="middle"),
+        port(190, 53),
+        stroke("M190,58 C190,92 77,74 77,111 V163 M190,58 C190,92 302,74 302,111 V163", weight=1.4),
+        port(77, 114), port(302, 114),
+        label(66, 108, "Gény", anchor="end", size=15), label(309, 99, "Altamira", size=15),
+        stroke("M77,163 V189", S.DIF, 2), stroke("M302,163 V189", weight=2),
+        port(77, 191, S.DIF), port(302, 191),
+        label(77, 216, "direito vigente", anchor="middle", italic=True, size=16),
+        label(302, 216, "direito vivido", anchor="middle", italic=True, size=16),
+        label(77, 236, "reconhecimento judicial", anchor="middle", italic=True),
+        label(302, 236, "práticas observadas", anchor="middle", italic=True),
+    ]
+
+
+def tide(state):
+    top = (164, 116, 69)[state - 1]
+    tone = (S.INK, S.DIF, S.CONC)[state - 1]
+    border = "M24,116 H133" if state == 1 else "M24,116 H238"
+    out = [stroke(border, weight=2),
+           S.path(f"M135,{top} Q156,{top-8} 178,{top} T224,{top} L224,212 H135 Z",
+                  fill=tone, opacity=.13),
+           stroke(f"M135,{top} Q156,{top-8} 178,{top} T224,{top}", tone, 2),
+           stroke("M224,48 V214", S.MUTED), label(26, 104, "lei escrita"),
+           label(23, 195, "uso local", italic=True)]
+    for y in range(62, 215, 13):
+        out.append(S.line(224, y, 237 if y % 26 == 10 else 232, y, stroke=S.MUTED, stroke_width=1))
+    for i, (y, name) in enumerate(((73, "contra legem"), (121, "secundum legem"), (168, "praeter legem")), 1):
+        out.append(label(249, y, name, italic=True, size=15, tone=tone if i == 4-state else S.MUTED))
+    return out
+
+
+def beruti():
+    out = [
+        stroke("M82,20 Q76,44 84,63 T115,105 Q124,126 145,137 L156,154 Q144,174 132,192 L126,213", S.MUTED),
+        stroke("M271,20 Q290,26 284,42 Q305,48 300,63 Q290,67 277,59 L267,71 Q262,84 250,84", S.MUTED),
+        stroke("M107,27 L249,196 M144,26 L268,164 M116,190 L280,45", S.MUTED, .55, opacity=.44),
+        stroke("M270,69 Q228,158 157,156 M152,147 Q125,131 110,115", S.DIF, 2),
+        stroke("M155,146 Q193,60 288,45", S.CONC, 2, stroke_dasharray="5 4"),
+        stroke("M285,49 Q238,65 159,148 M159,148 l3,-9 M159,148 l10,-4", S.DIF, 2),
+        label(18, 142, "Charcas", size=15),
+        stroke("M63,137 L101,115", S.MUTED), port(107, 114, S.DIF),
+        label(153, 193, "Buenos Aires", size=15),
+        stroke("M153,180 V158", S.MUTED), port(153, 151, S.CONC),
+        label(283, 98, "Cádiz", size=15),
+        stroke("M284,86 L273,73", S.MUTED), port(270, 69, S.DIF),
+        label(314, 44, "Madri", size=15),
+        stroke("M307,42 H294", S.MUTED), port(290, 44),
+        label(210, 30, "consulta", italic=True, size=15),
+        label(245, 116, "restituição", italic=True, size=15),
+        label(249, 158, "uso mercantil", italic=True, size=15),
+    ]
+    return out
+
+
+def territories():
+    out = [
+        stroke("M24,43 Q156,27 234,59 Q271,74 275,107 T238,185 Q148,220 24,206", weight=1.3),
+        label(29, 29, "jurisdição da Coroa", italic=True, size=15),
+        stroke("M56,87 Q87,60 125,89 T116,138 Q67,154 56,87", weight=1.6),
+        stroke("M221,79 Q246,48 283,65 T310,111 Q294,151 253,139 T221,79", weight=1.6),
+        stroke("M286,177 Q318,153 349,167 T348,211 Q307,232 286,177", weight=1.6),
+        label(44, 179, "integrada", size=15),
+        stroke("M83,164 L88,144", S.MUTED),
+        label(311, 138, "paralela", size=15),
+        stroke("M299,127 L309,132", S.MUTED),
+        label(317, 240, "marginal", anchor="middle", size=15),
+        stroke("M317,226 V218", S.MUTED),
+    ]
+    return out
+
+
+def build(params):
+    mode = params["mode"]
+    if mode == "coast":
+        return coast(params.get("portrait", False), params.get("variant", "shoal")), []
+    plates = {
+        "branches": ("Genealogia da volta do costume", branches),
+        "tide": ("Marégrafo da relação entre costume e lei", lambda: tide(params.get("state", 1))),
+        "beruti": ("Percursos documentados no caso Beruti", beruti),
+        "territories": ("Relações entre ordens indígenas e jurisdição da Coroa", territories),
+    }
+    title, draw = plates[mode]
+    return S.svg(380, 250, title, draw()), []
