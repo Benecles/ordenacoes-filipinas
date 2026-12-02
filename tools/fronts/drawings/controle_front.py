@@ -40,7 +40,7 @@ def lesson_rows(data):
 
 
 def aria(r):
-    return f'Aula {r["n"]:02d}: {r["title"]}. {r["does"]} {r["min"]} min de leitura.'
+    return f'Aula {r.get("num") or format(r["n"], "02d")}: {r["title"]}. {r["does"]} {r["min"]} min de leitura.'
 
 
 class Stops:
@@ -73,75 +73,115 @@ def U(x, y, label, gloss, anchor='start', fill='var(--ink)'):
             + (t(x, y + 18, gloss, 15, SERIF, 400, anchor, 'var(--ink-2)', italic=True) if gloss else ''))
 
 
+class Marks:
+    """Numbered medallions: a ring with the lesson number inside, an optional italic name, a link."""
+    def __init__(self, rows):
+        self.rows, self.svg, self.hz = rows, [], []
+
+    def add(self, n, x, y, label=None, anchor='start', blue=False, r=10.5):
+        row = self.rows[n]
+        lab = ''
+        if label:
+            lx = x + r + 6 if anchor == 'start' else x - r - 6 if anchor == 'end' else x
+            ly = y + 5 if anchor != 'middle' else y + r + 18
+            lab = t(lx, ly, label, 15.5, SERIF, 400, anchor, 'var(--ink)', italic=True, cls='sl')
+        self.svg.append(f'<g class="st{" blue" if blue else ""}" data-n="{n:02d}"><circle class="stop mk" cx="{num(x)}" cy="{num(y)}" r="{r}"/>'
+                        + t(x, y + 3.8, row.get('num') or f'{n:02d}', 10.5, MONO, 600, 'middle', 'var(--dif)' if blue else 'var(--ink)', cls='sn') + lab + '</g>')
+        w = (len(label) * 7.6 + r + 10) if label else 0
+        hx = x - r - 3 - (w if anchor == 'end' else 0)
+        self.hz.append(f'<a class="hz" href="{row["href"]}" data-n="{n:02d}" aria-label="{esc(aria(row))}"><desc>Aula {row.get("num") or format(n, "02d")} · {esc(row["title"])}</desc>'
+                       f'<rect class="hit" x="{num(hx)}" y="{num(y - r - 3)}" width="{num(2 * r + 6 + w)}" height="{num(2 * r + 6)}"/></a>')
+
+
+ADI = ['cabimento', 'a petição', 'legitimados', 'pertinência', 'o rito', 'a cautelar', 'o que volta', 'plenário virtual',
+       'desde quando', 'eficácia']
+OTHER = [(30, 'ADC'), (31, 'ADO · MI'), (32, 'ADPF'), (33, 'intervenção')]
+
+
 def build_desktop(rows):
-    W, H, CY = 1330, 540, 262
-    s, o = Stops(rows), []
-    up, lo = CY - 112, CY + 112                # the two roads
-    FB, L0, L1, STF = 600, 670, 1110, 1190      # fork, straight stretch, the court
-    # trunk, fundamentos and teorias
-    o.append(f'<path class="road" d="M40 {CY}H{FB}"/><path class="ruler" d="M40 {CY - 20}V{CY + 20}'
-             + ''.join(f'M{40 + 6 * k} {CY - (8 if k % 5 else 14)}V{CY}' for k in range(1, 9)) + '"/>')
-    o.append(U(40, CY - 56, 'A CONSTITUIÇÃO', 'a régua de todo o curso'))
+    """The court as a building: the Constitution is the bedrock, the direct actions are the colonnade the law walks
+    straight into, today's techniques are the frieze, the decision sits in the pediment; the diffuse road is the long
+    stair a single case climbs from a judge to the Supreme Court; the states have their own small temple."""
+    W, H = 1300, 600
+    m, o = Marks(rows), []
+    PB, AX, AY, X0, X1 = 190, 705, 84, 420, 990          # pediment base, apex, temple width
+    # bedrock: the Constitution, with the foundations in it
+    o.append(f'<path class="ground" d="M40 492H1270"/><path class="rock" d="'
+             + ''.join(f'M{x} 500l14 22' for x in range(44, 1222, 22)) + '"/>')
+    o.append(t(40, 554, 'A CONSTITUIÇÃO', 12.5, SANS, 700, 'start', 'var(--ink)', track=.12)
+             + t(178, 554, 'a rocha: tudo se mede por ela', 15.5, SERIF, 400, 'start', 'var(--ink-2)', italic=True))
+    o.append(t(430, 554, 'I · FUNDAMENTOS', 12, SANS, 700, 'start', 'var(--ink-2)', track=.1))
     for i, n in enumerate(range(1, 8)):
-        s.add(n, 112 + 38 * i, CY)
-    o.append(U(112, CY + 54, 'I · FUNDAMENTOS', 'objeto, parâmetro, vício'))
-    s.add(8, 388, CY, cls='ring')
-    o.append(U(388, CY - 34, 'II · TEORIAS', None, 'middle'))
-    # momentos: the preventive spur stops before the law exists
-    o.append(f'<path class="spur" d="M424 {CY}C450 {CY} 452 {CY - 70} 480 {CY - 78}"/><path class="stopbar" d="M486 {CY - 90}V{CY - 66}"/>')
-    s.add(9, 466, CY - 70, 'left')
-    o.append(t(496, CY - 84, 'PREVENTIVO', 12, SANS, 700, 'start', 'var(--conc)', track=.1)
-             + t(496, CY - 66, 'a lei ainda não existe', 15, SERIF, 400, 'start', 'var(--ink-2)', italic=True))
-    s.add(10, 470, CY)
-    o.append(U(470, CY + 54, 'III · REPRESSIVO', 'a lei já existe', 'middle'))
-    s.add(11, 528, CY, 'above')
-    s.add(12, 566, CY, 'above')
-    o.append(U(547, CY - 48, 'IV · SISTEMAS', None, 'middle'))
-    # the two roads, meeting at the court
-    o.append(f'<path class="road conc" d="M{FB} {CY}C{FB + 40} {CY} {L0 - 40} {up} {L0} {up}H{L1}C{L1 + 40} {up} {STF - 30} {CY} {STF - 14} {CY}"/>')
-    o.append(f'<path class="road" d="M{FB} {CY}C{FB + 40} {CY} {L0 - 40} {lo} {L0} {lo}H{L1}C{L1 + 40} {lo} {STF - 30} {CY} {STF - 14} {CY}"/>')
-    o.append(U(L0 - 52, up - 30, 'CONCENTRADO', 'a lei diante da Constituição', 'end', 'var(--dif)'))
-    o.append(U(L0 - 30, lo + 38, 'DIFUSO', 'a lei no caminho de um caso', 'start'))
-    # ADI, station by station
-    xs = [L0 + 22 + 36 * i for i in range(10)]
-    for n, x in zip(range(20, 30), xs):
-        s.add(n, x, up)
-    o.append(f'<path class="brace" d="M{xs[0] - 6} {up - 26}V{up - 32}H{xs[-1] + 6}V{up - 26}"/>'
-             + t((xs[0] + xs[-1]) / 2, up - 40, 'VI · ADI, do cabimento à eficácia', 12, SANS, 700, 'middle', 'var(--dif)', track=.08))
-    # the other direct actions leave the road as spurs
-    root = xs[-1] + 30
-    spurs = [(30, 'ADC'), (31, 'ADO · MI'), (32, 'ADPF'), (33, 'INTERVENÇÃO')]
-    for k, (n, lab) in enumerate(spurs):
-        ex, ey = root + 30 + 52 * k, up - 70 - 26 * k
-        o.append(f'<path class="spur conc" d="M{root} {up}C{root + 10} {up - 30} {ex - 20} {ey + 8} {ex} {ey}"/>')
-        s.add(n, ex, ey, 'right')
-        o.append(t(ex + 30, ey + 4.5, lab, 11.5, SANS, 700, 'start', 'var(--dif)', track=.08))
-    # techniques between the roads
-    o.append(f'<path class="band" d="M{L0 + 10} {CY}H{L1 - 10}"/>')
-    tx = [L0 + 40 + 58 * i for i in range(7)]
-    for n, x in zip(range(13, 20), tx):
-        s.add(n, x, CY)
-    o.append(U(L0 + 40, CY - 30, 'V · TÉCNICAS ATUAIS', None, 'start'))
-    o.append(t(L0 + 40, CY + 44, 'o que a jurisdição constitucional faz hoje', 15, SERIF, 400, 'start', 'var(--ink-2)', italic=True))
-    # diffuse road: judges and courts; under it, the states
-    s.add(36, 890, lo, 'below')
-    o.append(t(908, lo - 12, 'IX · NOS TRIBUNAIS', 12, SANS, 700, 'start', 'var(--ink)', track=.1))
-    sy = lo + 82
-    o.append(f'<path class="road thin" d="M760 {sy}H1000"/><path class="re" d="M1000 {sy}C1080 {sy} {STF - 20} {CY + 60} {STF - 6} {CY + 12}"/>')
-    s.add(35, 880, sy, 'below')
-    o.append(t(760, sy - 12, 'VIII · NOS ESTADOS', 12, SANS, 700, 'start', 'var(--ink)', track=.1)
-             + t(1084, sy - 6, 'RE', 12, MONO, 600, 'start', 'var(--conc)')
-             + t(1150, lo + 6, 'RE', 12, MONO, 600, 'start', 'var(--conc)'))
-    # the court and the decision
-    o.append(f'<circle class="court" cx="{STF}" cy="{CY}" r="14"/><circle class="court-in" cx="{STF}" cy="{CY}" r="5"/>'
-             + t(STF - 4, CY - 24, 'STF', 13, SANS, 700, 'end', 'var(--dif)', track=.14)
-             + f'<path class="road conc" d="M{STF + 14} {CY}H{W - 24}"/>')
-    s.add(34, STF + 62, CY, 'below')
-    o.append(t(STF + 30, CY - 24, 'VII · A DECISÃO', 12, SANS, 700, 'start', 'var(--dif)', track=.1))
-    idle = ('<g class="idle" aria-hidden="true">' + t(40, H - 30, 'Clique em qualquer parada para abrir a aula; a lista completa está abaixo.', 16.5, SERIF, 400, 'start', 'var(--ink-2)', italic=True) + '</g>')
-    return (f'<svg class="vias-svg" viewBox="0 0 {W} {H}" role="group" aria-label="As duas vias: do tronco dos fundamentos, o controle se divide '
-            f'em preventivo e repressivo, e o repressivo em concentrado e difuso; as duas vias se encontram no STF. Cada aula é uma parada numerada.">'
-            + ''.join(o) + ''.join(s.svg) + idle + does_lines(rows, 40, H - 48) + ''.join(s.hz) + '</svg>')
+        m.add(n, 572 + 36 * i, 549)
+    # steps, columns, frieze, pediment
+    o.append(''.join(f'<path class="step" d="M{X0 - 10 - 14 * k} {444 + 16 * k}h{X1 - X0 + 20 + 28 * k}v16h-{X1 - X0 + 20 + 28 * k}z"/>' for k in range(3)))
+    cols = [462 + 36 * i for i in range(10)] + [846 + 38 * k for k in range(4)]
+    for k, x in enumerate(cols):
+        n = 20 + k
+        name = ADI[k] if k < 10 else OTHER[k - 10][1]
+        conc = ' adi' if k < 10 else ' act'
+        o.append(f'<g class="col{conc}"><path d="M{x - 13} 228h26v8h-26z"/><path d="M{x - 9} 236V436"/><path d="M{x + 9} 236V436"/>'
+                 f'<path d="M{x - 12} 436h24v8h-24z"/></g>'
+                 f'<text class="shaft" transform="translate({x + 4.5} 428) rotate(-90)" style="font-family:{SERIF};font-size:12.5px;font-style:italic;fill:var(--ink-2)">{esc(name)}</text>')
+        m.add(n, x, 254, blue=True, r=9.5)
+    o.append(f'<path class="frieze" d="M{X0} {PB}H{X1}V228H{X0}Z"/>'
+             f'<path class="pediment" d="M{X0 - 14} {PB}L{AX} {AY}L{X1 + 14} {PB}Z"/>')
+    for i, n in enumerate(range(13, 20)):
+        m.add(n, 470 + 78 * i, 209)
+    o.append(t(AX, 170, 'SUPREMO TRIBUNAL FEDERAL', 13, SANS, 700, 'middle', 'var(--dif)', track=.22))
+    m.add(34, AX, 130)
+    o.append(t(AX + 18, 135, 'VII · a decisão', 15.5, SERIF, 400, 'start', 'var(--ink-2)', italic=True))
+    o.append(t(X0 - 26, 204, 'V · TÉCNICAS ATUAIS', 12, SANS, 700, 'end', 'var(--ink)', track=.1)
+             + t(X0 - 26, 222, 'o que o tribunal faz hoje', 15.5, SERIF, 400, 'end', 'var(--ink-2)', italic=True)
+)
+    # the law, and how it reaches the colonnade
+    o.append('<path class="doc draft" d="M60 300h34l10 10v46h-44z"/><path class="doc" d="M176 300h34l10 10v46h-44z"/>'
+             '<path class="doc-l" d="M184 318h26M184 328h26M184 338h18"/>'
+             '<path class="stopbar" d="M136 292V364"/><path class="draftline" d="M110 330H130"/>')
+    m.add(9, 136, 384)
+    o.append(t(100, 262, 'PREVENTIVO', 12, SANS, 700, 'middle', 'var(--conc)', track=.1)
+             + t(100, 280, 'a lei ainda não existe', 15.5, SERIF, 400, 'middle', 'var(--ink-2)', italic=True))
+    m.add(10, 198, 384)
+    m.add(8, 198, 420, 'nula desde o começo?', 'start')
+    o.append(t(232, 296, 'A LEI', 12, SANS, 700, 'start', 'var(--ink)', track=.12)
+             + t(232, 314, 'já existe: quem a controla?', 15.5, SERIF, 400, 'start', 'var(--ink-2)', italic=True))
+    o.append(f'<path class="road conc" d="M226 340H{cols[0] - 16}"/><path class="tip" d="M{cols[0] - 24} 334l8 6l-8 6"/>'
+             + t(258, 364, 'CONCENTRADO', 12, SANS, 700, 'start', 'var(--dif)', track=.1)
+             + t(258, 382, 'VI · ações diretas', 15.5, SERIF, 400, 'start', 'var(--ink-2)', italic=True))
+    # where the two systems came from
+    for (cx, yr, who, how) in ((96, '1803', 'Marbury, EUA', 'difuso'), (286, '1920', 'Kelsen, Áustria', 'concentrado')):
+        o.append(f'<circle class="medal" cx="{cx}" cy="110" r="30"/><circle class="medal in" cx="{cx}" cy="110" r="25"/>'
+                 + t(cx, 116, yr, 16, SERIF, 500, 'middle', 'var(--ink)')
+                 + t(cx, 162, who, 12, MONO, 500, 'middle', 'var(--ink-2)')
+                 + t(cx, 180, how, 15, SERIF, 400, 'middle', 'var(--dif)' if how == 'concentrado' else 'var(--ink)', italic=True))
+    o.append(t(191, 58, 'IV · SISTEMAS', 12, SANS, 700, 'middle', 'var(--ink)', track=.1)
+             + '<path class="lead" d="M130 110H252"/>')
+    m.add(11, 191, 110)
+    m.add(12, 191, 226, 'o Brasil cumula os dois', 'middle')
+    # the states' own temple, which answers to the Supreme Court by RE
+    sx = 1172
+    o.append(f'<path class="small" d="M{sx - 62} 124L{sx} 92L{sx + 62} 124Z M{sx - 56} 124h112v8h-112z M{sx - 62} 176h124v8h-124z'
+             + ''.join(f'M{sx + dx - 5} 132V176M{sx + dx + 5} 132V176' for dx in (-36, 0, 36)) + '"/>')
+    m.add(35, sx - 18, 154)
+    o.append(t(sx, 206, 'VIII · NOS ESTADOS', 12, SANS, 700, 'middle', 'var(--ink)', track=.1)
+             + t(sx, 224, 'o TJ e a Constituição estadual', 15, SERIF, 400, 'middle', 'var(--ink-2)', italic=True)
+             + f'<path class="re" d="M{sx - 70} 150C1060 150 1030 160 {X1 + 16} 178"/>'
+             + t(1066, 142, 'RE', 12, MONO, 600, 'middle', 'var(--conc)'))
+    # the diffuse stair: one case climbs, judge by judge
+    st = 'M1270 492' + ''.join('h-28v-24' for _ in range(8))
+    o.append(f'<path class="stair" d="{st}"/><path class="re" d="M1046 300C1030 300 1012 288 {X1 + 8} 276"/>'
+             + t(1030, 296, 'RE', 12, MONO, 600, 'end', 'var(--conc)'))
+    o.append('<circle class="case" cx="1270" cy="484" r="5"/>' + t(1270, 516, 'um caso', 15, SERIF, 400, 'end', 'var(--ink)', italic=True))
+    o.append('<circle class="landing" cx="1200" cy="420" r="3.5"/>' + t(1210, 412, 'juiz', 15, SERIF, 400, 'start', 'var(--ink)', italic=True))
+    o.append('<circle class="landing" cx="1144" cy="372" r="3.5"/>' + t(1154, 364, 'tribunal', 15, SERIF, 400, 'start', 'var(--ink)', italic=True))
+    m.add(36, 1088, 324)
+    o.append(t(1040, 424, 'IX · DIFUSO', 12, SANS, 700, 'start', 'var(--ink)', track=.1)
+             + t(1040, 442, 'um caso de cada vez', 15.5, SERIF, 400, 'start', 'var(--ink-2)', italic=True))
+    idle = ('<g class="idle" aria-hidden="true">' + t(40, H - 10, 'Passe o cursor em qualquer número para ver a aula; a lista completa está abaixo.', 16, SERIF, 400, 'start', 'var(--ink-2)', italic=True) + '</g>')
+    return (f'<svg class="vias-svg" viewBox="0 0 {W} {H}" role="group" aria-label="O tribunal: a Constituição é a rocha; as ações diretas são a colunata '
+            f'por onde a lei entra direto no Supremo; as técnicas atuais são o friso; a decisão fica no frontão. O controle difuso é a escada '
+            f'que um caso sobe, de juiz em juiz, até o STF; os estados têm seu próprio templo. Cada aula é um número.">'
+            + ''.join(o) + ''.join(m.svg) + idle + does_lines(rows, 40, H - 34) + ''.join(m.hz) + '</svg>')
 
 
 def build_phone(rows):
@@ -226,6 +266,23 @@ CSS = """
 .vias-fig .re { fill: none; stroke: var(--conc); stroke-width: 1.2; stroke-dasharray: 4 4; }
 .vias-fig .court { fill: var(--paper); stroke: var(--dif); stroke-width: 2; }
 .vias-fig .court-in { fill: var(--dif); }
+.vias-fig .ground { fill: none; stroke: var(--ink); stroke-width: 2; }
+.vias-fig .rock { fill: none; stroke: var(--ink-2); stroke-width: .8; opacity: .55; }
+.vias-fig .step, .vias-fig .frieze, .vias-fig .pediment, .vias-fig .col path, .vias-fig .small, .vias-fig .doc { fill: var(--paper); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
+.vias-fig .col.adi path, .vias-fig .col.act path { stroke: var(--dif); }
+.vias-fig .col.act path { stroke-width: 2; }
+.vias-fig .pediment { stroke-width: 2; }
+.vias-fig .doc.draft { stroke-dasharray: 3 3; stroke: var(--ink-2); }
+.vias-fig .doc-l, .vias-fig .lead, .vias-fig .draftline { fill: none; stroke: var(--ink-2); stroke-width: 1; }
+.vias-fig .lead { stroke-dasharray: 1 4; }
+.vias-fig .tip { fill: none; stroke: var(--dif); stroke-width: 2; stroke-linejoin: round; }
+.vias-fig .medal { fill: var(--paper); stroke: var(--ink); stroke-width: 1.4; }
+.vias-fig .medal.in { stroke-width: .8; stroke: var(--ink-2); }
+.vias-fig .stair { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.vias-fig .case { fill: var(--ink); }
+.vias-fig .landing { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
+.vias-fig .stop.mk { stroke-width: 1.3; }
+.vias-fig .st.blue .stop.mk { stroke: var(--dif); }
 .vias-fig .stop { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; transition: fill .15s ease, stroke .15s ease; }
 .vias-fig .ring .stop { stroke-width: 2.6; }
 .vias-fig .sn { transition: fill .15s ease; }
@@ -240,6 +297,7 @@ CSS = """
 """ + ''.join(
     f'.vias-fig[data-on="{n:02d}"] .st[data-n="{n:02d}"] .stop{{fill:var(--dif);stroke:var(--dif)}}\n'
     f'.vias-fig[data-on="{n:02d}"] .st[data-n="{n:02d}"] .sn{{fill:var(--dif);font-weight:700}}\n'
+    f'.vias-fig[data-on="{n:02d}"] .st[data-n="{n:02d}"] .stop.mk+.sn{{fill:var(--paper)}}\n'
     f'.vias-fig[data-on="{n:02d}"] .does[data-n="{n:02d}"]{{opacity:1}}\n' for n in range(1, 37))
 
 

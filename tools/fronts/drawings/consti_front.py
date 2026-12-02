@@ -22,7 +22,7 @@ sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 import front  # noqa: E402
 from contratos_front import t, esc, num  # noqa: E402
-from controle_front import does_lines, CSS as BASE  # noqa: E402
+from controle_front import does_lines, Marks, CSS as BASE  # noqa: E402
 
 SLUG = 'direito-constitucional-i'
 DATA = HERE.parent / 'data' / f'{SLUG}.json'
@@ -67,78 +67,79 @@ def name(x, y, s, anchor='start', size=15.5, italic=True, fill='var(--ink)'):
     return t(x, y, s, size, SERIF, 400 if italic else 500, anchor, fill, italic=italic, cls='nm')
 
 
+def ring(cx, cy, R, wob=1.0):
+    pts = []
+    for i in range(0, 361, 4):
+        a = math.radians(i)
+        r = R * (1 + wob * (.012 * math.sin(5 * a + R) + .008 * math.sin(3 * a + R / 7)))
+        pts.append(f'{num(cx + r * math.cos(a))} {num(cy + r * math.sin(a))}')
+    return 'M' + 'L'.join(pts) + 'Z'
+
+
 def build_desktop(rows):
-    W, H, CY = 1330, 560, 262
-    s, o = Stops(rows), []
-    NX, NR, OR = 470, 30, 112                    # node, its radius, the orbit
-    # history
-    o.append(f'<path class="line" d="M40 {CY}H{NX - NR}"/>')
-    for yr, x in ((1824, 180), (1891, 214), (1934, 252), (1946, 286), (1967, 320)):
-        o.append(f'<path class="tick" d="M{x} {CY - 5}V{CY + 5}"/>' + t(x, CY + 40, str(yr), 11, MONO, 500, 'middle', 'var(--ink-2)'))
-    for k, x in ((1, 64), (2, 116), (3, 197), (4, 303)):
-        s.add(k, x, CY, 'below')
-        o.append(name(x, CY - 18 - (22 if k == 3 else 0), SHORT[k], 'middle'))
-    o.append(t(40, CY - 92, 'ORIGENS E HISTÓRIA', 12, SANS, 700, 'start', 'var(--ink)', track=.1))
-    # the node and its orbit
-    o.append(f'<circle class="orbit" cx="{NX}" cy="{CY}" r="{OR}"/>'
-             f'<circle class="node" cx="{NX}" cy="{CY}" r="{NR}"/>'
-             + t(NX, CY - 2, 'CF', 13, SANS, 700, 'middle', 'var(--dif)', track=.1)
-             + t(NX, CY + 14, '1988', 12, MONO, 600, 'middle', 'var(--dif)'))
-    o.append(t(NX, CY - OR - 52, 'A CONSTITUIÇÃO', 12, SANS, 700, 'middle', 'var(--dif)', track=.12)
-             + t(NX, CY - OR - 34, 'o que a sustenta e como ela opera', 15, SERIF, 400, 'middle', 'var(--ink-2)', italic=True))
-    orbit = {5: -90, 6: -138, 7: -42, 8: 112, 9: 82, 10: 44, 11: 180, 12: 140}
-    for k, ang in orbit.items():
-        a = math.radians(ang)
-        x, y = NX + OR * math.cos(a), CY + OR * math.sin(a)
-        c, sn = math.cos(a), math.sin(a)
-        side = 'right' if c > .3 else 'left' if c < -.3 else ('above' if sn < 0 else 'below')
-        num_side = {'right': 'left', 'left': 'right', 'above': 'below', 'below': 'above'}[side] if k not in (11,) else 'below'
-        s.add(k, x, y, num_side if k != 11 else 'above')
-        lx, ly = x + 16 * c, y + 16 * sn + 5
-        anchor = 'start' if c > .3 else 'end' if c < -.3 else 'middle'
-        if anchor == 'middle':
-            ly = y + (-14 if sn < 0 else 26)
-        if k == 11:
-            continue                                  # recepção sits on the history line: its name goes under the line
-        o.append(name(lx, ly, SHORT[k], anchor))
-    o.append(name(NX - OR, CY + 56, 'recepção', 'middle'))
-    # reform: a loop back into the node, locked; treaties: an arrow from outside
-    a7 = math.radians(-42)
-    rx, ry = NX + OR * math.cos(a7), CY + OR * math.sin(a7)
-    o.append(f'<path class="reform" d="M{num(rx - 6)} {num(ry + 6)}Q{num(NX + 30)} {num(CY - 52)} {num(NX + 22)} {num(CY - 22)}"/>'
-             f'<rect class="lock" x="{num(rx + 14)}" y="{num(ry - 34)}" width="12" height="9" rx="1"/>'
-             f'<path class="lock-arc" d="M{num(rx + 16)} {num(ry - 34)}v-4a4 4 0 0 1 8 0v4"/>')
-    a12 = math.radians(140)
-    tx, ty = NX + OR * math.cos(a12), CY + OR * math.sin(a12)
-    o.append(f'<path class="arrive" d="M{num(tx - 90)} {num(ty + 34)}L{num(tx - 8)} {num(ty + 3)}"/>'
-             + t(tx - 94, ty + 40, 'de fora', 14, SERIF, 400, 'end', 'var(--ink-2)', italic=True))
-    # the ray of rights
-    RX0, RX1 = NX + OR + 30, 1010
-    o.append(f'<path class="line conc" d="M{NX + NR} {CY}H{RX1}"/>')
-    xs = [RX0 + 50 + 80 * i for i in range(5)]
-    for k, x in zip(range(13, 18), xs):
-        s.add(k, x, CY, 'below')
-        o.append(name(x, CY - 16 - (22 if k % 2 == 0 else 0), SHORT[k], 'middle', 15))
-    o.append(t(xs[0] + 30, CY - 104, 'DIREITOS FUNDAMENTAIS', 12, SANS, 700, 'start', 'var(--dif)', track=.1)
-             + t(xs[0] + 30, CY - 86, 'o que são, de quem, contra quem, até onde', 15, SERIF, 400, 'start', 'var(--ink-2)', italic=True))
-    # the fan
-    FX = 1100
+    """The Constitution as the cross-section of a trunk: every Brazilian charter is a ring, the oldest inside, 1988 the
+    living outer layer; what keeps it working sits on that layer; the rights grow out of it to the right."""
+    W, H = 1300, 620
+    CX, CY, RV = 330, 322, 211
+    m, o = Marks(rows), []
+    YEARS = [(64, '1824'), (88, '1891'), (110, '1934'), (128, '1937'), (149, '1946'), (172, '1967')]
+    o.append(f'<path class="core" d="{ring(CX, CY, 42)}"/>')
+    for R, _ in YEARS:
+        o.append(f'<path class="tree" d="{ring(CX, CY, R)}"/>')
+    o.append(f'<path class="live-band" d="{ring(CX, CY, RV)}"/><path class="live" d="{ring(CX, CY, RV - 11, .6)}"/><path class="live" d="{ring(CX, CY, RV + 11, .6)}"/>')
+    # the years, read along one radius
+    ang = math.radians(236)
+    for R, yr in YEARS + [(RV, '1988')]:
+        x, y = CX + R * math.cos(ang), CY + R * math.sin(ang)
+        o.append(t(x, y + 4, yr, 11 if yr != '1988' else 13, MONO, 600 if yr == '1988' else 500, 'middle',
+                   'var(--dif)' if yr == '1988' else 'var(--ink-2)', cls='yr'))
+    o.append(t(CX, 26, 'A CONSTITUIÇÃO DE 1988', 13, SANS, 700, 'middle', 'var(--dif)', track=.14)
+             + t(CX, 46, 'a camada viva; as cartas de antes ficam dentro', 15.5, SERIF, 400, 'middle', 'var(--ink-2)', italic=True))
+    # the history, from the heartwood out
+    ha = math.radians(-66)
+    for k, R in ((1, 0), (2, 56), (3, 84), (4, 143)):
+        x, y = CX + R * math.cos(ha), CY + R * math.sin(ha)
+        m.add(k, x, y, SHORT[k], 'start')
+    # what keeps it standing, on the living layer
+    ON = {5: -48, 6: -84, 7: -138, 11: 180, 12: 152, 8: 124, 9: 92, 10: 58}
+    for k, deg in ON.items():
+        a = math.radians(deg)
+        x, y = CX + RV * math.cos(a), CY + RV * math.sin(a)
+        c = math.cos(a)
+        out = 44 if k == 7 else 22
+        lx, ly = CX + (RV + out) * math.cos(a), CY + (RV + out) * math.sin(a)
+        anchor = 'start' if c > .25 else 'end' if c < -.25 else 'middle'
+        dy = 5 if anchor != 'middle' else (-6 if math.sin(a) < 0 else 16)
+        m.add(k, x, y, blue=True)
+        o.append(t(lx, ly + dy, SHORT[k], 15.5, SERIF, 400, anchor, 'var(--ink)', italic=True, cls='sl'))
+    a7 = math.radians(-138)
+    lx, ly = CX + (RV + 30) * math.cos(a7) + 4, CY + (RV + 30) * math.sin(a7) + 2
+    o.append(f'<path class="lock" d="M{num(lx - 7)} {num(ly - 2)}h14v11h-14z M{num(lx - 4)} {num(ly - 2)}v-4a4 4 0 0 1 8 0v4"/>')
+    a12 = math.radians(152)
+    p0 = (CX + 330 * math.cos(a12), CY + 330 * math.sin(a12) + 40)
+    p1 = (CX + (RV + 16) * math.cos(a12), CY + (RV + 16) * math.sin(a12))
+    o.append(f'<path class="fromout" d="M{num(p0[0])} {num(p0[1])}Q{num(p0[0] + 40)} {num(p1[1] + 10)} {num(p1[0] - 6)} {num(p1[1] + 4)}"/>'
+             + t(p0[0] + 4, p0[1] + 20, 'de fora', 14, SERIF, 400, 'start', 'var(--ink-2)', italic=True))
+    # the rights grow out of the living layer
+    SX = CX + RV + 11
+    o.append(f'<path class="branch" d="M{SX} {CY}H820"/>')
+    for i, k in enumerate(range(13, 18)):
+        x = 600 + 44 * i
+        m.add(k, x, CY, blue=True)
+        o.append(f'<text class="sl" transform="translate({x + 8} {CY - 18}) rotate(-38)" style="font-family:{SERIF};font-size:15.5px;font-style:italic;fill:var(--ink)">{esc(SHORT[k])}</text>')
+    o.append(t(600, CY + 38, 'DIREITOS FUNDAMENTAIS', 12.5, SANS, 700, 'start', 'var(--dif)', track=.12)
+             + t(600, CY + 58, 'a teoria, depois cada um', 15.5, SERIF, 400, 'start', 'var(--ink-2)', italic=True))
+    FX, EX = 820, 990
     ys = [CY - 196 + 49 * i for i in range(9)]
     for k, y in zip(range(18, 27), ys):
-        o.append(f'<path class="ray" d="M{RX1} {CY}C{RX1 + 50} {CY} {FX - 50} {y} {FX} {y}"/>')
-        s.add(k, FX, y, 'right')
-        o.append(name(FX + 34, y + 5, SHORT[k], 'start', 16, False))
-    o.append(t(FX, ys[0] - 28, 'EM ESPÉCIE', 12, SANS, 700, 'start', 'var(--dif)', track=.1))
-    idle = ('<g class="idle" aria-hidden="true">' + t(40, H - 30, 'Toda sociedade na qual a garantia dos direitos não é assegurada, nem a separação dos poderes determinada, não tem Constituição.', 15.5, SERIF, 400, 'start', 'var(--ink-2)', italic=True)
-            + t(1000, H - 30, '', 11, MONO, 400, 'start', 'var(--ink-2)') + '</g>')
-    does = []
-    for k, r in rows.items():
-        does.append(f'<g class="does" data-n="{k:02d}" aria-hidden="true">'
-                    + t(40, H - 48, f'AULA {r["num"]} · {r["title"]} · {r["min"]} MIN', 12, SANS, 700, 'start', 'var(--dif)', track=.06)
-                    + t(40, H - 24, r['does'], 16.5, SERIF, 400, 'start', 'var(--ink)', italic=True) + '</g>')
-    return (f'<svg class="vias-svg" viewBox="0 0 {W} {H}" role="group" aria-label="A Carta: a história das constituições chega à de 1988; '
-            f'em volta dela, o que a sustenta e como opera; dela parte a teoria dos direitos fundamentais, que se abre em leque nos direitos em espécie.">'
-            + ''.join(o) + ''.join(s.svg) + idle + ''.join(does) + ''.join(s.hz) + '</svg>')
+        o.append(f'<path class="ray" d="M{FX} {CY}C{FX + 70} {CY} {EX - 80} {num(y)} {EX - 12} {num(y)}"/>')
+        m.add(k, EX, y, SHORT[k], 'start', blue=True)
+    o.append(t(EX - 10, CY - 222, 'EM ESPÉCIE', 12.5, SANS, 700, 'start', 'var(--dif)', track=.12))
+    idle = ('<g class="idle" aria-hidden="true">' + t(40, H - 10, 'Passe o cursor em qualquer número para ver a aula; a lista completa está abaixo.', 16, SERIF, 400, 'start', 'var(--ink-2)', italic=True) + '</g>')
+    return (f'<svg class="vias-svg carta-svg" viewBox="0 0 {W} {H}" role="group" aria-label="O tronco: cada constituição brasileira é um anel, '
+            f'a mais antiga no centro, a de 1988 a camada viva de fora; sobre ela, supremacia, poder constituinte, reforma, eficácia, regras e '
+            f'princípios, proporcionalidade, recepção e tratados; dela crescem os direitos fundamentais. Cada aula é um número.">'
+            + ''.join(o) + ''.join(m.svg) + idle + does_lines(rows, 40, H - 34) + ''.join(m.hz) + '</svg>')
 
 
 def build_phone(rows):
@@ -185,6 +186,15 @@ def build_phone(rows):
 
 
 CSS_EXTRA = """
+.vias-fig .core { fill: var(--paper-2); stroke: var(--ink-2); stroke-width: 1; }
+.vias-fig .tree { fill: none; stroke: var(--ink-2); stroke-width: 1; opacity: .7; }
+.vias-fig .live-band { fill: none; stroke: var(--dif-wash); stroke-width: 22; }
+.vias-fig .live { fill: none; stroke: var(--dif); stroke-width: 1.6; }
+.vias-fig .yr { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+.vias-fig .lock { fill: none; stroke: var(--conc); stroke-width: 1.6; stroke-linejoin: round; }
+.vias-fig .fromout { fill: none; stroke: var(--ink-2); stroke-width: 1.3; stroke-dasharray: 4 4; }
+.vias-fig .branch { fill: none; stroke: var(--dif); stroke-width: 2.2; }
+.vias-fig .ray { fill: none; stroke: var(--dif); stroke-width: 1.3; }
 .vias-fig .line { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
 .vias-fig .line.conc { stroke: var(--dif); }
 .vias-fig .tick { fill: none; stroke: var(--ink); stroke-width: 1; }
