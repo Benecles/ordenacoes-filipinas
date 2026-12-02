@@ -12,11 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 R = HERE.parents[1]
 HOME = R / 'index.html'
-# each map's own extent once words and links are gone (measured with getBBox at 1280px, 01/12); re-measure after
-# a drawing changes shape. Latino-americano keeps its own viewBox (the map is the drawing).
-CROP = {'controle-de-constitucionalidade': '32 60 1282 400', 'teoria-do-delito': '12 96 1367 283',
-        'teoria-geral-dos-contratos': '29 76 765 276', 'direito-constitucional-i': '32 53 1081 417',
-        'processo-civil-i': '16 87 1265 305', 'metodologia-juridica': '62 131 1216 338'}
+CROP = {}   # the scenes (02/12) are composed to fill their own viewBox; crop only if one stops doing so
 FIG_CLASS = {'cord-svg': 'cord-fig', 'crivo-svg': 'crivo-fig', 'vias-svg': 'vias-fig'}
 DROP_CSS = re.compile(r'header\.front-title|\.front-main|\.front-drawing|\.front-exam|\.front-bibliografia|\.vida-|data-on|\.endnote|\.exam-card')
 
@@ -56,7 +52,7 @@ def main():
             css.extend(line for line in (dr.get('css') or '').splitlines() if line.strip() and not DROP_CSS.search(line))
             print(f'thumb {data_path.stem}')
     block = ('<style data-home-thumbs>\n' + '\n'.join(dict.fromkeys(css))
-             + '\n.prancha .fig.thumb{display:block;width:100%;height:150px;padding:14px 18px;box-sizing:border-box;overflow:visible}\n.prancha .fig.thumb :is(path,circle,line,rect,polyline){vector-effect:non-scaling-stroke}\n.prancha .fig.thumb :is(.line,.road,.trad,.ra){stroke-width:1.8}\n</style>')
+             + '\n.prancha .fig.thumb{display:block;width:100%;height:auto;aspect-ratio:13/6;padding:10px 12px;box-sizing:border-box;overflow:visible}\n.prancha .fig.thumb :is(path,circle,line,rect,polyline){vector-effect:non-scaling-stroke}\n.prancha .fig.thumb :is(.line,.road,.trad,.ra){stroke-width:1.8}\n</style>')
     home = re.sub(r'<style data-home-thumbs>.*?</style>\n?', '', home, flags=re.S)
     home = home.replace('</head>', block + '\n</head>', 1)
     HOME.write_text(home, encoding='utf-8')

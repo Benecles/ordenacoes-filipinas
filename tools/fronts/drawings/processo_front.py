@@ -23,7 +23,7 @@ sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 import front  # noqa: E402
 from contratos_front import t, num  # noqa: E402
-from controle_front import Stops, does_lines, U  # noqa: E402  (shared stop/hover kit)
+from controle_front import Stops, Marks, does_lines, U  # noqa: E402  (shared stop/hover kit)
 
 SLUG = 'processo-civil-i'
 DATA = HERE.parent / 'data' / f'{SLUG}.json'
@@ -44,78 +44,89 @@ def lesson_rows(data):
 
 
 def build_desktop(rows):
-    W, H, CY = 1330, 540, 250
-    s, o = Stops(rows), []
-    FK = 930                                      # the fork at "julgamento conforme o estado do processo"
-    o.append(f'<path class="line" d="M52 {CY}H{FK}"/>')
-    # the file itself at the start
-    o.append(f'<path class="folder" d="M24 {CY - 22}h16l4 5h20v34h-40z"/>')
-    o.append(U(24, CY - 40, 'PETIÇÃO INICIAL', None))
-    s.add(1, 92, CY)
-    # improcedência liminar: the early exit
-    o.append(f'<path class="exit" d="M140 {CY + 6}C140 {CY + 40} 150 {CY + 62} 172 {CY + 70}"/><path class="cut" d="M168 {CY + 62}l8 8l-8 8"/>')
-    s.add(2, 140, CY, 'above')
-    o.append(t(182, CY + 74, 'improcedência liminar', 15, SERIF, 400, 'start', 'var(--conc)', italic=True))
-    # partes: the line runs as parallel strands (litisconsórcio)
-    o.append(f'<path class="strand" d="M196 {CY}C210 {CY} 210 {CY - 9} 226 {CY - 9}H276C292 {CY - 9} 292 {CY} 306 {CY}'
-             f'M196 {CY}C210 {CY} 210 {CY + 9} 226 {CY + 9}H276C292 {CY + 9} 292 {CY} 306 {CY}"/>')
-    s.add(3, 250, CY - 9, 'above')
-    o.append(U(214, CY - 58, 'PARTES', 'quem é parte'))
-    # terceiros: curves joining and leaving
-    o.append(f'<path class="third" d="M330 {CY - 110}C330 {CY - 40} 350 {CY - 6} 372 {CY - 2}"/>'
-             f'<path class="third" d="M398 {CY + 2}C420 {CY + 10} 430 {CY + 50} 432 {CY + 110}"/>'
-             f'<path class="third" d="M470 {CY - 110}C470 {CY - 40} 486 {CY - 6} 506 {CY - 2}"/>')
-    s.add(4, 330, CY - 110, 'right')
-    s.add(5, 432, CY + 110, 'right')
-    s.add(6, 470, CY - 110, 'right')
-    o.append(t(330, CY - 150, 'TERCEIROS', 12, SANS, 700, 'start', 'var(--ink)', track=.1)
-             + t(330, CY - 132, 'entram e saem do processo', 15, SERIF, 400, 'start', 'var(--ink-2)', italic=True)
-             + t(446, CY + 132, 'regresso', 15, SERIF, 400, 'start', 'var(--ink-2)', italic=True))
-    # atos, comunicação, prazos: ticks along the line
-    o.append('<path class="tick" d="' + ''.join(f'M{x} {CY - 6}V{CY + 6}' for x in range(540, 680, 10)) + '"/>')
-    s.add(7, 556, CY, 'below')
-    s.add(8, 600, CY, 'below')
-    s.add(9, 644, CY, 'below')
-    o.append(U(540, CY - 40, 'ATOS E PRAZOS', 'citar, intimar, contar'))
-    # resposta do réu: climbs in from below; reconvenção turns back
-    o.append(f'<path class="reu" d="M690 {CY + 130}C690 {CY + 60} 700 {CY + 8} 724 {CY + 2}"/>'
-             f'<path class="recon" d="M744 {CY + 4}C760 {CY + 40} 740 {CY + 70} 700 {CY + 74}H620"/><path class="recon-tip" d="M628 {CY + 68}l-8 6l8 6"/>')
-    s.add(10, 690, CY + 130, 'left')
-    s.add(11, 744, CY, 'above')
-    o.append(t(704, CY + 160, 'RESPOSTA DO RÉU', 12, SANS, 700, 'start', 'var(--ink)', track=.1)
-             + t(616, CY + 94, 'reconvenção', 15, SERIF, 400, 'start', 'var(--ink-2)', italic=True))
-    # nulidades, estabilização, then the cut
-    s.add(12, 790, CY, 'below')
-    s.add(13, 826, CY, 'below')
-    o.append(U(774, CY - 40, 'NULIDADES', 'e estabilização'))
-    o.append(f'<path class="cut" d="M{849} {CY + 16}L{861} {CY - 16}"/>' + t(855, CY + 46, 'P1 | P2', 12, MONO, 600, 'middle', 'var(--conc)'))
-    # saneamento: the ring; julgamento conforme o estado: the fork
-    o.append(f'<circle class="ring" cx="890" cy="{CY}" r="9"/><path class="stem" d="M890 {CY - 60}V{CY - 12}"/>')
-    s.add(14, 890, CY, 'below')
-    o.append(t(890, CY - 66, 'SANEAMENTO', 12, SANS, 700, 'middle', 'var(--dif)', track=.1))
-    s.add(15, FK, CY, 'below')
-    up, lo = CY - 120, CY + 90
-    o.append(f'<path class="line" d="M{FK} {CY}C{FK + 40} {CY} {FK + 40} {up} {FK + 90} {up}H1060"/>'
-             f'<path class="line" d="M{FK} {CY}C{FK + 40} {CY} {FK + 40} {lo} {FK + 90} {lo}H{W - 70}"/>')
-    o.append(t(FK + 10, up - 60, 'JULGAR JÁ', 12, SANS, 700, 'start', 'var(--ink)', track=.1)
-             + t(FK + 10, up - 42, 'conforme o estado do processo', 15, SERIF, 400, 'start', 'var(--ink-2)', italic=True))
-    # julgar já: two ends
-    o.append(f'<path class="exit" d="M1060 {up}C1090 {up} 1100 {up + 30} 1130 {up + 30}"/>'
-             f'<path class="line conc" d="M1060 {up}C1090 {up} 1100 {up - 30} 1130 {up - 30}H1150"/>')
-    s.add(16, 1130, up + 30, 'right')
-    s.add(17, 1150, up - 30, 'right')
-    o.append(t(1180, up + 35, 'sem mérito', 15, SERIF, 400, 'start', 'var(--conc)', italic=True)
-             + t(1180, up - 25, 'mérito, também em parte', 15, SERIF, 400, 'start', 'var(--dif)', italic=True))
-    # prova: the long way
-    px = [FK + 130 + 52 * i for i in range(5)]
-    for n, x in zip(range(18, 23), px):
-        s.add(n, x, lo)
-    o.append(U(px[0], lo + 44, 'PROVA', 'reconstruir os fatos'))
-    o.append(t(W - 60, lo + 5, '→ sentença', 15, SERIF, 400, 'start', 'var(--ink-2)', italic=True))
-    idle = ('<g class="idle" aria-hidden="true">' + t(24, H - 30, 'Da mihi factum, dabo tibi ius', 16.5, SERIF, 400, 'start', 'var(--ink-2)', italic=True) + '</g>')
-    return (f'<svg class="autos-svg vias-svg" viewBox="0 0 {W} {H}" role="group" aria-label="O caminho dos autos: da petição inicial, '
-            f'passando pelas partes, terceiros, atos e prazos, resposta do réu e saneamento, até a bifurcação entre julgar já e produzir prova. '
-            f'Cada aula é uma parada numerada.">' + ''.join(o) + ''.join(s.svg) + idle + does_lines(rows, 24, H - 48) + ''.join(s.hz) + '</svg>')
+    """The courtroom, seen from above. The case walks in at the door and moves up the room through the four stages
+    the course names: postulação at the parties' tables (Cecília against the workshop, the running case of Aula 01),
+    organização at the bar where the judge sanitises the case, instrução at the evidence table in the middle, with the
+    scale of who bears the doubt, and decisão at the bench. Third parties come in by the side doors; the cartório
+    keeps acts and deadlines; two shortcuts reach the bench early (improcedência liminar, julgar já)."""
+    W, H = 1300, 620
+    m, o = Marks(rows), []
+    L, R, T, B = 340, 960, 50, 570
+    def lab(x, y, s, anchor='start', fill='var(--ink)', size=15.5):
+        return t(x, y, s, size, SERIF, 400, anchor, fill, italic=True, cls='sl halo')
+    # the room: walls, the entrance, two side doors
+    o.append(f'<path class="wall" d="M{L} {T}H{R}V430M{R} 486V{B}H680M620 {B}H{L}V486M{L} 430V{T}"/>')
+    o.append(t(650, B + 22, 'a causa entra', 14, SERIF, 400, 'middle', 'var(--ink-2)', italic=True))
+    # the bench
+    o.append(f'<path class="dais" d="M430 {T}V140H870V{T}"/><path class="desk" d="M540 96h220v28h-220z"/><circle class="seat" cx="650" cy="78" r="9"/>'
+             + t(650, 115, 'JUIZ', 12, SANS, 700, 'middle', 'var(--ink)', track=.2))
+    m.add(16, 400, 172, blue=False)
+    m.add(17, 520, 172, blue=True)
+    m.add(15, 690, 172)
+    o.append(lab(416, 177, 'sem mérito', fill='var(--conc)') + lab(536, 177, 'mérito e parciais') + lab(706, 177, 'julgar conforme o estado'))
+    # the evidence table and the scale
+    o.append('<circle class="table-r" cx="650" cy="285" r="64"/>'
+             '<path class="scale" d="M650 248V300M622 300h56M626 256h48M626 256l-10 20h20zM674 256l-10 20h20z"/>'
+             '<path class="pan" d="M616 276a10 5 0 0 0 20 0M664 276a10 5 0 0 0 20 0"/>')
+    m.add(21, 650, 322, blue=True)
+    o.append(lab(650, 346, 'ônus', 'middle', 'var(--dif)', 13))
+    m.add(18, 566, 252); m.add(19, 566, 316); m.add(20, 734, 252); m.add(22, 734, 316)
+    o.append(lab(550, 257, 'teoria da prova', 'end') + lab(550, 321, 'objeto da prova', 'end')
+             + lab(750, 257, 'valoração') + lab(750, 321, 'máximas de experiência'))
+    # the bar: organização
+    o.append(f'<path class="bar" d="M{L} 400H616M684 400H{R}"/><path class="posts" d="'
+             + ''.join(f'M{x} 394v12' for x in list(range(352, 616, 16)) + list(range(692, 960, 16))) + '"/>')
+    m.add(12, 430, 400); m.add(13, 540, 400)
+    o.append(f'<circle class="san" cx="650" cy="400" r="17"/>')
+    m.add(14, 650, 400, blue=True)
+    o.append(lab(430, 384, 'nulidades', 'middle') + lab(540, 384, 'estabilização', 'middle')
+             + t(650, 440, 'SANEAMENTO', 11.5, SANS, 700, 'middle', 'var(--dif)', track=.14))
+    # julgar já: from the bar to the bench, around the evidence
+    o.append('<path class="short blue" d="M668 400C800 400 930 400 930 330V230C930 196 912 186 880 180"/><path class="tipb" d="M888 174l-9 6l9 6"/>'
+             + lab(922, 290, 'julgar já', 'end', 'var(--dif)', 14.5))
+    # the parties
+    o.append('<path class="table" d="M380 452h160v36h-160z"/><path class="table" d="M760 452h160v36h-160z"/>'
+             + t(460, 468, 'AUTORA', 11.5, SANS, 700, 'middle', 'var(--ink)', track=.14) + t(460, 483, 'Cecília', 13, SERIF, 400, 'middle', 'var(--ink-2)', italic=True)
+             + t(840, 468, 'RÉ', 11.5, SANS, 700, 'middle', 'var(--ink)', track=.14) + t(840, 483, 'Oficina Horizonte', 13, SERIF, 400, 'middle', 'var(--ink-2)', italic=True)
+             + '<circle class="chair" cx="450" cy="508" r="8"/><circle class="chair" cx="490" cy="508" r="8"/>'
+             + '<circle class="chair" cx="820" cy="508" r="8"/><circle class="chair empty" cx="860" cy="508" r="8"/>'
+             + lab(876, 513, 'revelia?', 'start', 'var(--ink-2)', 13.5))
+    m.add(1, 410, 432); m.add(10, 790, 432)
+    o.append(lab(426, 437, 'petição inicial') + lab(806, 437, 'contestação'))
+    m.add(3, 410, 508)
+    o.append(lab(394, 513, 'partes', 'end'))
+    o.append('<path class="short" d="M760 486C716 548 584 548 540 486"/><path class="tip" d="M548 494l-9 -9l-2 12"/>')
+    m.add(11, 650, 532)
+    o.append(lab(666, 553, 'reconvenção'))
+    # improcedência liminar: the judge can end it before the defendant is even called
+    o.append('<path class="short conc" d="M400 440C364 400 372 260 392 196"/>')
+    m.add(2, 374, 300)
+    o.append(lab(358, 305, 'improcedência liminar', 'end', 'var(--conc)'))
+    # third parties, at the side doors
+    o.append(f'<path class="enter" d="M282 458H{L + 18}"/><path class="enter" d="M1018 458H{R - 18}"/>')
+    m.add(4, 268, 458)
+    o.append(lab(252, 463, 'assistência', 'end'))
+    m.add(5, 1032, 440); m.add(6, 1032, 478)
+    o.append(lab(1048, 445, 'denunciação da lide') + lab(1048, 483, 'chamamento, amicus'))
+    o.append(t(1032, 410, 'TERCEIROS', 11.5, SANS, 700, 'start', 'var(--ink-2)', track=.14)
+             + t(268, 428, 'TERCEIROS', 11.5, SANS, 700, 'end', 'var(--ink-2)', track=.14))
+    # the cartório: acts, communications, deadlines
+    o.append('<path class="desk" d="M60 96h170v26h-170z"/>' + t(145, 114, 'CARTÓRIO', 11.5, SANS, 700, 'middle', 'var(--ink)', track=.14))
+    for n, y, s_ in ((7, 152, 'citação e intimação'), (8, 186, 'atos e cooperação'), (9, 220, 'prazos e preclusão')):
+        m.add(n, 74, y)
+        o.append(lab(90, y + 5, s_))
+    o.append('<circle class="clock" cx="246" cy="215" r="9"/><path class="clock" d="M246 209v6l4 3"/>')
+    # the four stages, read up the room
+    for y, s_ in ((112, 'DECISÃO'), (290, 'INSTRUÇÃO'), (404, 'ORGANIZAÇÃO'), (535, 'POSTULAÇÃO')):
+        o.append(t(1270, y, s_, 11.5, MONO, 600, 'end', 'var(--ink-2)', track=.16))
+    o.append('<path class="stage" d="M1278 70V560"/>' + ''.join(f'<path class="stage" d="M1272 {y}h12"/>' for y in (70, 200, 350, 440, 560)))
+    o.append(t(1032, 40, 'P1 · aulas 01 a 13', 12, MONO, 500, 'start', 'var(--conc)')
+             + t(1032, 60, 'P2 · aulas 14 a 22', 12, MONO, 500, 'start', 'var(--conc)'))
+    idle = ('<g class="idle" aria-hidden="true">' + t(40, H - 10, '“É do confronto das duas versões que o juiz decide.”', 16, SERIF, 400, 'start', 'var(--ink-2)', italic=True) + '</g>')
+    return (f'<svg class="vias-svg sala-svg" viewBox="0 0 {W} {H}" role="group" aria-label="A sala de audiências vista de cima: a causa entra pela porta e sobe '
+            f'pela sala em quatro estágios, postulação nas mesas das partes, organização na barra do saneamento, instrução na mesa da prova '
+            f'com a balança do ônus, decisão na bancada do juiz. Terceiros entram pelas portas laterais; o cartório cuida de atos e prazos. Cada aula é um número.">'
+            + ''.join(o) + ''.join(m.svg) + idle + does_lines(rows, 40, H - 34) + ''.join(m.hz) + '</svg>')
 
 
 def build_phone(rows):
@@ -174,6 +185,25 @@ SHORT = {3: 'litisconsórcio', 4: 'assistência', 5: 'denunciação da lide', 6:
          12: 'nulidades', 13: 'estabilização'}
 
 CSS_EXTRA = """
+.vias-fig .wall { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linejoin: miter; }
+.vias-fig .dais { fill: var(--paper-2); stroke: var(--ink); stroke-width: 1.4; }
+.vias-fig .desk, .vias-fig .table { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
+.vias-fig .seat, .vias-fig .chair { fill: var(--paper); stroke: var(--ink); stroke-width: 1.4; }
+.vias-fig .chair.empty { stroke-dasharray: 2 3; stroke: var(--ink-2); }
+.vias-fig .table-r { fill: var(--dif-wash); stroke: var(--dif); stroke-width: 1.2; stroke-dasharray: 3 4; }
+.vias-fig .scale, .vias-fig .pan { fill: none; stroke: var(--dif); stroke-width: 1.6; stroke-linejoin: round; }
+.vias-fig .bar { fill: none; stroke: var(--ink); stroke-width: 2.2; }
+.vias-fig .posts { fill: none; stroke: var(--ink-2); stroke-width: 1; }
+.vias-fig .san { fill: var(--dif-wash); stroke: var(--dif); stroke-width: 1.6; }
+.vias-fig .short { fill: none; stroke: var(--ink-2); stroke-width: 1.4; stroke-dasharray: 4 4; }
+.vias-fig .short.blue { stroke: var(--dif); }
+.vias-fig .short.conc { stroke: var(--conc); }
+.vias-fig .tip { fill: none; stroke: var(--ink-2); stroke-width: 1.4; }
+.vias-fig .tipb { fill: none; stroke: var(--dif); stroke-width: 1.6; }
+.vias-fig .enter { fill: none; stroke: var(--ink-2); stroke-width: 1.2; stroke-dasharray: 2 4; }
+.vias-fig .clock { fill: none; stroke: var(--ink-2); stroke-width: 1.3; }
+.vias-fig .stage { fill: none; stroke: var(--ink-2); stroke-width: 1; }
+.vias-fig .halo { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
 .vias-fig .line { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
 .vias-fig .line.conc { stroke: var(--dif); }
 .vias-fig .strand { fill: none; stroke: var(--ink); stroke-width: 1.4; }

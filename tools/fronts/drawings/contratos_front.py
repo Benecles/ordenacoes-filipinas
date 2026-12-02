@@ -20,6 +20,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
+sys.path.insert(0, str(HERE))
 import front  # noqa: E402  (reading time: the register's own clock)
 
 SLUG = 'teoria-geral-dos-contratos'
@@ -497,18 +498,113 @@ header.front-title .front-deck { max-width: 80ch; font-size: clamp(17px, 1.3vw, 
         f'{S} .idle{{opacity:0}}\n'))(f'.cord-fig[data-on="{n:02d}"]', f'{n:02d}') for n in range(1, 11))
 
 
+def build_bridge(rows):
+    """Desktop: the contract as a suspension bridge between two wills. The banks are the parties; below the deck, a
+    loose rope across the water is the negotiation, still without a bond; the towers are proposta and aceitação; the
+    cable is the bond itself, anchored in the principles; the deck carries the exchange; the cable can be read
+    (interpretação), retensioned (revisão), handed to someone else (cessão) and, at the far anchorage, let go."""
+    import controle_front as cf
+    W, H = 1300, 600
+    R = {r['n']: r for r in rows}
+    m, o = cf.Marks(R), []
+    DECK, TL, TR, TOP, LOW = 330, 360, 940, 110, 290
+    cab = lambda x: TOP + (LOW - TOP) * (1 - ((x - 650) / (TR - 650)) ** 2)
+    def lab(x, y, s_, anchor='start', fill='var(--ink)', size=15.5):
+        return t(x, y, s_, size, SERIF, 400, anchor, fill, italic=True, cls='sl halo')
+    # water and the negotiation rope
+    for k, yy in enumerate((462, 492, 522)):
+        o.append('<path class="wave" d="M' + 'L'.join(f'{x} {num(yy + 3 * math.sin(x / 17 + k))}' for x in range(262, 1040, 6)) + '"/>')
+    o.append('<path class="rope" d="M250 404Q650 446 1050 404"/>' + lab(650, 446, 'tratativas: ainda sem vínculo', 'middle', 'var(--ink-2)', 14.5))
+    # the banks: the two parties
+    lip_l = 'M24 380H250L258 404L252 430L270 462L266 496L284 530L292 570'
+    lip_r = 'M1276 380H1050L1042 404L1048 430L1030 462L1034 496L1016 530L1008 570'
+    o.append(f'<path class="bank-f" d="{lip_l}H24Z"/><path class="bank-f" d="{lip_r}H1276Z"/>'
+             f'<path class="bank" d="{lip_l}"/><path class="bank" d="{lip_r}"/>'
+             '<path class="strata" d="' + ''.join(f'M{24 + 10 * (i % 3)} {410 + 26 * i}h{180 + 14 * (i % 2)}M{1276 - 10 * (i % 3)} {410 + 26 * i}h-{180 + 14 * (i % 2)}' for i in range(6)) + '"/>')
+    o.append(t(40, 366, 'QUEM PROPÕE', 12, SANS, 700, 'start', 'var(--dif)', track=.14)
+             + t(1260, 366, 'QUEM ACEITA', 12, SANS, 700, 'end', 'var(--ink)', track=.14))
+    # towers, deck, cable, hangers
+    for x in (TL, TR):
+        o.append(f'<path class="tower" d="M{x - 7} 560V{TOP - 8}M{x + 7} 560V{TOP - 8}M{x - 7} {TOP + 30}h14M{x - 7} {DECK + 10}h14"/>'
+                 f'<path class="pier" d="M{x - 18} 540h36v20h-36z"/>')
+    o.append(f'<path class="deck" d="M250 {DECK}H1050"/><path class="rail" d="M250 {DECK - 10}H1050"/>')
+    o.append(''.join(f'<path class="hanger" d="M{x} {num(cab(x))}V{DECK - 10}"/>' for x in range(TL + 20, TR, 20)))
+    curve = 'M' + 'L'.join(f'{x} {num(cab(x))}' for x in range(TL, TR + 1, 6))
+    o.append(f'<path class="cable" d="M150 380L{TL} {TOP}"/><path class="cable" d="{curve}"/><path class="cable" d="M{TR} {TOP}L1150 380"/>'
+             '<path class="anchor" d="M136 380h28v14h-28zM1136 380h28v14h-28z"/>')
+    o.append(t(650, 52, 'DUAS VONTADES, UM VÍNCULO', 12.5, SANS, 700, 'middle', 'var(--dif)', track=.2))
+    # formação: the towers
+    m.add(3, TL, TOP - 26, blue=True)
+    o.append(lab(TL - 18, TOP - 21, 'proposta', 'end') + lab(TR + 18, TOP - 21, 'aceitação')
+             + lab(650, 140, 'a boa-fé acompanha a formação', 'middle', 'var(--ink-2)', 14.5))
+    # what the bond carries
+    m.add(1, 650, 362, 'acordo de vontades', 'middle')
+    m.add(5, 490, 362); m.add(6, 810, 362)
+    o.append(lab(474, 367, 'classificar', 'end') + lab(826, 367, 'exceção'))
+    o.append(f'<path class="plaque" d="M634 {DECK - 34}h32v22h-32z"/>'
+             f'<circle class="loupe" cx="672" cy="{DECK - 36}" r="9"/><path class="loupe" d="M678 {DECK - 30}l8 8"/>')
+    m.add(7, 618, DECK - 23)
+    o.append(lab(602, DECK - 18, 'interpretação', 'end'))
+    m.add(4, 480, 268)
+    o.append(lab(496, 273, 'incidentes'))
+    o.append(f'<path class="buckle" d="M820 {num(cab(820) + 22)}l5 8l-5 8l-5 -8z"/>')
+    m.add(9, 820, 272)
+    o.append(lab(836, 277, 'revisão'))
+    # the principles anchor it
+    m.add(2, 128, 432)
+    o.append(lab(128, 464, 'princípios', 'middle') + lab(128, 482, 'o que ancora', 'middle', 'var(--ink-2)', 14))
+    # cessão: someone else takes one side
+    o.append('<circle class="who out" cx="1074" cy="366" r="6"/><circle class="who" cx="1106" cy="366" r="6"/><path class="hand" d="M1081 366h16"/>')
+    m.add(8, 1090, 410)
+    o.append(lab(1090, 440, 'cessão', 'middle'))
+    # extinção: at the far anchorage the bond is let go; the orange cut is resolução
+    o.append('<path class="cut" d="M1128 340l10 -14"/>')
+    m.add(10, 1196, 420)
+    o.append(lab(1196, 452, 'extinção', 'middle') + lab(1262, 490, 'distrato · resolução · resilição', 'end', 'var(--ink-2)', 14))
+    o.append(t(1260, 40, 'P1 · aulas 01 a 05', 12, MONO, 500, 'end', 'var(--conc)') + t(1260, 60, 'P2 · aulas 06 a 10', 12, MONO, 500, 'end', 'var(--conc)'))
+    idle = ('<g class="idle" aria-hidden="true">' + t(40, H - 10, 'Obligatio est iuris vinculum', 16, SERIF, 400, 'start', 'var(--ink-2)', italic=True)
+            + t(260, H - 10, 'Inst. 3.13', 11.5, MONO, 400, 'start', 'var(--ink-2)') + '</g>')
+    return (f'<svg class="vias-svg ponte-svg" viewBox="0 0 {W} {H}" role="group" aria-label="O contrato como ponte entre duas vontades: as margens são as partes; '
+            f'as tratativas, uma corda solta sobre a água; as torres, proposta e aceitação; o cabo, o vínculo, ancorado nos princípios; o tabuleiro leva a troca. '
+            f'O cabo pode ser lido, retensionado, cedido e, na outra margem, solto. Cada aula é um número.">'
+            + ''.join(o) + ''.join(m.svg) + idle + cf.does_lines(R, 40, H - 34) + ''.join(m.hz) + '</svg>')
+
+
+BRIDGE_CSS = """
+.vias-fig .wave { fill: none; stroke: var(--dif); stroke-width: .9; opacity: .45; }
+.vias-fig .rope { fill: none; stroke: var(--ink-2); stroke-width: 1.3; stroke-dasharray: 2 5; stroke-linecap: round; }
+.vias-fig .bank { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; }
+.vias-fig .bank-f { fill: var(--paper-2); }
+.vias-fig .strata { fill: none; stroke: var(--ink-2); stroke-width: .7; stroke-dasharray: 10 6; opacity: .5; }
+.vias-fig .tower { fill: none; stroke: var(--ink); stroke-width: 2.2; }
+.vias-fig .pier, .vias-fig .anchor { fill: var(--paper); stroke: var(--ink); stroke-width: 1.4; }
+.vias-fig .deck { fill: none; stroke: var(--ink); stroke-width: 3.2; }
+.vias-fig .rail { fill: none; stroke: var(--ink-2); stroke-width: 1; }
+.vias-fig .hanger { fill: none; stroke: var(--dif); stroke-width: .9; opacity: .7; }
+.vias-fig .cable { fill: none; stroke: var(--dif); stroke-width: 2.6; stroke-linejoin: round; }
+.vias-fig .plaque { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }
+.vias-fig .loupe, .vias-fig .buckle { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.vias-fig .who { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
+.vias-fig .who.out { stroke-dasharray: 2 3; stroke: var(--ink-2); }
+.vias-fig .hand { fill: none; stroke: var(--ink-2); stroke-width: 1.2; }
+.vias-fig .cut { fill: none; stroke: var(--conc); stroke-width: 2.4; stroke-linecap: round; }
+.vias-fig .halo { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+"""
+
+
 def main():
     data = json.loads(DATA.read_text(encoding='utf-8'))
     rows = lesson_rows(data)
     assert [r['href'] for r in rows] == [f'aula-{i:02d}.html' for i in range(1, 11)]
-    desk = ('<figure id="aulas" class="cord-fig" aria-label="Índice das aulas">' + build_desktop(rows) + '</figure>'
+    desk = ('<figure id="aulas" class="vias-fig" aria-label="Mapa do curso">' + build_bridge(rows) + '</figure>'
             '<script>(function(){var f=document.getElementById("aulas");if(!f)return;'
             'function on(n){if(n)f.setAttribute("data-on",n);else f.removeAttribute("data-on");}'
             'function z(e){var a=e.target.closest&&e.target.closest("a.hz");return a?a.getAttribute("data-n"):"";}'
             'f.addEventListener("pointerover",function(e){on(z(e));});f.addEventListener("pointerleave",function(){on("");});'
             'f.addEventListener("focusin",function(e){on(z(e));});f.addEventListener("focusout",function(){on("");});})();</script>')
     phone = '<figure class="cord-fig phone-fig" aria-label="Índice das aulas">' + build_phone(rows) + '</figure>'
-    data['drawing'] = {'html': desk, 'phone_html': phone, 'css': CSS, 'map': True}
+    import controle_front as cf
+    data['drawing'] = {'html': desk, 'phone_html': phone, 'css': CSS + cf.CSS + BRIDGE_CSS, 'map': True}
     data.pop('index', None)          # the register stays below the drawing (map template, 01/12)
     DATA.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'Updated the contract cord in {DATA.name}')
