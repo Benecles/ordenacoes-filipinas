@@ -62,7 +62,7 @@ def delito():
         a, b = xl(y), xr(y)
         o.append(f'<path class="screen" d="M{n(a)} {y}H{n(b)}"/><path class="mesh" d="' + ''.join(f'M{n(x)} {y}v4' for x in [a + 5 + 7 * i for i in range(int((b - a - 5) // 7))]) + '"/>')
         o.append(f'<path class="exit" d="M{n(b + 2)} {y - 1}q14 2 22 12"/>')
-        o.append(txt(200, (prev + y) / 2 + 4, name, 'k bl hl', 'middle'))
+        o.append(txt(200, (prev + y) / 2 + 4, name, 'k b hl', 'middle'))
         prev = y
     o.append('<circle class="crime" cx="200" cy="168" r="5"/>' + txt(212, 172, 'CRIME', 'k b bl'))
     return ''.join(o)
@@ -81,7 +81,7 @@ def contratos():
     o.append('<path class="hanger" d="' + ''.join(f'M{x} {n(cab(x))}V{DECK}' for x in range(TL + 12, TR, 12)) + '"/>')
     curve = 'M' + 'L'.join(f'{x} {n(cab(x))}' for x in range(TL, TR + 1, 4))
     o.append(f'<path class="cable" d="M30 126L{TL} {TOP}"/><path class="cable" d="{curve}"/><path class="cable" d="M{TR} {TOP}L370 126"/>')
-    o.append(txt(TL - 10, 20, 'PROPOSTA', 'k bl', 'end') + txt(TR + 10, 20, 'ACEITAÇÃO', 'k'))
+    o.append(txt(TL - 10, 20, 'PROPOSTA', 'k', 'end') + txt(TR + 10, 20, 'ACEITAÇÃO', 'k'))
     o.append(txt(200, 136, 'o vínculo', 'g hl', 'middle'))
     return ''.join(o)
 
@@ -127,12 +127,12 @@ def consti():
     o.append(txt(CX, CY + 80, '1988', 'yr b bl hl', 'middle'))
     # rights grow out of the living layer: art. 5º, caput
     SX = CX + 82
-    o.append(f'<path class="ln bl" d="M{SX} {CY}H246"/>')
+    o.append(f'<path class="ln" d="M{SX} {CY}H246"/>')
     words = ['vida', 'liberdade', 'igualdade', 'segurança', 'propriedade']
     ys = [CY - 60 + 30 * i for i in range(5)]
     for w_, y in zip(words, ys):
         o.append(f'<path class="ray" d="M246 {CY}C276 {CY} 286 {y} 312 {y}"/><circle class="tipd" cx="312" cy="{y}" r="2.4"/>' + txt(320, y + 4, w_, 'g'))
-    o.append(txt(SX + 6, CY - 8, 'DIREITOS', 'k bl') + txt(SX + 6, CY + 16, 'art. 5º', 'g'))
+    o.append(txt(SX + 6, CY - 8, 'DIREITOS', 'k b') + txt(SX + 6, CY + 16, 'art. 5º', 'g'))
     return ''.join(o)
 
 
@@ -141,7 +141,7 @@ def processo():
     o = [f'<path class="wall" d="M{L} {T}H{Rr}V96M{Rr} 116V{B}H218M182 {B}H{L}V116M{L} 96V{T}"/>']
     o.append(f'<path class="dais" d="M130 {T}V44H270V{T}"/><path class="solid-p" d="M160 22h80v14h-80z"/>' + txt(200, 33, 'JUIZ', 'k b', 'middle'))
     o.append('<circle class="evid" cx="200" cy="82" r="24"/><path class="scale" d="M200 66V94M188 96h24M186 70h28M186 70l-6 11h12zM214 70l-6 11h12z"/>')
-    o.append(txt(240, 86, 'PROVA', 'k bl'))
+    o.append(txt(240, 86, 'PROVA', 'k'))
     o.append(f'<path class="bar" d="M{L} 120H186M214 120H{Rr}"/><circle class="san" cx="200" cy="120" r="8"/>')
     o.append(txt(214, 116, 'SANEAMENTO', 'k m'))
     o.append('<path class="solid-p" d="M92 136h70v16h-70zM238 136h70v16h-70z"/>' + txt(127, 148, 'AUTORA', 'k', 'middle') + txt(273, 148, 'RÉ', 'k', 'middle'))
@@ -185,16 +185,16 @@ CSS = """<style data-home-emblems>
 .emb text.yr{font-size:8.5px;letter-spacing:.04em;fill:var(--ink-2)}.emb text.yr.b{font-size:11px;fill:var(--dif)}
 .emb .hl{paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}
 .emb path,.emb circle{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
-.emb .ln{stroke-width:2}.emb .bl{stroke:var(--dif)}.emb .thin{stroke:var(--ink-2);stroke-width:1}
+.emb .ln{stroke-width:2}.emb path.bl{stroke:var(--dif)}.emb .thin{stroke:var(--ink-2);stroke-width:1}
 .emb .ground{stroke-width:2}.emb .rock{stroke:var(--ink-2);stroke-width:.7;opacity:.6}
 .emb .solid,.emb .solid-p,.emb .doc,.emb .ped{fill:var(--paper);stroke-width:1.5}.emb .ped{stroke-width:2}
-.emb .col{stroke:var(--dif);stroke-width:1.3}.emb .tip{stroke-width:2}.emb .re{stroke:var(--conc);stroke-dasharray:3 3}
+.emb .col{stroke:var(--ink);stroke-width:1.3}.emb .tip{stroke-width:2}.emb .re{stroke:var(--conc);stroke-dasharray:3 3}
 .emb .dot,.emb .crime,.emb .city{fill:var(--ink);stroke:none}.emb .crime{fill:var(--dif)}
 .emb .grains circle{fill:var(--ink-2);stroke:none}.emb .wall{stroke-width:2.2}.emb .rim{stroke-width:2.8}
 .emb .screen{stroke-width:1.3}.emb .mesh{stroke:var(--ink-2);stroke-width:.8}.emb .exit{stroke:var(--conc);stroke-dasharray:2 3}
-.emb .wave{stroke:var(--dif);stroke-width:.9;opacity:.5}.emb .bank{fill:var(--paper-2);stroke-width:1.5}
-.emb .tower{stroke-width:2}.emb .deck{stroke-width:3}.emb .hanger{stroke:var(--dif);stroke-width:.8;opacity:.75}
-.emb .cable{stroke:var(--dif);stroke-width:2.2}
+.emb .wave{stroke:var(--ink-2);stroke-width:.9;opacity:.5}.emb .bank{fill:var(--paper-2);stroke-width:1.5}
+.emb .tower{stroke-width:2}.emb .deck{stroke-width:3}.emb .hanger{stroke:var(--ink-2);stroke-width:.8;opacity:.75}
+.emb .cable{stroke:var(--ink);stroke-width:2.2}
 .emb .cty{stroke-width:.8;vector-effect:non-scaling-stroke}.emb .cty.mix{fill:var(--mix-wash);stroke:var(--mix)}
 .emb .cty.dif{fill:var(--dif-wash);stroke:var(--dif)}.emb .cty.conc{fill:var(--conc-wash);stroke:var(--conc)}
 .emb .coast{stroke:var(--ink-2);stroke-width:.9;vector-effect:non-scaling-stroke}
@@ -202,12 +202,12 @@ CSS = """<style data-home-emblems>
 .emb .court{fill:var(--paper);stroke:var(--ink);stroke-width:1.8}
 .emb .core{fill:var(--paper-2);stroke:var(--ink-2);stroke-width:1}.emb .ring{stroke:var(--ink-2);stroke-width:.9;opacity:.8}
 .emb .live-band{stroke:var(--dif-wash);stroke-width:12}.emb .live{stroke:var(--dif);stroke-width:1.4}
-.emb .ray{stroke:var(--dif);stroke-width:1.3}.emb .tipd{fill:var(--dif);stroke:none}
-.emb .dais{fill:var(--paper-2);stroke-width:1.2}.emb .evid{fill:var(--dif-wash);stroke:var(--dif);stroke-dasharray:3 3}
-.emb .scale{stroke:var(--dif);stroke-width:1.5}.emb .bar{stroke-width:2}.emb .san{fill:var(--dif-wash);stroke:var(--dif);stroke-width:1.6}
+.emb .ray{stroke:var(--ink);stroke-width:1.3}.emb .tipd{fill:var(--ink);stroke:none}
+.emb .dais{fill:var(--paper-2);stroke-width:1.2}.emb .evid{fill:var(--paper-2);stroke:var(--ink-2);stroke-dasharray:3 3}
+.emb .scale{stroke:var(--ink);stroke-width:1.5}.emb .bar{stroke-width:2}.emb .san{fill:var(--dif-wash);stroke:var(--dif);stroke-width:1.6}
 .emb .enter,.emb .short{stroke:var(--ink-2);stroke-dasharray:2 4}
 .emb .rhumb{stroke:var(--ink-2);stroke-width:.5;opacity:.35}.emb .land{fill:var(--paper-2);stroke:var(--ink-2);stroke-width:.8}
-.emb .trad{stroke:var(--dif);stroke-width:1.8;stroke-dasharray:5 4}.emb .trad.solid{stroke-dasharray:none}
+.emb .trad{stroke:var(--ink);stroke-width:1.8;stroke-dasharray:5 4}.emb .trad.solid{stroke-dasharray:none}
 .emb .rose{fill:var(--paper);stroke:var(--ink);stroke-width:1.1}
 </style>"""
 
