@@ -1,6 +1,6 @@
 {
-"version":"ff720812056e",
-"bytes":62196353,
+"version":"53627231c457",
+"bytes":62196464,
 "reader":275,
 "files":[
 "assets/backstage-egg.js",
@@ -1612,7 +1612,7 @@
 "courses/direito-latino-americano/revisao-atividade.html":"554f55f08b",
 "courses/metodologia-juridica/assets/curso.css":"bf04c7e09a",
 "courses/metodologia-juridica/assets/curso.js":"cd2b00aa64",
-"courses/metodologia-juridica/aula-01.html":"719ee80101",
+"courses/metodologia-juridica/aula-01.html":"033c6ad339",
 "courses/metodologia-juridica/aula-02.html":"7a48847a0b",
 "courses/metodologia-juridica/aula-03.html":"aa2e5a1858",
 "courses/metodologia-juridica/aula-04.html":"53db76176e",
