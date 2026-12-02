@@ -16,6 +16,7 @@
 <nav class="topbar"><a href="../../courses/metodologia-juridica/index.html">← Metodologia Jurídica</a><span>Aula 08 · Casuísmo e sistema II</span><button class="theme-toggle" type="button" aria-pressed="false" title="Alternar modo noite"><span class="tt-track" aria-hidden="true"><span class="tt-knob"></span></span><span class="tt-label">Modo noite</span></button></nav>
 <style>
 .mj08-chart { max-width: 790px; margin-inline: auto !important; }
+.mj08-desk svg text { font-size: 13px; }
 .mj08-phone { display: none; }
 .mj08-chart [data-thread] { cursor: pointer; }
 .mj08-chart [data-thread]:focus-visible { outline: 1px solid var(--dif); outline-offset: 3px; }
@@ -31,6 +32,18 @@
 .mj08-margin { width: 100%; max-width: 390px; align-self: center; }
 .mj08-margin svg, .mj08-plate svg { display: block; width: 100%; height: auto; }
 .lesson-body .margin-run > aside.gloss { position: static; }
+@media (min-width: 1160px) {
+  .lesson-body .margin-run {
+    grid-template-columns: minmax(0, 1fr) 650px minmax(0, 1fr);
+    column-gap: 0;
+  }
+  .lesson-body .margin-run > .reading { grid-column: 2; }
+  .lesson-body .margin-run > aside.gloss {
+    grid-column: 3;
+    justify-self: end;
+    width: calc(100% - 24px);
+  }
+}
 @media (max-width:760px) and (orientation:portrait) {
   .mj08-desk { display: none; }
   .mj08-phone { display: block; }
