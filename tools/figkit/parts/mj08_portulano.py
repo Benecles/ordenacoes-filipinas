@@ -69,7 +69,7 @@ def chart(portrait, variant):
             courses[1] = ("M666,72 L457,28 67,143",)
             courses[2] = ("M207,245 L666,72", "M666,72 L560,192 228,261")
             labels = [(364, 112), (325, 40), (453, 216)]
-        dates = [(20, 105, "1524", None), (66, 105, "1535", None)]
+        dates = [(20, 105, "1524", None), (20, 125, "1535", None)]
         rose = (678, 242)
     out = [path(d, S.MUTED) for d in coast]
     out.extend(compass(*rose))
