@@ -5,7 +5,7 @@ to Santo Domingo, Mexico, Lima and the Reductions, and onward to Manila, with th
 rose pointing west to CASO vs. SISTEMA.
 Under the reader's hand: hover/focus/click one of the four routes (intertextualidade, traducao,
 forum, gargalo) to highlight its rhumb line and the corresponding lesson chapter.
-Variants: carta (default), roda, meridiano.
+Variants v2 (radial) and v3 (the Madrid strait) were rendered in hero-variants and dropped; this chart won.
 """
 import math
 from . import svg as S
@@ -84,19 +84,19 @@ def _hero_desktop():
         port(*mexico, S.INK, 4.4),
         port(*lima, S.INK, 4.8),
         port(*manila, S.INK, 4.2),
-        line(trento[0], trento[1], 952, 42, S.MUTED, 0.8),
+        line(trento[0], trento[1], 972, 28, S.MUTED, 0.8),
         line(madrid[0], madrid[1], 868, 52, S.MUTED, 0.8),
         line(salamanca[0], salamanca[1], 774, 42, S.MUTED, 0.8),
         line(sevilha[0], sevilha[1], 834, 152, S.MUTED, 0.8),
-        line(santo_domingo[0], santo_domingo[1], 314, 80, S.MUTED, 0.8),
+        line(santo_domingo[0], santo_domingo[1], 306, 46, S.MUTED, 0.8),
         line(mexico[0], mexico[1], 182, 60, S.MUTED, 0.8),
         line(lima[0], lima[1], 208, 226, S.MUTED, 0.8),
         line(manila[0], manila[1], 88, 186, S.MUTED, 0.8),
-        label(962, 34, "Trento · 1551", anchor="end", size=12),
+        label(992, 24, "Trento · 1551", anchor="end", size=12),
         label(874, 48, "Madrid · 1680", size=12, tone=S.CONC),
         label(768, 40, "Salamanca · 1556", anchor="end", size=12),
         label(840, 162, "Sevilha · 1569", size=12),
-        label(320, 78, "S. Domingo", size=12),
+        label(310, 42, "S. Domingo", size=12),
         label(178, 54, "México · 1585", anchor="end", size=12),
         label(202, 232, "Lima · 1582–83", anchor="end", size=12),
         label(94, 190, "Manila · 1582", size=12),
@@ -110,7 +110,7 @@ def _hero_desktop():
         path(d_int, "transparent", 24),
         port(*mexico, S.DIF, 4.6),
         port(*manila, S.DIF, 4.2),
-        label(490, 32, "Regimes abertos · concílios e leitura mútua", kind="gloss", anchor="middle", size=12, tone=S.DIF),
+        label(540, 30, "Regimes abertos · concílios e leitura mútua", kind="gloss", anchor="middle", size=12, tone=S.DIF),
     ])
 
     # 2. Tradução de Salamanca e Sevilha às Índias (blue mid arc)
@@ -143,61 +143,6 @@ def _hero_desktop():
     ])
 
     return S.svg(w, h, "Carta portulana da literatura normativa pragmática nos impérios ibéricos", out).replace('role="img"', 'role="group"')
-
-
-def _hero_roda():
-    """Studio variant v2: concentric circuits around Salamanca and Madrid."""
-    w, h = 1000, 355
-    hub = (490, 174)
-    out = _rhumb_web([hub], 420, 14) + [
-        S.circle(*hub, 72, fill="none", stroke=S.GRID, stroke_width=1.0),
-        S.circle(*hub, 148, fill="none", stroke=S.GRID, stroke_width=0.8, stroke_dasharray="4 4"),
-        port(*hub, S.INK, 5.0),
-        label(490, 206, "Pequenos livros · uso imediato", anchor="middle", size=12.5),
-        *_compass_west(500, 320, 18, label_size=12),
-    ]
-    spokes = [
-        ("intertextualidade", "Regimes abertos · concílios", (780, 82), "Lima · México · Manila", S.DIF, "start", None),
-        ("traducao", "Duas traduções · ars inveniendi", (220, 82), "Salamanca · Sevilha", S.DIF, "end", None),
-        ("forum", "Forum internum · confissão", (780, 246), "Trento · iudex animarum", S.DIF, "start", "6 4"),
-        ("gargalo", "Saturação · 15.000 docs", (220, 246), "Madrid · Recopilación 1680", S.CONC, "end", None),
-    ]
-    for key, title, (px, py), sub, tone, anc, dash in spokes:
-        dx = 14 if anc == "start" else -14
-        out += _thread_group(key, title, [
-            line(hub[0], hub[1], px, py, tone, 2.2, stroke_dasharray=dash, class_="mj05-rhumb"),
-            line(hub[0], hub[1], px, py, "transparent", 24),
-            port(px, py, tone, 4.6),
-            label(px + dx, py - 6, title, kind="gloss", anchor=anc, size=12.5, tone=tone),
-            label(px + dx, py + 14, sub, anchor=anc, size=12, tone=S.INK),
-        ])
-    return S.svg(w, h, "Circuitos concêntricos de tradução normativa (variante radial)", out).replace('role="img"', 'role="group"')
-
-
-def _hero_meridiano():
-    """Studio variant v3: four east-west meridian transects from Iberia to the Pacific."""
-    w, h = 1000, 355
-    sx = 300
-    out = _rhumb_web([(740, 178)], 380, 12) + [
-        line(sx, 44, sx, 286, S.INK2, 1.5),
-        *_compass_west(780, 314, 18, label_size=12),
-    ]
-    rows = [
-        ("intertextualidade", "Intertextualidade · séc. XI–XVI", 64, "Europa → Lima · México · Manila", S.DIF, None),
-        ("traducao", "Tradução · Soto vs. Mercado", 132, "Salamanca · Sevilha (1556–69)", S.DIF, None),
-        ("forum", "Forum internum · Trento (1551)", 200, "Confessor como iudex animarum", S.DIF, "6 4"),
-        ("gargalo", "Saturação e gargalo · 1596–1680", 268, "15.000 cédulas → Recopilación", S.CONC, None),
-    ]
-    for key, title, yy, sub, tone, dash in rows:
-        out += _thread_group(key, title, [
-            line(sx, yy, 550, yy, tone, 2.2, stroke_dasharray=dash, class_="mj05-rhumb"),
-            line(sx, yy, 550, yy, "transparent", 24),
-            port(sx, yy, tone, 4.6),
-            port(550, yy, tone, 4.2),
-            label(sx - 16, yy + 4, title, anchor="end", size=12, tone=tone),
-            label(566, yy + 4, sub, kind="gloss", size=12, tone=S.INK2),
-        ])
-    return S.svg(w, h, "Meridianos de conhecimento normativo (variante vertical)", out).replace('role="img"', 'role="group"')
 
 
 def _hero_portrait():
@@ -252,9 +197,4 @@ def _hero_portrait():
 def build(params):
     if params.get("portrait", False):
         return _hero_portrait(), []
-    variant = params.get("variant", "carta")
-    if variant == "roda":
-        return _hero_roda(), []
-    if variant == "meridiano":
-        return _hero_meridiano(), []
     return _hero_desktop(), []
