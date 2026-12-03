@@ -22,6 +22,8 @@ bar: Aula 03 · Casuísmo e sistema I: o caso
 .mj03-plate { max-width: 820px; width: 100%; margin-inline: auto !important; }
 .mj03-side { max-width: 450px; width: 100%; margin-inline: auto !important; }
 .mj03-step-fig { max-width: 450px; width: 100%; margin-inline: auto !important; }
+.lesson-body .scrolly.gloss-run.spread { grid-template-columns: minmax(0, 1.3fr) minmax(0, 450px); gap: 44px; align-items: start; }
+.lesson-body .scrolly.gloss-run > figure.mj03-step-fig { position: static; top: auto; align-self: start; margin-top: 175px !important; }
 .lesson-body .wide-source { padding: 24px clamp(20px, 3vw, 38px) !important; }
 .lesson-body .spread.wide-right > figure.mj03-side { align-self: stretch; display: flex; flex-direction: column; justify-content: center; position: static !important; top: auto !important; }
 .lesson-body .exam-section > .exam-lede { max-width: 650px; margin-inline: auto; }
@@ -33,6 +35,7 @@ bar: Aula 03 · Casuísmo e sistema I: o caso
     position: sticky;
     top: var(--stick, 140px);
     align-self: start;
+    margin-top: 0 !important;
   }
 }
 @media (min-width: 1160px) {
@@ -51,6 +54,8 @@ bar: Aula 03 · Casuísmo e sistema I: o caso
   .mj03-desk { display: none; }
   .mj03-phone { display: block; }
   .mj03-chart figcaption, .mj03-bermudez figcaption { min-height: 4.5em; }
+  .lesson-body .scrolly.gloss-run.spread { grid-template-columns: 1fr; }
+  .lesson-body .scrolly.gloss-run > figure.mj03-step-fig { margin-top: 0 !important; }
   .scrolly.gloss-run:has(.mj03-step-fig) { gap: 12px; }
   .scrolly.gloss-run:has(.mj03-step-fig) > :is(.reading, .panels) { display: contents; }
   .mj03-step-fig.panels > .panel { grid-area: auto; opacity: 1; visibility: visible; }
@@ -83,7 +88,7 @@ bar: Aula 03 · Casuísmo e sistema I: o caso
   <div class="chapter-head"><h2>A crença casuísta e sua dupla herança</h2></div>
   <div class="margin-run">
     <div class="reading">
-      <p class="lede" data-mj03-rumo="tradicao">Na <a href="aula-02.html#praxistica">praxística portuguesa</a>, a certeza jurídica buscava apoio nos julgados do reino. No final do século XV, no mundo hispânico, partir do <span class="term" tabindex="0" data-def="Acontecimento concreto ou fato controverso que serve de base à determinação da lei e à decisão do pleito.">caso</span> correspondia a uma sólida crença coletiva e não a uma enunciação controversa.</p>
+      <p class="lede" data-mj03-rumo="tradicao">Na <a href="aula-02.html#praxistica-generos">praxística portuguesa</a>, a certeza jurídica buscava apoio nos julgados do reino. No final do século XV, no mundo hispânico, partir do <span class="term" tabindex="0" data-def="Acontecimento concreto ou fato controverso que serve de base à determinação da lei e à decisão do pleito.">caso</span> correspondia a uma sólida crença coletiva e não a uma enunciação controversa.</p>
       <p>Para determinar o grau de estimação coletiva dessa atitude, Víctor Tau Anzoátegui adota a distinção de José Ortega y Gasset entre crenças e ideias, desenvolvida por Julián Marías e incorporada à história do pensamento por José Antonio Maravall. Uma <span class="term" tabindex="0" data-def="Pressuposto coletivo profundo, vital e silencioso, recebido do passado e vivido sem necessidade de demonstração intelectual.">crença</span> é manifestação profunda da realidade, mais vital que intelectual, recebida do passado com aprovação silente e sem precisar de prova nos escritos de época, enquanto uma <span class="term" tabindex="0" data-def="Enunciado intelectual explícito, flutuante e controverso que exige prova e formulação consciente.">ideia</span> é epidérmica, flutuante e exige ser enunciada e provada por uma operação intelectual precisa.</p>
     </div>
     <aside class="gloss"><span class="runin">O título original da Parte I</span> No livro de 1992, este estudo abre a primeira parte sob o título <span class="held">“O casuísmo, crença social”</span> (<em>El Casuismo, creencia social</em>). A fórmula antecipa a tese de Tau porque quem respira dentro de uma crença coletiva não redige tratados para prová-la.</aside>

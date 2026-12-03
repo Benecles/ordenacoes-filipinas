@@ -9,7 +9,7 @@ Variants: carta (winner, default), ventos (radial wind-rose), circulos (concentr
 """
 import math
 from . import svg as S
-from .mj02_portulano import line, path, label, port, thread_group
+from .mj02_portulano import line, path, label, port
 
 COAST_IBERIA_DESK = (
     "M624,14 L600,32 586,58 576,88 578,118 564,142 552,168 542,196 558,214 "
@@ -47,7 +47,16 @@ def _rhumb_web(hubs, reach=420, n=12):
     return out
 
 
-def _compass_west(x, y, r=19):
+def _thread_group(key, title, items):
+    return [
+        f'<g data-thread="{key}" data-fio="{key}" data-lk="{key}" tabindex="0" '
+        f'role="button" aria-pressed="false" aria-label="{S.esc(title)}">',
+        *items,
+        "</g>",
+    ]
+
+
+def _compass_west(x, y, r=19, label_size=11.5):
     return [
         line(x - r, y, x + r, y, S.MUTED, 0.9),
         line(x, y - r * 0.72, x, y + r * 0.72, S.MUTED, 0.9),
@@ -55,8 +64,8 @@ def _compass_west(x, y, r=19):
         line(x - r * 0.58, y + r * 0.58, x + r * 0.58, y - r * 0.58, S.GRID, 0.7),
         S.circle(x, y, r * 0.34, fill=S.PAPER, stroke=S.INK2, stroke_width=0.9),
         S.path(f"M{x - r - 6},{y} L{x - 3},{y - 4.2} L{x - 3},{y + 4.2} Z", fill=S.INK),
-        label(x - r - 10, y + 4.5, "Caso", kind="gloss", anchor="end", size=14),
-        label(x + r + 8, y + 4.5, "Sistema", kind="gloss", size=14),
+        label(x - r - 10, y + 4, "Caso", kind="gloss", anchor="end", size=label_size),
+        label(x + r + 8, y + 4, "Sistema", kind="gloss", size=label_size),
     ]
 
 
@@ -93,53 +102,57 @@ def _hero_desktop():
         line(castela[0], castela[1], 666, 286, S.MUTED, 0.8),
         line(nova_esp[0], nova_esp[1], 96, 56, S.MUTED, 0.8),
         line(cuzco[0], cuzco[1], 194, 294, S.MUTED, 0.8),
-        label(886, 209, "Roma · Celso", size=13.5),
-        label(812, 114, "Bolonha", anchor="middle", size=14),
-        label(530, 62, "Salamanca · 1583", anchor="end", size=13.5),
-        label(672, 294, "Castela · Bermúdez", size=13.5),
-        label(96, 50, "Nova Espanha", size=14),
-        label(198, 298, "Lima · Cuzco · Solórzano", size=13.5),
-        label(198, 317, "1582", kind="date", size=13),
-        *_compass_west(468, 328, 19),
+        label(886, 209, "Roma · Celso", size=12),
+        label(812, 114, "Bolonha", anchor="middle", size=12),
+        label(530, 62, "Salamanca · 1583", anchor="end", size=12),
+        label(672, 294, "Castela · Bermúdez", size=12),
+        label(96, 50, "Nova Espanha", size=12),
+        label(198, 298, "Lima · Cuzco · Solórzano", size=12),
+        label(198, 314, "1582", kind="date", size=11.5),
+        *_compass_west(468, 328, 19, label_size=11.5),
     ]
 
     # 1. Tradição romano-medieval (blue)
+    d_trad = f"M{roma[0]},{roma[1]} Q796,174 {bolonha[0]},{bolonha[1]} Q734,126 {castela[0]},{castela[1]}"
     r_trad = [
-        path(f"M{roma[0]},{roma[1]} Q796,174 {bolonha[0]},{bolonha[1]} Q734,126 {castela[0]},{castela[1]}",
-             S.DIF, 2.2, class_="mj03-rhumb"),
+        path(d_trad, S.DIF, 2.2, class_="mj03-rhumb"),
+        path(d_trad, "transparent", 24),
         port(*roma, S.DIF, 4.5),
         port(*castela, S.DIF, 4.5),
-        label(824, 92, "Tradição romano-medieval", kind="gloss", anchor="middle", size=14, tone=S.DIF),
+        label(824, 92, "Tradição romano-medieval", kind="gloss", anchor="middle", size=12, tone=S.DIF),
     ]
-    out += thread_group("tradicao", "Tradição romano-medieval: Roma, Bolonha e Castela", r_trad, (640, 74, 260, 136))
+    out += _thread_group("tradicao", "Tradição romano-medieval: Roma, Bolonha e Castela", r_trad)
 
     # 2. Teologia e casos morais (blue)
+    d_teol = f"M{salamanca[0]},{salamanca[1]} Q416,74 {nova_esp[0]},{nova_esp[1]}"
     r_teol = [
-        path(f"M{salamanca[0]},{salamanca[1]} Q416,74 {nova_esp[0]},{nova_esp[1]}",
-             S.DIF, 2.1, class_="mj03-rhumb"),
+        path(d_teol, S.DIF, 2.1, class_="mj03-rhumb"),
+        path(d_teol, "transparent", 24),
         port(*salamanca, S.DIF, 4.5),
         port(*nova_esp, S.DIF, 4.5),
-        label(292, 68, "Providência e casos morais", kind="gloss", anchor="middle", size=14, tone=S.DIF),
+        label(292, 68, "Providência e casos morais", kind="gloss", anchor="middle", size=12, tone=S.DIF),
     ]
-    out += thread_group("teologia", "Teologia moral e providência: Salamanca às Índias", r_teol, (92, 48, 535, 92))
+    out += _thread_group("teologia", "Teologia moral e providência: Salamanca às Índias", r_teol)
 
     # 3. Cultura barroca (orange)
+    d_bar = f"M{castela[0]},{castela[1]} Q634,204 {sevilha[0]},{sevilha[1]} Q428,228 {lima[0]},{lima[1]}"
     r_bar = [
-        path(f"M{castela[0]},{castela[1]} Q634,204 {sevilha[0]},{sevilha[1]} Q428,228 {lima[0]},{lima[1]}",
-             S.CONC, 2.1, class_="mj03-rhumb"),
+        path(d_bar, S.CONC, 2.1, class_="mj03-rhumb"),
+        path(d_bar, "transparent", 24),
         port(*sevilha, S.CONC, 4.2),
-        label(358, 160, "Barroco · ocasião e variedade", kind="gloss", anchor="middle", size=14, tone=S.CONC),
+        label(358, 160, "Barroco · ocasião e variedade", kind="gloss", anchor="middle", size=12, tone=S.CONC),
     ]
-    out += thread_group("barroco", "Noções barrocas: movimento, ocasião e hierarquia", r_bar, (140, 144, 515, 110))
+    out += _thread_group("barroco", "Noções barrocas: movimento, ocasião e hierarquia", r_bar)
 
     # 4. Experiência indiana (orange dashed)
+    d_ind = f"M{sevilha[0]},{sevilha[1]} Q420,276 {cuzco[0]},{cuzco[1]}"
     r_ind = [
-        path(f"M{sevilha[0]},{sevilha[1]} Q420,276 {cuzco[0]},{cuzco[1]}",
-             S.CONC, 2.1, stroke_dasharray="6 4", class_="mj03-rhumb"),
+        path(d_ind, S.CONC, 2.1, stroke_dasharray="6 4", class_="mj03-rhumb"),
+        path(d_ind, "transparent", 24),
         port(*cuzco, S.CONC, 4.5),
-        label(494, 292, "Experiência e particularismo", kind="gloss", anchor="middle", size=13.5, tone=S.CONC),
+        label(494, 292, "Experiência e particularismo", kind="gloss", anchor="middle", size=12, tone=S.CONC),
     ]
-    out += thread_group("indias", "Caso, lugar e tempo nas Índias", r_ind, (165, 224, 450, 76))
+    out += _thread_group("indias", "Caso, lugar e tempo nas Índias", r_ind)
 
     return S.svg(w, h, "Carta portulana da crença casuísta entre Europa e Índias", out).replace('role="img"', 'role="group"')
 
@@ -152,8 +165,8 @@ def _hero_ventos():
         S.circle(*hub, 72, fill="none", stroke=S.GRID, stroke_width=1.0),
         S.circle(*hub, 150, fill="none", stroke=S.GRID, stroke_width=0.8, stroke_dasharray="4 4"),
         port(*hub, S.INK, 5),
-        label(520, 206, "Castela · Salamanca", anchor="middle", size=14),
-        *_compass_west(520, 318, 18),
+        label(520, 206, "Castela · Salamanca", anchor="middle", size=12),
+        *_compass_west(520, 318, 18, label_size=11.5),
     ]
     spokes = [
         ("tradicao", "Tradição romano-medieval", (760, 96), "Roma · Bolonha · Celso", S.DIF, "start"),
@@ -165,12 +178,12 @@ def _hero_ventos():
         dx = 12 if anc == "start" else -12
         grp = [
             line(hub[0], hub[1], px, py, tone, 2.2, class_="mj03-rhumb"),
+            line(hub[0], hub[1], px, py, "transparent", 24),
             port(px, py, tone, 4.8),
-            label(px + dx, py - 4, title, kind="gloss", anchor=anc, size=14, tone=tone),
-            label(px + dx, py + 16, lbl, anchor=anc, size=13.5, tone=S.INK),
+            label(px + dx, py - 4, title, kind="gloss", anchor=anc, size=12, tone=tone),
+            label(px + dx, py + 14, lbl, anchor=anc, size=11.5, tone=S.INK),
         ]
-        bx = px if anc == "start" else px - 200
-        out += thread_group(key, title, grp, (min(hub[0], bx), min(hub[1], py) - 24, abs(px - hub[0]) + 210, abs(py - hub[1]) + 56))
+        out += _thread_group(key, title, grp)
     return S.svg(w, h, "Rosa dos ventos da crença casuísta", out).replace('role="img"', 'role="group"')
 
 
@@ -183,8 +196,8 @@ def _hero_circulos():
         S.circle(cx, cy, 98, fill="none", stroke=S.DIF, stroke_width=1.2),
         S.circle(cx, cy, 144, fill="none", stroke=S.CONC, stroke_width=1.2, stroke_dasharray="5 4"),
         port(cx, cy, S.INK, 5.5),
-        label(cx, cy - 12, "CASO", anchor="middle", size=14.5, tone=S.DIF),
-        *_compass_west(835, 304, 18),
+        label(cx, cy - 12, "CASO", anchor="middle", size=12.5, tone=S.DIF),
+        *_compass_west(835, 304, 18, label_size=11.5),
     ]
     rings = [
         ("tradicao", "Tradição romano-medieval", (492, 178), (620, 76), "Roma · Bolonha · Celso", S.DIF),
@@ -196,11 +209,12 @@ def _hero_circulos():
         anc = "start" if lx > cx else "end"
         grp = [
             line(sx, sy, lx, ly, tone, 2.0, class_="mj03-rhumb"),
+            line(sx, sy, lx, ly, "transparent", 24),
             port(sx, sy, tone, 4.2),
-            label(lx + (8 if anc == "start" else -8), ly - 4, title, kind="gloss", anchor=anc, size=14, tone=tone),
-            label(lx + (8 if anc == "start" else -8), ly + 16, sub, anchor=anc, size=13.5, tone=S.INK2),
+            label(lx + (8 if anc == "start" else -8), ly - 4, title, kind="gloss", anchor=anc, size=12, tone=tone),
+            label(lx + (8 if anc == "start" else -8), ly + 14, sub, anchor=anc, size=11.5, tone=S.INK2),
         ]
-        out += thread_group(key, title, grp, (min(sx, lx) - 180, ly - 24, 380, 52))
+        out += _thread_group(key, title, grp)
     return S.svg(w, h, "Círculos concêntricos da crença casuísta", out).replace('role="img"', 'role="group"')
 
 
@@ -239,32 +253,40 @@ def _hero_portrait():
         label(284, 192, "Castela", size=13),
         label(96, 270, "Nova Espanha", anchor="end", size=13),
         label(244, 448, "Lima · Cuzco", size=13),
-        *_compass_west(246, 488, 16),
+        *_compass_west(246, 488, 16, label_size=13),
     ]
 
+    d_trad = f"M{roma[0]},{roma[1]} L{bolonha[0]},{bolonha[1]} L{castela[0]},{castela[1]}"
     r_trad = [
-        path(f"M{roma[0]},{roma[1]} L{bolonha[0]},{bolonha[1]} L{castela[0]},{castela[1]}", S.DIF, 2.1, class_="mj03-rhumb"),
+        path(d_trad, S.DIF, 2.1, class_="mj03-rhumb"),
+        path(d_trad, "transparent", 24),
         label(144, 24, "Tradição romana", kind="gloss", anchor="end", size=13.5, tone=S.DIF),
     ]
-    out += thread_group("tradicao", "Tradição romano-medieval", r_trad, (10, 6, 300, 128))
+    out += _thread_group("tradicao", "Tradição romano-medieval", r_trad)
 
+    d_teol = f"M{salamanca[0]},{salamanca[1]} Q106,184 {nova_esp[0]},{nova_esp[1]}"
     r_teol = [
-        path(f"M{salamanca[0]},{salamanca[1]} Q106,184 {nova_esp[0]},{nova_esp[1]}", S.DIF, 2.1, class_="mj03-rhumb"),
+        path(d_teol, S.DIF, 2.1, class_="mj03-rhumb"),
+        path(d_teol, "transparent", 24),
         label(342, 224, "Providência e moral", kind="gloss", anchor="end", size=13.5, tone=S.DIF),
     ]
-    out += thread_group("teologia", "Teologia moral e providência", r_teol, (10, 70, 330, 260))
+    out += _thread_group("teologia", "Teologia moral e providência", r_teol)
 
+    d_bar = f"M{sevilha[0]},{sevilha[1]} Q176,284 {lima[0]},{lima[1]}"
     r_bar = [
-        path(f"M{sevilha[0]},{sevilha[1]} Q176,284 {lima[0]},{lima[1]}", S.CONC, 2.1, class_="mj03-rhumb"),
+        path(d_bar, S.CONC, 2.1, class_="mj03-rhumb"),
+        path(d_bar, "transparent", 24),
         label(342, 266, "Barroco · ocasião", kind="gloss", anchor="end", size=13.5, tone=S.CONC),
     ]
-    out += thread_group("barroco", "Noções barrocas", r_bar, (110, 134, 230, 304))
+    out += _thread_group("barroco", "Noções barrocas", r_bar)
 
+    d_ind = f"M{sevilha[0]},{sevilha[1]} Q202,320 {cuzco[0]},{cuzco[1]}"
     r_ind = [
-        path(f"M{sevilha[0]},{sevilha[1]} Q202,320 {cuzco[0]},{cuzco[1]}", S.CONC, 2.0, stroke_dasharray="5 4", class_="mj03-rhumb"),
+        path(d_ind, S.CONC, 2.0, stroke_dasharray="5 4", class_="mj03-rhumb"),
+        path(d_ind, "transparent", 24),
         label(342, 326, "Particularismo", kind="gloss", anchor="end", size=13.5, tone=S.CONC),
     ]
-    out += thread_group("indias", "Particularismo indiano", r_ind, (134, 134, 208, 326))
+    out += _thread_group("indias", "Particularismo indiano", r_ind)
 
     return S.svg(w, h, "Carta portulana da crença casuísta (telefone)", out).replace('role="img"', 'role="group"')
 
