@@ -1,6 +1,6 @@
 {
-"version":"32b341699e2e",
-"bytes":62485960,
+"version":"ab82f7fcecb8",
+"bytes":62675279,
 "reader":275,
 "files":[
 "assets/backstage-egg.js",
@@ -1616,7 +1616,7 @@
 "courses/metodologia-juridica/aula-02.html":"c9069fddf3",
 "courses/metodologia-juridica/aula-03.html":"2af5c0603a",
 "courses/metodologia-juridica/aula-04.html":"375efa1ce0",
-"courses/metodologia-juridica/aula-05.html":"3d527b3259",
+"courses/metodologia-juridica/aula-05.html":"a0ae466157",
 "courses/metodologia-juridica/aula-06.html":"b9252f7853",
 "courses/metodologia-juridica/aula-07.html":"9198d46199",
 "courses/metodologia-juridica/aula-08.html":"7cc301f4ba",
@@ -1624,8 +1624,8 @@
 "courses/metodologia-juridica/aula-14.html":"a16dd3727a",
 "courses/metodologia-juridica/aula-15.html":"355ad16f1b",
 "courses/metodologia-juridica/cartoes.html":"124b14352c",
-"courses/metodologia-juridica/index.html":"f6ffd20d6a",
-"courses/metodologia-juridica/":"f6ffd20d6a",
+"courses/metodologia-juridica/index.html":"c981795c4b",
+"courses/metodologia-juridica/":"c981795c4b",
 "courses/processo-civil-i/artigos.html":"53cb8e3ea0",
 "courses/processo-civil-i/assets/aula-03.css":"3f18961bea",
 "courses/processo-civil-i/assets/aula-03.js":"0ab07d52b0",
