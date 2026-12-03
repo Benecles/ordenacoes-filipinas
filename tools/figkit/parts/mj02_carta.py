@@ -4,7 +4,7 @@ Object: a portolan chart of the Portuguese coast. Three rhumb lines bring the iu
 university 1290/1309 in blue; the Castilian route 1348/1361 in orange, because it arrives mediated and is broken by
 the direct texts of 1361). A lead line (sonda) hangs off Lisboa and shows the five degrees of the Ordenações.
 Under the reader's hand: hover/focus a rhumb or the sonda and it thickens, the rest fades (page script).
-Chosen from three drawn variants (planar chart, fan over a sounding profile, radial star); the chart won: it is a place.
+Three variants were drawn (planar chart, profile with depth section, radial star; renders in the run's hero-variants/); the planar chart won: it is a place.
 """
 import math
 from . import svg as S

@@ -62,6 +62,7 @@ def _desktop():
     ]
     for idx, (prop, sub, brake, cite, comp) in enumerate(ROWS):
         y = 82 + idx * 82
+        out.append(f'<g data-hrow="{idx}" tabindex="0" role="button" aria-pressed="false" aria-label="{S.esc(prop)}">')
         # Horizontal blue proposal hits vertical orange barrier at x=318 and deflects
         out += [
             port(36, y, S.DIF, 4.5),
@@ -76,6 +77,8 @@ def _desktop():
             path(f"M318,{y+24} Q430,{y+38} 568,{y+26} H788", S.INK, 1.8),
             port(792, y + 26, S.INK, 4.5),
             label(796, y + 12, comp, anchor="end", size=14.5, tone=S.INK),
+            S.rect(18, y - 34, 788, 82, fill=S.PAPER, opacity=0),
+            "</g>",
         ]
     return S.svg(w, h, "Propostas humanistas, travões locais e compromisso português", out)
 
@@ -90,6 +93,7 @@ def _portrait():
     out = []
     for idx, (prop, brake, cite, comp) in enumerate(short_rows):
         y0 = 34 + idx * 126
+        out.append(f'<g data-hrow="{idx}" tabindex="0" role="button" aria-pressed="false" aria-label="{S.esc(prop)}">')
         out += [
             port(24, y0, S.DIF, 4),
             line(28, y0, 326, y0, S.DIF, 1.8),
@@ -102,6 +106,8 @@ def _portrait():
             path(f"M120,{y0+54} Q120,{y0+78} 175,{y0+78} H326", S.INK, 1.8),
             port(326, y0 + 78, S.INK, 4),
             label(24, y0 + 82, comp, size=13.5, tone=S.INK),
+            S.rect(12, y0 - 26, 330, 118, fill=S.PAPER, opacity=0),
+            "</g>",
         ]
     return S.svg(w, h, "Propostas humanistas e travões locais", out)
 
