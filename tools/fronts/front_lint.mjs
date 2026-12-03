@@ -8,14 +8,16 @@ const require = createRequire(import.meta.url);
 const bundled = path.join(homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
 const systemChrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const executablePath = process.env.FRONT_CHROME || (existsSync(systemChrome) ? systemChrome : undefined);
+const markSelector = 'a[data-encodes="lesson"], a.hz, .hz.soon, [data-lesson-mark], svg a[href*="aula-"]';
+const indexSelector = '.front-lessons, .mj-map-index, .lesson-links';
+const rowSelector = '.reg-row, .front-lesson-row, .mj-map-index a, .lesson-links a, .unit-links a';
 
-function inspect() {
+function inspect(markSelector) {
   const drawing = document.querySelector('.front-drawing');
   const title = document.querySelector('.front-title');
   if (!drawing || !title) return { findings: ['missing front title or drawing'], links: [] };
   const findings = [];
   const phone = innerWidth <= 600;
-  const markSelector = 'a[data-encodes="lesson"], a.hz, .hz.soon, [data-lesson-mark], svg a[href*="aula-"]';
   const encoding = new Set(['lesson', 'anchor', 'route', 'unit', 'exam', 'base', 'legend']);
   const normalize = text => text.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   const visible = node => {
@@ -155,10 +157,141 @@ function inspect() {
 function captionContains({ lessonTitle, goal }) {
   if (!lessonTitle || !goal) return false;
   const clean = text => text.replace(/\s+/g, ' ').trim().toLowerCase();
-  const caption = [...document.querySelectorAll('.front-drawing :is(figcaption,.does)')].filter(el => {
+  const caption = [...document.querySelectorAll('.front-drawing :is(.scene-caption-current, figcaption:not(:has(.scene-caption-current)), .does)')].filter(el => {
     return el.getBoundingClientRect().width && Number(getComputedStyle(el).opacity) > 0;
   }).map(el => clean(el.textContent)).join(' ');
   return caption.includes(clean(lessonTitle)) && caption.includes(clean(goal));
+}
+
+function instrumentStability(indexSelector) {
+  const callbacks = new Map();
+  const count = key => callbacks.set(key, (callbacks.get(key) || 0) + 1);
+  addEventListener('scroll', event => count(event.target), { capture: true });
+  window.ResizeObserver = class extends ResizeObserver {
+    constructor(callback) {
+      super((entries, observer) => {
+        count(observer);
+        callback(entries, observer);
+      });
+    }
+  };
+
+  window.frontStability = {
+    start(target, step) {
+      const elements = {
+        hero: document.querySelector('.front-scene-hero, .front-drawing'),
+        index: document.querySelector(indexSelector),
+        target,
+      };
+      const sample = () => {
+        const values = { scrollY, scrollHeight: document.documentElement.scrollHeight };
+        for (const [name, element] of Object.entries(elements)) {
+          if (!element) continue;
+          const box = element.getBoundingClientRect();
+          for (const prop of ['x', 'y', 'width', 'height']) values[`${name}.${prop}`] = box[prop];
+        }
+        return values;
+      };
+      callbacks.clear();
+      const before = sample();
+      if (step) scrollBy({ top: step, behavior: 'instant' });
+      let previous = sample();
+      const movement = new Map();
+      const frame = () => {
+        const current = sample();
+        for (const key of Object.keys(current)) {
+          const delta = Math.abs(current[key] - previous[key]);
+          if (delta <= 1) continue;
+          const change = movement.get(key) || { peak: 0, frames: 0 };
+          change.peak = Math.max(change.peak, delta);
+          change.frames++;
+          movement.set(key, change);
+        }
+        previous = current;
+        this.frame = requestAnimationFrame(frame);
+      };
+      this.frame = requestAnimationFrame(frame);
+      this.finish = () => {
+        cancelAnimationFrame(this.frame);
+        // The instant scroll is deliberate, but must never resize the page or its regions.
+        for (const key of Object.keys(before)) {
+          if (!step || !/^(scrollHeight|.*\.(width|height))$/.test(key)) continue;
+          const delta = Math.abs(previous[key] - before[key]);
+          if (delta > 1 && !movement.has(key)) movement.set(key, { peak: delta, frames: 1 });
+        }
+        const findings = [...movement].map(([key, { peak, frames }]) =>
+          `${key} Δ${peak.toFixed(2)}px (${frames} frame changes)`);
+        for (const type of ['scroll', 'ResizeObserver']) {
+          const peak = Math.max(0, ...[...callbacks].filter(([key]) =>
+            (key instanceof ResizeObserver) === (type === 'ResizeObserver')).map(([, count]) => count));
+          if (peak > 6) findings.push(`${type} fired ${peak} times`);
+        }
+        return findings;
+      };
+    },
+  };
+}
+
+async function checkStability(page, fail) {
+  const targets = await page.locator(
+    `.front-drawing :is(${markSelector}), ${rowSelector}`
+  ).all();
+  async function finish(action) {
+    const findings = await page.evaluate(() => new Promise(resolve => {
+      const until = performance.now() + 500;
+      const wait = now => {
+        if (now >= until) resolve(window.frontStability.finish());
+        else requestAnimationFrame(wait);
+      };
+      requestAnimationFrame(wait);
+    }));
+    if (findings.length) fail(`stability ${action}: ${findings.join(', ')}`);
+  }
+  for (const target of targets) {
+    if (!await target.isVisible()) continue;
+    await page.mouse.move(0, 0);
+    const hit = await target.evaluate(el => {
+      const surface = el.querySelector('.hit, [data-hit]') || el;
+      surface.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+      const box = surface.getBoundingClientRect();
+      const left = Math.max(0, box.left);
+      const top = Math.max(0, box.top);
+      const right = Math.min(innerWidth, box.right);
+      const bottom = Math.min(innerHeight, box.bottom);
+      const x = (left + right) / 2;
+      const y = (top + bottom) / 2;
+      const name = el.getAttribute('aria-label') || el.getAttribute('href') || el.textContent.trim();
+      return { x, y, name, reachable: el.contains(document.elementFromPoint(x, y)) };
+    });
+    if (!hit.reachable) {
+      fail(`stability hover could not reach ${hit.name}`);
+      continue;
+    }
+    await target.evaluate(el => window.frontStability.start(el));
+    await page.mouse.move(hit.x, hit.y);
+    await finish(`hover ${hit.name}`);
+  }
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  const { width, height } = page.viewportSize();
+  const origins = [{ x: width / 2, y: height / 2 }];
+  const indexRow = page.locator(rowSelector).first();
+  if (await indexRow.count()) origins.push(null);
+  for (const origin of origins) {
+    const point = origin || await indexRow.evaluate(row => {
+      row.scrollIntoView({ block: 'center', behavior: 'instant' });
+      const { x, y, width, height } = row.getBoundingClientRect();
+      return { x: x + width / 2, y: y + height / 2 };
+    });
+    await page.mouse.move(point.x, point.y);
+    for (const step of [24, 24, -24]) {
+      const y = await page.evaluate(() => scrollY);
+      await page.evaluate(({ point, selector, step }) => {
+        const target = document.elementFromPoint(point.x, point.y)?.closest(selector);
+        window.frontStability.start(target, step);
+      }, { point, selector: `${markSelector}, ${rowSelector}`, step });
+      await finish(`scroll ${y} by ${step}px`);
+    }
+  }
 }
 
 const [root, temp, ...args] = process.argv.slice(2);
@@ -167,7 +300,8 @@ const fileFor = url => path.join(root, decodeURIComponent(new URL(url).pathname)
 const isFile = file => statSync(file, { throwIfNoEntry: false })?.isFile();
 const separator = args.indexOf('--');
 const sizes = args.slice(0, 4).map(size => size.split('x').map(Number));
-const themes = args.slice(4, separator);
+const stabilityOnly = args.includes('--stability-only');
+const themes = args.slice(4, separator).filter(theme => !theme.startsWith('--'));
 const slugs = args.slice(separator + 1);
 let failed = false;
 let browser;
@@ -183,12 +317,15 @@ try {
     const checked = new Map();
     let courseFailed = false;
     for (const [width, height] of sizes) for (const theme of themes) {
+      const stability = width >= 1000 && theme === themes[0];
+      if (stabilityOnly && !stability) continue;
       function fail(message) {
         console.log(`FAIL ${slug} ${width}x${height} ${theme}: ${message.replace(/\s+/g, ' ')}`);
         courseFailed = failed = true;
       }
-      const context = await browser.newContext({ viewport: { width, height }, colorScheme: theme, reducedMotion: 'reduce', serviceWorkers: 'block' });
+      const context = await browser.newContext({ viewport: { width, height }, colorScheme: theme, reducedMotion: stability ? 'no-preference' : 'reduce', serviceWorkers: 'block' });
       try {
+        if (stability) await context.addInitScript(instrumentStability, indexSelector);
         await context.addInitScript(value => localStorage.setItem('ordenacoes-theme', value), theme);
         await context.route('**/*', async route => {
           const url = route.request().url();
@@ -200,7 +337,12 @@ try {
         const response = await page.goto(new URL(`courses/${slug}/index.html`, base).href);
         if (!response?.ok()) throw Error(`front HTTP status ${response?.status()}`);
         await page.evaluate(() => document.fonts.ready);
-        const { findings, links } = await page.evaluate(inspect);
+        if (stabilityOnly) {
+          await checkStability(page, fail);
+          continue;
+        }
+        if (stability) await page.emulateMedia({ reducedMotion: 'reduce' });
+        const { findings, links } = await page.evaluate(inspect, markSelector);
         await page.screenshot({ path: path.join(temp, `${slug}-${width}-${theme}.png`), animations: 'disabled' });
         findings.forEach(fail);
         for (const [index, lesson] of links.entries()) {
@@ -221,6 +363,10 @@ try {
           } catch {
             fail(`lesson mark could not be hovered: ${lesson.name}`);
           }
+        }
+        if (stability) {
+          await page.emulateMedia({ reducedMotion: 'no-preference' });
+          await checkStability(page, fail);
         }
       } catch (error) {
         fail(error.message);

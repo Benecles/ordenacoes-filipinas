@@ -31,18 +31,23 @@ def stitch(slug, directory):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=ROOT, help="site checkout or extracted revision to audit")
+    parser.add_argument("--stability-only", action="store_true", help="run only the desktop hover and scroll checks")
     parser.add_argument("slugs", nargs="+")
-    slugs = parser.parse_args().slugs
+    args = parser.parse_args()
+    root = args.root.resolve()
+    slugs = args.slugs
     for slug in slugs:
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
             parser.error(f"invalid course slug: {slug}")
-        if not (ROOT / "courses" / slug / "index.html").is_file():
+        if not (root / "courses" / slug / "index.html").is_file():
             parser.error(f"course front missing: {slug}")
 
     with tempfile.TemporaryDirectory() as temp:
         result = subprocess.run([
-            "node", str(HERE / "front_lint.mjs"), str(ROOT),
-            temp, *(f"{w}x{h}" for w, h in VIEWPORTS), *THEMES, "--", *slugs,
+            "node", str(HERE / "front_lint.mjs"), str(root),
+            temp, *(f"{w}x{h}" for w, h in VIEWPORTS), *THEMES,
+            *(["--stability-only"] if args.stability_only else []), "--", *slugs,
         ])
         for slug in slugs:
             directory = Path(temp)

@@ -388,25 +388,38 @@ def _scene_drawing(data, course):
     exam_data = _esc(json.dumps(exams, ensure_ascii=False))
     exam_year = _esc(scene.get("exam_year"))
     next_exam = _esc(scene.get("next_exam"))
+    hint = "Explore as aulas pelos números no mapa."
+    # The tallest caption at the current width reserves the slot, even before interaction.
+    caption_sizes = []
+    for entry in scene["lessons"]:
+        lesson = live.get(entry["href"])
+        if lesson is not None:
+            goal = (lesson.get("reg") or {}).get("does") or lesson.get("desc", "")
+            caption_sizes.append(f'<div><strong>{_esc(lesson["title"])}</strong><span>{_esc(goal or hint)}</span></div>')
+    reserved = "".join(caption_sizes)
     return ('<section class="front-drawing" aria-label="Desenho do curso">'
             f'<figure class="front-scene" data-exams="{exam_data}" data-exam-year="{exam_year}" '
             f'data-next-exam="{next_exam}">{art}{legend}'
-            '<figcaption aria-live="polite"><strong></strong><span>Explore as aulas pelos números no mapa.</span></figcaption>'
-            f'{SCENE_SCRIPT}</figure></section>')
+            '<figcaption><div class="scene-caption-sizes" aria-hidden="true">'
+            f'<div><span>{hint}</span></div>{reserved}</div>'
+            f'<div class="scene-caption-current" aria-live="polite"><strong></strong><span>{hint}</span></div>'
+            f'</figcaption></figure>{SCENE_SCRIPT}</section>')
 
 
 SCENE_SCRIPT = """<script>
 (() => {
-  const scene = document.currentScript.closest('.front-scene');
-  const caption = scene.querySelector('figcaption');
+  const scene = document.currentScript.previousElementSibling;
+  const caption = scene.querySelector('.scene-caption-current');
   const title = caption.querySelector('strong');
   const goal = caption.querySelector('span');
   const hint = goal.textContent;
   const links = [...scene.querySelectorAll('a[data-encodes="lesson"]')];
   const selector = 'a[data-encodes="lesson"]';
-  let hovered, focused;
+  let hovered, focused, shown;
   function show() {
     const link = focused || hovered;
+    if (link === shown) return;
+    shown = link;
     title.textContent = link?.dataset.title || '';
     goal.textContent = link?.dataset.goal || hint;
   }
@@ -477,12 +490,13 @@ SCENE_CSS = """
 .front-scene .scene-legend i { width: 24px; border-top: 2px solid var(--ink-2); }
 .front-scene .scene-legend i.tradition { border-color: var(--dif); }
 .front-scene .scene-legend i.return { border-top-style: dotted; }
-.front-scene figcaption { display: block; margin: 10px 0 0; padding: 10px 0 0; min-height: 4.1em;
+.front-scene figcaption { position: relative; display: block; margin: 10px 0 0; padding: 10px 0 0; min-height: 4.1em;
   border-top: 1px solid var(--rule); color: var(--ink-2); font: 15px/1.45 var(--serif); }
+.front-scene .scene-caption-sizes { display: grid; grid-template-columns: minmax(0, 1fr); visibility: hidden; }
+.front-scene .scene-caption-sizes > div { grid-area: 1 / 1; }
+.front-scene .scene-caption-current { position: absolute; inset: 10px 0 0; }
 .front-scene figcaption strong { display: block; color: var(--ink); font: 650 15px/1.3 var(--sans); }
 .front-scene figcaption strong:empty { display: none; }
-@media (min-width: 1000px) {
-}
 @media (max-width: 699px) and (orientation: portrait) {
   .front-scene svg.front-art-desktop { display: none; }
   .front-scene svg.front-art-phone { display: block; }
