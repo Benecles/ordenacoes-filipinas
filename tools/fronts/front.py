@@ -162,7 +162,7 @@ class Box:
                 and abs(self.y - other.y) < (self.height + other.height) / 2 + 3)
 
 
-def _place_labels(labels, obstacles, width, height, font_size):
+def _place_labels(labels, obstacles, width, height, font_size, gaps=(6, 14, 24)):
     """Try near positions first. Repack earlier labels when adding an optional name."""
     directions = ((0, -1), (1, 0), (-1, 0), (0, 1), (1, -1), (-1, -1), (1, 1), (-1, 1))
     candidates = {}
@@ -172,7 +172,7 @@ def _place_labels(labels, obstacles, width, height, font_size):
         half_w, half_h = (advance + 8) / 2, font_size * .8
         x, y = label.point
         choices = []
-        for gap in (6, 16, 28, 42):
+        for gap in (g for g in gaps if not label.optional or g <= 14):
             for dx, dy in directions:
                 box = Box(x + dx * (label.radius + gap + half_w),
                           y + dy * (label.radius + gap + half_h), half_w * 2, half_h * 2)
@@ -304,8 +304,28 @@ def _scene_svg(scene, layout, base, lessons, routes):
             labels.append(Label(entry["short"], (x, y), radius, "lesson", optional=True))
 
     arrow_id = f"scene-arrow-{layout}"
-    label_art = "".join(_label_svg(label, choice, size)
-                        for label, choice in _place_labels(labels, obstacles, width, height, size).items())
+    # Routes are obstacles too, so names sit in open water beside a line, never across it.
+    lanes = []
+    for route in routes:
+        (x, y), (u, v) = anchors[route["from"]], anchors[route["to"]]
+        bend = route.get("bend", 0)
+        cx, cy = (x + u) / 2 - (v - y) * bend, (y + v) / 2 + (u - x) * bend
+        steps = max(4, int(math.hypot(u - x, v - y) / 8))
+        for i in range(1, steps):
+            t = i / steps
+            q = 1 - t
+            lanes.append(Box(q*q*x + 2*q*t*cx + t*t*u, q*q*y + 2*q*t*cy + t*t*v, 4, 4))
+    placed = None
+    for field, gaps in ((obstacles + lanes, (6, 14, 24)), (obstacles + lanes, (6, 14, 24, 36)),
+                        (obstacles, (6, 14, 24, 36, 48))):
+        try:
+            placed = _place_labels(labels, field, width, height, size, gaps)
+            break
+        except ValueError:
+            continue
+    if placed is None:
+        raise ValueError("Scene labels do not fit. Give the required anchors more space.")
+    label_art = "".join(_label_svg(label, choice, size) for label, choice in placed.items())
     unit_art = "".join(f'<g data-encodes="unit" role="group" aria-label="{_esc(scene["units"][unit]["label"])}">'
                        f'{"".join(links)}</g>' for unit, links in marks.items() if links)
     return (f'<svg class="front-art-{layout}" viewBox="0 0 {width} {height}" role="group" '
@@ -313,7 +333,9 @@ def _scene_svg(scene, layout, base, lessons, routes):
             f'<defs><marker id="{arrow_id}" viewBox="0 0 7 8" refX="6" refY="4" markerWidth="7" '
             'markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">'
             '<path d="M1 1L6 4L1 7" fill="none" stroke="context-stroke"/></marker></defs>'
-            f'<g data-encodes="base" aria-hidden="true">{base(layout)}</g>'
+            f'<clipPath id="scene-clip-{layout}"><rect x="1" y="1" width="{width-2}" height="{height-2}"/></clipPath>'
+            f'<g data-encodes="base" aria-hidden="true" clip-path="url(#scene-clip-{layout})"><rect class="scene-sea" x="1" y="1" '
+            f'width="{width-2}" height="{height-2}"/>{base(layout)}</g>'
             + "".join(_scene_route(route, anchors, arrow_id) for route in routes)
             + "".join(dots) + label_art + unit_art + "</svg>")
 
@@ -407,16 +429,19 @@ SCENE_CSS = """
   width: min(100%, 1680px); margin-inline: auto; box-sizing: border-box;
   padding-inline: clamp(16px, 4vw, 64px);
 }
-.front-scene { margin: 14px auto 0; max-width: 1100px; }
+.front-scene { margin: 12px auto 0; max-width: min(1200px, calc((100svh - 330px) * 2.5)); margin-inline: 0; }
+.front-scene .scene-sea { fill: var(--paper); stroke: var(--rule); stroke-width: 1; }
 .front-scene svg { width: 100%; height: auto; display: block; overflow: hidden; }
 .front-scene svg.front-art-phone { display: none; }
-.front-scene .scene-land { fill: var(--paper-2); stroke: var(--ink-2); stroke-width: .75; vector-effect: non-scaling-stroke; }
-.front-scene .scene-route { fill: none; stroke: var(--ink-2); stroke-width: 1.3; }
+.front-scene .scene-land { fill: var(--paper-2); stroke: var(--ink-2); stroke-opacity: .55; stroke-width: .6; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.front-scene .scene-route { fill: none; stroke: var(--ink-2); stroke-width: 1.2; stroke-linecap: round; }
 .front-scene .scene-route.tradition { stroke: var(--dif); stroke-width: 2; }
 .front-scene .scene-route.return { stroke-dasharray: 1 5; stroke-linecap: round; }
 .front-scene .scene-exam-cut { fill: none; stroke: var(--conc); stroke-width: 2; }
 .front-scene .scene-anchor { fill: var(--ink-2); }
-.front-scene .scene-label { fill: var(--ink); font-family: var(--serif); font-style: italic; pointer-events: none; }
+.front-scene .scene-label { fill: var(--ink); font-family: var(--serif); font-style: italic; pointer-events: none;
+  paint-order: stroke; stroke: var(--paper); stroke-opacity: .85; stroke-width: 3px; stroke-linejoin: round; }
+.front-scene .scene-label[data-encodes="anchor"] { fill: var(--ink-2); font-size: 13px; letter-spacing: .02em; }
 .front-scene .scene-leader { fill: none; stroke: var(--ink-2); stroke-width: .7; }
 .front-scene .scene-hit { fill: transparent; }
 .front-scene .scene-disc { fill: var(--paper); stroke: var(--ink); stroke-width: 1.1; }
@@ -436,7 +461,6 @@ SCENE_CSS = """
 .front-scene figcaption strong { display: block; color: var(--ink); font: 650 15px/1.3 var(--sans); }
 .front-scene figcaption strong:empty { display: none; }
 @media (min-width: 1000px) {
-  .front-scene-hero { min-height: calc(100svh - 24px); }
 }
 @media (max-width: 699px) and (orientation: portrait) {
   .front-scene svg.front-art-desktop { display: none; }
