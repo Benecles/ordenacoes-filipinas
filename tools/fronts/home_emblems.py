@@ -3,12 +3,12 @@
 
 Six cards are the pre-overhaul drawings, restored verbatim from 1ab6c0d7^ into tools/fronts/home_cards_old/<slug>.svg
 (chairman 02/12: four rounds of new cards rejected; "the old cards were already the right proportion").
-Metodologia's old card (five bars, "séc. XII -> séc. XIX") was abstract; its new one is drawn here in the same language:
-a half compass dial, a black needle with an orange tip swinging from CASO to SISTEMA.
+Metodologia's old card (five bars, "séc. XII -> séc. XIX") was abstract, and its compass dial did not read as law
+(chairman 03/12: "Speed dial doesn't quite scream law"); its new one is drawn here in the same language:
+the judicial syllogism, NORMA + FATO joined by an orange brace and an arrow down to DECISÃO.
 Rewrites the <svg> inside each card and drops the retired <style data-home-emblems|thumbs> blocks:
     python3 tools/fronts/home_emblems.py
 """
-import math
 import re
 from pathlib import Path
 
@@ -22,33 +22,22 @@ def n(x):
 
 
 def metodologia():
-    cx, cy, R = 200, 150, 122
-    pt = lambda r, a: (cx + r * math.cos(math.radians(a)), cy - r * math.sin(math.radians(a)))
-    ink = 'stroke:var(--ink);fill:none;stroke-linecap:round'
+    """The judicial syllogism: norma + fato, joined by an orange brace, arrive at the decisão."""
+    brace = 'stroke:var(--conc);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round'
+    lab = 'font:600 13px var(--mono);letter-spacing:.14em'
+    sub = 'font:500 9px var(--mono);letter-spacing:.06em'
     o = []
-    x0, y0 = pt(R, 180)
-    x1, y1 = pt(R, 0)
-    o.append(f'<path d="M{n(x0)} {n(y0)}A{R} {R} 0 0 1 {n(x1)} {n(y1)}" style="{ink};stroke-width:5"/>')
-    a0, b0 = pt(R - 26, 180)
-    a1, b1 = pt(R - 26, 0)
-    o.append(f'<path d="M{n(a0)} {n(b0)}A{R - 26} {R - 26} 0 0 1 {n(a1)} {n(b1)}" style="{ink};stroke-width:1.5"/>')
-    o.append(f'<path d="M{n(x0 - 10)} {cy}H{n(x1 + 10)}" style="{ink};stroke-width:3"/>')
-    for a in (180, 135, 90, 45, 0):
-        p, q = pt(R + 2, a), pt(R - 26, a)
-        o.append(f'<path d="M{n(p[0])} {n(p[1])}L{n(q[0])} {n(q[1])}" style="{ink};stroke-width:{5 if a in (180, 0, 90) else 3}"/>')
-    # the swing: orange arc with its head, left to right
-    s0, s1 = pt(76, 158), pt(76, 66)
-    o.append(f'<path d="M{n(s0[0])} {n(s0[1])}A76 76 0 0 1 {n(s1[0])} {n(s1[1])}" style="stroke:var(--conc);fill:none;stroke-width:2.5;stroke-dasharray:2 7;stroke-linecap:round"/>')
-    # the needle: black shaft, orange tip
-    ang = 58
-    m, t = pt(70, ang), pt(112, ang)
-    b = pt(-18, ang)
-    o.append(f'<path d="M{n(b[0])} {n(b[1])}L{n(m[0])} {n(m[1])}" style="{ink};stroke-width:6"/>')
-    o.append(f'<path d="M{n(m[0])} {n(m[1])}L{n(t[0])} {n(t[1])}" style="stroke:var(--conc);fill:none;stroke-width:6;stroke-linecap:round"/>')
-    o.append(f'<circle cx="{cx}" cy="{cy}" r="11" style="fill:var(--ink)"/><circle cx="{cx}" cy="{cy}" r="4" style="fill:var(--paper)"/>')
-    big = 'font-size:21px;font-weight:700;letter-spacing:.08em;fill:var(--ink)'
-    o.append(f'<text x="{n(x0 + 6)}" y="174" text-anchor="middle" style="{big}">CASO</text>')
-    o.append(f'<text x="{n(x1 - 6)}" y="174" text-anchor="middle" style="{big}">SISTEMA</text>')
+    for text, small, y in (('§ NORMA', 'premissa maior', 16), ('FATO', 'premissa menor', 64)):
+        o.append(f'<rect x="30" y="{y}" width="270" height="32" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"/>')
+        o.append(f'<text x="44" y="{y + 21}" style="{lab};fill:var(--ink)">{text}</text>')
+        o.append(f'<text x="288" y="{y + 20}" text-anchor="end" style="{sub};fill:var(--ink-2)">{small}</text>')
+    o.append('<circle cx="165" cy="56" r="9" style="fill:var(--conc)"/>'
+             '<path d="M160 56H170M165 51V61" style="stroke:var(--paper);stroke-width:2.2;stroke-linecap:round;fill:none"/>')
+    o.append(f'<path d="M312 16Q324 16 324 28V44Q324 56 336 56Q324 56 324 68V82Q324 96 312 96" style="{brace}"/>')
+    o.append(f'<path d="M336 56H368V108" style="{brace}"/><path d="M360 100L368 110L376 100" style="{brace}"/>')
+    o.append('<rect x="30" y="122" width="350" height="36" style="fill:var(--ink)"/>')
+    o.append(f'<text x="46" y="145" style="{lab};fill:var(--paper)">DECISÃO</text>')
+    o.append(f'<text x="368" y="144" text-anchor="end" style="{sub};fill:var(--paper)">conclusão</text>')
     return '<svg class="fig" viewBox="0 0 400 180" aria-hidden="true">' + ''.join(o) + '</svg>'
 
 
