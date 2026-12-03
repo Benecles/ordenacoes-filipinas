@@ -28,15 +28,15 @@ def build(params):
     if state == 1:
         x1, x2 = _x(1545), _x(1568)
         out += [
-            S.line(x1, y_ax, x1, 134, stroke=S.DIF, stroke_width=2.0),
-            S.line(x2, y_ax, x2, 206, stroke=S.DIF, stroke_width=2.0),
+            S.line(x1, y_ax, x1, 226, stroke=S.DIF, stroke_width=2.0),
+            S.line(x2, y_ax, x2, 86, stroke=S.DIF, stroke_width=2.0),
             S.circle(x1, y_ax, 4.5, fill=S.DIF, stroke=S.DIF, stroke_width=1.5),
             S.circle(x2, y_ax, 4.5, fill=S.PAPER, stroke=S.DIF, stroke_width=1.8),
-            S.text(x1 + 12, 112, "Loayza · bispo 1541 · metropolitano 1545", size=13.5, family=S.MONO, fill=S.DIF),
-            S.text(x1 + 12, 132, "Instrução (1545): pregação como título", size=13.5, family=S.SERIF, font_style="italic", fill=S.INK),
-            S.text(x1 + 12, 152, "Concílios de 1551 e 1567 · Junta", size=13.5, family=S.SERIF, fill=S.INK2),
-            S.text(x2 - 12, 198, "28/12/1568 · Instrucciones", size=13.5, family=S.MONO, fill=S.INK, anchor="end"),
-            S.text(x2 - 12, 218, "Felipe II ao vice-rei Toledo", size=13.5, family=S.SERIF, font_style="italic", fill=S.INK2, anchor="end"),
+            S.text(x2, 108, "28/12/1568 · Instrucciones", size=13, family=S.MONO, fill=S.INK, anchor="middle"),
+            S.text(x2, 128, "Felipe II ao vice-rei Toledo", size=13.5, family=S.SERIF, font_style="italic", fill=S.INK2, anchor="middle"),
+            S.text(x1 + 12, 182, "Loayza · bispo 1541 · metropolitano 1545", size=13, family=S.MONO, fill=S.DIF),
+            S.text(x1 + 12, 204, "Instrução (1545): pregação como título", size=13.5, family=S.SERIF, font_style="italic", fill=S.INK),
+            S.text(x1 + 12, 224, "Concílios de 1551 e 1567 · Junta", size=13.5, family=S.SERIF, fill=S.INK2),
         ]
     elif state == 2:
         xt = _x(1569)
@@ -62,12 +62,12 @@ def build(params):
             S.line(x6, y_ax, x6, 190, stroke=S.DIF, stroke_width=2.4),
             S.circle(x3, y_ax, 4.5, fill=S.CONC, stroke=S.CONC, stroke_width=1.5),
             S.circle(x6, y_ax, 5, fill=S.DIF, stroke=S.DIF, stroke_width=1.5),
-            S.text(x3 - 10, 118, "1573 · Juan de Ovando", size=13.5, family=S.MONO, fill=S.CONC, anchor="end"),
-            S.text(x3 - 10, 138, "crítica à recusa de", size=13.5, family=S.SERIF, font_style="italic", fill=S.INK, anchor="end"),
+            S.text(x3 - 10, 118, "1573 · Juan de Ovando", size=13.5, family=S.MONO, fill=S.INK, anchor="end"),
+            S.text(x3 - 10, 138, "crítica à recusa de", size=13.5, family=S.SERIF, font_style="italic", fill=S.CONC, anchor="end"),
             S.text(x3 - 10, 158, "pároco (Plaza → Mercuriano)", size=13.5, family=S.SERIF, fill=S.INK2, anchor="end"),
             S.path(f"M{x3},124 Q288,156 {x6},190", fill="none", stroke=S.DIF, stroke_width=1.6, stroke_dasharray="4 3"),
-            S.text(x6 - 12, 200, "1576 · 1ª Congregação em Lima", size=13.5, family=S.MONO, fill=S.DIF, anchor="end"),
-            S.text(x6 - 12, 222, "José de Acosta vira a diretriz", size=14, family=S.SERIF, font_style="italic", fill=S.INK, anchor="end"),
+            S.text(x6 - 12, 200, "1576 · 1ª Congregação em Lima", size=13.5, family=S.MONO, fill=S.INK, anchor="end"),
+            S.text(x6 - 12, 222, "José de Acosta vira a diretriz", size=14, family=S.SERIF, font_style="italic", fill=S.DIF, anchor="end"),
             S.text(x6 - 12, 244, "superação das missões volantes", size=13.5, family=S.SERIF, fill=S.INK2, anchor="end"),
         ]
     else:

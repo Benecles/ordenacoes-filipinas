@@ -30,7 +30,8 @@ def _desktop():
         S.circle(*ba, 5.5, fill=S.CONC, stroke=S.CONC, stroke_width=1.5),
         S.text(96, 50, "LIMA · 1582–1583", size=13, family=S.MONO, fill=S.DIF, anchor="middle"),
         S.text(96, 68, "Mogrovejo", size=14, family=S.SERIF, font_style="italic", fill=S.INK, anchor="middle"),
-        S.text(190, 166, "visita · 1648", size=12.5, family=S.MONO, fill=S.CONC),
+        S.line(175, 171, 194, 146, stroke=S.CONC, stroke_width=0.9, stroke_dasharray="2 2"),
+        S.text(264, 136, "visita · 1648", size=12, family=S.MONO, fill=S.CONC, anchor="end"),
         S.text(272, 262, "BUENOS AIRES · 1648–1655", size=13, family=S.MONO, fill=S.CONC, anchor="middle"),
         S.text(272, 282, "Frei Cristóbal de Mancha y Velasco", size=13.5, family=S.SERIF, font_style="italic", fill=S.INK2, anchor="middle"),
     ]

@@ -85,12 +85,12 @@ def _hero_desktop():
         line(lima[0], lima[1], 154, 150, S.MUTED, 0.8),
         line(paraguai[0], paraguai[1], 386, 232, S.MUTED, 0.8),
         line(buenos_aires[0], buenos_aires[1], 420, 304, S.MUTED, 0.8),
-        label(928, 28, "Trento · 1545–63", anchor="end", size=12.5),
-        label(770, 54, "Castela · Índias", anchor="end", size=12.5),
-        label(148, 148, "Lima · 1582–83", anchor="end", size=12.5),
-        label(392, 236, "Paraguai · Reduções", size=12.5),
-        label(426, 308, "Buenos Aires · 1655", size=12.5),
-        *_compass_west(636, 316, 19, label_size=12.5),
+        label(928, 28, "Trento · 1545–63", anchor="end", size=12),
+        label(770, 54, "Castela · Índias", anchor="end", size=12),
+        label(148, 148, "Lima · 1582–83", anchor="end", size=12),
+        label(392, 236, "Paraguai · Reduções", size=12),
+        label(426, 308, "Buenos Aires · 1655", size=12),
+        *_compass_west(636, 316, 19, label_size=11.5),
     ]
 
     # 1. Magistério conciliar regional (blue high Atlantic arc)
@@ -100,7 +100,7 @@ def _hero_desktop():
         path(d_mag, "transparent", 24),
         port(*trento, S.DIF, 4.5),
         port(*lima, S.DIF, 5.0),
-        label(440, 38, "Magistério conciliar regional · Mogrovejo", kind="gloss", anchor="middle", size=12.5, tone=S.DIF),
+        label(440, 38, "Magistério conciliar regional · Mogrovejo", kind="gloss", anchor="middle", size=12, tone=S.DIF),
     ]
     out += _thread_group("magisterio", "Magistério conciliar regional: Trento a Lima", r_mag)
 
@@ -110,7 +110,7 @@ def _hero_desktop():
         path(d_pad, S.DIF, 2.1, class_="mj04-rhumb"),
         path(d_pad, "transparent", 24),
         port(*castela, S.DIF, 4.5),
-        label(520, 120, "Padroado · Conselho das Índias · Toledo", kind="gloss", anchor="middle", size=12.5, tone=S.DIF),
+        label(520, 120, "Padroado · Conselho das Índias · Toledo", kind="gloss", anchor="middle", size=12, tone=S.DIF),
     ]
     out += _thread_group("padroado", "Padroado Real e Conselho das Índias", r_pad)
 
@@ -122,7 +122,7 @@ def _hero_desktop():
         port(*huarochiri, S.DIF, 4.0),
         port(*paraguai, S.DIF, 4.5),
         line(huarochiri[0], huarochiri[1], 180, 218, S.MUTED, 0.8),
-        label(174, 222, "Doctrinas · Huarochirí", kind="gloss", anchor="end", size=12.5, tone=S.DIF),
+        label(174, 222, "Doctrinas · Huarochirí", kind="gloss", anchor="end", size=12, tone=S.DIF),
     ]
     out += _thread_group("missoes", "Doctrinas, línguas gerais e reduções do Paraguai", r_mis)
 
@@ -132,7 +132,7 @@ def _hero_desktop():
         path(d_con, S.CONC, 2.1, class_="mj04-rhumb"),
         path(d_con, "transparent", 24),
         port(*buenos_aires, S.CONC, 4.5),
-        label(256, 336, "Sínodo de 1655 · disputa", kind="gloss", anchor="middle", size=12.5, tone=S.CONC),
+        label(256, 336, "Sínodo de 1655 · disputa", kind="gloss", anchor="middle", size=12, tone=S.CONC),
     ]
     out += _thread_group("conflito", "Conflito jurisdicional no Sínodo de Buenos Aires", r_con)
 
