@@ -1,0 +1,504 @@
+<!--shell
+course: metodologia-juridica
+kind: lesson
+base: house
+title: O jurista hispano-colonial
+bar: Aula 06 · O jurista hispano-colonial
+-->
+<style>
+.mj06-chart { max-width: 1083px; margin-inline: auto !important; }
+.mj06-desk svg, .mj06-phone svg, .mj06-plate svg, .mj06-justica svg, .switcher-art svg { display: block; width: 100%; height: auto; }
+.mj06-phone { display: none; }
+.mj06-chart [data-thread], .mj06-justica [data-jmark] { cursor: pointer; }
+.mj06-chart [data-thread]:focus-visible, .mj06-justica [data-jmark]:focus-visible { outline: 1px solid var(--dif); outline-offset: 3px; }
+.mj06-chart[data-active] [data-thread]:not([aria-pressed="true"]) .mj06-rhumb { opacity: .28; }
+.mj06-chart [data-thread][aria-pressed="true"] .mj06-rhumb { stroke-width: 3; }
+.mj06-justica[data-active] [data-jmark]:not([aria-pressed="true"]) { opacity: .32; }
+.mj06-justica [data-jmark] { transition: opacity .2s ease; }
+.mj06-chart figcaption, .mj06-justica figcaption { min-height: 2.8em; }
+.lesson-body [data-mj06-rumo] { border-inline-start: 2px solid transparent; padding-inline-start: 14px; transition: border-color .2s ease; }
+.lesson-body .mj06-traced { border-inline-start-color: var(--dif); }
+.lesson-body [data-mj06-rumo="critica"].mj06-traced { border-inline-start-color: var(--conc); }
+.mj06-plate, .mj06-justica { max-width: 820px; width: 100%; margin-inline: auto !important; }
+.mj06-step-fig { max-width: 450px; width: 100%; margin-inline: auto !important; }
+.lesson-body .scrolly.gloss-run.spread { grid-template-columns: minmax(0, 1.3fr) minmax(0, 450px); gap: 44px; align-items: start; }
+.lesson-body .scrolly.gloss-run > figure.mj06-step-fig { position: static; top: auto; align-self: start; margin-top: 150px !important; }
+.lesson-body .wide-source { padding: 24px clamp(20px, 3vw, 38px) !important; }
+.lesson-body .exam-section > .exam-lede { max-width: 650px; margin-inline: auto; }
+.lesson-body .exam-section > .xq-set { margin-inline: auto; }
+.switcher-art { min-width: 0; }
+.lesson-body .margin-run > aside.gloss { position: static; }
+@media (max-height: 700px) and (min-width: 761px) {
+  .lesson-body .scrolly.gloss-run > figure.mj06-step-fig {
+    position: sticky;
+    top: var(--stick, 140px);
+    align-self: start;
+    margin-top: 0 !important;
+  }
+}
+@media (min-width: 1160px) {
+  .lesson-body .margin-run {
+    grid-template-columns: minmax(0, 1fr) 650px minmax(0, 1fr);
+    column-gap: 0;
+  }
+  .lesson-body .margin-run > .reading { grid-column: 2; }
+  .lesson-body .margin-run > aside.gloss {
+    grid-column: 3;
+    justify-self: end;
+    width: calc(100% - 24px);
+  }
+}
+@media (max-width:760px) and (orientation:portrait) {
+  .mj06-desk { display: none; }
+  .mj06-phone { display: block; }
+  .mj06-chart figcaption, .mj06-justica figcaption { min-height: 4.5em; }
+  .lesson-body .scrolly.gloss-run.spread { grid-template-columns: 1fr; }
+  .lesson-body .scrolly.gloss-run > figure.mj06-step-fig { margin-top: 0 !important; }
+  .scrolly.gloss-run:has(.mj06-step-fig) { gap: 12px; }
+  .scrolly.gloss-run:has(.mj06-step-fig) > :is(.reading, .panels) { display: contents; }
+  .mj06-step-fig.panels > .panel { grid-area: auto; opacity: 1; visibility: visible; }
+  .scrolly:has(.mj06-step-fig) .step:nth-child(1) { order: 1; }
+  .scrolly:has(.mj06-step-fig) .panel:nth-child(1) { order: 2; }
+  .scrolly:has(.mj06-step-fig) .step:nth-child(2) { order: 3; }
+  .scrolly:has(.mj06-step-fig) .panel:nth-child(2) { order: 4; }
+  .scrolly:has(.mj06-step-fig) .step:nth-child(3) { order: 5; }
+  .scrolly:has(.mj06-step-fig) .panel:nth-child(3) { order: 6; }
+  .scrolly:has(.mj06-step-fig) .step:nth-child(4) { order: 7; }
+  .scrolly:has(.mj06-step-fig) .panel:nth-child(4) { order: 8; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lesson-body [data-mj06-rumo], .mj06-justica [data-jmark] { transition: none; }
+}
+</style>
+<header class="hero">
+  <div class="kicker"><span>Metodologia Jurídica · Caso</span><span>Unidade I · Aula 06</span></div>
+  <h1>O jurista hispano-colonial</h1>
+  <figure class="planta mj06-chart" data-genre="mapa" data-does="traçar · o leitor escolhe uma rota entre Salamanca, Lima, Madri e a sonda do justo título → a carta destaca o trajeto e o capítulo" data-mobile="redraw">
+    <div class="mj06-desk"><!--part mj06_carta {}--></div>
+    <div class="mj06-phone"><!--part mj06_carta {"portrait":true}--></div>
+    <figcaption aria-live="polite">Da cátedra em Salamanca à magistratura em Lima e ao Conselho das Índias em Madri: Juan de Solórzano Pereira defendeu o domínio espanhol com autoridades, razão prática e atenção ao caso.</figcaption>
+  </figure>
+  <p class="deck">Em 1610, Felipe III enviou o jurista salmantino Juan de Solórzano Pereira ao Vice-Reino do Peru para julgar causas locais no direito das Índias Ocidentais. Décadas depois, na <em>Política Indiana</em> (1647), o ex-magistrado reuniu fontes jurídicas romanas com as cédulas régias para sustentar o domínio espanhol sem depender apenas da teologia.</p>
+</header>
+<main class="lesson-body">
+
+<section class="chapter" id="carreira-oficio">
+  <div class="chapter-head"><h2>Do magistério em Salamanca ao Conselho das Índias</h2></div>
+  <div class="margin-run">
+    <div class="reading">
+      <p class="lede" data-mj06-rumo="carreira">Os pequenos livros que circulavam pelo Atlântico formavam a <a href="aula-05.html#livros-em-acao-imperio">literatura normativa pragmática</a> do mundo ibérico, e Juan de Solórzano Pereira (1575–1655) destacou-se entre os juristas a serviço da Coroa espanhola no século XVII. Na historiografia jurídica brasileira, os estudos do <span class="term" tabindex="0" data-def="História e conjunto normativo do direito vigente na América hispano-colonial, construído a partir de leis régias, costumes locais e doutrina erudita.">direito indiano</span> ampliam a visualização do direito colonial no Brasil.</p>
+      <p>No Brasil, o estudo do direito hispano-colonial ainda se restringia às abordagens da disciplina de História da América. Trazer Solórzano Pereira ao circuito histórico-jurídico brasileiro permite dialogar com a História do Direito nacional.</p>
+    </div>
+    <aside class="gloss"><span class="runin">Direito indiano</span> No vocabulário da disciplina, a expressão designa o direito hispano-colonial das Índias Ocidentais, e não o direito da Índia asiática.</aside>
+  </div>
+  <!--quote {"src": "flores-risso-solorzano-2022/00-texto-integral.txt", "from": "Desde a perspectiva da introdução", "to": "ao cenário brasileiro.", "who": "Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)", "kind": ""}-->
+<aside class="fonte" data-spliced data-source="flores-risso-solorzano-2022/00-texto-integral.txt" data-locator="p. 4"><blockquote><p>Desde a perspectiva da introdução paulatina da historiografia jurídica brasileira no cenário internacional a partir de fins do séc. XX, é necessário recordar que os estudos desenvolvidos no contexto do chamado “Derecho Indiano”, ou seja, a história do direito na América hispano-colonial, são relevantes para alcançarmos uma mais completa visualização do próprio contexto da história do direito colonial no Brasil. É dentro desta proposta que deveremos enquadrar o presente estudo sobre um dos mais importantes juristas do período “indiano”, de grande repercussão na Península ibérica e na América hispânica, Solórzano Pereira.</p><p>Devemos lembrar, entretanto, que o estudo do direito hispano-colonial no Brasil ainda está restrito a aproximações que se desenvolvem no âmbito do debate vinculado à disciplina de História da América, no modo que se consolidou no Brasil. Destarte, normalmente a leitura historiográfica feita no Brasil sobre a América espanhola esteve nos limites da historiografia social e política, não havendo, pois, muito contato com o circuito historiográfico-jurídico nacional. Nestes termos, este trabalho apresentará elementos introdutórios sobre a figura de Solórzano Pereira para o debate que se pode consolidar na historiografia jurídica brasileira, buscando dialogar com os autores que se identificam com a História do Direito e que já escreveram sobre o tema no país. A estratégia aqui utilizada será a de apresentar alguns elementos que foram produzidos no debate dos historiadores do direito “indiano”, adequando-os ao cenário brasileiro.</p></blockquote><footer><span>Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)</span><span class="loc">p. 4</span></footer></aside>
+  <div class="margin-run">
+    <div class="reading">
+      <p>Oriundo de família de ilustres juristas espanhóis, Solórzano nasceu em Madri. Concluiu o grau de Licenciado em Leis na Universidade de Salamanca em 1599.</p>
+      <p>Na mesma universidade, assumiu uma cátedra como substituto em 1602, tornando-se titular de Vísperas de Leyes em 1607. Recebeu o grau de doutor em 1608 com tese sobre o parricídio antes de seguir para o Peru.</p>
+      <p>Com a expansão americana das Índias Ocidentais, o Império espanhol precisou formar nas faculdades de <span class="term" tabindex="0" data-def="Faculdade universitária dedicada ao direito civil romano-justinianeu, cursada pelos futuros magistrados e oficiais da Coroa.">Leyes</span> e de <span class="term" tabindex="0" data-def="Faculdade dedicada ao direito da Igreja, indispensável aos juristas ibéricos pela imbricação entre jurisdição régia e eclesiástica.">Cánones</span> uma nova classe burocrática para os vice-reinados. Essa burocracia foi recrutada principalmente nas universidades de Salamanca, Alcalá ou Coimbra durante a União das Coroas. Desses centros saíram os professores das novas universidades americanas fundadas em Santo Domingo, em São Marcos de Lima ou no México.</p>
+      <p>Aos 35 anos, em 1610, Solórzano tornou-se <span class="term" tabindex="0" data-def="Magistrado de uma Audiência colonial encarregado de ouvir as partes, julgar litígios e auxiliar o governo local do vice-reino.">oidor</span> da Audiência de Lima no Vice-Reino do Peru. Recebeu de Felipe III o encargo real de escrever tudo o que julgasse conveniente ao direito das Índias. Segundo Zorraquín Becú, o problema constitucional maior do direito indiano era definir com exatidão o estatuto do Novo Mundo dentro dos reinos da monarquia espanhola. Para solucionar essa posição jurídica perante outras nações, a Coroa precisava do trabalho <em>in loco</em> de pessoas que conhecessem a realidade do Novo Mundo.</p>
+    </div>
+    <aside class="gloss"><span class="runin">Os colegios mayores</span> Criados para estudantes de origem humilde, os <em>colegios mayores</em> castelhanos transformaram-se sob os Áustrias em viveiros de letrados de alta linhagem hábeis no manejo do <em>imperium</em> (Lario 2019).</aside>
+  </div>
+  <!--quote {"src": "flores-risso-solorzano-2022/00-texto-integral.txt", "from": "Assim, com 35 anos, Solórzano", "to": "a realidade do Novo Mundo.", "who": "Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)", "kind": "dec"}-->
+<aside class="fonte dec" data-spliced data-source="flores-risso-solorzano-2022/00-texto-integral.txt" data-locator="p. 5"><blockquote><p>Assim, com 35 anos, Solórzano foi designado “oidor” da Audiência de Lima, no Vice-reinado do Peru, e recebeu o importante encargo real das mãos do Rei Felipe III (1598-1621) de que “atento, escrevesse tudo o que julgasse concernente e conveniente sobre o direito e o governo [das Índias]”,5 sinal da preocupação real e do Conselho das Índias com a administração dos territórios coloniais e com a sua efetiva posição jurídica.</p><p>De fato, “o problema mais importante no direito ‘indiano’ foi definir com exatidão a situação constitucional do Novo Mundo dentro do grande conglomerado político formado pelos diversos reinos que integravam a monarquia espanhola”6, conforme as palavras de Zorraquín Becú. Para que esse problema fosse definido teoricamente e solucionado (de forma que a Coroa pudesse justificar o seu domínio perante as outras nações), era necessário então termos o trabalho e a colaboração in loco de pessoas que conhecessem a realidade do Novo Mundo.</p></blockquote><footer><span>Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)</span><span class="loc">p. 5</span></footer></aside>
+  <div class="reading">
+    <p>Em 1626, já sob Felipe IV, Solórzano retornou à Península Ibérica e percorreu em um único ano os cargos de Fiscal do Conselho Fiscal e do Conselho das Índias até tornar-se Conselheiro das Índias. Jubilado desse órgão em 1641, dedicou-se à consolidação de suas obras, passando a resolver questões consultivas que lhe eram dirigidas em meio à tentativa de centralização da Coroa diante da decadência do Império e das derrotas militares na Europa.</p>
+    <p>Durante a atividade no Conselho das Índias, escreveu em latim os dois tomos do <em>De Indiarum iure</em>, língua comum do campo científico europeu. O tomo inicial foi publicado em 1629 sobre a justa descoberta com a aquisição e retenção das Índias Ocidentais, seguindo-se em 1639 o tomo sobre o justo governo.</p>
+    <p>Já aposentado, foi requisitado a escrever uma versão castelhana, publicada em Madri no ano de 1647 com o título de <em>Política Indiana</em>. Não foi simples tradução, pois Solórzano reformulou o tratado na <span class="held">maturidade intelectual</span> acrescentando muitas partes ao texto anterior. Planejada como obra introdutória a uma Recopilação das Leis das Índias que nunca veio à luz, a obra influenciou a Recopilação promulgada em 1680 pelo rei Carlos II.</p>
+  </div>
+  <!--quote {"src": "flores-risso-solorzano-2022/00-texto-integral.txt", "from": "A “Política Indiana”, no entanto,", "to": "o valor do engenho.8", "who": "Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)", "kind": ""}-->
+<aside class="fonte" data-spliced data-source="flores-risso-solorzano-2022/00-texto-integral.txt" data-locator="p. 6"><blockquote><p>A “Política Indiana”, no entanto, não foi uma simples tradução dos dois tomos de sua obra anterior, tendo sido antes uma espécie de reformulação da obra, feita em sua maturidade intelectual, como diz o próprio autor: E por este motivo decidi não me ater tanto a letra [da obra], mas à intenção, e melhorando-a, acrescentar muitas partes, abreviá-la em outras. Assim retirei de ambas as partes essa obra, que intitulo Política Indiana, que compreende em um só livro tudo que é substancial, pois é nisso que consiste, segundo a doutrina de Seneca, o valor do engenho.8</p></blockquote><footer><span>Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)</span><span class="loc">p. 6</span></footer></aside>
+  <figure class="instrument mj06-plate" data-genre="medida" data-does="examinar · o leitor percorre a escala cronológica de 1575 a 1680 → distingue o tempo de formação, judicatura, escrita latina e revisão castelhana" data-mobile="redraw">
+    <div class="mj06-desk"><!--part mj06_carreira {}--></div>
+    <div class="mj06-phone"><!--part mj06_carreira {"portrait":true}--></div>
+    <figcaption>Da formação salmantina (1599–1608) e da oidoría em Lima (1610–1626) à revisão madura da Política Indiana (1647) e à Recopilación de Carlos II em 1680.</figcaption>
+  </figure>
+  <div class="margin-run">
+    <div class="reading">
+      <p>Na edição de 1647, publicada em único tomo, a obra divide-se em seis livros. O livro I trata da conquista das Índias, enquanto os livros II e III examinam a liberdade dos índios ante o poder público junto ao regime das <em>encomiendas</em>. O livro IV expõe o sistema do <span class="term" tabindex="0" data-def="Regime de cooperação e tutela em que a Santa Sé delegava ao rei hispânico prerrogativas de nomeação e governo eclesiástico nas terras conquistadas.">Patronato</span> espanhol entre Estado e Igreja; o livro V trata dos cargos de governo na administração indiana, e o livro VI descreve a <em>Hacienda Real</em>.</p>
+      <p>As teses sobre o Patronato Real e o <em>Vicariato Regio</em> enfrentaram a crítica de Antonio Lelio de Fermo junto à Cúria Romana. Por decreto de 1647 da Sagrada Congregação do Índice, o <em>De Indiarum iure</em> foi incluído parcialmente no Índice de Livros Proibidos. A Coroa apoiou Solórzano Pereira pelo direito de <span class="held">Pase Regio</span>, enviando em 25 de novembro de 1647 uma Real Cédula às Índias para reter o decreto romano e tornar escassa a efetividade da proibição.</p>
+    </div>
+    <aside class="gloss"><span class="runin">Política Indiana e Recopilación</span> A <em>Política Indiana</em> (1647) reformulou os dois tomos latinos de 1629 e 1639 em único volume castelhano, influenciando a <em>Recopilación</em> promulgada apenas em 1680 por Carlos II.</aside>
+  </div>
+</section>
+
+<section class="chapter" id="metodo-fontes">
+  <div class="chapter-head"><h2>Auctoritas, quæstio, ratio e as quatro fontes</h2></div>
+  <div class="scrolly gloss-run spread">
+    <div class="reading">
+      <p class="step lede" data-panel="mj06-metodo-1" data-mj06-rumo="metodo">A formação de Solórzano Pereira vincula-se à Escola de Salamanca, conhecida por catedráticos como Francisco de Vitória e Domingo de Soto. Historiadores do direito como Thomas Duve mostram que essa escola atuava como comunidade epistêmica espalhada até o Novo Mundo. Embora tenha exercido o magistério em Salamanca por cerca de dez anos, Solórzano agiu como um <span class="held">prático por excelência</span>, resolvendo na <em>Política Indiana</em> questões enfrentadas em seu dia a dia. Segundo Duve, a elaboração do direito indiano ilustra uma produção de conhecimento distribuído em escala global, na qual escrever um livro é atividade prática tanto quanto julgar um caso ou legislar.</p>
+      <p class="step" data-panel="mj06-metodo-2">A <em>Política Indiana</em> mostra o modelo heurístico dos juristas e filósofos do período. Os textos consultados e seus autores recebiam <span class="term" tabindex="0" data-def="Força persuasiva reconhecida a textos antigos, teólogos e juristas anteriores, usada para fundamentar decisões sem pretender originalidade isolada.">auctoritas</span> para justificar soluções jurídicas aos casos concretos, e selecionar essas fontes ante uma questão (<em>quæstio</em>) mostrava o apoio nos antecessores antes da busca de originalidade. As obras literárias greco-latinas serviam também como importantes autoridades para convencer o leitor. Como levantam Luís Miguel Pino Campos para os autores latinos e Carmen Sánchez Maíllo para os contemporâneos, Solórzano acumulou esse caudal erudito desde sua obra sobre o parricídio até o tratado dedicado aos emblemas.</p>
+      <p class="step" data-panel="mj06-metodo-3">Para construir seus argumentos, Solórzano articulou quatro fontes normativas principais, combinando o <a href="aula-01.html#comum"><em>Ius Commune</em></a>, o direito romano, o direito canônico e as Cédulas e <em>Ordenanzas</em> dos Reinos de Espanha. Formado nas faculdades de <em>Leyes</em> e de <em>Cánones</em>, conhecia o provérbio lembrado por Tau Anzoátegui segundo o qual as leis sem os cânones valem pouco, e os <span class="limit">cânones sem as leis</span> nada valem, sendo ambos como um par de luvas.</p>
+      <p class="step" data-panel="mj06-metodo-4">O direito operava então como arte prática de encontrar pelo devido uso da <span class="term" tabindex="0" data-def="Razão prática e critério interpretativo com que o jurista pondera fontes autoritativas, costumes e circunstâncias para alcançar a solução mais justa.">ratio</span> a solução mais justa ao caso concreto. Essas fontes ligavam-se aos costumes e dependiam da formação humanística para discernir o que era efetivamente autoritativo naquele mar de referências (Quiroz 2006). Publicada a <em>Política Indiana</em> após mais de um século de intensos debates sobre o <span class="term" tabindex="0" data-def="Fundamento jurídico legítimo capaz de sustentar a posse e a soberania da Coroa espanhola sobre as terras americanas.">justo título</span>, Solórzano declara compor um <span class="held">ramillete oloroso</span> de flores diversas sem dar a nenhum título mais força do que por si mereça.</p>
+    </div>
+    <figure class="panels mj06-step-fig" data-genre="passos" data-does="percorrer · o leitor acompanha as quatro etapas da oficina de Solórzano → liga a quæstio às fontes, à ratio e à literatura pragmática" data-mobile="fits">
+      <div class="panel on" id="mj06-metodo-1"><!--part mj06_metodo {"state":1}--></div>
+      <div class="panel" id="mj06-metodo-2"><!--part mj06_metodo {"state":2}--></div>
+      <div class="panel" id="mj06-metodo-3"><!--part mj06_metodo {"state":3}--></div>
+      <div class="panel" id="mj06-metodo-4"><!--part mj06_metodo {"state":4}--></div>
+      <figcaption>Oficina heurística de Solórzano: seleção de auctoritates, quatro fontes normativas, ratio humanística e literatura normativa pragmática.</figcaption>
+    </figure>
+  </div>
+  <!--quote {"src": "flores-risso-solorzano-2022/00-texto-integral.txt", "from": "Por isso, historiadores do direito", "to": "modo alternativo de prática.14", "who": "Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)", "kind": "wide-source"}-->
+<aside class="fonte wide-source" data-spliced data-source="flores-risso-solorzano-2022/00-texto-integral.txt" data-locator="p. 7"><blockquote><p>Por isso, historiadores do direito como Thomas Duve afirmam que a elaboração do direito “indiano” é um interessante caso de produção de conhecimento distribuído em escala global no início da Idade Moderna13, que só pode ser entendido se superarmos a dicotomia entre o estudo das normas e o estudo da prática que se desenvolveu na história do direito: Parece que, após um longo período em que os historiadores do direito deixaram de lado a prática, hoje os historiadores estão deixando de lado a lei. É importante superar essa dicotomia enganadora. Escrever um livro é uma atividade tão prática quanto escrever o julgamento de um caso, dar uma opinião, lutar em um duelo ou absolver no confessionário. Exercer uma iurisdictio era também uma prática, mas frequentemente sustentada na ‘lei que está nos livros’; assim como legislar não era de modo algum algo estéril, mas sim um modo alternativo de prática.14</p></blockquote><footer><span>Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)</span><span class="loc">p. 7</span></footer></aside>
+  <!--quote {"src": "flores-risso-solorzano-2022/00-texto-integral.txt", "from": "Pode-se dizer que a “Política Indiana”", "to": "originalidade nas suas respostas.", "who": "Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)", "kind": "dec"}-->
+<aside class="fonte dec" data-spliced data-source="flores-risso-solorzano-2022/00-texto-integral.txt" data-locator="p. 8"><blockquote><p>Pode-se dizer que a “Política Indiana” é um perfeito exemplo do modelo heurístico dos juristas e filósofos do período, em que os textos consultados, assim como os seus respectivos autores, possuíam um local de destaque na argumentação, pois lhes eram atribuídos a “auctoritas” que serviria de base para justificar as soluções jurídicas e morais encontradas para os casos concretos. Além disso, a própria seleção dessas “auctoritates” a serem consultadas na solução de um problema ou questão (“quæstio”) levantada já era um exercício importante da parte do intelectual, que antes buscava se arvorar nos seus antecessores do que buscar necessariamente uma originalidade nas suas respostas.</p></blockquote><footer><span>Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)</span><span class="loc">p. 8</span></footer></aside>
+  <!--quote {"src": "flores-risso-solorzano-2022/00-texto-integral.txt", "from": "Dentro dessa concepção de direito e de mundo,", "to": "oradores e políticos", "who": "Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)", "kind": ""}-->
+<aside class="fonte" data-spliced data-source="flores-risso-solorzano-2022/00-texto-integral.txt" data-locator="p. 8"><blockquote><p>Dentro dessa concepção de direito e de mundo, as obras literárias greco-latinas também eram consideradas como importantes autoridades: citá-las não era apenas um sinal de erudição do autor, mas também uma maneira de convencer o leitor de sua argumentação. Solórzano foi uma viva expressão dessa mentalidade: Uma relação simples dos autores latinos citados pode dar conta de expressar o caudal erudito que Solórzano acumulava e do qual fez um uso frequente desde sua primeira obra, sobre o Parricídio, até a última, dedicada aos emblemas. Mas onde ele mais acumulou erudição foi em sua grande obra latina conhecida como De Indiarum Iure, com milhares de citações diretas e literais, e posteriormente, com citações abreviadas, eu sua obra intitulada Política Indiana. Entre os autores antigos latinos (ou que escreveram em latim) cabe citar poetas, historiadores, dramaturgos, oradores e políticos</p></blockquote><footer><span>Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)</span><span class="loc">p. 8</span></footer></aside>
+  <!--quote {"src": "flores-risso-solorzano-2022/00-texto-integral.txt", "from": "O direito, propriamente, era então visto", "to": "ou aprovação do que por si merece”.20", "who": "Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)", "kind": "wide-source"}-->
+<aside class="fonte wide-source" data-spliced data-source="flores-risso-solorzano-2022/00-texto-integral.txt" data-locator="p. 9"><blockquote><p>O direito, propriamente, era então visto como a arte de se encontrar, através do devido uso da “ratio”, a solução mais justa. As fontes normativas eram lidas de forma a que revelassem a justiça, mas sempre de acordo os parâmetros interpretativos fornecidos pelas outras disciplinas humanísticas. Por mais teóricos que fossem os livros jurídicos, ao fim sempre teriam que se referir a um elemento casuístico, pois o direito era considerado essencialmente a arte prática de se encontrar tais soluções. Solórzano não se furtou a esse procedimento de produção de conhecimento e de escolha de suas referências, e podemos dizer que utilizou quatro principais fontes normativas para o seu trabalho: 1) o “Ius Commune”; 2) o direito romano; 3) as Cédulas e “Ordenanzas” dos Reinos de Espanha; 4) o direito canônico.18Tal seleção demonstra a variedade das fontes jurídicas do período, as quais estavam profundamente ligadas aos costumes e de certo modo à própria história da normatividade e de seus regimes históricos (Duve, 2022): sendo o direito a arte do justo (que era encarado como possuindo uma dimensão objetiva, quiçá ontológica e universal), as leis (e a literatura) antigas sempre poderiam iluminar as soluções para os casos concretos. Sem a formação humanística do período, seria quase impossível navegar por esse “mar” de fontes e discernir o que era efetivamente autoritativo (Quiroz, 2006, p. 191-193). A presença do direito canônico também se explica pelo fato de que os juristas, em sua maioria, assim como Solórzano, eram formados tanto nas faculdades de “Leyes” quanto nas faculdades de “Cánones”. Por sua vez, Tau Anzoátegui nos relata que, segundo um provérbio do período, “as leis sem os cânones valeriam pouco, mas os cânones sem as leis valeriam nada.”19 Solórzano, sob essa perspectiva, irá apresentar um dos maiores problemas do direito “indiano”, qual seja, o do justo título das possessões espanholas nas Américas no início de sua “Política Indiana”. Não podemos esquecer, no entanto, que essa obra foi publicada após mais de um século de intensos debates – encontrando o problema, por assim dizer, quase que solucionado em muitas de suas questões: por isso, pretende, ademais de apresentar sua visão própria, “apresentar os melhores (...) e compor um buquê agradável de flores diversas, (...) sem dar a nenhum título mais força ou aprovação do que por si merece”.20</p></blockquote><footer><span>Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)</span><span class="loc">p. 9</span></footer></aside>
+  <aside class="balanced-note">
+    <p><span class="runin">Erudição e pragmatismo</span> Um livro pertencente à <em>literatura normativa pragmática</em> não se opunha ao livro erudito, pois esperava-se que os práticos empregassem o ensino humanístico recebido para interpretar as fontes.</p>
+    <p><span class="runin">Leis e cânones</span> O aprendizado conjunto em direito civil e direito canônico dotava o jurista de ambos os instrumentos exigidos pela jurisdição indiana, mantendo os tratados próximos da prática forense.</p>
+  </aside>
+</section>
+
+<section class="chapter" id="justica-criticos">
+  <div class="chapter-head"><h2>Os três sentidos de justiça e a réplica aos críticos</h2></div>
+  <div class="margin-run">
+    <div class="reading">
+      <p class="lede">Pelo pragmatismo jurídico peculiar da <em>Política Indiana</em>, faltam ali definições doutrinárias exaustivas da noção de justiça. Segundo o historiador do direito argentino Víctor Tau Anzoátegui, a voz integra ainda assim o vocabulário básico de Solórzano com solidez conceitual proveniente de sua formação intelectual.</p>
+      <p>Tau Anzoátegui distingue três sentidos principais de justiça na obra. Primeiro, aparece a justiça como virtude geral que funda a ordem social. Segundo, surge a acepção aristotélico-tomista entre <span class="held">justiça distributiva e justiça comutativa</span>. Terceiro, firma-se o sentido pragmático em que justo é o estabelecido pelo direito na solução material das controvérsias.</p>
+      <p>Não cabe buscar em Solórzano ou na Segunda Escolástica uma visão contemporânea de justiça típica do <span class="limit">Estado Liberal</span>, pois isso geraria anacronismo. A visão colonial mesclava elementos herdados da Escolástica com reformas humanísticas que mudaram o trabalho com o direito (Ruiz 2015).</p>
+    </div>
+    <aside class="gloss"><span class="runin">Anacronismo recusado</span> A concepção de justiça na <em>Política Indiana</em> não equivale à garantia abstrata do Estado Liberal moderno por articular tradição escolástica com reformas humanísticas.</aside>
+  </div>
+  <!--quote {"src": "flores-risso-solorzano-2022/00-texto-integral.txt", "from": "Por sua vez, o renomado historiador", "to": "trabalhar com o direito (Ruiz, 2015).", "who": "Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)", "kind": "wide-source"}-->
+<aside class="fonte wide-source" data-spliced data-source="flores-risso-solorzano-2022/00-texto-integral.txt" data-locator="p. 10"><blockquote><p>Por sua vez, o renomado historiador do direito argentino, Tau Anzoátegui, quanto ao tratamento da justiça nessa obra, destaca que, como a “Política Indiana” é de um pragmatismo jurídico peculiar, não há ali “noções precisas, nem desenvolvimentos doutrinários ou tratamentos exaustivos em torno a essa noção”, mas que essa é uma categoria que “faz parte do vocabulário básico de Solórzano e que é introduzida adequadamente em sua argumentação, denotando uma solidez conceptual proveniente de sua formação intelectual”.21 Ele destaca três principais sentidos em que o termo justiça é empregado por Solórzano ao longo da obra: a) a justiça encarada de modo geral como virtude e fundamento da ordem social; b) uma acepção de origem aristotélica-tomista, mais específica, que classifica a justiça em justiça distributiva e justiça comutativa; c) um sentido pragmático, no qual o justo é aquilo que é estabelecido pelo direito quando o poder público determina as soluções materiais das controvérsias jurídicas a ele dirigidas (Tau Anzoátegui, 2016, p. 195). Baseando-nos nessa classificação dos sentidos do termo justiça, o presente trabalho apresentar algumas referências concretas ao uso de um desses sentidos no livro I da “Política Indiana”, cujo título por inteiro em castelhano é “Libro primero de la Politica Indiana, En que se trata del Descubrimiento, Descripcion, Predicacion, Adquisicion, i Retencion de las Indias Occidentales, i delos Titulos de ellas”.</p><p>Essa classificação é útil ao evitar certos anacronismos: não podemos buscar em Solórzano ou em outros autores da Segunda Escolástica uma visão contemporânea – típica do Estado Liberal – de justiça. A visão de justiça no período colonial é, em verdade, constituída pela mescla de elementos herdados da Escolástica com elementos surgidos do centro das reformas humanísticas, que afetaram profundamente o modo de se ver e trabalhar com o direito (Ruiz, 2015).</p></blockquote><footer><span>Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)</span><span class="loc">p. 10</span></footer></aside>
+  <figure class="instrument mj06-justica" data-genre="instrumento" data-does="selecionar · o leitor escolhe um dos três arcos de justiça na escala aninhada → identifica o sentido correspondente na Política Indiana" data-mobile="redraw">
+    <div class="mj06-desk"><!--part mj06_justica {}--></div>
+    <div class="mj06-phone"><!--part mj06_justica {"portrait":true}--></div>
+    <figcaption aria-live="polite">Três camadas da justiça em Solórzano segundo Tau Anzoátegui: virtude social, distributiva/comutativa e decisão jurídica concreta, fora do quadro liberal.</figcaption>
+  </figure>
+  <div class="margin-run">
+    <div class="reading">
+      <p data-mj06-rumo="critica">Ao iniciar o Livro I sobre a questão do justo título, Solórzano sustenta que em tese não haveria motivo para questionar um domínio há muito tempo estabelecido. Mesmo se houvesse injustiça nas guerras contra os indígenas, o tempo junto às circunstâncias fáticas justificaria o domínio político como o tempo justifica a propriedade no <span class="held">domínio privado</span> do direito civil.</p>
+      <p>Ainda assim, escreveu sobre o tema porque escritores ligados aos inimigos da Coroa espanhola questionavam a justiça do domínio ibérico para dar cor a ataques às costas americanas e incursões na Ásia. Contra essa linha, na qual figurava o <em>Mare Liberum</em> (1609) de Hugo Grotius, escreveram igualmente o inglês John Selden (<em>Mare clausum</em>) com o português frei Serafim Freitas (<em>De iusto imperio lusitanorum asiatico</em>). Apoiado em Salústio, Solórzano adverte que o silêncio diante de tais tratados pareceria confissão de culpa ou desconfiança da justiça.</p>
+      <p>Em primeira resposta aos críticos, recorre a uma teologia da história pela qual Deus transfere o domínio de territórios entre líderes, o que explicaria o sucesso de poucos espanhóis em terras tão extensas. Logo descarta essa tese com apoio em Francisco de Vitória como argumento <span class="limit">dúbio e falível</span>, pois é impossível comprovar racionalmente que a conquista decorreu de vontade direta de Deus.</p>
+    </div>
+    <aside class="gloss"><span class="runin">Grotius e o mar</span> A crítica de Grotius (1609) ao monopólio ibérico dos mares opôs sua tradição jusnaturalista protestante aos herdeiros de Salamanca, sendo rebatida por John Selden junto a frei Serafim Freitas.</aside>
+  </div>
+  <!--quote {"src": "flores-risso-solorzano-2022/00-texto-integral.txt", "from": "No livro I, após tratar de", "to": "intrínsecas com o domínio privado.", "who": "Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)", "kind": "dec"}-->
+<aside class="fonte dec" data-spliced data-source="flores-risso-solorzano-2022/00-texto-integral.txt" data-locator="p. 11"><blockquote><p>No livro I, após tratar de uma breve apresentação da história do descobrimento das Américas (Índias Ocidentais), ele afirma que irá tratar da questão do justo título do governo espanhol sobre as Índias. Ao apresentar as justificativas das razões pelas quais tratará desse tema no início de seu livro, o autor deixa claro que, em tese, não seria nem necessário que se tratasse do assunto, pois não haveria motivos para se questionar a justiça de um domínio há muito tempo estabelecido. Segundo essa linha argumentativa, portanto, mesmo que houvesse alguma injustiça nas guerras movidas contra os indígenas e na eventual conquista de algum dos territórios (o que, por certo, não admite), o tempo e as circunstâncias fáticas por si só passariam a justificar o domínio, semelhantemente ao fato de que o tempo permite justificar a transferência do justo título de propriedade no direito civil.24 Desta forma, o domínio público, do Estado, possuiria semelhanças intrínsecas com o domínio privado.</p></blockquote><footer><span>Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)</span><span class="loc">p. 11</span></footer></aside>
+  <!--quote {"src": "flores-risso-solorzano-2022/00-texto-integral.txt", "from": "O que o teria levada a escrever", "to": "atacou com muita incisão25:", "who": "Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)", "kind": ""}-->
+<aside class="fonte" data-spliced data-source="flores-risso-solorzano-2022/00-texto-integral.txt" data-locator="p. 11"><blockquote><p>O que o teria levada a escrever era, no entanto, o fato de que, mesmo depois de tanto tempo, a legitimidade e justiça do domínio ibérico estariam sendo questionados por autores afeitos aos inimigos da Coroa espanhola, de forma a justificar ataques à zona costeira das Américas e incursões militares à Ásia, dentre os quais Hugo Grotius, que Solórzano atacou com muita incisão25:</p></blockquote><footer><span>Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)</span><span class="loc">p. 11</span></footer></aside>
+  <!--quote {"src": "flores-risso-solorzano-2022/00-texto-integral.txt", "from": "Dado isso, Solórzano responde a esses", "to": "vontade direta de Deus.", "who": "Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)", "kind": "lim"}-->
+<aside class="fonte lim" data-spliced data-source="flores-risso-solorzano-2022/00-texto-integral.txt" data-locator="p. 12"><blockquote><p>Dado isso, Solórzano responde a esses autores recorrendo a uma teologia da história: Deus, muitas vezes, faz que o domínio de um território ou o domínio de um povo se transfiram de um líder para o outro, o que parece ter acontecido nas Américas, dada a extensão do território e os poucos espanhóis que participaram nessa empreitada. Nada seria mais justo, e conforme o direito, do que seguir o que dispõe a vontade divina. Essa tese, no entanto, é considerada por ele mesmo como incapaz de responder aos seus críticos (sendo um argumento dúbio e falível), pois como já apontara Francisco de Vitória, seria impossível de se comprovar racionalmente que a conquista fora vontade direta de Deus.</p></blockquote><footer><span>Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)</span><span class="loc">p. 12</span></footer></aside>
+</section>
+
+<section class="chapter" id="territorios-intencoes">
+  <div class="chapter-head"><h2>Três classes de territórios e as intenções públicas</h2></div>
+  <div class="reading">
+    <p class="lede" data-mj06-rumo="titulo">Afastada a explicação providencialista, Solórzano retoma o argumento jurídico de que os espanhóis sob Cristóvão Colombo descobriram primeiro as Américas e ocuparam grandes terras vagas. Apoiado em <span class="held">Aristóteles</span> no Livro I da <em>Política</em> junto a Cícero e aos glosadores do direito comum, defende que o domínio vácuo é legitimamente ocupado por quem primeiro o ocupa. O jurista distingue então três tipos diferentes de território segundo Vitória, subdividindo o terceiro grupo com base em José de Acosta.</p>
+  </div>
+  <div class="switcher" aria-label="Classificação jurídica dos territórios americanos">
+    <div class="switcher-tabs" role="group">
+      <button type="button" class="on" data-pick="mj06-t1" aria-pressed="true">I · Terras vazias</button>
+      <button type="button" data-pick="mj06-t2" aria-pressed="false">II · Nativos selvagens</button>
+      <button type="button" data-pick="mj06-t3" aria-pressed="false">III · Nativos civilizados</button>
+    </div>
+    <div class="spread wide-right" data-view="mj06-t1">
+      <div class="switcher-body">
+        <p>Nas ilhas e terras desertas sem um poder que as preenchesse (<em>terras cerbidas, desiertas, i realengas</em>), jamais habitadas ou abandonadas sem cultura, o domínio vácuo era adquirido legitimamente pela <span class="held">primeira ocupação</span> segundo o direito natural e das gentes.</p>
+        <p>Quando o território contava com população estável ou governo indígena próprio, a ocupação simples não bastava como título, abrindo-se o exame da guerra justa.</p>
+      </div>
+      <figure class="instrument" data-genre="objeto" data-does="examinar · o leitor observa o ramo I no levantamento territorial → distingue terras vazias sob primeira ocupação das terras povoadas" data-mobile="redraw">
+        <div class="mj06-desk"><!--part mj06_territorios {"mode":"vazio"}--></div>
+        <div class="mj06-phone"><!--part mj06_territorios {"mode":"vazio","portrait":true}--></div>
+        <figcaption>Classe I: terras desertas e realengas legitimadas pela primeira ocupação.</figcaption>
+      </figure>
+    </div>
+    <div class="spread wide-right" data-view="mj06-t2" hidden>
+      <div class="switcher-body">
+        <p>Sobre territórios com nativos selvagens e agrestes, a vitória em <span class="held">guerra justa</span> justificava o domínio se os povos locais houvessem dado motivo, pois segundo o direito natural os vencidos submetem-se aos vencedores.</p>
+        <p>Segundo o resumo de Tinajeros Arce sobre a <em>Relección I</em> de Francisco de Vitória, esse <em>licitum bellum</em> defensivo respondia a injúrias contra os princípios do <em>ius gentium</em>, como ofensas a embaixadores, bloqueio do comércio e sacrifícios humanos. Na origem desses conflitos bélicos operava um verdadeiro choque cultural entre os espanhóis e os nativos.</p>
+      </div>
+      <figure class="instrument" data-genre="objeto" data-does="examinar · o leitor observa o ramo II no levantamento territorial → identifica a barreira de resistência e as seis injúrias do licitum bellum" data-mobile="redraw">
+        <div class="mj06-desk"><!--part mj06_territorios {"mode":"selvagem"}--></div>
+        <div class="mj06-phone"><!--part mj06_territorios {"mode":"selvagem","portrait":true}--></div>
+        <figcaption>Classe II: povos sem vida civil estável e o recurso às causas de licitum bellum em Vitória.</figcaption>
+      </figure>
+    </div>
+    <div class="spread wide-right" data-view="mj06-t3" hidden>
+      <div class="switcher-body">
+        <p>Na subdivisão de José de Acosta para os nativos civilizados, chineses e japoneses formavam repúblicas com leis e letras próprias, ao passo que peruanos e mexicanos viviam sob reis em povoações marcadas por erros e superstições.</p>
+        <p>Também sobre esses povos, a conquista exigia causa de guerra justa motivada por violação contra o direito das gentes.</p>
+      </div>
+      <figure class="instrument" data-genre="objeto" data-does="examinar · o leitor observa o ramo III bifurcado segundo José de Acosta → separa os povos orientais letrados dos reinos americanos" data-mobile="redraw">
+        <div class="mj06-desk"><!--part mj06_territorios {"mode":"civilizado"}--></div>
+        <div class="mj06-phone"><!--part mj06_territorios {"mode":"civilizado","portrait":true}--></div>
+        <figcaption>Classe III: bifurcação de José de Acosta entre povos orientais letrados e peruanos, mexicanos e chilenos.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <!--quote {"src": "flores-risso-solorzano-2022/00-texto-integral.txt", "from": "Retoma-se, portanto, a um argumento", "to": "III) Territórios com nativos civilizados28;", "who": "Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)", "kind": "dec"}-->
+<aside class="fonte dec" data-spliced data-source="flores-risso-solorzano-2022/00-texto-integral.txt" data-locator="p. 12"><blockquote><p>Retoma-se, portanto, a um argumento jurídico: os espanhóis, através de Cristóvão Colombo, haviam sido os primeiros a descobrirem as Américas, sendo que grandes partes desses territórios estavam vazios e desocupados. Solórzano defende aqui a tese de que um domínio vácuo é legitimamente ocupado por quem primeiro ocupa-se dele, o que já fora defendido por “Aristóteles [no Livro I da Política], Cícero e nossos jurisconsultos e seus glosadores”.27 Distingue-se aqui, seguindo-se os argumentos de Vitória e de outros juristas, três tipos distintos de território: I) Territórios vazios e desocupados, sem um poder que o preenchesse (“terras cerbidas, desiertas, i realengas”); II) Territórios com nativos selvagens, bárbaros e agrestes; III) Territórios com nativos civilizados28;</p></blockquote><footer><span>Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)</span><span class="loc">p. 12</span></footer></aside>
+  <div class="margin-run">
+    <div class="reading">
+      <p>Opositores da Coroa espanhola afirmavam que a verdadeira intenção dos espanhóis fora a conquista da prata e do ouro americanos, alegando que uma origem maculada por intenção viciosa jamais geraria justo título. Solórzano responde que durante quase todo o século XVI os esforços humanos e financeiros da Coroa superaram o retorno direto recebido. Acrescenta que a cobiça presente na alma humana de alguns não anula o mérito de muitos nem o zelo apostólico real.</p>
+      <p>Solórzano divide implicitamente as intenções presentes durante a conquista entre as individuais (virtuosas ou viciosas) diante da <span class="held">intenção pública</span> expressa pelo direito em cédulas e instruções reais. Bastava que a intenção pública manifestada fosse de boa-fé para o justo título, sem que Solórzano pretendesse justificar injustiças particulares ou maus-tratos cometidos contra os índios.</p>
+      <p>Ao poder público e aos particulares tocavam encargos de justiça distintos. Os reis deveriam determinar as linhas gerais da presença europeia nas Américas conforme cada povo e zelar pelas nomeações compartilhadas com o Conselho das Índias. Aos particulares cabia cumprir essas disposições no quanto fosse possível, pois o século XVII possuía uma visão <span class="term" tabindex="0" data-def="Modo de aplicação do direito no século XVII em que circunstâncias concretas podem autorizar solução prudente distinta da diretiva metropolitana.">prudencialista</span> ou probabilística do direito (Ruiz 2008), próxima dos <a href="aula-03.html#casos-morais-empirico">casos morais barrocos</a>, respondendo os excessos perante a justiça penal do reino.</p>
+    </div>
+    <aside class="gloss"><span class="runin">Intenção pública vs. virtude</span> Solórzano elogia a piedade dos reis, sem fundar o domínio político na virtude pessoal do soberano. A boa-fé do título comprova-se juridicamente nas cédulas reais promulgadas pela Coroa.</aside>
+  </div>
+  <div class="comparison">
+    <!--quote {"src": "flores-risso-solorzano-2022/00-texto-integral.txt", "from": "A resposta de Solórzano é novamente", "to": "injustiças particulares cometidas:", "who": "Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)", "kind": ""}-->
+<aside class="fonte" data-spliced data-source="flores-risso-solorzano-2022/00-texto-integral.txt" data-locator="p. 13"><blockquote><p>A resposta de Solórzano é novamente peremptória: por quase todo o século XVI, muito maiores foram os esforços humanos e financeiros na empreitada colonial do que o retorno financeiro direto que a Coroa espanhola recebeu por seus esforços. Além disso, mesmo que tivesse sido diferente, já que a cobiça realmente está presente na alma humana, o erro de alguns não poderia anular o mérito de muitos, muito menos o zelo e cuidado apostólico real, comprovado por muitas cédulas e instruções expedidas e promulgadas que comprovam esse fim, das quais algumas são referidas de forma breve na obra.30 Esse último comentário é de especial interesse: vê-se que o que comprova a boa-fé dos reis espanhóis é o direito e as intenções formalmente expressas por eles em suas cédulas e instruções reais. Solórzano divide, embora não expressamente, as intenções presentes durante a conquista em dois tipos: a) as individuais, que podem ter sido tanto virtuosas quando viciosas; b) públicas, expressas pelo direito e pelos atos públicos de governo. Para que se origine um justo título, portanto, bastaria que a intenção pública manifestada fosse de boa-fé – o que não significa que o autor estivesse a tentar justificar injustiças particulares cometidas:</p></blockquote><footer><span>Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)</span><span class="loc">p. 13</span></footer></aside>
+    <!--quote {"src": "flores-risso-solorzano-2022/00-texto-integral.txt", "from": "Porém eu nem quero, nem devo", "to": "seus encargos e obrigações.31", "who": "Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)", "kind": "lim"}-->
+<aside class="fonte lim" data-spliced data-source="flores-risso-solorzano-2022/00-texto-integral.txt" data-locator="p. 14"><blockquote><p>Porém eu nem quero, nem devo escusar de todo as guerras que se realizaram nos primeiros tempos de nossas conquistas com os Índios, em algumas partes menos justificadamente, assim como os danos e maus tratos que se fizeram a eles, e se faz de ordinário [...]. Todavia me atrevo a dizer, e afirmar, que estes excessos não puderam, nem podem viciar o muito, e bem, que em todas se há realizado [...] nem muito menos a piedade e ardente zelo de nossos Reis, nem a justificação de seus títulos. Pois sempre com grande solicitude e cuidado, sem poupar gastos e despesas, nem dificuldades, procuraram dispor e ordenar, suave e religiosamente, tudo para evitar, reprimir e castigar os maus-tratos e abusos dos indígenas, assim como indicar as pessoas, eclesiásticas e seculares, que mais pareciam isso colocariam em execução, cumprindo com seus encargos e obrigações.31</p></blockquote><footer><span>Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)</span><span class="loc">p. 14</span></footer></aside>
+  </div>
+  <figure class="instrument mj06-plate" data-genre="medida" data-does="comparar · o leitor confronta o feixe azul da intenção pública com a barra laranja dos abusos privados e a execução prudencialista → entende por que a cobiça não anula o título" data-mobile="redraw">
+    <div class="mj06-desk"><!--part mj06_intencoes {}--></div>
+    <div class="mj06-phone"><!--part mj06_intencoes {"portrait":true}--></div>
+    <figcaption>Intenção pública formalizada em cédulas reais versus intenções individuais viciosas e aplicação prudencialista nos casos concretos.</figcaption>
+  </figure>
+  <!--quote {"src": "flores-risso-solorzano-2022/00-texto-integral.txt", "from": "Como fica claro nessa manifestação,", "to": "mesma tradição jurídico-intelectual.", "who": "Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)", "kind": "wide-source"}-->
+<aside class="fonte wide-source" data-spliced data-source="flores-risso-solorzano-2022/00-texto-integral.txt" data-locator="p. 14"><blockquote><p>Como fica claro nessa manifestação, diferentes são os encargos de justiça atribuídos por Solórzano ao poder público e aos particulares: os reis deveriam não só determinar as linhas gerais que guiariam a presença europeia nas Américas, assim como as reações (comércio, guerra ou paz) aos diferentes tipos de povos encontrados, como já demonstrava a divisão anterior entre os tipos de territórios nas Américas e seus habitantes, como também deveria ter zelo nas pessoas que seriam oficialmente nomeadas e enviadas as Américas para as mais diversas funções (inclusive as eclesiásticas), dever que era divido e compartilhado com o “Consejo de Indias” e outros órgãos administrativos.</p><p>Aos particulares, no entanto, a justiça determinava cumprir e obedecer a essas disposições gerais no quanto fosse possível, já que as diferentes situações concretas poderiam exigir diferentes soluções, talvez até mesmo opostas às diretivas vindas do Velho continente – isso se dava porque o século XVII, em boa medida, possuía uma visão prudencialista ou probabilística do direito (Ruiz, 2008). Quanto aos excessos e crimes cometidos pelos súditos, ao menos teoricamente, esses estariam sujeitos à punição e à restauração da justiça penal do reino, instância última à qual todos estavam submetidos, embora se possa questionar a sua eficácia, em especial nos tribunais que aos poucos foram se formando em todos os recantos da América espanhola, que costumavam diferenciar entre espanhóis e nativos.</p><p>Desse modo, fica evidente que, ao menos nessa parte de seu tratado, a preocupação geral de Solórzano é defender, de maneira jurídica, a justiça do domínio espanhol.32 Embora a justiça (como virtude) dos monarcas seja elogiada, não busca justificar com base em uma virtude pessoal um domínio político; de fato, ao enfrentar as alegações estrangeiras contra o domínio espanhol, o autor enfrenta seus argumentos e os rebate diretamente, pretendendo que suas razões fossem aceitas não só por espanhóis, mas também por juristas de qualquer parte da Europa pertencentes à mesma tradição jurídico-intelectual.</p></blockquote><footer><span>Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)</span><span class="loc">p. 14</span></footer></aside>
+</section>
+
+<section class="chapter" id="razao-juridica">
+  <div class="chapter-head"><h2>Uma razão jurídica comum em uma Europa dividida</h2></div>
+  <div class="margin-run">
+    <div class="reading">
+      <p class="lede">No conjunto geral do Livro I da <em>Política Indiana</em>, a construção argumentativa de Solórzano é jurídica. Ainda que a influência de seus mestres teólogos-juristas permaneça presente, os argumentos teológicos são sempre considerados não-concludentes.</p>
+      <p>Os argumentos da tradição jurídica possuíam apelo universal no século XVII diante dos conflitos entre reinos católicos e protestantes. Embora tivesse ocorrido uma ruptura na tradição religiosa, a formação jurídica continuava comum na Europa em torno dos mesmos cânones de autores e do <em>Ius Commune</em> (Cabral 2019). Ao enfrentar alegações estrangeiras, Solórzano apresenta razões aceitas em toda a tradição jurídico-intelectual europeia, sem justificar o domínio na <span class="limit">virtude pessoal</span> do rei.</p>
+      <p>Por sua repercussão, a <em>Política Indiana</em> exemplifica o pensamento dominante pró-império no século XVII sem pretender um tratado puramente acadêmico nem um sistema fechado liberal. Voltada em castelhano a um público mais amplo que o estritamente jurídico, a obra guarda a erudição do autor enquanto dispensa debates escolásticos já considerados desnecessários aos fins propostos. Essa análise sem anacronismos identifica no contexto de produção a experiência jurídica da Península Ibérica e da América colonial.</p>
+    </div>
+    <aside class="gloss"><span class="runin">Por que não só teologia</span> Numa Europa dividida entre católicos e protestantes, um argumento apoiado só na teologia católica não convencia os críticos estrangeiros; o <em>Ius Commune</em> falava uma língua comum às faculdades europeias.</aside>
+  </div>
+  <!--quote {"src": "flores-risso-solorzano-2022/00-texto-integral.txt", "from": "A construção argumentativo-teórica de Solórzano", "to": "Península ibérica e da América colonial.", "who": "Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)", "kind": "wide-source"}-->
+<aside class="fonte wide-source" data-spliced data-source="flores-risso-solorzano-2022/00-texto-integral.txt" data-locator="p. 15"><blockquote><p>A construção argumentativo-teórica de Solórzano em seu livro I da “Política Indiana” é, no seu conjunto geral, jurídica. Ainda que a influência de seus mestres, eminentes teólogos-juristas, esteja presente, os argumentos teológicos, mesmo quando apresentados, são sempre considerados como não-concludentes. Os argumentos provindos da tradição jurídica, entretanto, são apresentados justamente por possuírem um apelo mais universal, em especial do cenário de conflitos do século XVII entre reinos católicos e protestantes. Enquanto já havia ocorrido, em princípio, uma ruptura dentro da tradição religiosa, a tradição jurídica continuava (em especial no âmbito formativo) comum em toda parte da Europa, utilizando-se da referência aos mesmos cânones de autores e ao Ius Commune (Cabral, 2019, p. 03).</p><p>A noção de justiça e de direito, embora não sejam expressamente desenvolvidas pelo autor que foi estudado – uma vez que se pode dizer que a pretensão de sua obra não é propriamente teórica ou acadêmica, mas prática – é um vocabulário comum à tradição salmantina à que Solórzano pertence. Diríamos ainda mais: é da mesma forma direta ou implicitamente a partir dessas noções que nosso autor constrói seus argumentos para estabelecer a legitimação do justo título da Espanha sobre os territórios nas Américas, frente aos questionamentos estrangeiros, apresentando o pensamento das “auctoritates” consideradas relevantes e de referência obrigatória na área. O domínio espanhol, em face às críticas, não poderia defender-se sem apelar a uma teoria da justiça e do Estado, assim como a uma teoria da guerra justa. A biografia de Solórzano, assim como a repercussão de sua “Política Indiana”, demonstra que essa obra é um bom exemplar do pensamento dominante (ao menos oficialmente) entre os juristas favoráveis ao Império espanhol no século XVII, de forma que, ao analisarmos as teorias subjacentes a seu pensamento, não estamos analisando simplesmente teorias marginais em circulações no período, mas sim teorias com certa representatividade.</p><p>A “Política Indiana”, tendo em conta que pode ser lida como cume da sua estruturação e organização das temáticas do direito “indiano”, mostra-se também um bom exemplo de “literatura normativa pragmática”, desde algum sentido que se buscou apontar aqui. Isso pode ser afirmado porque tal obra era voltada a um público mais amplo que aquele estritamente jurídico: ou seja, não sendo um trabalho que tivesse um cunho unicamente acadêmico, ainda assim está repleto da erudição do autor, embora deixasse de lado citações e referências mais extensas, para não cansar o leitor com cânones já conhecidos, assim como com debates e classificações escolásticas vistas já como desnecessárias para os fins propostos. Como procuramos preliminarmente evidenciar, uma análise sem anacronismos permite que possamos, através da identificação do seu contexto de produção e dos seus elementos textuais, buscar identificar na argumentação apresentada pelo autor as características típicas do pensamento e da prática jurídica no século XVII, assim como de seus conceitos subjacentes, resultando assim num modo de identificar a experiência jurídica que se desenvolveu no contexto da Península ibérica e da América colonial.</p></blockquote><footer><span>Alfredo Flores e Estéfano Risso · Solórzano Pereira (2022)</span><span class="loc">p. 15</span></footer></aside>
+  <figure class="instrument mj06-plate" data-genre="objeto" data-does="percorrer · o leitor compara a interrupção da prova teológica com a continuidade europeia do Ius Commune e seu pouso nos costumes → fecha a Unidade I" data-mobile="redraw">
+    <div class="mj06-desk"><!--part mj06_sintese {}--></div>
+    <div class="mj06-phone"><!--part mj06_sintese {"portrait":true}--></div>
+    <figcaption>A razão jurídica prática atravessa a ruptura confessional entre católicos e protestantes e repousa sobre os costumes locais.</figcaption>
+  </figure>
+  <div class="reading">
+    <p>Se a arte prática de Solórzano operava com fontes ligadas aos costumes em cada caso concreto, essa abertura inaugura a Unidade II, em que <a href="aula-07.html#cultura-do-codigo">o costume no direito indiano</a> aparece diante da lei escrita antes da cultura do código.</p>
+  </div>
+</section>
+
+<section class="exam-section" id="exame">
+  <h2>Questões de prova</h2>
+  <p class="exam-lede">Questões reais de provas da disciplina e do simulado da turma sobre Juan de Solórzano Pereira e a <em>Política Indiana</em>.</p>
+  <div class="xq-set">
+    <article class="xq" data-key="c">
+      <p class="xq-src"><span class="real">Prova real</span> · Metodologia Jurídica · UFRGS</p>
+      <p class="xq-q">Sobre a elaboração da Política indiana de Solórzano Pereira, pode-se asseverar que:</p>
+      <ol class="xq-opts">
+        <li><button type="button" data-opt="a"><span class="l">(a)</span><span>representava uma junção de leis das Índias ocidentais que Solórzano fez, para ser publicada em 1680 como Recopilación.</span></button></li>
+        <li><button type="button" data-opt="b"><span class="l">(b)</span><span>o texto fora censurado em suas versões latinas anteriores, de onde o autor precisou fazer em espanhol, a língua do rei.</span></button></li>
+        <li><button type="button" data-opt="c"><span class="l">(c)</span><span>versão definitiva do texto, publicada em 1647, mostrou a maturidade intelectual do autor, valendo-se de sua experiência.</span></button></li>
+        <li><button type="button" data-opt="d"><span class="l">(d)</span><span>foi o mais importante tratado de teologia da Espanha durante todo o século XVII.</span></button></li>
+      </ol>
+      <p class="xq-verdict" aria-live="polite"></p>
+      <div class="xq-ground">
+        <div>
+          <h4>Fundamento</h4>
+          <p>Em Flores e Risso (2022, pp. 6 e 10), a <em>Política Indiana</em> (Madri, 1647) reformulou os dois tomos latinos de <em>De Indiarum iure</em> (1629/1639) na maturidade intelectual do autor após sua experiência em Lima e no Conselho das Índias. Ela influenciou a <em>Recopilación</em> de 1680, distinguindo-se dela, enquanto a censura parcial no Índice romano em 1647 foi retida pela Coroa via <em>Pase Regio</em>.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="xq" data-key="a">
+      <p class="xq-src"><span class="real">Prova real</span> · Metodologia Jurídica · UFRGS</p>
+      <p class="xq-q">Ainda que a preocupação geral de Solórzano seja defender a justiça de maneira jurídica no domínio espanhol:</p>
+      <ol class="xq-opts">
+        <li><button type="button" data-opt="a"><span class="l">(a)</span><span>mesmo elogiando a justiça — virtude — dos monarcas, o autor não busca justificar como virtude pessoal o domínio político.</span></button></li>
+        <li><button type="button" data-opt="b"><span class="l">(b)</span><span>o autor reconhece que a justiça seria uma mera utopia, isso em razão dos relatos de atrocidades dos espanhóis na América.</span></button></li>
+        <li><button type="button" data-opt="c"><span class="l">(c)</span><span>Solórzano abdica de se posicionar ante pretensões inglesas, francesas e holandesas contra o domínio espanhol na América.</span></button></li>
+        <li><button type="button" data-opt="d"><span class="l">(d)</span><span>na verdade seu livro é basicamente uma justificação teológica da presença espanhola nas Américas.</span></button></li>
+      </ol>
+      <p class="xq-verdict" aria-live="polite"></p>
+      <div class="xq-ground">
+        <div>
+          <h4>Fundamento</h4>
+          <p>Em Flores e Risso (2022, p. 14), embora Solórzano elogie a justiça como virtude dos monarcas, ele não funda o domínio político nessa virtude pessoal. Ao contrário, rebate os críticos estrangeiros com razões jurídicas aceitáveis em toda a tradição jurídica europeia.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="xq" data-key="c">
+      <p class="xq-src"><span class="real">Prova real</span> · Metodologia Jurídica · UFRGS</p>
+      <p class="xq-q">É uma característica da “Política indiana” de Solórzano Pereira</p>
+      <ol class="xq-opts">
+        <li><button type="button" data-opt="a"><span class="l">(a)</span><span>a atenção do autor para com os temas que acontecem na Índia, local visado por suas especiarias e que justificou navegações.</span></button></li>
+        <li><button type="button" data-opt="b"><span class="l">(b)</span><span>ser um tratado teórico feito segundo o modelo da Escola de Salamanca, à qual o autor estava vinculado.</span></button></li>
+        <li><button type="button" data-opt="c"><span class="l">(c)</span><span>em sua versão castelhana juntar duas obras escritas em latim e reformular o texto no momento de maturidade do autor.</span></button></li>
+        <li><button type="button" data-opt="d"><span class="l">(d)</span><span>mostrar-se como uma lista de inúmeras leis feitas na América e que tinham vigência também na Península ibérica.</span></button></li>
+      </ol>
+      <p class="xq-verdict" aria-live="polite"></p>
+      <div class="xq-ground">
+        <div>
+          <h4>Fundamento</h4>
+          <p>Em Flores e Risso (2022, pp. 6 e 8–10), a <em>Política Indiana</em> (1647) sintetiza os dois tomos latinos do <em>De Indiarum iure</em> (1629/1639) em castelhano, reformulando o tratado na maturidade intelectual do autor para as Índias Ocidentais.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="xq" data-key="a">
+      <p class="xq-src">Simulado da turma · P1 · Metodologia Jurídica · UFRGS</p>
+      <p class="xq-q">Sobre a visão de Direito presente na metodologia de Solórzano Pereira e da Escola de Salamanca, assinale a alternativa correta:</p>
+      <ol class="xq-opts">
+        <li><button type="button" data-opt="a"><span class="l">(a)</span><span>O Direito era considerado uma arte prática em que a solução mais justa deveria ser encontrada pelo uso da razão (ratio) aplicada a fontes autoritativas.</span></button></li>
+        <li><button type="button" data-opt="b"><span class="l">(b)</span><span>A prática jurídica baseava-se exclusivamente na vontade absoluta do monarca, ignorando a opinião comum dos juristas e teólogos do período.</span></button></li>
+        <li><button type="button" data-opt="c"><span class="l">(c)</span><span>O Direito era visto como um conjunto de regras estáticas e imutáveis que não permitiam o exercício interpretativo ou heurístico do intelectual.</span></button></li>
+        <li><button type="button" data-opt="d"><span class="l">(d)</span><span>A formação humanística era considerada um obstáculo para a navegação no diversificado mar de fontes jurídicas e canônicas da época.</span></button></li>
+      </ol>
+      <p class="xq-verdict" aria-live="polite"></p>
+      <div class="xq-ground">
+        <div>
+          <h4>Fundamento</h4>
+          <p>Em Flores e Risso (2022, pp. 8–9), o direito operava como arte prática voltada a buscar pela <em>ratio</em> a solução mais justa nas fontes autoritativas iluminadas pela educação humanística.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="xq" data-key="c">
+      <p class="xq-src">Simulado da turma · P1 · Metodologia Jurídica · UFRGS</p>
+      <p class="xq-q">Em relação à defesa da legitimidade do domínio espanhol sobre o Novo Mundo, qual argumento jurídico é sustentado na "Política Indiana"?</p>
+      <ol class="xq-opts">
+        <li><button type="button" data-opt="a"><span class="l">(a)</span><span>A afirmação de que a cobiça individual dos colonos por ouro e prata era o principal motor para a justiça do domínio real.</span></button></li>
+        <li><button type="button" data-opt="b"><span class="l">(b)</span><span>A negação de que tenha ocorrido qualquer tipo de conflito bélico ou excesso contra as populações indígenas durante a conquista.</span></button></li>
+        <li><button type="button" data-opt="c"><span class="l">(c)</span><span>A ideia de que o tempo e as circunstâncias fáticas justificam o domínio estabelecido, de forma análoga à transferência de propriedade no direito civil.</span></button></li>
+        <li><button type="button" data-opt="d"><span class="l">(d)</span><span>O argumento de que todos os territórios americanos eram considerados "terras desertas" e sem qualquer tipo de organização política prévia.</span></button></li>
+      </ol>
+      <p class="xq-verdict" aria-live="polite"></p>
+      <div class="xq-ground">
+        <div>
+          <h4>Fundamento</h4>
+          <p>Em Flores e Risso (2022, p. 11), o tempo junto aos fatos justifica o domínio estabelecido por analogia com a transferência da propriedade no direito civil.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="xq" data-key="b">
+      <p class="xq-src">Simulado da turma · P1 · Metodologia Jurídica · UFRGS</p>
+      <p class="xq-q">De acordo com o texto, como Solórzano Pereira fundamenta a "boa-fé" e a justiça dos monarcas espanhóis diante das críticas estrangeiras?</p>
+      <ol class="xq-opts">
+        <li><button type="button" data-opt="a"><span class="l">(a)</span><span>Através da comprovação de que o retorno financeiro das minas de prata sempre superava os gastos da Coroa com a evangelização.</span></button></li>
+        <li><button type="button" data-opt="b"><span class="l">(b)</span><span>Pela distinção entre intenções individuais viciosas e as intenções públicas de governo, expressas em leis que revelavam zelo cristão e cuidado apostólico.</span></button></li>
+        <li><button type="button" data-opt="c"><span class="l">(c)</span><span>Através da defesa de que o domínio político não necessitava de fundamentação jurídica, baseando-se apenas na virtude pessoal do Príncipe.</span></button></li>
+        <li><button type="button" data-opt="d"><span class="l">(d)</span><span>Pela submissão total das teses jurídicas do Império às decisões da Cúria Romana, especialmente no que tange ao Padroado Real.</span></button></li>
+      </ol>
+      <p class="xq-verdict" aria-live="polite"></p>
+      <div class="xq-ground">
+        <div>
+          <h4>Fundamento</h4>
+          <p>Em Flores e Risso (2022, p. 13), a boa-fé dos reis comprova-se pela intenção pública expressa em cédulas reais, sem ser anulada pelas intenções individuais viciosas.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="xq" data-key="b">
+      <p class="xq-src">Simulado da turma · P1 · Metodologia Jurídica · UFRGS</p>
+      <p class="xq-q">De acordo com o texto, quais eram as principais fontes normativas utilizadas por Solórzano Pereira em seu trabalho?</p>
+      <ol class="xq-opts">
+        <li><button type="button" data-opt="a"><span class="l">(a)</span><span>Apenas a Constituição Espanhola e tratados internacionais de direitos humanos.</span></button></li>
+        <li><button type="button" data-opt="b"><span class="l">(b)</span><span>O Direito Romano, o Ius Commune, as Cédulas Reais e o Direito Canônico.</span></button></li>
+        <li><button type="button" data-opt="c"><span class="l">(c)</span><span>Exclusivamente os costumes indígenas recolhidos pelos cronistas da época.</span></button></li>
+        <li><button type="button" data-opt="d"><span class="l">(d)</span><span>Apenas o Código de Direito Civil Napoleônico e as encíclicas papais modernas.</span></button></li>
+      </ol>
+      <p class="xq-verdict" aria-live="polite"></p>
+      <div class="xq-ground">
+        <div>
+          <h4>Fundamento</h4>
+          <p>Em Flores e Risso (2022, p. 9), Solórzano combinou o <em>Ius Commune</em> com o direito romano mais o direito canônico junto às Cédulas e <em>Ordenanzas</em> dos Reinos de Espanha.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="xq" data-key="a">
+      <p class="xq-src">Simulado da turma · P1 · Metodologia Jurídica · UFRGS</p>
+      <p class="xq-q">A justiça, para Solórzano, se manifesta de diferentes formas. Qual das alternativas abaixo NÃO representa uma dessas formas?</p>
+      <ol class="xq-opts">
+        <li><button type="button" data-opt="a"><span class="l">(a)</span><span>Justiça como um conceito abstrato e metafísico, desvinculado da realidade social.</span></button></li>
+        <li><button type="button" data-opt="b"><span class="l">(b)</span><span>Justiça como virtude e fundamento da ordem social.</span></button></li>
+        <li><button type="button" data-opt="c"><span class="l">(c)</span><span>Justiça como justiça distributiva e justiça comutativa.</span></button></li>
+        <li><button type="button" data-opt="d"><span class="l">(d)</span><span>Justiça como aquilo que é estabelecido pelo direito.</span></button></li>
+      </ol>
+      <p class="xq-verdict" aria-live="polite"></p>
+      <div class="xq-ground">
+        <div>
+          <h4>Fundamento</h4>
+          <p>Em Flores e Risso (2022, p. 10), Tau Anzoátegui identifica a justiça na obra como virtude social, justiça distributiva ou comutativa e sentido pragmático aplicado pelo direito.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+</main>
+<script>
+(function () {
+  const chart = document.querySelector('.mj06-chart');
+  if (!chart) return;
+  const routes = [...chart.querySelectorAll('[data-thread]')];
+  const cap = chart.querySelector('figcaption');
+  const defCap = cap ? cap.textContent : '';
+  const notes = {
+    carreira: 'Carreira em ambos os mundos: Salamanca (1599–1608), oidor em Lima (1610–1626) sob Felipe III e Conselheiro das Índias em Madri (1626–1641).',
+    metodo: 'Política Indiana (1647): reformulação madura do De Indiarum iure por meio de auctoritates, quæstio, ratio e quatro fontes normativas.',
+    titulo: 'Sonda do justo título (Livro I): tempo e posse civil, providência dúbia (Vitória), ocupação ou guerra justa (3 classes) e intenção pública.',
+    critica: 'Críticas e censura: resposta a Hugo Grotius (1609) para deter incursões militares e retenção do Índice Romano (1647) pelo Pase Regio.'
+  };
+  let pinned = '';
+  function show(key) {
+    chart.toggleAttribute('data-active', Boolean(key));
+    routes.forEach(r => r.setAttribute('aria-pressed', String(r.dataset.thread === key)));
+    document.querySelectorAll('[data-mj06-rumo]').forEach(p => {
+      p.classList.toggle('mj06-traced', p.dataset.mj06Rumo === key);
+    });
+    if (cap) cap.textContent = (key && notes[key]) ? notes[key] : defCap;
+  }
+  routes.forEach(r => {
+    const key = r.dataset.thread;
+    const toggle = () => { pinned = pinned === key ? '' : key; show(pinned); };
+    r.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') show(key); });
+    r.addEventListener('pointerleave', () => show(pinned));
+    r.addEventListener('focus', () => show(key));
+    r.addEventListener('blur', () => show(pinned));
+    r.addEventListener('click', toggle);
+    r.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+      if (e.key === 'Escape') { pinned = ''; show(pinned); }
+    });
+  });
+})();
+</script>
+<script>
+(function () {
+  const fig = document.querySelector('.mj06-justica');
+  if (!fig) return;
+  const marks = [...fig.querySelectorAll('[data-jmark]')];
+  const cap = fig.querySelector('figcaption');
+  const def = cap.textContent;
+  const notes = [
+    'Sentido 1 · Virtude e ordem social: fundamento geral que orienta a comunidade política, sem reduzir o título jurídico do domínio à virtude pessoal do rei.',
+    'Sentido 2 · Distributiva e comutativa: distinção aristotélico-tomista que reparte encargos públicos, honras e trocas particulares conforme a herança salmantina.',
+    'Sentido 3 · Pragmático: o justo é o que o direito determina concretamente quando o poder público resolve controvérsias jurídicas reais.'
+  ];
+  let pinned = -1;
+  function show(i) {
+    fig.toggleAttribute('data-active', i >= 0);
+    marks.forEach(m => m.setAttribute('aria-pressed', String(Number(m.dataset.jmark) === i)));
+    cap.textContent = i >= 0 ? notes[i] : def;
+  }
+  marks.forEach(m => {
+    const i = Number(m.dataset.jmark);
+    const toggle = () => { pinned = pinned === i ? -1 : i; show(pinned); };
+    m.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') show(i); });
+    m.addEventListener('pointerleave', () => show(pinned));
+    m.addEventListener('focus', () => show(i));
+    m.addEventListener('blur', () => show(pinned));
+    m.addEventListener('click', toggle);
+    m.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+      if (e.key === 'Escape') { pinned = -1; show(-1); }
+    });
+  });
+})();
+</script>
