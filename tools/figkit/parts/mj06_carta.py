@@ -80,12 +80,12 @@ def _hero_desktop(variant="atlantica"):
         line(salamanca[0], salamanca[1], 696, 56, S.MUTED, 0.8),
         line(madrid[0], madrid[1], 774, 146, S.MUTED, 0.8),
         line(lima[0], lima[1], 266, 246, S.MUTED, 0.8),
-        label(768, 18, "Holanda · Grotius 1609", anchor="end", size=12.5, tone=S.CONC),
-        label(906, 198, "Roma · Índice 1647", anchor="end", size=12.5, tone=S.CONC),
-        label(690, 56, "Salamanca · 1599–1608", anchor="end", size=12.5),
-        label(838, 160, "Madri · 1626–1647", anchor="end", size=12.5),
-        label(262, 250, "Lima · 1610–1626", anchor="end", size=12.5),
-        *_compass_west(598, 304, 18, label_size=12.5),
+        label(768, 18, "Holanda · Grotius 1609", anchor="end", size=11.0, tone=S.CONC),
+        label(906, 198, "Roma · Índice 1647", anchor="end", size=11.0, tone=S.CONC),
+        label(690, 56, "Salamanca · 1599–1608", anchor="end", size=11.0),
+        label(838, 160, "Madri · 1626–1647", anchor="end", size=11.0),
+        label(262, 250, "Lima · 1610–1626", anchor="end", size=11.0),
+        *_compass_west(598, 304, 18, label_size=11.0),
     ]
 
     sx = 200
@@ -108,7 +108,7 @@ def _hero_desktop(variant="atlantica"):
         path(c_car, "transparent", 22),
         port(*salamanca, S.DIF, 4.6),
         port(*lima, S.DIF, 5.0),
-        label(436, 30, "Oidor em Lima · 1610–1626", kind="gloss", anchor="middle", size=12.5, tone=S.DIF),
+        label(436, 30, "Oidor em Lima · 1610–1626", kind="gloss", anchor="middle", size=11.0, tone=S.DIF),
     ])
 
     # 2. Método e Política Indiana (blue lower dashed arc: Lima -> Madri 1647)
@@ -116,7 +116,7 @@ def _hero_desktop(variant="atlantica"):
         path(c_met, S.DIF, 2.1, stroke_dasharray="6 4", class_="mj06-rhumb"),
         path(c_met, "transparent", 22),
         port(*madrid, S.DIF, 4.6),
-        label(548, 258, "Política Indiana (1647) · 4 fontes", kind="gloss", anchor="middle", size=12.5, tone=S.DIF),
+        label(548, 258, "Política Indiana (1647) · 4 fontes", kind="gloss", anchor="middle", size=11.0, tone=S.DIF),
     ])
 
     # 3. Sonda vertical do justo título off Lima (left sea)
@@ -130,11 +130,11 @@ def _hero_desktop(variant="atlantica"):
         line(lima[0], lima[1], sx, 180, S.MUTED, 1.0, stroke_dasharray="3 3"),
         line(sx, 60, sx, 180, S.DIF, 2.2, class_="mj06-rhumb"),
         line(sx, 60, sx, 180, "transparent", 24),
-        label(sx - 10, 36, "Sonda do justo título", kind="gloss", anchor="end", size=13, tone=S.INK),
+        label(sx - 10, 36, "Sonda do justo título", kind="gloss", anchor="end", size=11.5, tone=S.INK),
     ]
     for sy, txt, tone in stops:
         r_tit.append(port(sx, sy, tone, 4.0))
-        r_tit.append(label(sx - 10, sy + 4, txt, kind="gloss" if "Providência" in txt else "place", anchor="end", size=12.5, tone=tone))
+        r_tit.append(label(sx - 10, sy + 4, txt, kind="gloss" if "Providência" in txt else "place", anchor="end", size=11.0, tone=tone))
     out += _thread_group("titulo", "Sonda do justo título no Livro I", r_tit)
 
     # 4. Críticas externas e censura (orange arcs: Grotius 1609, Roma 1647)
@@ -144,7 +144,7 @@ def _hero_desktop(variant="atlantica"):
         path(c_crt, "transparent", 22),
         port(*holanda, S.CONC, 4.2),
         port(*roma, S.CONC, 4.2),
-        label(crt_lbl[0], crt_lbl[1], "Ataque ao domínio · Grotius", kind="gloss", anchor="middle", size=12.5, tone=S.CONC),
+        label(crt_lbl[0], crt_lbl[1], "Ataque ao domínio · Grotius", kind="gloss", anchor="middle", size=11.0, tone=S.CONC),
     ])
 
     return S.svg(w, h, "Carta portulana de Juan de Solórzano Pereira e da Política Indiana", out).replace('role="img"', 'role="group"')
