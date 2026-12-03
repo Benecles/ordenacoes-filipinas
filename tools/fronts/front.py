@@ -148,6 +148,8 @@ class Label:
     radius: float
     encoding: str
     optional: bool = False
+    owner: str = ""
+    rivals: tuple = ()
 
 
 @dataclass(frozen=True)
@@ -162,7 +164,7 @@ class Box:
                 and abs(self.y - other.y) < (self.height + other.height) / 2 + 3)
 
 
-def _place_labels(labels, obstacles, width, height, font_size, gaps=(6, 14, 24)):
+def _place_labels(labels, obstacles, width, height, font_size, gaps=(4, 7, 10, 24)):
     """Try near positions first. Repack earlier labels when adding an optional name."""
     directions = ((0, -1), (1, 0), (-1, 0), (0, 1), (1, -1), (-1, -1), (1, 1), (-1, 1))
     candidates = {}
@@ -172,14 +174,19 @@ def _place_labels(labels, obstacles, width, height, font_size, gaps=(6, 14, 24))
         half_w, half_h = (advance + 8) / 2, font_size * .8
         x, y = label.point
         choices = []
-        for gap in (g for g in gaps if not label.optional or g <= 14):
+        for gap in (g for g in gaps if not label.optional or g <= 10):
             for dx, dy in directions:
                 box = Box(x + dx * (label.radius + gap + half_w),
                           y + dy * (label.radius + gap + half_h), half_w * 2, half_h * 2)
+                # A lesson name must read as its own mark's: no other lesson mark may be as near.
+                mine = max(0, abs(box.x - x) - box.width / 2) ** 2 + max(0, abs(box.y - y) - box.height / 2) ** 2
+                if any(max(0, abs(box.x - u) - box.width / 2) ** 2 + max(0, abs(box.y - v) - box.height / 2) ** 2 <= mine * 2 + 9
+                       for u, v in label.rivals):
+                    continue
                 if (box.width / 2 + 3 <= box.x <= width - box.width / 2 - 3
                         and box.height / 2 + 3 <= box.y <= height - box.height / 2 - 3
                         and not any(box.overlaps(mark) for mark in obstacles)):
-                    choices.append((box, advance, gap > 6))
+                    choices.append((box, advance, gap > 4))
         candidates[label] = choices
 
     def solve(wanted):
@@ -233,7 +240,8 @@ def _label_svg(label, choice, size):
         start = label.radius / length
         line = (f'<path class="scene-leader" d="M{_point(x + start * dx, y + start * dy)}'
                 f'L{_point(box.x - end * dx, box.y - end * dy)}"/>')
-    return (f'<g data-encodes="{label.encoding}" class="scene-label">{line}'
+    owner = f' data-mark="{label.owner}"' if label.owner else ""
+    return (f'<g data-encodes="{label.encoding}" class="scene-label"{owner}>{line}'
             f'<text x="{box.x:.2f}" y="{box.y:.2f}" font-size="{size}" text-anchor="middle" '
             f'dominant-baseline="central" textLength="{advance:.2f}" lengthAdjust="spacingAndGlyphs">'
             f'{_esc(label.text)}</text></g>')
@@ -264,6 +272,16 @@ def _scene_route(route, anchors, arrow_id):
         svg += (f'<path data-encodes="exam" class="scene-exam-cut" '
                 f'd="M{_point(px - nx, py - ny)}L{_point(px + nx, py + ny)}"/>')
     return svg
+
+
+def _coast_only(markup, layout):
+    """Land is drawn as a coastline: ink under, fill over, so shared (country) borders vanish."""
+    ident = f"scene-land-{layout}"
+
+    def swap(match):
+        return (f'<defs><path id="{ident}"{match.group(1)}/></defs>'
+                f'<use href="#{ident}" class="scene-coast"/><use href="#{ident}" class="scene-land"/>')
+    return re.sub(r'<path class="scene-land"([^>]*?)/>', swap, markup)
 
 
 def _scene_svg(scene, layout, base, lessons, routes):
@@ -301,7 +319,9 @@ def _scene_svg(scene, layout, base, lessons, routes):
             f'<circle class="scene-read" cx="{x+radius-1}" cy="{y-radius+1}" r="3"/></a>')
         obstacles.append(Box(x, y, radius * 2, radius * 2))
         if entry.get("short") and (not phone or entry.get("phone_short")):
-            labels.append(Label(entry["short"], (x, y), radius, "lesson", optional=True))
+            labels.append(Label(entry["short"], (x, y), radius, "lesson", optional=True, owner=number,
+                                rivals=tuple(anchors[e["anchor"]] for e in scene["lessons"]
+                                             if e is not entry and e["href"] in lessons)))
 
     arrow_id = f"scene-arrow-{layout}"
     # Routes are obstacles too, so names sit in open water beside a line, never across it.
@@ -316,8 +336,8 @@ def _scene_svg(scene, layout, base, lessons, routes):
             q = 1 - t
             lanes.append(Box(q*q*x + 2*q*t*cx + t*t*u, q*q*y + 2*q*t*cy + t*t*v, 4, 4))
     placed = None
-    for field, gaps in ((obstacles + lanes, (6, 14, 24)), (obstacles + lanes, (6, 14, 24, 36)),
-                        (obstacles, (6, 14, 24, 36, 48))):
+    for field, gaps in ((obstacles + lanes, (4, 7, 10, 24)), (obstacles + lanes, (4, 7, 10, 24, 36)),
+                        (obstacles, (4, 7, 10, 24, 36, 48))):
         try:
             placed = _place_labels(labels, field, width, height, size, gaps)
             break
@@ -335,7 +355,7 @@ def _scene_svg(scene, layout, base, lessons, routes):
             '<path d="M1 1L6 4L1 7" fill="none" stroke="context-stroke"/></marker></defs>'
             f'<clipPath id="scene-clip-{layout}"><rect x="1" y="1" width="{width-2}" height="{height-2}"/></clipPath>'
             f'<g data-encodes="base" aria-hidden="true" clip-path="url(#scene-clip-{layout})"><rect class="scene-sea" x="1" y="1" '
-            f'width="{width-2}" height="{height-2}"/>{base(layout)}</g>'
+            f'width="{width-2}" height="{height-2}"/>{_coast_only(base(layout), layout)}</g>'
             + "".join(_scene_route(route, anchors, arrow_id) for route in routes)
             + "".join(dots) + label_art + unit_art + "</svg>")
 
@@ -433,7 +453,8 @@ SCENE_CSS = """
 .front-scene .scene-sea { fill: var(--paper); stroke: var(--rule); stroke-width: 1; }
 .front-scene svg { width: 100%; height: auto; display: block; overflow: hidden; }
 .front-scene svg.front-art-phone { display: none; }
-.front-scene .scene-land { fill: var(--paper-2); stroke: var(--ink-2); stroke-opacity: .55; stroke-width: .6; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.front-scene .scene-coast { fill: none; stroke: var(--ink-2); stroke-opacity: .7; stroke-width: 1.9px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.front-scene .scene-land { fill: var(--paper-2); stroke: var(--paper-2); stroke-width: .7px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .front-scene .scene-route { fill: none; stroke: var(--ink-2); stroke-width: 1.2; stroke-linecap: round; }
 .front-scene .scene-route.tradition { stroke: var(--dif); stroke-width: 2; }
 .front-scene .scene-route.return { stroke-dasharray: 1 5; stroke-linecap: round; }

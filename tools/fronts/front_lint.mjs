@@ -75,6 +75,17 @@ function inspect() {
     }
   }
 
+  // A lesson's short name must sit nearer its own mark than any other lesson mark.
+  const gap = (box, m) => Math.hypot(Math.max(0, box.left - m.right, m.left - box.right), Math.max(0, box.top - m.bottom, m.top - box.bottom));
+  for (const label of drawing.querySelectorAll('.scene-label[data-mark]')) {
+    if (!visible(label)) continue;
+    const box = label.querySelector('text').getBoundingClientRect();
+    const near = marks.map(mark => ({ mark, d: gap(box, mark.querySelector('[data-mark-body]').getBoundingClientRect()) })).sort((p, q) => p.d - q.d)[0];
+    if (near && !(near.mark.getAttribute('aria-label') || '').startsWith('Aula ' + label.dataset.mark)) {
+      findings.push(`label nearer another lesson mark: ${label.textContent.trim()}`);
+    }
+  }
+
   const ornaments = /(?:^|[\s_-])(compass(?:[\s_-]*rose)?|rosa[\s_-]*dos[\s_-]*ventos|cartouche|scale[\s_-]*bar|flourish|inner[\s_-]*frame|frame[\s_-]*within[\s_-]*frame)(?=$|[\s_-])/i;
   const ornamentNames = new Set();
   for (const el of drawing.querySelectorAll('svg *, figure, [data-ornament]')) {
