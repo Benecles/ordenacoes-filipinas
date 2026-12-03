@@ -1,0 +1,10 @@
+<svg class="fig" viewBox="0 0 400 180" aria-hidden="true">
+      <path d="M30 100H170" style="stroke:var(--ink);stroke-width:2.5"/>
+      <path d="M170 100C212 100 214 50 258 50H322" style="stroke:var(--ink);stroke-width:2.5;fill:none"/>
+      <rect x="322" y="38" width="50" height="24" style="fill:var(--ink)"/><text x="347" y="54.5" text-anchor="middle" class="xs" style="fill:var(--paper)">STF</text>
+      <path d="M170 100C196 100 186 146 212 146" style="stroke:var(--ink);stroke-width:1.3;fill:none"/><circle cx="212" cy="146" r="2.6" style="fill:var(--ink)"/><path d="M170 100C202 100 214 146 240 146" style="stroke:var(--ink);stroke-width:1.3;fill:none"/><circle cx="240" cy="146" r="2.6" style="fill:var(--ink)"/><path d="M170 100C208 100 242 146 268 146" style="stroke:var(--ink);stroke-width:1.3;fill:none"/><circle cx="268" cy="146" r="2.6" style="fill:var(--ink)"/><path d="M170 100C214 100 270 146 296 146" style="stroke:var(--ink);stroke-width:1.3;fill:none"/><circle cx="296" cy="146" r="2.6" style="fill:var(--ink)"/><path d="M170 100C220 100 298 146 324 146" style="stroke:var(--ink);stroke-width:1.3;fill:none"/><circle cx="324" cy="146" r="2.6" style="fill:var(--ink)"/><path d="M170 100C226 100 326 146 352 146" style="stroke:var(--ink);stroke-width:1.3;fill:none"/><circle cx="352" cy="146" r="2.6" style="fill:var(--ink)"/><path d="M170 100C232 100 354 146 380 146" style="stroke:var(--ink);stroke-width:1.3;fill:none"/><circle cx="380" cy="146" r="2.6" style="fill:var(--ink)"/>
+      <circle cx="170" cy="100" r="6" style="fill:var(--ink)"/>
+      <text x="258" y="36" class="xs">UM TRIBUNAL</text>
+      <text x="268" y="172" class="xs">QUALQUER JUIZ</text>
+      <text x="30" y="88">A LEI SOB SUSPEITA</text>
+    </svg>
