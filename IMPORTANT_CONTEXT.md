@@ -1,5 +1,17 @@
 # Important Context: Why This Exists, and the Chairman's Vision
 
+> ## **🖼️ THE 390 MILLION TOKENS (03/12/2026). Read this before anything else.**
+>
+> **One Claude chair thread (01–03/12) re-read 409.4M cache-read tokens (~409,400,000)** across **1,843 API calls** (917 Bash calls; 150k–390k context each time). The worst hour (22:00, 02/12) was 638 calls and 129.5M tokens: the CEO unified the docs by hand, one grep and one edit at a time, in the main thread. It used up the chairman's Claude usage. Chairman: **"That's a new fucking record. 390 million tokens. ON REREADS… Fix this. And prevent it from EVER happening again. Please remember, the new ceo will not remember this."**
+>
+> **Why:** every call in a long thread costs the whole thread again. Waiting on background jobs was *not* the cause (~20 wakes); the cause was a huge context doing small steps itself. Even after setting `autoCompactWindow: 200000`, `20.8M` more cache-read tokens burned in 154 calls over 25 minutes because compaction alone does not stop high call counts.
+>
+> **The rules, mechanically enforced (never disable, raise, or bypass):**
+> 1. **Context capped at 160k by Claude Code itself:** `"autoCompactWindow": 160000` in `~/.claude/settings.json`.
+> 2. **PreToolUse circuit breaker (`~/.claude/hooks/token_circuit_breaker.py`):** silent when healthy; warns once at `25M` reread / `80` main-thread tool calls and `35M` / `115`; **hard-denies non-handover `Bash|Edit|Write` at `45M` reread / `150` calls** (handover edits/git/board remain allowed); warns on ≥20 mechanical calls in 10 min; blocks raw `cat` of files `> 50 KB` or `.jsonl`/`factory*.log`.
+> 3. **The main thread supervises; it does not do bulk:** >~15 mechanical calls go out as one Codex packet or subagent.
+> 4. **One wake per run; no big outputs in the main thread:** tail, grep, count — never cat a long file/log/image (only `chair_read.py` is read whole on taking the chair).
+
 ## The front wall: why this site exists (chairman, 01/12/2026)
 
 - **Read this first, every time.** This is the project's reason for being, in the chairman's own words. It is the sign on the front wall, like "don't be evil": the thing every agent walks past on the way in. When a decision is unclear, it decides by this.
