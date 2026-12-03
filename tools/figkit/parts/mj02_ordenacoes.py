@@ -55,13 +55,13 @@ def sonda(state):
     if state == 1:
         out.append(label(402, 46, "omisso", kind="date", anchor="end", size=13.5, tone=S.CONC))
     elif state == 2:
-        out.append(path("M282,104 L322,86 M282,104 L322,122", S.CONC, 1.5))
-        out.append(label(402, 90, "pecado → Cân.", kind="gloss", anchor="end", size=13.5, tone=S.CONC))
+        out.append(path("M264,104 L294,88 M264,104 L294,120", S.CONC, 1.5))
+        out.append(label(304, 92, "pecado → Cân.", kind="gloss", anchor="start", size=13.5, tone=S.CONC))
     elif state == 3:
         out.append(label(402, 162, "1446 / 1521", kind="date", anchor="end", size=13.5, tone=S.DIF))
     elif state == 4:
         out.append(label(402, 220, "integração", kind="gloss", anchor="end", size=13.5, tone=S.INK))
-    out.append(label(210, 260, f"profundidade {state} de 4", kind="date", anchor="middle", size=13, tone=S.MUTED))
+    out.append(label(210, 260, f"profundidade {state} de 4", kind="date", anchor="middle", size=13.5, tone=S.MUTED))
     return S.svg(w, h, f"Sonda da ordem subsidiária — passo {state}", out)
 
 

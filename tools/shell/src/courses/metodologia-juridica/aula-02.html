@@ -25,7 +25,18 @@ bar: Aula 02 · A recepção do direito comum em Portugal e o Humanismo
 .mj02-travoes [data-hrow] { transition: opacity .2s ease; }
 .mj02-travoes figcaption { min-height: 2.8em; }
 .mj02-fases { max-width: 410px; width: 100%; margin-inline: auto !important; }
-.mj02-sonda-fig, .mj02-crise-fig { max-width: 420px; width: 100%; margin-inline: auto !important; }
+.mj02-sonda-fig, .mj02-crise-fig { max-width: 450px; width: 100%; margin-inline: auto !important; }
+.lesson-body .spread.wide-right > figure.mj02-fases { align-self: stretch; display: flex; flex-direction: column; justify-content: center; position: static !important; top: auto !important; }
+.lesson-body .exam-section > .exam-lede { max-width: 650px; margin-inline: auto; }
+.lesson-body .exam-section > .xq-set { margin-inline: auto; }
+@media (max-height: 700px) and (min-width: 761px) {
+  .lesson-body .scrolly.gloss-run > figure.mj02-sonda-fig,
+  .lesson-body .scrolly.gloss-run > figure.mj02-crise-fig {
+    position: sticky;
+    top: var(--stick, 140px);
+    align-self: start;
+  }
+}
 .switcher-art { min-width: 0; }
 .lesson-body .margin-run > aside.gloss { position: static; }
 @media (min-width: 1160px) {
@@ -130,7 +141,7 @@ bar: Aula 02 · A recepção do direito comum em Portugal e o Humanismo
 <aside class="fonte" data-spliced data-source="hespanha-historia-instituicoes-1982-p489/00-texto-integral.txt" data-locator="p. 9"><blockquote><p>O problema que então surge é o de compatibilizar a ordem dada de obedecer a dois textos (Glosa de Acúrsio e Comentário de Bártolo) eventualmente discordantes e que o texto da Carta Régia (ao contrário do que farão, mais tarde, as Ord.Af) não hierarquiza. Há, no entanto, uma interpretação dos textos que resolveria esta contradição. As determinações relativas à Glosa de Acúrsio e ao Comentário de Bártolo não teriam o mesmo conteúdo: em relação à Glosa, dava-se-lhe força vinculativa, conforme resulta claramente da C. R. de 18.4.1426; já quanto Comentário de Bártolo, apenas se procede a uma sua tradução "autêntica" ("leitura de bartallo", C. R. de 18.4.1426), proibindo-se a utilização do texto original ou de outras traduções.</p></blockquote><footer><span>António Manuel Hespanha · História das instituições (1982)</span><span class="loc">p. 9</span></footer></aside>
   <div class="scrolly gloss-run spread">
     <div class="reading">
-      <p class="step lede" data-panel="mj02-sonda-1">No caso da prescrição aquisitiva de má-fé, as Ordenações Afonsinas (1446–1447, Livro II, título 9) estabelecem que o direito comum vale só a título subsidiário. Quando um feito trazido em prática for determinado por lei do reino, pelo <span class="held">estilo da nossa Corte</span> ou pelo costume antigo, julga-se por eles porque onde dispõe a lei do reino cessam as demais leis.</p>
+      <p class="step" data-panel="mj02-sonda-1">No caso da prescrição aquisitiva de má-fé, as Ordenações Afonsinas (1446–1447, Livro II, título 9) estabelecem que o direito comum vale só a título subsidiário. Quando um feito trazido em prática for determinado por lei do reino, pelo <span class="held">estilo da nossa Corte</span> ou pelo costume antigo, julga-se por eles porque onde dispõe a lei do reino cessam as demais leis.</p>
       <p class="step" data-panel="mj02-sonda-2">Na falta do direito nacional, delimitam-se as esferas do direito romano e do direito canônico pelo <span class="term" tabindex="0" data-def="Regra pela qual o direito canônico prevalece sobre o direito romano sempre que a aplicação deste último induza a pecado.">critério do pecado</span>. No conflito entre os dois direitos, o direito canônico prefere ao direito civil quando da aplicação deste resultar pecado, caso da prescrição aquisitiva de má-fé.</p>
       <p class="step" data-panel="mj02-sonda-3">Quando nenhum texto romano ou canônico decide a espécie, as antinomias da doutrina romanística medieval resolvem-se atribuindo valor decisivo às glosas de Acúrsio incorporadas nas leis. Quando pelas glosas o caso não fosse determinado, mandava guardar a opinião de Bártolo porque sua opinião parecia mais conforme à razão do que a de nenhum outro doutor.</p>
       <p class="step" data-panel="mj02-sonda-4">Se após consultadas as leis do reino, as fontes romano-canônicas e as opiniões de Acúrsio ou Bártolo o caso fosse de todo omisso, o juiz não arbitrava. Recorria-se ao monarca, isto é, ao <span class="held">tribunal da corte</span>, para que integre a lacuna.</p>
@@ -201,13 +212,13 @@ bar: Aula 02 · A recepção do direito comum em Portugal e o Humanismo
   <div class="comparison">
     <div class="reading">
       <h3>Depuração filológica e textualismo</h3>
-      <p>A restauração histórico-crítica dos textos clássicos (<em>ius quo utebantur Romani Romae</em>) ameaçava instaurar incerteza onde o direito romano-comum era direito vigente (<em>ius quo utimur</em>). Por isso <span class="held">Eduardo Caldeira</span> julgava ímpio e perigoso mudar uma sílaba das Pandectas.</p>
-      <p>Prevaleceu um Humanismo a meio fundo que fazia incidir a especulação diretamente sobre as fontes textuais sem as anotações da Glosa (<em>digitum ad fontes intendere</em>). Cultivada por Luís Teixeira, essa orientação guiou a reforma da Universidade por D. João III no <span class="term" tabindex="0" data-def="Estatuto de 1539 da reforma universitária de D. João III que mandava expor o caso brevemente e ir direto ao texto legal.">Regimento da Instituta</span> (1539), prescrevendo ir logo aos textos legais para que os alunos fossem “boõs textuaes”.</p>
+      <p>A restauração histórico-crítica dos textos clássicos (<em>ius quo utebantur Romani Romae</em>) ameaçava instaurar incerteza onde o direito romano-comum vigorava (<em>ius quo utimur</em>). Preferindo o valor pragmático ao cultural, <span class="held">Eduardo Caldeira</span> julgava ímpio e perigoso mudar uma sílaba das Pandectas.</p>
+      <p>Prevaleceu um Humanismo a meio fundo voltado diretamente às fontes textuais sem a Glosa (<em>digitum ad fontes intendere</em>). Cultivada por Luís Teixeira, essa via guiou a reforma da Universidade por D. João III no <span class="term" tabindex="0" data-def="Estatuto de 1539 da reforma universitária de D. João III que mandava expor o caso brevemente e ir direto ao texto legal.">Regimento da Instituta</span> (1539), desaconselhando citações exaustivas de glosas e mandando buscar a solução direto no texto legal para que os alunos fossem “boõs textuaes”.</p>
     </div>
     <div class="reading">
       <h3>Racionalismo sem dialética</h3>
-      <p>O movimento promotor da interpretação racional propunha interpretar livremente os textos (<em><span class="term" tabindex="0" data-def="Interpretação baseada apenas na razão e nos princípios, sem sujeição à autoridade das glosas.">sola ratione</span></em>), com curso mais ao nível da teoria do que da prática. Ao nível da teoria, justificava a vigência do direito romano <span class="held"><em>imperio rationis</em></span> pela boa razão das Ordenações Manuelinas, ao lado do racionalismo de Bártolo referido por Paulo Merêa e da filosofia escolástica (Manuel da Costa ou Francisco Caldas Pereira e Diogo de Sá).</p>
-      <p>Heitor Rodrigues fazia a apologia da livre investigação (<em>libere philosophari</em>) condenando os limites da opinião comum, enquanto <span class="term" tabindex="0" data-def="Jurista quinhentista crítico da opinião comum, denunciando que as opiniões eram mais contadas que ponderadas.">Aires Pinhel</span> deplorava serem as opiniões mais contadas do que ponderadas. Faltou contudo uma técnica lógico-dialética precisa, que Luís Teixeira recomendava para discutir contradições e Inácio de Morais desprezava como passatempo (<em>operam ludunt</em>).</p>
+      <p>A interpretação racional propunha interpretar livremente os textos (<em><span class="term" tabindex="0" data-def="Interpretação baseada apenas na razão e nos princípios, sem sujeição à autoridade das glosas.">sola ratione</span></em>), com alcance mais teórico que prático. Justificava o direito romano <span class="held"><em>imperio rationis</em></span> pela boa razão das Ordenações Manuelinas, junto ao racionalismo de Bártolo (Paulo Merêa) e à escolástica de Manuel da Costa, Francisco Caldas Pereira e Diogo de Sá.</p>
+      <p>Heitor Rodrigues defendeu a livre investigação (<em>libere philosophari</em>) contra a opinião comum, enquanto <span class="term" tabindex="0" data-def="Jurista quinhentista crítico da opinião comum, denunciando que as opiniões eram mais contadas que ponderadas.">Aires Pinhel</span> deplorava serem opiniões mais contadas do que ponderadas. Faltou porém uma dialética precisa, que Luís Teixeira recomendava para discutir contradições e Inácio de Morais desprezava como passatempo (<em>operam ludunt</em>).</p>
     </div>
   </div>
   <!--quote {"src": "hespanha-historia-instituicoes-1982-p489/00-texto-integral.txt", "from": "Efectivamente o direito romano-comum", "to": "sejam \"boõs textuaes\".", "who": "António Manuel Hespanha · História das instituições (1982)", "kind": "wide-source", "skip": [["Sobre António de Gouveia", "em relação ao anterior."]]}-->
@@ -250,7 +261,7 @@ bar: Aula 02 · A recepção do direito comum em Portugal e o Humanismo
   </div>
   <div class="scrolly gloss-run spread">
     <div class="reading">
-      <p class="step lede" data-panel="mj02-crise-1">Segundo Hespanha, o probabilismo e o casuísmo medievais passaram a corroer a nova legislação nacional. Atacado o argumento da autoridade pelos humanistas, a opinião comum deixou de impor limite ao subjetivismo, abrindo espaço ao arbítrio legitimado em nome do <span class="limit">livre exame</span>.</p>
+      <p class="step" data-panel="mj02-crise-1">Segundo Hespanha, o probabilismo e o casuísmo medievais passaram a corroer a nova legislação nacional. Atacado o argumento da autoridade pelos humanistas, a opinião comum deixou de impor limite ao subjetivismo, abrindo espaço ao arbítrio legitimado em nome do <span class="limit">livre exame</span>.</p>
       <p class="step" data-panel="mj02-crise-2">O primeiro expediente para pôr cobro à incerteza foi a resolução autêntica pelo monarca (como nas leis extravagantes descritas pelo Cardeal D. Henrique) e pelos <span class="held">Assentos da Casa da Suplicação</span> com valor vinculativo nas Ordenações Manuelinas (V, 58, 1), somando-se a reforma de El-Rei D. João III que restringiu as citações a <span class="limit">duas ou três</span> autoridades.</p>
       <p class="step" data-panel="mj02-crise-3">A terceira saída recorreu à jurisprudência dos tribunais centrais, agora órgãos constituídos exclusivamente por letrados, onde a invocação da regra do precedente disciplinava a doutrina em lugar da antiga opinião comum. Essa via consolidou a <span class="term" tabindex="0" data-def="Orientação doutrinal centrada na jurisprudência dos tribunais centrais e no estilo forense e notarial.">praxística</span>, cujo quase indisputado lugar de primazia na prática jurídica portuguesa durou até o primeiro quartel do século XIX, como nota Helmut Coing no panorama europeu.</p>
     </div>

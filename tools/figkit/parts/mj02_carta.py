@@ -33,8 +33,8 @@ def rose(x, y, r=30):
     out += [
         S.circle(x, y, r * 0.55, fill="none", stroke=S.MUTED, stroke_width=0.8),
         S.path(f"M{x-r-4},{y} L{x-6},{y-5} L{x-6},{y+5} Z", fill=S.INK),
-        label(x - r - 10, y + 5, "Caso", kind="gloss", anchor="end", size=15),
-        label(x + r + 10, y + 5, "Sistema", kind="gloss", size=15),
+        label(x - r - 10, y + 5, "Caso", kind="gloss", anchor="end", size=12),
+        label(x + r + 10, y + 5, "Sistema", kind="gloss", size=12),
     ]
     return out
 
@@ -54,7 +54,7 @@ def route(key, d, end, lx, ly, anchor, near):
         path(d, tone, 2.2, class_="mj02-rhumb"),
         path(d, "transparent", 20),
         port(*end, tone, 5),
-        label(lx, ly, lbl, anchor=anchor, size=14, tone=tone),
+        label(lx, ly, lbl, anchor=anchor, size=11.5, tone=tone),
     ], near)
 
 
@@ -63,11 +63,11 @@ def sonda_group(x, ys, anchor_to, side, title_xy, hit):
         line(*anchor_to, x, ys[-1] + 26, S.MUTED, 1, stroke_dasharray="3 3"),
         line(x, ys[0], x, ys[-1] + 26, S.DIF, 2.2, class_="mj02-rhumb"),
         line(x, ys[0], x, ys[-1] + 26, "transparent", 24),
-        label(title_xy[0], title_xy[1], "Sonda das Ordenações · 1446–1603", kind="gloss", anchor=title_xy[2], size=15),
+        label(title_xy[0], title_xy[1], "Sonda das Ordenações · 1446–1603", kind="gloss", anchor=title_xy[2], size=12),
     ]
     for y, (t, tone) in zip(ys, STOPS):
         items.append(port(x, y, tone, 4.5))
-        items.append(label(x + side * 14, y + 5, t, anchor="start" if side > 0 else "end", size=14, tone=tone,
+        items.append(label(x + side * 14, y + 5, t, anchor="start" if side > 0 else "end", size=11.5, tone=tone,
                            kind="gloss" if "Opinio" in t else "place"))
     return thread_group("sonda", "Ordem subsidiária das Ordenações", items, hit)
 
@@ -84,8 +84,8 @@ def _carta():
         path(coast, S.INK2, 1.3),
         path("M560,10 Q574,120 556,214 T580,340", S.MUTED, 0.9, stroke_dasharray="4 4"),
         port(*cc, S.INK, 5), port(*lx, S.INK, 5.5),
-        label(cc[0] + 14, cc[1] + 24, "Coimbra", size=15),
-        label(lx[0] - 14, lx[1] + 22, "Lisboa", anchor="end", size=16),
+        label(cc[0] + 14, cc[1] + 24, "Coimbra", size=12.5),
+        label(lx[0] - 14, lx[1] + 22, "Lisboa", anchor="end", size=13),
         *rose(100, 262, 36),
     ]
     out += route("canonico", f"M960,40 Q700,18 {cc[0]},{cc[1]}", (960, 40), 960, 24, "end", (620, 4, 350, 60))
