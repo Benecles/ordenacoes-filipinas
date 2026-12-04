@@ -112,9 +112,8 @@ def reform():
 def coast():
     # The course front uses the same projected coastline. Reframe its Brazil
     # sector so the legal states can change while the geographic pins stay put.
-    data = Path(__file__).resolve().parents[2] / "fronts/data/metodologia-juridica.json"
-    source = json.loads(data.read_text(encoding="utf-8"))["drawing"]["html"]
-    return re.search(r'<path class="coast" d="([^"]+)"', source)[1]
+    land = Path(__file__).resolve().parents[2] / "fronts/drawings/atlantic_land.json"
+    return json.loads(land.read_text(encoding="utf-8"))["d"]
 
 
 def atlas(state):

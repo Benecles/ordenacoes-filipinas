@@ -13,9 +13,8 @@ from . import svg as S
 
 @lru_cache
 def coast():
-    front = Path(__file__).resolve().parents[2] / "fronts/data/metodologia-juridica.json"
-    art = json.loads(front.read_text(encoding="utf-8"))["drawing"]["html"]
-    return re.search(r'<path class="coast" d="([^"]+)"', art)[1]
+    land = Path(__file__).resolve().parents[2] / "fronts/drawings/atlantic_land.json"
+    return json.loads(land.read_text(encoding="utf-8"))["d"]
 
 
 def inset(x, y, w, h, box):
