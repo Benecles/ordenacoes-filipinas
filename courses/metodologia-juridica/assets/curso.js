@@ -49,6 +49,7 @@
   upd();
   try {
     var t = document.title.split(' · ')[0];
+    localStorage.setItem('ordenacoes-read:' + location.pathname, '1');
     if (!localStorage.getItem('ordenacoes-no-resume')) localStorage.setItem('ordenacoes-dla-last', JSON.stringify({ n: m[1], t: t }));
   } catch (e) {}
 })();

@@ -1,0 +1,285 @@
+<!--shell
+course: metodologia-juridica
+kind: lesson
+base: house
+title: A Lei da Boa Razão e sua recepção no Brasil
+bar: Aula 12 · A Lei da Boa Razão e sua recepção no Brasil
+-->
+<style id="mj12-style">
+.rota12 .m-only { display: none; }
+.rota12 svg svg path { fill: none; }
+.rota12 svg a { cursor: pointer; transition: opacity .2s; }
+.rota12 svg a:focus-visible .rota12-rumo,
+.rota12 svg a:hover .rota12-rumo { stroke-width: 3.5; }
+.rota12 svg:has(a:is(:hover, :focus-visible)) a:not(:is(:hover, :focus-visible)) { opacity: .42; }
+.lesson-body .margin-run > aside.gloss { position: static; }
+.lesson-body .boa12-passo figure.panels { position: static; align-self: center; }
+.lesson-body .boa12-passo figure.panels .panel { grid-area: 1 / 1; align-self: center; }
+.lesson-body .boa12-passo figure.panels svg { display: block; width: 100%; height: auto; }
+.lesson-body .boa12-fig { width: min(100%, 460px); justify-self: center; }
+.lesson-body .spread > .boa12-fig { position: static; align-self: center; }
+.lesson-body aside.fonte.wide-source > blockquote {
+  padding: 12px 24px;
+  column-gap: 36px;
+}
+@media (min-width: 1100px) {
+  .lesson-body .margin-run {
+    grid-template-columns: minmax(0, 1fr) 650px minmax(0, 1fr);
+    gap: 24px;
+  }
+  .lesson-body .margin-run > .reading { grid-column: 2; }
+  .lesson-body .margin-run > .reading > p { max-width: none; }
+  .lesson-body .margin-run > aside.gloss { grid-column: 3; }
+}
+@media (orientation: landscape) and (max-height: 700px) {
+  .lesson-body .boa12-passo figure.panels {
+    position: sticky;
+    align-self: start;
+    width: min(100%, 380px);
+    top: max(54px, calc(50svh - min(18vw, 179px)));
+  }
+  .lesson-body #c3 .boa12-passo figure.panels {
+    top: max(54px, calc(50svh - min(14vw, 138px)));
+  }
+}
+.rota12 { margin-block: 10px !important; }
+.hero .deck { margin-top: 9px; }
+@media (max-width:760px) and (orientation:portrait) {
+  .rota12 .d-only { display: none; }
+  .rota12 .m-only { display: block; }
+  .lesson-body .boa12-fig { grid-row: 1; }
+  .lesson-body .boa12-passo .panels { grid-row: 1; }
+  .boa12-passo .panels > .panel:not(:last-child) { display: none; }
+  .boa12-passo .panels > .panel:last-child { opacity: 1; }
+  .hero .deck { font-size: 18px; }
+}
+.rec12-g, .men12-g { cursor: pointer; outline: none; transition: opacity .2s; }
+.rec12-g path, .rec12-g circle, .men12-g circle { transition: stroke-width .2s; }
+.rec12-g:is(:hover, :focus-visible) path[stroke-dasharray] { stroke-width: 3.5; }
+.men12-g:is(:hover, :focus-visible) circle { stroke-width: 2.4; }
+svg:has(.rec12-g:is(:hover, :focus-visible)) .rec12-g:not(:is(:hover, :focus-visible)),
+svg:has(.men12-g:is(:hover, :focus-visible)) .men12-g:not(:is(:hover, :focus-visible)) { opacity: .4; }
+@media (prefers-reduced-motion: reduce) {
+  .rec12-g, .men12-g { transition: none; }
+  .rota12 svg a { transition: none; }
+}
+</style>
+<header class="hero">
+  <div class="kicker"><span>Metodologia Jurídica · DIR03044</span><span>Unidade III · Sistema</span><span class="hero-pos">Aula 12 de 15</span></div>
+  <h1>A Lei da Boa Razão e sua recepção no Brasil</h1>
+  <figure id="mj12-carta" class="planta rota12" data-genre="mapa" data-mobile="redraw" data-src="Flores e Sliwka, pp. 543–551" data-does="traçar · o leitor escolhe um rumo → a carta distingue o uso da lei e o alcance do programa">
+    <div class="d-only"><!--part mj12_travessia {"variant":1}--></div>
+    <div class="m-only"><!--part mj12_travessia {"variant":1,"portrait":true}--></div>
+  </figure>
+  <p class="deck" data-claim="D">A Coroa portuguesa mudou as fontes que os juízes podiam invocar em 1769. No Brasil, a mesma lei serviu para justificar fontes que o foro já usava.</p>
+</header>
+<main class="lesson-body">
+<section class="chapter" id="c1">
+  <div class="chapter-head"><h2>O programa de 1769 em Portugal</h2></div>
+  <div class="margin-run">
+    <div class="reading">
+      <p class="lede" data-claim="1">Ao estudar a doutrina brasileira do século XIX, António Manuel Hespanha partiu de Trigo de Loureiro, jurisconsulto português atuante no Brasil, para comparar o tratamento das fontes do direito na doutrina portuguesa e na brasileira do século XIX. As fontes são os materiais de que o jurista tira a razão de decidir. A comparação levou Hespanha a aventar uma recusa ao programa pombalino.</p>
+      <p data-claim="2">Paula Baptista recorreu à Lei da Boa Razão para contestar a força que atribuía ao costume na teoria de Ribas sobre a revogação das leis escritas.</p>
+      <p data-claim="3">A <span class="term" tabindex="0" data-def="Estudo da produção e da circulação dos significados em seu contexto histórico.">história intelectual</span> estuda a produção, circulação e uso de significados ao longo da história. Os manuais de prática jurídica de meados do século XIX registram o uso da lei pelos operadores do direito.</p>
+    </div>
+    <aside class="gloss"><span class="runin">A circulação dos manuais</span> Hayden White põe a ideologia no centro da história intelectual porque ela investiga como os significados são produzidos, distribuídos e recebidos em épocas distintas. José Murilo de Carvalho situa o cânone da história do pensamento no Brasil. As categorias de Hespanha recortam os usos de um termo que os participantes de um contexto de comunicação reconhecem como correntes e aceitos.</aside>
+  </div>
+  <div class="reading">
+    <!--quote {"src": "flores-sliwka-boa-razao-2020/00-texto-integral.txt", "from": "particularmente nos períodos colonial e imperial,", "to": "do ideário pombalino insculpido na Lei da Boa Razão", "who": "Flores e Sliwka · A recepção da Lei da Boa Razão", "kind": ""}-->
+<aside class="fonte" data-spliced data-source="flores-sliwka-boa-razao-2020/00-texto-integral.txt" data-locator="p. 16"><blockquote><p>particularmente nos períodos colonial e imperial, tendo como fundamento duas hipóteses de trabalho que António Manuel Hespanha enuncia em suas obras (especificamente: Cultura jurídica europeia e Razões de decidir na doutrina portuguesa e brasileira do século XIX). Quanto a estas hipóteses: (a) uma é sobre a diferença no tratamento das fontes entre juristas brasileiros e portugueses; (b) outra seria quanto a uma possível recusa (anunciada assim por Hespanha), no pensamento jurídico brasileiro, do ideário pombalino insculpido na Lei da Boa Razão</p></blockquote><footer><span>Flores e Sliwka · A recepção da Lei da Boa Razão</span><span class="loc">541</span></footer></aside>
+    <!--quote {"src":"flores-sliwka-boa-razao-2020/00-texto-integral.txt","from":"Como o objeto desta investigação","to":"complementará a análise das fontes primárias.","who":"Flores e Sliwka · A recepção da Lei da Boa Razão","kind":""}-->
+<aside class="fonte" data-spliced data-source="flores-sliwka-boa-razao-2020/00-texto-integral.txt" data-locator="p. 17"><blockquote><p>Como o objeto desta investigação são os usos da Lei da Boa Razão no país, para fins de contextualização histórica do período trabalhado (fins do séc. XVIII até a segunda metade do séc. XIX), consideramos as obras jurídicas publicadas nesta época como fontes primárias. A ordenação de tais fontes primárias se dará basicamente mediante amostragem de manuais de prática jurídica publicados na metade do século XIX, que consideramos representativa de uma forma de circulação do conhecimento jurídico própria daquele contexto. A bibliografia de comentários a essa temática, publicada nos séculos XX e XXI, complementará a análise das fontes primárias.</p></blockquote><footer><span>Flores e Sliwka · A recepção da Lei da Boa Razão</span><span class="loc">542</span></footer></aside>
+    <p data-claim="4">O ideário iluminista atacou duas fontes do direito comum na tradição jurídica portuguesa sob a <a href="aula-02.html#c3">ordem das Ordenações</a>. Ao direito romano somava-se a opinião comum dos doutores (<i>opinio communis</i>). Para Hespanha, novas exigências sociais e econômicas também impulsionaram a reforma. Luís António Verney queria reformar o ensino jurídico português com base na razão e na história. Seu projeto valorizava o direito pátrio (o direito próprio do reino) e recorria ao <i>usus modernus pandectarum</i>, pelo qual juristas alemães adaptavam o direito romano às condições de seu tempo.</p>
+    <p data-claim="5">Nuno Espinosa Gomes da Silva encontra no Alvará de 28 de Junho de 1759 e na Lei de 25 de Junho de 1760 sinais da resistência régia à autoridade das opiniões doutrinárias. Em 1768, o recurso de revista só cabia por violação do direito pátrio. D. José promulgou a lei em 18 de agosto de 1769. Corrêa Telles deu ao diploma o nome pelo qual ficou conhecido, pela exclusão das leis romanas sem fundamento na boa razão.</p>
+    <!--quote {"src": "flores-sliwka-boa-razao-2020/00-texto-integral.txt", "from": "O marco temporal dessa mudança de rumos", "to": "autoridade do Direito Romano.", "who": "Flores e Sliwka · A recepção da Lei da Boa Razão", "kind": ""}-->
+<aside class="fonte" data-spliced data-source="flores-sliwka-boa-razao-2020/00-texto-integral.txt" data-locator="p. 18"><blockquote><p>O marco temporal dessa mudança de rumos é focalizado na historiografia jurídica, em geral, na chamada Lei da Boa Razão, de 18 de agosto de 1769. Mas alguns dispositivos anteriores podem ser importantes antes de comentar o referido marco legislativo. Entre eles, vale recordar o Alvará de 28 de Junho de 1759 e a Lei de 25 de Junho de 1760, os quais já traziam traços da inconformidade monárquica com o efeito prático da diversidade de opiniões doutrinárias e de sua autoridade jurídica, respectivamente. No mesmo tom iluminista, a Lei de 3 de Novembro de 1768 resume o fundamento dos recursos de revista à violação exclusiva do Direito Pátrio, deixando de mencionar a autoridade do Direito Romano.</p></blockquote><footer><span>Flores e Sliwka · A recepção da Lei da Boa Razão</span><span class="loc">543</span></footer></aside>
+  </div>
+  <div class="scrolly gloss-run spread boa12-passo">
+    <div class="reading">
+      <p class="step" data-panel="fontes-1" data-claim="6">A lei de 1769 subordinou a ordem das fontes à vontade do rei e à boa razão. Os estilos da corte eram práticas reiteradas dos tribunais. A Casa da Suplicação devia fixar interpretação autorizada e unificar a jurisprudência por <span class="term" tabindex="0" data-def="Pronunciamento judicial que fixa uma interpretação com força geral.">assentos</span>, condição para reconhecer aos estilos autoridade geral.</p>
+      <p class="step" data-panel="fontes-2" data-claim="7">A lei admitia o costume com mais de cem anos de uso, desde que condizente com a boa razão e compatível com a lei. Baptista discutiria a exigência de cem anos ao aplicar a lei no Brasil.</p>
+      <p class="step" data-panel="fontes-3" data-claim="8">O direito romano entrava como fonte subsidiária (em falta de direito pátrio) quando correspondesse à boa razão. A boa razão remetia ao direito divino e natural e às leis das nações então tidas por civilizadas. As leis modernas tinham precedência sobre o direito comum nas matérias políticas e econômicas. A mesma precedência valia para o comércio e a navegação. Ao dar precedência a leis modernas em matérias que o direito antigo mal conhecera, a reforma atendia a novas condições sociais e econômicas.</p>
+    </div>
+    <figure class="panels boa12-fig" data-genre="passos" data-mobile="fits" data-src="Flores e Sliwka, p. 544" data-does="distinguir · o leitor acompanha cada regra → a coluna acrescenta as condições de entrada das fontes">
+      <div class="panel on" id="fontes-1"><!--part mj12_coluna {"state":1}--></div>
+      <div class="panel" id="fontes-2"><!--part mj12_coluna {"state":2}--></div>
+      <div class="panel" id="fontes-3"><!--part mj12_coluna {"state":3}--></div>
+    </figure>
+  </div>
+  <div class="reading">
+    <!--quote {"src": "flores-sliwka-boa-razao-2020/00-texto-integral.txt", "from": "a Lei da Boa Razão foi promulgada para modernizar", "to": "da Lei de 1769.", "who": "Gustavo Cerqueira e Claudia Lima Marques · Apresentação", "kind": ""}-->
+<aside class="fonte" data-spliced data-source="flores-sliwka-boa-razao-2020/00-texto-integral.txt" data-locator="p. 8"><blockquote><p>a Lei da Boa Razão foi promulgada para modernizar o direito português, brasileiro e das ex-colônias, i. e, romper com os excessos e abusos cometidos pelos tribunais portugueses na aplicação contra legem do direito romano (direito subsidiário) e da communis opinio doctorum dos pós-glosadores. Esta ruptura implicava, por um lado, condicionar aplicação subsidiária do direito romano à sua conformidade com a recta ratio, que se baseava no direito natural e no usus modernus pandectarum que o direito das gentes tinha unanimemente estabelecido para governar e dirigir todas as nações civilizadas”, e, por outro lado, recorrer, quando necessário, ao direito das nações estrangeiras mais avançadas” nas matérias políticas (direito público universal”), econômicas (direito público interno”), mercantis e marítimas. Tal é o comando do célebre § 9 da Lei de 1769.</p></blockquote><footer><span>Gustavo Cerqueira e Claudia Lima Marques · Apresentação</span><span class="loc">13</span></footer></aside>
+  </div>
+  <aside class="balanced-note">
+    <p><span class="runin">Um uso antigo</span> Mesmo após mais de cem anos de prática, um costume conforme à razão ainda precisa ser compatível com a lei. Se esse mesmo uso contrariar a lei escrita, <span class="limit">a lei de 1769 o exclui</span>. É a consequência que a objeção de Ribas põe em discussão.</p>
+    <p><span class="runin">Uma prática de tribunal</span> A idade de um uso e a autoridade de um estilo respondem a problemas diferentes. Se um advogado invocar a uniformidade das decisões da sua Relação como interpretação geral, ainda lhe falta o assento da Casa da Suplicação.</p>
+  </aside>
+  <div class="reading">
+    <p data-claim="9">O § 9 da Lei da Boa Razão autorizou o recurso às leis de outras nações em matérias para as quais o direito romano oferecia pouca orientação. O § 9 recebeu 37 das 88 páginas que Corrêa Telles dedicou aos 14 parágrafos da lei no <i>Commentario critico</i>.</p>
+    <p>A crítica aos romanos no § 9 também alcançava os fundamentos do seu direito. O texto da lei lhes atribuía apenas noções gerais e escassas de direito natural e dizia que desconheciam o direito divino.</p>
+    <p>Para Gustavo Cerqueira e Claudia Lima Marques, os estudos comparatistas dos juristas portugueses e brasileiros contribuem para modernizar o direito de cada país. A comparação também permite conhecer o próprio ordenamento. Na leitura de Gadamer, o encontro com o diferente torna visíveis características próprias que passavam despercebidas. Aprender uma língua estrangeira permite reconhecer, por exemplo, estruturas da língua materna.</p>
+  </div>
+  <!--quote {"src":"flores-sliwka-boa-razao-2020/00-texto-integral.txt","from":"e só seria reconhecida como tal","to":"que justificaram sua elaboração.","who":"Arno e Maria José Wehling · Despotismo ilustrado e uniformização legislativa, em Flores e Sliwka","kind":"wide-source"}-->
+<aside class="fonte wide-source" data-spliced data-source="flores-sliwka-boa-razao-2020/00-texto-integral.txt" data-locator="p. 19"><blockquote><p>e só seria reconhecida como tal se tornada assento da Casa da Suplicação; o direito consuetudinário só seria admitido se fosse condizente com a boa razão, tivesse mais de cem anos e não se chocasse com a lei; o direito comum só seria admitido quando não conflitasse com a boa razão, entendida esta como as “verdades essenciais, intrínsecas, inalteráveis”, evidenciadas no direito divino e natural e nas leis “políticas, econômicas, mercantis e marítimas” das nações [...]. Estas últimas deveriam expressamente ter precedência sobre o direito comum, dadas as novas condições sociais e econômicas que justificaram sua elaboração.</p></blockquote><footer><span>Arno e Maria José Wehling · Despotismo ilustrado e uniformização legislativa, em Flores e Sliwka</span><span class="loc">544</span></footer></aside>
+  <div class="reading">
+    <!--quote {"src": "flores-sliwka-boa-razao-2020/00-texto-integral.txt", "from": "Com a edição deste marco legislativo,", "to": "mesmo ao direito romano.", "who": "Flores e Sliwka · A recepção da Lei da Boa Razão", "kind": ""}-->
+<aside class="fonte" data-spliced data-source="flores-sliwka-boa-razao-2020/00-texto-integral.txt" data-locator="p. 19"><blockquote><p>Com a edição deste marco legislativo, fica claro o alvo do esforço de modernização então empreendido: o fazer dos juristas. Se a edição de mudanças legislativas não era suficiente para conter a atuação “construtiva” do jurista português do século XVII, centrada no saber doutrinário e jurisprudencial (por sua vez centrados e autorizados na tradição romanística), e se o próprio pensamento jurídico iluminista demandava um juiz que apenas dissesse o direito, não poderia ser outro o alvo de Pombal. Com efeito, a tentativa foi bem-sucedida: substituiu-se não a forma de fazer dos juristas, mas os dados com os quais eles trabalhavam, virando de um corpo doutrinal instável para um “novo domínio de objectos e para um novo campo de referências teóricas e conceituais [que] é posto a funcionar ao serviço da inovação”.</p><p>A eficácia deste modelo é reforçada pela segunda reforma no período, a dos Estatutos Pombalinos das Universidades, de 1772. Aqui, fica clara em dois pontos a tonalidade filosófica das reformas legislativas: primeiro na subsidiariedade do direito romano, que só seria aceito em sua versão modernizada, adotada pelas nações europeias ditas civilizadas (seguindo a escola alemã do Usus modernum pandectarum, a que também remetia a Lei da Boa Razão), e segundo, a subsidiariedade das leis de nações civilizadas em matérias políticas, econômicas, mercantis e marítimas, que se sobrepunham mesmo ao direito romano.</p></blockquote><footer><span>Flores e Sliwka · A recepção da Lei da Boa Razão</span><span class="loc">544</span></footer></aside>
+    <p data-claim="10">No saber doutrinário e jurisprudencial da tradição romanística, mudaram as referências de que dependia a atuação construtiva do jurista português. Em 1772, os Estatutos de Coimbra reforçaram o uso subsidiário do direito romano modernizado (<i>usus modernus pandectarum</i>). Confirmaram a precedência das leis de outras nações nas matérias indicadas.</p>
+    <!--quote {"src":"flores-sliwka-boa-razao-2020/00-texto-integral.txt","from":"O “novo domínio” citado anteriormente","to":"em razão de seu organizador.","who":"Flores e Sliwka · A recepção da Lei da Boa Razão","kind":""}-->
+<aside class="fonte" data-spliced data-source="flores-sliwka-boa-razao-2020/00-texto-integral.txt" data-locator="p. 19"><blockquote><p>O “novo domínio” citado anteriormente passou a ser, então, a literatura jurídica já ligada ao iluminismo jusracionalista (principalmente da escola alemã citada), e, posteriormente, de matriz liberal no estilo dos códigos modernos europeus editados no fim do século XVIII e no início do século XIX (predominando a visão do Code francês de 1804) — culminando, em Portugal, na edição do Código Civil de 1867, conhecido como Código de Seabra em razão de seu organizador.</p></blockquote><footer><span>Flores e Sliwka · A recepção da Lei da Boa Razão</span><span class="loc">544</span></footer></aside>
+    <p data-claim="11">A literatura do jusracionalismo buscava na razão o fundamento das soluções. Depois, o <i>Code civil</i> francês de 1804 passou a orientar a literatura liberal. Em Portugal, a adoção de um Código Civil culminou em 1867 com o Código de Seabra.</p>
+  </div>
+</section>
+
+<section class="chapter" id="c2">
+  <div class="chapter-head"><h2>As condições do foro colonial</h2></div>
+  <div class="reading">
+    <p class="lede" data-claim="12">Na América portuguesa, as normas da Coroa coexistiam com os costumes das comunidades locais. O <span class="term" tabindex="0" data-def="Convivência de diversas ordens jurídicas no mesmo espaço.">pluralismo jurídico</span> aparecia com particular força nas zonas periféricas.</p>
+
+  </div>
+  <div class="reading">
+    <!--quote {"src": "flores-sliwka-boa-razao-2020/00-texto-integral.txt", "from": "Mesmo que antes do século XIX", "to": "uma única ordem jurídica.", "who": "Flores e Sliwka · A recepção da Lei da Boa Razão", "kind": ""}-->
+<aside class="fonte" data-spliced data-source="flores-sliwka-boa-razao-2020/00-texto-integral.txt" data-locator="p. 20"><blockquote><p>Mesmo que antes do século XIX seja difícil falar em uma cultura jurídica brasileira e de uma recepção uniforme ou ampla de alguma mudança legislativa, alguns traços importantes podem ser destacados. Primeiro, o sistema de fontes do Brasil colônia, que, como já mencionado, muito se diferenciava do português: aqui estamos a falar de uma colônia que, embora dominada e com algum corpo de normas editado pela Coroa para ser aqui aplicado, contava com tantas particularidades — principalmente em zonas periféricas — que não se pode falar propriamente em um sistema único ou de uma única ordem jurídica.</p></blockquote><footer><span>Flores e Sliwka · A recepção da Lei da Boa Razão</span><span class="loc">545</span></footer></aside>
+    <!--quote {"src":"flores-sliwka-boa-razao-2020/00-texto-integral.txt","from":"Estava-se diante de um direito","to":"extremos das comarcas”.","who":"Flores e Sliwka · A recepção da Lei da Boa Razão","kind":""}-->
+<aside class="fonte" data-spliced data-source="flores-sliwka-boa-razao-2020/00-texto-integral.txt" data-locator="p. 20"><blockquote><p>Estava-se diante de um direito ao estilo ius commune em que conviviam diversas ordens jurídicas (sejam elas de fonte formal ou não) sem uma hierarquia propriamente definida — o caso do pluralismo jurídico, marco do ordenamento jurídico europeu no Antigo Regime. Segundo, considerando o que se tinha de estrutura jurídica no Brasil: as Relações da Bahia e do Rio de Janeiro abraçaram praticamente todos os recursos no país por um período, trazendo óbvias dificuldades logísticas — o que dispensa comentários acerca das dificuldades dos jurisdicionados alcançarem órgãos ainda mais distantes, como a Casa de Suplicação portuguesa. E, por último, considerando a composição do corpo de juristas no Brasil naquele período, que embora contasse com letrados, tinha significativa participação de atores como solicitadores ou rábulas, sem falar no papel expressivo dos escrivães, também sem formação — e isso tanto nos grandes centros do império como nos extremos das comarcas.</p></blockquote><footer><span>Flores e Sliwka · A recepção da Lei da Boa Razão</span><span class="loc">545</span></footer></aside>
+  </div>
+  <div class="spread">
+    <div class="reading">
+      <p data-claim="13">As Relações da Bahia e do Rio de Janeiro concentraram por um período quase todos os recursos na colônia. A distância já dificultava aos jurisdicionados alcançar essas Relações. Para os jurisdicionados alcançarem a Casa da Suplicação portuguesa, era preciso ainda atravessar o Atlântico.</p>
+      <p data-claim="14">O corpo de juristas contava com letrados e com solicitadores, que encaminhavam negócios judiciais. Rábulas atuavam sem formação letrada. Os escrivães também, inclusive nos grandes centros. A autoridade dos estilos da corte como fonte de direito e o pensamento romanístico dos juristas portugueses eram dois alvos da reforma. O programa tinha alcance imediato limitado num território com poucos juristas letrados. A distância entre os tribunais e a formação desigual dos operadores condicionavam a circulação da legislação e do saber jurídico. A reforma portuguesa encontrava, assim, um foro onde as normas da Coroa e o direito das comunidades conviviam sem uma hierarquia uniforme.</p>
+    </div>
+    <figure class="instrument boa12-fig" data-genre="instrumento" data-mobile="fits" data-src="Flores e Sliwka, pp. 545–546" data-does="situar · o leitor percorre as instâncias → a remessa à Casa da Suplicação acrescenta a travessia">
+      <!--part mj12_recursos {}-->
+      <figcaption>A concentração dos recursos nas Relações fazia da própria apelação um problema de acesso.</figcaption>
+    </figure>
+  </div>
+  <div class="margin-run">
+    <div class="reading">
+      <p data-claim="15">Na leitura de Hespanha, governar estava próximo de julgar na prática do poder colonial. A distância da metrópole permitia às comunidades locais gerar direito próprio, eventualmente contrário ao do reino.</p>
+      <p data-claim="16">Os Estatutos de Coimbra de 1772 moldaram o <a href="aula-14.html#c6">ensino jurídico brasileiro</a> fundado em 1827. As referências nos manuais confirmam outro efeito duradouro. A formação dos operadores e a distância limitavam o impacto direto das reformas pombalinas no curto prazo.</p>
+    </div>
+    <aside class="gloss"><span class="runin">Lei de polícia</span> As leis de polícia já se difundiam na Europa antes de Pombal e se consolidaram em Portugal durante seu governo. A Coroa passou a dirigir por lei a conduta de pessoas e instituições em nome da prosperidade do reino. Uma lei assim procura produzir uma realidade futura. Seu texto informa o que a Coroa buscava, e a prática local informa o que ela conseguiu.</aside>
+  </div>
+  <div class="reading">
+    <!--quote {"src": "flores-sliwka-boa-razao-2020/00-texto-integral.txt", "from": "Papel de relevo coube aqui à legislação real,", "to": "até então muito atuante.", "who": "Airton Seelaender · A polícia e o rei-legislador, em Flores e Sliwka", "kind": "", "notes": true}-->
+<aside class="fonte" data-spliced data-source="flores-sliwka-boa-razao-2020/00-texto-integral.txt" data-locator="p. 21"><blockquote><p>Papel de relevo coube aqui à legislação real, que claramente assumiu à época uma função diretiva: através de mais e mais normas tentou-se guiar e determinar o comportamento dos indivíduos, instituições e grupos sociais, fazendo-os contribuir de forma mais efetiva para a prosperidade e fortalecimento do reino. Verificou-se, assim, uma intensificação da atividade legislativa da Coroa, inclusive em áreas em que esta última não fora até então muito atuante.</p></blockquote><footer><span>Airton Seelaender · A polícia e o rei-legislador, em Flores e Sliwka</span><span class="loc">546</span></footer></aside>
+    <!--quote {"src":"flores-sliwka-boa-razao-2020/00-texto-integral.txt","from":"Não estamos, no entanto, a ignorar","to":"nos sistemas jurídicos brasileiros coloniais.","who":"Flores e Sliwka · A recepção da Lei da Boa Razão","kind":""}-->
+<aside class="fonte" data-spliced data-source="flores-sliwka-boa-razao-2020/00-texto-integral.txt" data-locator="p. 21"><blockquote><p>Não estamos, no entanto, a ignorar o impacto objetivo das reformas pombalinas nas estruturas jurídicas brasileiras. Basta lembrar, por exemplo, do impacto mais óbvio e conhecido das reformas pombalinas no Brasil, a alteração dos Estatutos da Universidade de Coimbra em 1772, que moldaram a fundação do ensino jurídico brasileiro em 1827 — observando a distância de meio século em relação à edição da Lei de 1769. E, também, das referências e do uso que os próprios juristas brasileiros fizeram do texto para justificar atuações e ações teóricas e práticas — que serão tratadas na sequência do texto. Mas pensando no curto prazo, dadas as estruturas mencionadas, é difícil identificar e mesmo teorizar motivos para o legislador buscar impactos diretos nos sistemas jurídicos brasileiros coloniais.</p></blockquote><footer><span>Flores e Sliwka · A recepção da Lei da Boa Razão</span><span class="loc">546</span></footer></aside>
+  </div>
+</section>
+
+<section class="chapter" id="c3">
+  <div class="chapter-head"><h2>As fontes de trabalho no Brasil independente</h2></div>
+  <div class="reading">
+    <p class="lede" data-claim="17">O Brasil independente organizou sua própria estrutura jurídica com a Casa de Suplicação no Rio e o estabelecimento das faculdades de direito.</p>
+    <p>O art. 1º da lei de 20 de outubro de 1823 manteve a legislação portuguesa pela qual o Brasil se governava em 25 de abril de 1821, até a adoção de um código ou sua alteração específica. A Lei da Boa Razão permaneceu em vigor no Brasil até a adoção do Código Civil de 1916. Em Portugal, a Lei da Boa Razão vigorou até a adoção do Código Civil de 1867.</p>
+    <p data-claim="18">A cultura jurídica reúne as referências intelectuais e os modos de trabalhar dos juristas. No Segundo Império, o entendimento de que o direito pertencia a um mundo de valores se exprimia na oratória quase literária. Em correntes próximas do romantismo alemão, levava à procura do direito na tradição letrada romano-lusitana, que em Portugal incluía autores como José Veríssimo A. da Silva e Pascoal de Melo Freire.</p>
+    <!--quote {"src":"flores-sliwka-boa-razao-2020/00-texto-integral.txt","from":"concretizações desta ideia oscilavam entre","to":"seiscentistas e setecentistas.","who":"Hespanha · Cultura jurídica europeia, em Flores e Sliwka","kind":""}-->
+<aside class="fonte" data-spliced data-source="flores-sliwka-boa-razao-2020/00-texto-integral.txt" data-locator="p. 21"><blockquote><p>concretizações desta ideia oscilavam entre um discurso jurídico quase literário, emotivo — que caracterizou um estilo oratório com tradições na cultura social e política do Segundo Império —, e metodologias jurídicas com referências mais próximas do romantismo alemão, que procuravam o direito na tradição letrada romano-lusitana, corporizada no uso do direito romano feito pela literatura jurídica portuguesa mais tradicional — os “praxistas” seiscentistas e setecentistas.</p></blockquote><footer><span>Hespanha · Cultura jurídica europeia, em Flores e Sliwka</span><span class="loc">546</span></footer></aside>
+  </div>
+  <div class="reading">
+    <!--quote {"src": "flores-sliwka-boa-razao-2020/00-texto-integral.txt", "from": "Essas circunstâncias conviveram,", "to": "uma cultura jurídica propriamente brasileira.", "who": "Flores e Sliwka · A recepção da Lei da Boa Razão", "kind": ""}-->
+<aside class="fonte" data-spliced data-source="flores-sliwka-boa-razao-2020/00-texto-integral.txt" data-locator="p. 22"><blockquote><p>Essas circunstâncias conviveram, no princípio do século XIX no Brasil, com aquele ideário ainda próximo do Antigo Regime, com destaque para a relevância dada às Ordenações e à legislação colonial. Mas é difícil perceber entrada direta do ideário jurídico vinculado às reformas de Pombal. E após a independência, o liberalismo vinculado às revoluções europeias terá impacto no pensamento jurídico brasileiro sem destacar essa velha entrada no direito português — em busca, agora, de uma cultura jurídica propriamente brasileira.</p></blockquote><footer><span>Flores e Sliwka · A recepção da Lei da Boa Razão</span><span class="loc">547</span></footer></aside>
+  </div>
+  <div class="scrolly gloss-run spread boa12-passo">
+    <div class="reading">
+      <p class="step" data-panel="revisao-1" data-claim="19">Trigo de Loureiro dava à tradição romanística e às Ordenações mais peso do que Hespanha encontrara na doutrina portuguesa. À doutrina iluminista, estranha à tradição local, o jurisconsulto parecia preferir as fontes de autoridade legal e uso habitual. A presença conjunta da romanística, das Ordenações e da doutrina portuguesa em outros manuais brasileiros sustenta a extensão da hipótese de Hespanha para além de Trigo de Loureiro.</p>
+      <p class="step" data-panel="revisao-2" data-claim="20">Hespanha leu essa preferência como recusa do programa da Lei da Boa Razão e da inovação do <i>Code civil</i>. O material de trabalho era o direito positivo, as normas em vigor. A ausência de uma codificação moderna deixava esse direito instável e disperso. Ao jurista faltava equipamento bibliográfico. Bibliotecas, revistas jurídicas e edições acessíveis dos autores estrangeiros eram escassas. O <span class="term" tabindex="0" data-def="Orientação dos juristas para as necessidades práticas do foro.">praxismo</span> das primeiras décadas do século XIX se ajustava a essas condições.</p>
+      <p class="step" data-panel="revisao-3" data-claim="21">O <i>distinguish</i> permitia ao jurista distinguir o caso brasileiro de uma fonte europeia com base numa especificidade do país. A inadequação do programa de Pombal ao contexto brasileiro ajuda a explicar por que a intenção da reforma tinha outro sentido no Brasil. As referências dos manuais revelam a força da lei positiva nas questões de fontes e de interpretação.</p>
+    </div>
+    <figure class="panels boa12-fig" data-genre="passos" data-mobile="fits" data-src="Flores e Sliwka, pp. 547–548" data-does="cotejar · o leitor acompanha a correção → a evidência sobre as fontes permanece e a hipótese recebe outro alcance">
+      <div class="panel on" id="revisao-1"><!--part mj12_prova {"state":1}--></div>
+      <div class="panel" id="revisao-2"><!--part mj12_prova {"state":2}--></div>
+      <div class="panel" id="revisao-3"><!--part mj12_prova {"state":3}--></div>
+    </figure>
+  </div>
+  <!--quote {"src":"flores-sliwka-boa-razao-2020/00-texto-integral.txt","from":"a entrada da Lei da Boa Razão no Brasil","to":"a diminuição de sua importância.","who":"Flores e Sliwka · A recepção da Lei da Boa Razão","kind":"wide-source"}-->
+<aside class="fonte wide-source" data-spliced data-source="flores-sliwka-boa-razao-2020/00-texto-integral.txt" data-locator="p. 23"><blockquote><p>a entrada da Lei da Boa Razão no Brasil não foi recusada, mas era simplesmente inapropriada ao contexto brasileiro. Mais: a intenção de Pombal com a reforma — ao menos na parte da Lei de 18 de Agosto — não poderia ter o mesmo sentido no contexto brasileiro. O que não quer dizer, de modo nenhum, que a referida peça legislativa seja considerada irrelevante para os estudos histórico-jurídicos sobre o Brasil da época. Pelo contrário: a quantidade de referências nos manuais de prática jurídica, seja tratando de fontes ou de interpretação, não permite a diminuição de sua importância.</p></blockquote><footer><span>Flores e Sliwka · A recepção da Lei da Boa Razão</span><span class="loc">548</span></footer></aside>
+  <div class="margin-run">
+    <div class="reading">
+      <p data-claim="22">O liberalismo ligado às revoluções europeias repercutiu no Brasil depois da Independência sem reavivar o ideário de Pombal. O praxismo perdeu espaço nos círculos acadêmicos com a Escola do Recife e a influência de Savigny. O positivismo também contribuiu para essa mudança. A busca de uma cultura jurídica nacional conviveu com referências portuguesas. Corrêa Telles conservou sua fama no Brasil, e obras de juristas portugueses continuaram a ser adaptadas ao foro brasileiro.</p>
+    </div>
+    <aside class="gloss"><span class="runin">Uma combinação política</span> Na primeira Constituinte brasileira, o Marquês de Caravelas foi relator do projeto que desembocaria na Constituição de 1824. Na leitura de Hespanha, sua formação intelectual reunia visões tradicionais e inovadoras que convergiram no projeto de uma monarquia moderada.</aside>
+  </div>
+  <div class="reading">
+    <!--quote {"src":"flores-sliwka-boa-razao-2020/00-texto-integral.txt","from":"como legislador, todas as suas propostas passavam","to":"aclimatar o liberalismo no Brasil","who":"Christian Lynch · Monarquia sem despotismo e liberdade sem anarquia, em Flores e Sliwka","kind":"","notes":true}-->
+<aside class="fonte" data-spliced data-source="flores-sliwka-boa-razao-2020/00-texto-integral.txt" data-locator="p. 23"><blockquote><p>como legislador, todas as suas propostas passavam por encontrar um termo médio que permitisse conjugar a implantação de uma ordem liberal com a necessidade de um Estado forte, necessário às necessidades do momento brasileiro. Em outras palavras, Carneiro advogava a adoção de princípios intermediários que permitissem aclimatar o liberalismo no Brasil</p></blockquote><footer><span>Christian Lynch · Monarquia sem despotismo e liberdade sem anarquia, em Flores e Sliwka</span><span class="loc">548</span></footer></aside>
+  </div>
+</section>
+
+<section class="chapter" id="c4">
+  <div class="chapter-head"><h2>O trabalho da lei nos manuais</h2></div>
+  <div class="reading">
+    <p class="lede" data-claim="23">O <i>Commentario critico</i> de José Homem Corrêa Telles teve larga circulação no Brasil e serviu de referência para a interpretação da Lei da Boa Razão. Os manuais de prática jurídica mostram a força da lei positiva em escritos de meados do século XIX.</p>
+    <!--quote {"src": "flores-sliwka-boa-razao-2020/00-texto-integral.txt", "from": "Se por um lado propusemos", "to": "do programa que a gestou em Portugal.", "who": "Flores e Sliwka · A recepção da Lei da Boa Razão", "kind": ""}-->
+<aside class="fonte" data-spliced data-source="flores-sliwka-boa-razao-2020/00-texto-integral.txt" data-locator="p. 23"><blockquote><p>Se por um lado propusemos que a Lei de 18 de Agosto e o programa de Pombal não tiveram tanto impacto direto no pensamento jurídico brasileiro e em seu elenco de fontes quanto talvez se possa supor, por outro não podemos negar a força que teve como lei positiva — o que não significa dizer, de forma nenhuma, que os significados e usos dados pela doutrina ora trabalhada correspondem aos do programa que a gestou em Portugal.</p></blockquote><footer><span>Flores e Sliwka · A recepção da Lei da Boa Razão</span><span class="loc">548</span></footer></aside>
+    <!--quote {"src":"flores-sliwka-boa-razao-2020/00-texto-integral.txt","from":"Antes de começar, no entanto, é importante","to":"de Moraes Carvalho e Antonio Joaquim Ribas”.","who":"Flores e Sliwka · A recepção da Lei da Boa Razão","kind":""}-->
+<aside class="fonte" data-spliced data-source="flores-sliwka-boa-razao-2020/00-texto-integral.txt" data-locator="p. 23"><blockquote><p>Antes de começar, no entanto, é importante ressaltar um dado: que a obra já citada, o Commentario critico, do português José Homem Corrêa Telles, pode ser considerada como a maior referência na literatura jurídica interpretativa e de comentários acerca da Lei da Boa Razão, inclusive com bastante circulação no Brasil. Tendo isso em conta, vamos propor num primeiro momento, a análise de três manuais de grande circulação, de autores reconhecidos no período no país: Francisco de Paula Baptista, Alberto Antonio de Moraes Carvalho e Antonio Joaquim Ribas.</p></blockquote><footer><span>Flores e Sliwka · A recepção da Lei da Boa Razão</span><span class="loc">548</span></footer></aside>
+  </div>
+  <div class="margin-run">
+    <div class="reading">
+      <h3>Paula Baptista e o poder dos usos</h3>
+      <p data-claim="24">No <i>Compendio</i>, todas as referências à lei aparecem na Hermenêutica Jurídica (a parte dedicada à interpretação). Baptista discorda do prazo legal de cem anos para admitir o costume. Na leitura de Baptista, Ribas situa o direito na consciência do povo. Os usos prolongam a elaboração desse direito à medida que mudam as necessidades da sociedade. Nessa teoria, os usos podem revogar a lei escrita. Baptista recorre à lei de 1769 para limitar esse poder, pois a experiência mostra que também há usos nocivos.</p>
+      <p data-claim="25">Baptista menciona o Código Civil francês como fonte estrangeira possível. Baptista trata a interpretação pelo espírito da lei como gramatical ou lógica e recomenda considerar as circunstâncias em que a lei foi feita. O cuidado preserva a certeza do direito e evita conjecturas arriscadas. Na interpretação científica, entram a moral, o direito natural e o direito público. O intérprete examina a história e a matéria das leis e procura sua conexão nas instituições a que pertencem. O direito natural pode fundamentar a decisão quando se esgotam a interpretação da lei e a analogia com outra lei.</p>
+    </div>
+    <aside class="gloss"><span class="runin">A ordem no Código de Seabra</span> O art. 16 aparece no comentário de Baptista como exemplo de consulta em sequência. A decisão passa pelo texto e pelo espírito da lei, depois pela analogia com outra lei. Os princípios de direito natural servem de fundamento se essas vias não resolverem o caso.</aside>
+  </div>
+  <div class="reading">
+    <!--quote {"src":"flores-sliwka-boa-razao-2020/00-texto-integral.txt","from":"se podessemos varrer do pensamento","to":"para serem devidamente reprimidos;","who":"Paula Baptista · Compendio, em Flores e Sliwka","kind":""}-->
+<aside class="fonte" data-spliced data-source="flores-sliwka-boa-razao-2020/00-texto-integral.txt" data-locator="p. 24"><blockquote><p>se podessemos varrer do pensamento para sempre, como cousa impossível, a idéa de usos desarrezoados, ou de effeitos nocivos á estabilidade das cousas, aos bons costumes, etc, não haveria que receiar dessa omnipotencia dos usos sobre as leis escriptas; mas isto é uma chimera; porquanto a experiência mostra, que tem existido, e podem existir usos máos e insensatos, e tanto assim que, forão usos desta ordem, que derão occasião à promulgação da citada Lei de 18 de Agosto, para serem devidamente reprimidos;</p></blockquote><footer><span>Paula Baptista · Compendio, em Flores e Sliwka</span><span class="loc">549</span></footer></aside>
+    <h3>Moraes Carvalho e Antonio Joaquim Ribas</h3>
+    <p data-claim="26">Na <i>Praxe Forense</i>, de Moraes Carvalho, três das quatro referências tratam dos requisitos para reconhecer ou alegar o costume. A lei também ampara a punição do advogado que requer contra as leis ou lhes dá uma interpretação capciosa.</p>
+    <!--quote {"src":"flores-sliwka-boa-razao-2020/00-texto-integral.txt","from":"No Praxe Forense, de Moraes Carvalho","to":"novamente com destaque para os costumes.","who":"Flores e Sliwka · A recepção da Lei da Boa Razão","kind":""}-->
+<aside class="fonte" data-spliced data-source="flores-sliwka-boa-razao-2020/00-texto-integral.txt" data-locator="p. 24"><blockquote><p>No Praxe Forense, de Moraes Carvalho, também de grande circulação, são quatro as referências à Lei de 18 de Agosto. Uma sobre os requisitos para a autorização dos usos enquanto fonte do direito; duas também sobre os requisitos para alegar costume enquanto fonte; e uma sobre a proibição aos advogados de requerer contra as leis ou lhes dar “interpretações frivolas e sophisticas”, sob pena de punição. Neste, percebe-se o foco na questão das fontes, novamente com destaque para os costumes.</p></blockquote><footer><span>Flores e Sliwka · A recepção da Lei da Boa Razão</span><span class="loc">549</span></footer></aside>
+  </div>
+  <!--quote {"src": "flores-sliwka-boa-razao-2020/00-texto-integral.txt", "from": "Por fim, no consagrado Curso de Direito Civil Brasileiro,", "to": "no Brasil;", "who": "Flores e Sliwka · A recepção da Lei da Boa Razão", "kind":"wide-source"}-->
+<aside class="fonte wide-source" data-spliced data-source="flores-sliwka-boa-razao-2020/00-texto-integral.txt" data-locator="p. 24"><blockquote><p>Por fim, no consagrado Curso de Direito Civil Brasileiro, de Antonio Joaquim Ribas, são nove as referências à Lei em comento. Uma sobre a autoridade dos assentos da Casa de Supplicação; cinco sobre os requisitos para fixação do direito consuetudinário, sendo uma delas relacionada à possibilidade do desuetudo e outra à possibilidade de observação de costumes contrários à lei, em especial no Brasil;</p></blockquote><footer><span>Flores e Sliwka · A recepção da Lei da Boa Razão</span><span class="loc">549</span></footer></aside>
+  <div class="reading">
+    <p data-claim="27">Ribas discute a autoridade dos assentos e os requisitos do direito consuetudinário, que nasce dos usos. Trata do desuso (<i>desuetudo</i>), a perda de força da lei por falta de aplicação, e da possibilidade de acolher costumes contrários à lei (<i>contra legem</i>), em especial no Brasil. A prática pode sobreviver ao texto pelo desuso, que Ribas defende com os princípios da ciência e a autoridade de leis posteriores.</p>
+    <p data-claim="28">Ribas discorda da proibição das glosas de Accursio e Bartholo porque admite como fonte a opinião comum dos doutores. Lê a restrição ao direito romano à luz dos Estatutos de Coimbra, que a flexibilizaram. Também comenta a restrição ao uso do direito canônico e ao exercício da jurisdição canônica pelos tribunais seculares. Examina ainda o recurso ao direito das nações modernas. Ribas é menos elogioso que Baptista e considera as peculiaridades do direito brasileiro ao tratar das fontes.</p>
+  </div>
+  <div class="margin-run">
+    <div class="reading">
+      <h3>Pimenta Bueno, Teixeira de Freitas e Cunha Sales</h3>
+      <p data-claim="29">Pimenta Bueno faz da boa razão o fundamento do direito. Nos <i>Apontamentos</i>, usa <span class="term" tabindex="0" data-def="Em Pimenta Bueno, o direito pátrio tomado como fonte direta.">direito expresso</span> para designar o direito pátrio. A legislação estrangeira tem aplicação subsidiária.</p>
+    <!--quote {"src": "flores-sliwka-boa-razao-2020/00-texto-integral.txt", "from": "Nos Apontamentos de Pimenta Bueno,", "to": "em caso de aplicação subsidiária", "who": "Flores e Sliwka · A recepção da Lei da Boa Razão", "kind": ""}-->
+<aside class="fonte" data-spliced data-source="flores-sliwka-boa-razao-2020/00-texto-integral.txt" data-locator="p. 25"><blockquote><p>Nos Apontamentos de Pimenta Bueno, um dos primeiros trabalhos sobre o tema publicado por um bacharel formado no Brasil, são encontradas duas referências à Lei de 18 de Agosto: uma tratando a “boa razão” como a fundação do direito, outra definindo “direito expresso” como o direito pátrio, excluindo a legislação “estranha” salvo em caso de aplicação subsidiária</p></blockquote><footer><span>Flores e Sliwka · A recepção da Lei da Boa Razão</span><span class="loc">550</span></footer></aside>
+      <p data-claim="30">Teixeira de Freitas adaptou as <i>Primeiras Linhas</i> de Pereira e Souza ao foro brasileiro. A lei de 1769 fundamenta o dever do juiz de observar a ordem das fontes. Freitas retoma os requisitos do costume e reconhece autoridade aos estilos antigos conformes à boa razão. Nas alegações finais, Freitas liga a ostentação de erudição a uma leitura equivocada da máxima dos glosadores que censurava falar sem lei. Os advogados tomavam a máxima como exigência de citar leis e doutrina até para provar o que já era claro. Freitas invoca a razão natural e retoma a censura de Verney ao mau uso da retórica.</p>
+      <p data-claim="31">O <i>Tratado</i> de Cunha Sales circulou amplamente e remete três vezes à lei de 1769. Uma das remissões sustenta o dever do juiz de julgar de acordo com a ordem das fontes. A boa razão fundamenta a arbitragem por equidade, em que o árbitro julga pela justiça do caso.</p>
+    </div>
+    <aside class="gloss"><span class="runin">Adaptar um livro ao foro</span> Freitas também acomodou a <i>Doutrina das Ações</i> de Corrêa Telles. Para Samuel Rodrigues Barbosa, a reforma das fontes aumentou a complexidade do direito civil anterior ao código. O alcance de seus efeitos limitadores permanece em aberto. A circulação de manuais e de obras adaptadas ao foro ajuda a formar os sentidos que os juristas dão ao direito. Esses meios materiais também podem influir na estrutura dos textos e em como eles articulam as fontes.</aside>
+  </div>
+  <div class="reading">
+    <p data-claim="32">Ricardo Marcelo Fonseca examina a formação da cultura jurídica brasileira, e Alberto Venancio Filho acompanha a história dos cursos jurídicos. José Reinaldo de Lima Lopes estuda a prática civil do século XIX. Moacir Lobo da Costa reconstitui a literatura do processo civil. Alan Wruck Garcia Rangel investiga a legislação estrangeira nos estudos dos civilistas brasileiros da segunda metade do século.</p>
+  </div>
+  <!--quote {"src":"flores-sliwka-boa-razao-2020/00-texto-integral.txt","from":"Por fim, propusemos observar as referências","to":"proposta para à continuidade dos trabalhos.","who":"Flores e Sliwka · A recepção da Lei da Boa Razão","kind":"wide-source"}-->
+<aside class="fonte wide-source" data-spliced data-source="flores-sliwka-boa-razao-2020/00-texto-integral.txt" data-locator="p. 26"><blockquote><p>Por fim, propusemos observar as referências à Lei da Boa Razão sob a perspectiva objetiva, considerando as referências diretas ao seu conteúdo na literatura jurídica produzida em meados do século XIX. Aqui, salta aos olhos, de um lado, seu uso como justificação para um elenco de fontes já formado, mas de outro, a tentativa de adequar fontes usuais necessárias na prática brasileira do período, como os costumes, aos rigores de suas disposições. Observou-se, também, a aproximação dos resultados da análise às hipóteses de Hespanha. Uma das formas de prosseguir este estudo é justamente trabalhar com a comparação entre o significado dado à Lei da Boa Razão pela literatura jurídica portuguesa contemporânea à promulgação, com seus desdobramentos, e aquele já observado na brasileira — considerando sobretudo o aspecto prático aqui abordado, levando em conta ainda a circulação legislativa e o conhecimento jurídico. Fica então registrada a proposta para a continuidade dos trabalhos.</p></blockquote><footer><span>Flores e Sliwka · A recepção da Lei da Boa Razão</span><span class="loc">551</span></footer></aside>
+  <div class="spread">
+    <div class="reading">
+      <p data-claim="33">Nos manuais examinados, a lei justifica uma ordem de fontes já praticada e sujeita o costume a requisitos legais. O legalismo está no tratamento das fontes, que a prática ajusta às exigências da lei. A legislação estrangeira e o afastamento do direito romano aparecem com menos relevo. Uma comparação futura com a literatura portuguesa da época da promulgação permitiria apurar a diferença de usos entre os dois foros.</p>
+      <p data-claim="34">Baptista invoca a lei de 1769 para reprimir usos nocivos que poderiam revogar as leis escritas. Ribas considera a possibilidade de aplicar costumes contrários à lei, em especial no Brasil.</p>
+    </div>
+    <figure class="instrument boa12-fig" data-genre="instrumento" data-mobile="fits" data-src="Flores e Sliwka, p. 549" data-does="contar · o leitor compara as remissões dos dois manuais → o costume concentra a maioria em ambos">
+      <!--part mj12_mencoes {}-->
+      <figcaption>Ribas trata de mais fontes, mas a maioria das suas remissões à lei também passa pelo costume.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="exam-section" id="exame">
+  <h2>Questões de revisão</h2>
+  <div class="xq-set">
+    <article class="xq" data-exam="simulado-p2-7-q9" data-key="b">
+      <p class="xq-src">Simulado P2 · questão 9</p>
+      <p class="xq-q">Qual lei pombalina representou um marco na reforma jurídica e pedagógica em Portugal?</p>
+      <ol class="xq-opts">
+        <li><button type="button" data-opt="a"><span class="l">a)</span><span>Lei das Ordenações Filipinas.</span></button></li>
+        <li><button type="button" data-opt="b"><span class="l">b)</span><span>Lei da Boa Razão.</span></button></li>
+        <li><button type="button" data-opt="c"><span class="l">c)</span><span>Lei Áurea.</span></button></li>
+        <li><button type="button" data-opt="d"><span class="l">d)</span><span>Lei de Criação dos Cursos Jurídicos.</span></button></li>
+      </ol>
+      <div class="xq-ground"><div><p class="xq-verdict" aria-live="polite"></p><h4>Fundamento</h4><p>A lei de 1769 reorganizou as fontes do foro português. Os Estatutos de Coimbra de 1772 reforçaram a reforma na formação dos juristas. A criação dos cursos jurídicos brasileiros pertence a um momento posterior. Flores e Sliwka, pp. 543–546.</p></div></div>
+    </article>
+  </div>
+</section>
+</main>
