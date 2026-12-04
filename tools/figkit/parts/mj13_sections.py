@@ -104,6 +104,24 @@ def composition(compatible):
     return S.svg(420, 204, title, out)
 
 
+def organic():
+    """A tally can settle separate votes; a code's provisions constrain one another."""
+    out = [
+        label(22, 34, "Apuração", size=16, italic=True),
+        label(238, 34, "Composição", size=16, italic=True),
+        rule(22, 144, 70),
+        rule(238, 398, 70),
+    ]
+    out.extend(dot(x, 70) for x in (42, 82, 122))
+    nodes = [(268, 66), (322, 52), (370, 82), (285, 117), (345, 126)]
+    edges = [(0, 1), (1, 2), (0, 3), (1, 3), (1, 4), (2, 4), (3, 4)]
+    for a, b in edges:
+        x1, y1 = nodes[a]; x2, y2 = nodes[b]
+        out.append(S.line(x1, y1, x2, y2, stroke=S.DIF, stroke_width=2))
+    out.extend(dot(x, y, S.DIF) for x, y in nodes)
+    return S.svg(420, 155, "Votos individuais podem ser contados; as disposições do código formam um conjunto interdependente", out)
+
+
 def formation():
     out = [
         label(24, 38, "Instituição em vigor", size=16),
@@ -127,6 +145,8 @@ def build(params):
         return section(), []
     if form == "formacao":
         return formation(), []
+    if form == "organico":
+        return organic(), []
     if state == "votos":
         return votes(), []
     return composition(state == "roma"), []

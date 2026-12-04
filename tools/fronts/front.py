@@ -121,17 +121,50 @@ def _title(data: dict[str, Any]) -> str:
             f'<h1>{_esc(data.get("title"))}</h1><p class="front-deck">{_esc(data.get("deck"))}</p></header>')
 
 
+def _phone_caption(data: dict[str, Any]) -> str:
+    lessons = [lesson for unit in _units_for_register(data) for lesson in unit["lessons"]]
+    entries = "".join(
+        f'<div data-href="{_esc(lesson["href"])}"><strong>{_esc(lesson.get("title"))}</strong>'
+        f'<span>{_esc((lesson.get("reg") or {}).get("does") or lesson.get("desc"))}</span></div>'
+        for lesson in lessons
+    )
+    return ('<div class="front-phone-caption">'
+            f'<div class="front-phone-caption-sizes" aria-hidden="true">{entries}</div>'
+            '<div class="front-phone-caption-current does" aria-live="polite">'
+            '<strong></strong><span></span></div></div>'
+            """<script>(() => {
+  const panel = document.currentScript.parentElement;
+  const caption = panel.querySelector('.front-phone-caption-current');
+  const entries = new Map(Array.from(panel.querySelectorAll('.front-phone-caption-sizes > div'),
+    entry => [entry.dataset.href, entry]));
+  function show(event) {
+    if (!panel.getClientRects().length) return;
+    const link = event.target.closest('svg a[href], figure a[href]');
+    const entry = link && entries.get(link.getAttribute('href'));
+    if (!entry || caption.dataset.href === entry.dataset.href) return;
+    caption.dataset.href = entry.dataset.href;
+    caption.replaceChildren(...Array.from(entry.children, child => child.cloneNode(true)));
+  }
+  const art = panel.closest('.front-drawing');
+  art.addEventListener('pointerover', show);
+  art.addEventListener('focusin', show);
+})();</script>""")
+
+
 def _drawing(data: dict[str, Any], course: str) -> str:
     drawing = data.get("drawing")
     if not drawing:
         return ''   # no drawing yet: the front says nothing about it (no gap talk)
     if "inner_html" in drawing:  # reconciled from the live front: markup kept verbatim
         art = _unlink_missing_lesson_anchors(drawing["inner_html"], course)
+        if course == "direito-latino-americano":
+            art += f'<div class="front-art-phone">{_phone_caption(data)}</div>'
         return f'<section class="front-drawing" aria-label="Desenho do curso">{art}</section>'
     art = _unlink_missing_lesson_anchors(drawing.get("html", ""), course)
     phone = drawing.get("phone_html") or ""
     phone = _unlink_missing_lesson_anchors(phone, course)
     if phone:
+        phone += _phone_caption(data)
         art = f'<div class="front-art-desktop">{art}</div><div class="front-art-phone">{phone}</div>'
     # Several preserved drawings already own a framed sheet in their markup/CSS.
     # Keep the shared frame for unframed art only so the new standard adds no second shadow.
