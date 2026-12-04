@@ -182,15 +182,19 @@ def _title_of(path: Path) -> str:
 
 
 def sequence(course_dir: Path) -> list[tuple[str, Path]]:
+    source_dir = SRC / course_dir.relative_to(R)
+    # A shell source takes precedence over its old output, including redirect stubs.
+    candidates = {p.name: p for p in course_dir.glob('aula-*.html')}
+    candidates.update((p.name, p) for p in source_dir.glob('aula-*.html'))
     cores = sorted(
-        p for p in course_dir.glob('aula-*.html')
-        if re.fullmatch(r'aula-\d{2}\.html', p.name)
+        course_dir / name for name, p in candidates.items()
+        if re.fullmatch(r'aula-\d{2}\.html', name)
         and 'http-equiv="refresh"' not in p.read_text(encoding='utf-8', errors='ignore')[:600].lower()
     )
     out = []
     for c in cores:
         out.append((f'Aula {c.stem[5:]}', c))
-        comps = sorted((SRC / course_dir.relative_to(R)).glob(f'{c.stem}-*.html'))
+        comps = sorted(source_dir.glob(f'{c.stem}-*.html'))
         for i, comp in enumerate(comps, 2):
             out.append((f'Aula {c.stem[5:]}.{i}', course_dir / comp.name))
     return out

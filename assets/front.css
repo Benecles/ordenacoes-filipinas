@@ -236,6 +236,11 @@
   .front-art-desktop:has(+ .front-art-phone) { display: none; }
   .front-art-phone { display: block; min-width: 0; }
   .front-art-phone svg { width: 100%; }
+  .front-phone-caption { position: relative; margin-top: 8px; min-height: 5.5em; font: 400 14px/1.45 var(--serif, Georgia, serif); color: var(--ink-2); }
+  .front-phone-caption-sizes { display: grid; grid-template-columns: minmax(0, 1fr); visibility: hidden; }
+  .front-phone-caption-sizes > div { grid-area: 1 / 1; }
+  .front-phone-caption-current { position: absolute; inset: 0; }
+  .front-phone-caption strong { display: block; margin-bottom: 2px; color: var(--ink); font: 650 14px/1.3 var(--sans); }
   .front-exam { padding-top: 17px; padding-bottom: 28px; }
   .front-exam-card { padding: 16px; }
   .front-unit-grid { grid-template-columns: minmax(0, 1fr); }

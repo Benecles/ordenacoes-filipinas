@@ -1,11 +1,24 @@
 #!/usr/bin/env python3
-"""Render the shared D1 course front from extracted JSON and immutable old fronts."""
+"""Render course fronts from course JSON and the preserved HTML shell.
+
+To make a front, add a scene with a drawings/ module as its base, desktop and
+phone viewBox sizes, named anchors with coordinates in each layout, lessons
+(number, href, short name, anchor, unit), units and routes (from, to, encoding,
+optional bend and exam cut). Use scene.legend for route keys and supply
+scene.exam_year for dated exams or scene.next_exam for a known undated exam.
+Write ordenacoes-read:<pathname> = "1" from the lesson shell on open.
+Run front.py <slug>, offline_build.py, front_lint.py <slug> (Node Playwright
+and Pillow), then check_front.py <slug>.
+"""
 from __future__ import annotations
 
 import html
+import importlib
 import json
+import math
 import re
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -108,17 +121,50 @@ def _title(data: dict[str, Any]) -> str:
             f'<h1>{_esc(data.get("title"))}</h1><p class="front-deck">{_esc(data.get("deck"))}</p></header>')
 
 
+def _phone_caption(data: dict[str, Any]) -> str:
+    lessons = [lesson for unit in _units_for_register(data) for lesson in unit["lessons"]]
+    entries = "".join(
+        f'<div data-href="{_esc(lesson["href"])}"><strong>{_esc(lesson.get("title"))}</strong>'
+        f'<span>{_esc((lesson.get("reg") or {}).get("does") or lesson.get("desc"))}</span></div>'
+        for lesson in lessons
+    )
+    return ('<div class="front-phone-caption">'
+            f'<div class="front-phone-caption-sizes" aria-hidden="true">{entries}</div>'
+            '<div class="front-phone-caption-current does" aria-live="polite">'
+            '<strong></strong><span></span></div></div>'
+            """<script>(() => {
+  const panel = document.currentScript.parentElement;
+  const caption = panel.querySelector('.front-phone-caption-current');
+  const entries = new Map(Array.from(panel.querySelectorAll('.front-phone-caption-sizes > div'),
+    entry => [entry.dataset.href, entry]));
+  function show(event) {
+    if (!panel.getClientRects().length) return;
+    const link = event.target.closest('svg a[href], figure a[href]');
+    const entry = link && entries.get(link.getAttribute('href'));
+    if (!entry || caption.dataset.href === entry.dataset.href) return;
+    caption.dataset.href = entry.dataset.href;
+    caption.replaceChildren(...Array.from(entry.children, child => child.cloneNode(true)));
+  }
+  const art = panel.closest('.front-drawing');
+  art.addEventListener('pointerover', show);
+  art.addEventListener('focusin', show);
+})();</script>""")
+
+
 def _drawing(data: dict[str, Any], course: str) -> str:
     drawing = data.get("drawing")
     if not drawing:
         return ''   # no drawing yet: the front says nothing about it (no gap talk)
     if "inner_html" in drawing:  # reconciled from the live front: markup kept verbatim
         art = _unlink_missing_lesson_anchors(drawing["inner_html"], course)
+        if course == "direito-latino-americano":
+            art += f'<div class="front-art-phone">{_phone_caption(data)}</div>'
         return f'<section class="front-drawing" aria-label="Desenho do curso">{art}</section>'
     art = _unlink_missing_lesson_anchors(drawing.get("html", ""), course)
     phone = drawing.get("phone_html") or ""
     phone = _unlink_missing_lesson_anchors(phone, course)
     if phone:
+        phone += _phone_caption(data)
         art = f'<div class="front-art-desktop">{art}</div><div class="front-art-phone">{phone}</div>'
     # Several preserved drawings already own a framed sheet in their markup/CSS.
     # Keep the shared frame for unframed art only so the new standard adds no second shadow.
@@ -126,6 +172,370 @@ def _drawing(data: dict[str, Any], course: str) -> str:
     owns_frame = bool(re.search(r"border\s*:", css, re.I) and re.search(r"box-shadow\s*:", css, re.I))
     sheet = art if owns_frame else f'<div class="front-sheet">{art}</div>'
     return f'<section class="front-drawing" aria-label="Desenho do curso">{sheet}</section>'
+
+
+@dataclass(frozen=True)
+class Label:
+    text: str
+    point: tuple[float, float]
+    radius: float
+    encoding: str
+    optional: bool = False
+    owner: str = ""
+    rivals: tuple = ()
+
+
+@dataclass(frozen=True)
+class Box:
+    x: float
+    y: float
+    width: float
+    height: float
+
+    def overlaps(self, other: Box) -> bool:
+        return (abs(self.x - other.x) < (self.width + other.width) / 2 + 3
+                and abs(self.y - other.y) < (self.height + other.height) / 2 + 3)
+
+
+def _place_labels(labels, obstacles, width, height, font_size, gaps=(4, 7, 10, 24)):
+    """Try near positions first. Repack earlier labels when adding an optional name."""
+    directions = ((0, -1), (1, 0), (-1, 0), (0, 1), (1, -1), (-1, -1), (1, 1), (-1, 1))
+    candidates = {}
+    for label in labels:
+        # SVG textLength sets the same advance used by the placer. Leave room for italics and glyph height.
+        advance = sum(.29 if c in " ilí.'’" else .82 if c in "MWmw" else .52 for c in label.text) * font_size
+        half_w, half_h = (advance + 8) / 2, font_size * .8
+        x, y = label.point
+        choices = []
+        for gap in (g for g in gaps if not label.optional or g <= 10):
+            for dx, dy in directions:
+                box = Box(x + dx * (label.radius + gap + half_w),
+                          y + dy * (label.radius + gap + half_h), half_w * 2, half_h * 2)
+                # A lesson name must read as its own mark's: no other lesson mark may be as near.
+                mine = max(0, abs(box.x - x) - box.width / 2) ** 2 + max(0, abs(box.y - y) - box.height / 2) ** 2
+                if any(max(0, abs(box.x - u) - box.width / 2) ** 2 + max(0, abs(box.y - v) - box.height / 2) ** 2 <= mine * 2 + 9
+                       for u, v in label.rivals):
+                    continue
+                if (box.width / 2 + 3 <= box.x <= width - box.width / 2 - 3
+                        and box.height / 2 + 3 <= box.y <= height - box.height / 2 - 3
+                        and not any(box.overlaps(mark) for mark in obstacles)):
+                    choices.append((box, advance, gap > 4))
+        candidates[label] = choices
+
+    def solve(wanted):
+        ordered = sorted(wanted, key=lambda label: len(candidates[label]))
+        placed = {}
+        attempts = 0
+
+        def visit(index):
+            nonlocal attempts
+            if index == len(ordered):
+                return True
+            label = ordered[index]
+            for choice in candidates[label]:
+                attempts += 1
+                if attempts > 5000:
+                    return False
+                if any(choice[0].overlaps(other[0]) for other in placed.values()):
+                    continue
+                placed[label] = choice
+                if visit(index + 1):
+                    return True
+                del placed[label]
+            return False
+
+        return placed if visit(0) else None
+
+    required = [label for label in labels if not label.optional]
+    placement = solve(required)
+    if placement is None:
+        raise ValueError("Scene labels do not fit. Give the required anchors more space.")
+    for label in (label for label in labels if label.optional):
+        revised = solve([*placement, label])
+        if revised is not None:
+            placement = revised
+    return placement
+
+
+def _point(x, y):
+    return f"{x:.2f} {y:.2f}"
+
+
+def _label_svg(label, choice, size):
+    box, advance, leader = choice
+    line = ""
+    if leader:
+        x, y = label.point
+        dx, dy = box.x - x, box.y - y
+        length = math.hypot(dx, dy)
+        end = min(box.width / (2 * abs(dx)) if dx else math.inf,
+                  box.height / (2 * abs(dy)) if dy else math.inf)
+        start = label.radius / length
+        line = (f'<path class="scene-leader" d="M{_point(x + start * dx, y + start * dy)}'
+                f'L{_point(box.x - end * dx, box.y - end * dy)}"/>')
+    owner = f' data-mark="{label.owner}"' if label.owner else ""
+    return (f'<g data-encodes="{label.encoding}" class="scene-label"{owner}>{line}'
+            f'<text x="{box.x:.2f}" y="{box.y:.2f}" font-size="{size}" text-anchor="middle" '
+            f'dominant-baseline="central" textLength="{advance:.2f}" lengthAdjust="spacingAndGlyphs">'
+            f'{_esc(label.text)}</text></g>')
+
+
+ROUTE_ENCODINGS = {"tradition", "return", "connection"}
+
+
+def _scene_route(route, anchors, arrow_id):
+    x, y = anchors[route["from"]]
+    u, v = anchors[route["to"]]
+    bend = route.get("bend", 0)
+    cx, cy = (x + u) / 2 - (v - y) * bend, (y + v) / 2 + (u - x) * bend
+    style = route["encoding"]
+    if style not in ROUTE_ENCODINGS:
+        raise ValueError(f"Unknown scene route encoding: {style}")
+    arrow = f' marker-end="url(#{arrow_id})"' if route.get("arrow") else ""
+    path = f'M{_point(x, y)}Q{_point(cx, cy)} {_point(u, v)}'
+    svg = f'<path data-encodes="route" class="scene-route {style}" d="{path}"{arrow}/>'
+    cut = route.get("exam_cut")
+    if cut is not None:
+        # Place the cut normal to the route tangent at the requested Bézier parameter.
+        q = 1 - cut
+        px, py = q*q*x + 2*q*cut*cx + cut*cut*u, q*q*y + 2*q*cut*cy + cut*cut*v
+        dx, dy = q*(cx - x) + cut*(u - cx), q*(cy - y) + cut*(v - cy)
+        length = math.hypot(dx, dy)
+        nx, ny = -dy / length * 7, dx / length * 7
+        svg += (f'<path data-encodes="exam" class="scene-exam-cut" '
+                f'd="M{_point(px - nx, py - ny)}L{_point(px + nx, py + ny)}"/>')
+    return svg
+
+
+def _coast_only(markup, layout):
+    """Land is drawn as a coastline: ink under, fill over, so shared (country) borders vanish."""
+    ident = f"scene-land-{layout}"
+
+    def swap(match):
+        return (f'<defs><path id="{ident}"{match.group(1)}/></defs>'
+                f'<use href="#{ident}" class="scene-coast"/><use href="#{ident}" class="scene-land"/>')
+    return re.sub(r'<path class="scene-land"([^>]*?)/>', swap, markup)
+
+
+def _scene_svg(scene, layout, base, lessons, routes):
+    width, height = scene["layouts"][layout]
+    phone = layout == "phone"
+    size, radius, hit = (14, 12, 23) if phone else (17, 12, 16)
+    anchors = {name: tuple(anchor[layout]) for name, anchor in scene["anchors"].items()}
+    labels, obstacles, dots = [], [], []
+    marks = {unit: [] for unit in scene["units"]}
+    for name, anchor in scene["anchors"].items():
+        if not anchor.get("label"):
+            continue
+        x, y = anchors[name]
+        dots.append(f'<circle data-encodes="anchor" class="scene-anchor" cx="{x}" cy="{y}" r="2.5"/>')
+        obstacles.append(Box(x, y, 5, 5))
+        labels.append(Label(anchor["label"], (x, y), 3, "anchor"))
+    for unit, spec in scene["units"].items():
+        if spec.get("anchor") and spec.get("label"):
+            labels.append(Label(spec["label"], anchors[spec["anchor"]], 0, "unit"))
+    for entry in scene["lessons"]:
+        lesson = lessons.get(entry["href"])
+        if lesson is None:  # A planned lesson joins the scene automatically when its page exists.
+            continue
+        x, y = anchors[entry["anchor"]]
+        number = str(entry["number"]).zfill(2)
+        title = lesson["title"]
+        goal = (lesson.get("reg") or {}).get("does") or lesson.get("desc", "")
+        marks[entry["unit"]].append(
+            f'<a data-encodes="lesson" href="{_esc(entry["href"])}" tabindex="0" '
+            f'data-title="{_esc(title)}" data-goal="{_esc(goal)}" '
+            f'aria-label="Aula {number} · {_esc(title)}">'
+            f'<rect class="scene-hit" data-hit="" x="{x-hit}" y="{y-hit}" width="{hit*2}" height="{hit*2}"/>'
+            f'<circle class="scene-disc" data-mark-body="" cx="{x}" cy="{y}" r="{radius}"/>'
+            f'<text x="{x}" y="{y}" text-anchor="middle" dominant-baseline="central">{number}</text>'
+            f'<circle class="scene-read" cx="{x+radius-1}" cy="{y-radius+1}" r="3"/></a>')
+        obstacles.append(Box(x, y, radius * 2, radius * 2))
+        if entry.get("short") and (not phone or entry.get("phone_short")):
+            labels.append(Label(entry["short"], (x, y), radius, "lesson", optional=True, owner=number,
+                                rivals=tuple(anchors[e["anchor"]] for e in scene["lessons"]
+                                             if e is not entry and e["href"] in lessons)))
+
+    arrow_id = f"scene-arrow-{layout}"
+    # Routes are obstacles too, so names sit in open water beside a line, never across it.
+    lanes = []
+    for route in routes:
+        (x, y), (u, v) = anchors[route["from"]], anchors[route["to"]]
+        bend = route.get("bend", 0)
+        cx, cy = (x + u) / 2 - (v - y) * bend, (y + v) / 2 + (u - x) * bend
+        steps = max(4, int(math.hypot(u - x, v - y) / 8))
+        for i in range(1, steps):
+            t = i / steps
+            q = 1 - t
+            lanes.append(Box(q*q*x + 2*q*t*cx + t*t*u, q*q*y + 2*q*t*cy + t*t*v, 4, 4))
+    placed = None
+    for field, gaps in ((obstacles + lanes, (4, 7, 10, 24)), (obstacles + lanes, (4, 7, 10, 24, 36)),
+                        (obstacles, (4, 7, 10, 24, 36, 48))):
+        try:
+            placed = _place_labels(labels, field, width, height, size, gaps)
+            break
+        except ValueError:
+            continue
+    if placed is None:
+        raise ValueError("Scene labels do not fit. Give the required anchors more space.")
+    label_art = "".join(_label_svg(label, choice, size) for label, choice in placed.items())
+    unit_art = "".join(f'<g data-encodes="unit" role="group" aria-label="{_esc(scene["units"][unit]["label"])}">'
+                       f'{"".join(links)}</g>' for unit, links in marks.items() if links)
+    return (f'<svg class="front-art-{layout}" viewBox="0 0 {width} {height}" role="group" '
+            f'aria-label="{_esc(scene["description"])}">'
+            f'<defs><marker id="{arrow_id}" viewBox="0 0 7 8" refX="6" refY="4" markerWidth="7" '
+            'markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">'
+            '<path d="M1 1L6 4L1 7" fill="none" stroke="context-stroke"/></marker></defs>'
+            f'<clipPath id="scene-clip-{layout}"><rect x="1" y="1" width="{width-2}" height="{height-2}"/></clipPath>'
+            f'<g data-encodes="base" aria-hidden="true" clip-path="url(#scene-clip-{layout})"><rect class="scene-sea" x="1" y="1" '
+            f'width="{width-2}" height="{height-2}"/>{_coast_only(base(layout), layout)}</g>'
+            + "".join(_scene_route(route, anchors, arrow_id) for route in routes)
+            + "".join(dots) + label_art + unit_art + "</svg>")
+
+
+def _scene_drawing(data, course):
+    scene = data["scene"]
+    base = importlib.import_module(f"tools.fronts.drawings.{scene['base']}").draw_base
+    live = {lesson["href"]: lesson for unit in _units_for_register(data) for lesson in unit["lessons"]
+            if _lesson_page_exists(course, lesson["href"])}
+    planned = {entry["anchor"] for entry in scene["lessons"] if entry["href"] not in live}
+    routes = [route for route in scene["routes"] if not planned.intersection((route["from"], route["to"]))]
+    used = {route["encoding"] for route in routes}
+    exams = (data.get("reg") or {}).get("exams", [])
+    units = _units_for_register(data)
+    below = [unit["title"] for unit in units]
+    for unit in units:
+        for lesson in unit["lessons"]:
+            below.extend((lesson.get("label", ""), lesson.get("title", ""), (lesson.get("reg") or {}).get("does", "")))
+    below.extend(exam["label"] for exam in exams)
+    below.append(html.unescape(re.sub(r"<[^>]+>", " ", data.get("exam_html") or "")))
+    def normalized(text):
+        return " ".join(re.findall(r"\w+", text.casefold()))
+    register_text = " " + " ".join(map(normalized, below)) + " "
+    legend = "".join(
+        f'<li><i class="scene-route {kind}" aria-hidden="true"></i>{_esc(label)}</li>'
+        for kind, label in scene.get("legend", {}).items()
+        if kind in used and f" {normalized(label)} " not in register_text)
+    legend = f'<ul class="scene-legend" data-encodes="legend">{legend}</ul>' if legend else ""
+    art = "".join(_scene_svg(scene, layout, base, live, routes) for layout in ("desktop", "phone"))
+    exam_data = _esc(json.dumps(exams, ensure_ascii=False))
+    exam_year = _esc(scene.get("exam_year"))
+    next_exam = _esc(scene.get("next_exam"))
+    hint = "Explore as aulas pelos números no mapa."
+    # The tallest caption at the current width reserves the slot, even before interaction.
+    caption_sizes = []
+    for entry in scene["lessons"]:
+        lesson = live.get(entry["href"])
+        if lesson is not None:
+            goal = (lesson.get("reg") or {}).get("does") or lesson.get("desc", "")
+            caption_sizes.append(f'<div><strong>{_esc(lesson["title"])}</strong><span>{_esc(goal or hint)}</span></div>')
+    reserved = "".join(caption_sizes)
+    return ('<section class="front-drawing" aria-label="Desenho do curso">'
+            f'<figure class="front-scene" data-exams="{exam_data}" data-exam-year="{exam_year}" '
+            f'data-next-exam="{next_exam}">{art}{legend}'
+            '<figcaption><div class="scene-caption-sizes" aria-hidden="true">'
+            f'<div><span>{hint}</span></div>{reserved}</div>'
+            f'<div class="scene-caption-current" aria-live="polite"><strong></strong><span>{hint}</span></div>'
+            f'</figcaption></figure>{SCENE_SCRIPT}</section>')
+
+
+SCENE_SCRIPT = """<script>
+(() => {
+  const scene = document.currentScript.previousElementSibling;
+  const caption = scene.querySelector('.scene-caption-current');
+  const title = caption.querySelector('strong');
+  const goal = caption.querySelector('span');
+  const hint = goal.textContent;
+  const links = [...scene.querySelectorAll('a[data-encodes="lesson"]')];
+  const selector = 'a[data-encodes="lesson"]';
+  let hovered, focused, shown;
+  function show() {
+    const link = focused || hovered;
+    if (link === shown) return;
+    shown = link;
+    title.textContent = link?.dataset.title || '';
+    goal.textContent = link?.dataset.goal || hint;
+  }
+  scene.addEventListener('pointerover', event => { hovered = event.target.closest(selector); show(); });
+  scene.addEventListener('pointerleave', () => { hovered = null; show(); });
+  scene.addEventListener('focusin', event => { focused = event.target.closest(selector); show(); });
+  scene.addEventListener('focusout', () => { focused = null; show(); });
+  function updateRead() {
+    try {
+      for (const link of links) {
+        const url = new URL(link.getAttribute('href'), location.href);
+        const read = localStorage.getItem('ordenacoes-read:' + url.pathname) === '1';
+        link.classList.toggle('scene-is-read', read);
+        link.setAttribute('aria-label', link.dataset.originalLabel + (read ? ' · Lida' : ''));
+      }
+    } catch (_) {}
+  }
+  const exams = JSON.parse(scene.dataset.exams);
+  const year = Number(scene.dataset.examYear);
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const next = scene.dataset.nextExam ? exams.find(exam => exam.label === scene.dataset.nextExam) : exams.find(exam => {
+    if (!exam.date || !year) return true;
+    const [day, month] = exam.date.split('/').map(Number);
+    return new Date(year, month - 1, day) >= today;
+  });
+  for (const link of links) {
+    link.dataset.originalLabel = link.getAttribute('aria-label');
+    link.classList.toggle('scene-next-exam', next?.covers?.includes(link.getAttribute('href')) || false);
+  }
+  updateRead();
+  addEventListener('pageshow', updateRead);
+  addEventListener('storage', updateRead);
+})();
+</script>"""
+
+
+SCENE_CSS = """
+.front-scene-hero .front-drawing {
+  width: min(100%, 1680px); margin-inline: auto; box-sizing: border-box;
+  padding-inline: clamp(16px, 4vw, 64px);
+}
+.front-scene { margin: 12px auto 0; max-width: min(1200px, calc((100svh - 330px) * 2.5)); margin-inline: 0; }
+.front-scene .scene-sea { fill: var(--paper); stroke: var(--rule); stroke-width: 1; }
+.front-scene svg { width: 100%; height: auto; display: block; overflow: hidden; }
+.front-scene svg.front-art-phone { display: none; }
+.front-scene .scene-coast { fill: none; stroke: var(--ink-2); stroke-opacity: .7; stroke-width: 1.9px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.front-scene .scene-land { fill: var(--paper-2); stroke: var(--paper-2); stroke-width: .7px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.front-scene .scene-route { fill: none; stroke: var(--ink-2); stroke-width: 1.2; stroke-linecap: round; }
+.front-scene .scene-route.tradition { stroke: var(--dif); stroke-width: 2; }
+.front-scene .scene-route.return { stroke-dasharray: 1 5; stroke-linecap: round; }
+.front-scene .scene-exam-cut { fill: none; stroke: var(--conc); stroke-width: 2; }
+.front-scene .scene-anchor { fill: var(--ink-2); }
+.front-scene .scene-label { fill: var(--ink); font-family: var(--serif); font-style: italic; pointer-events: none;
+  paint-order: stroke; stroke: var(--paper); stroke-opacity: .85; stroke-width: 3px; stroke-linejoin: round; }
+.front-scene .scene-label[data-encodes="anchor"] { fill: var(--ink-2); font-size: 13px; letter-spacing: .02em; }
+.front-scene .scene-leader { fill: none; stroke: var(--ink-2); stroke-width: .7; }
+.front-scene .scene-hit { fill: transparent; }
+.front-scene .scene-disc { fill: var(--paper); stroke: var(--ink); stroke-width: 1.1; }
+.front-scene a text { fill: var(--ink); font: 700 12px var(--mono); pointer-events: none; }
+.front-scene a.scene-next-exam .scene-disc { stroke: var(--dif); stroke-width: 2; }
+.front-scene a:focus-visible .scene-disc, .front-scene a:hover .scene-disc { fill: var(--ink); }
+.front-scene a:focus-visible text, .front-scene a:hover text { fill: var(--paper); }
+.front-scene .scene-read { fill: var(--ink); stroke: var(--paper); stroke-width: 1; visibility: hidden; pointer-events: none; }
+.front-scene .scene-is-read .scene-read { visibility: visible; }
+.front-scene .scene-legend { display: flex; flex-wrap: wrap; gap: 5px 24px; padding: 0; margin: 8px 0 0; list-style: none; }
+.front-scene .scene-legend li { display: flex; align-items: center; gap: 8px; font: italic 14px/1.4 var(--serif); }
+.front-scene .scene-legend i { width: 24px; border-top: 2px solid var(--ink-2); }
+.front-scene .scene-legend i.tradition { border-color: var(--dif); }
+.front-scene .scene-legend i.return { border-top-style: dotted; }
+.front-scene figcaption { position: relative; display: block; margin: 10px 0 0; padding: 10px 0 0; min-height: 4.1em;
+  border-top: 1px solid var(--rule); color: var(--ink-2); font: 15px/1.45 var(--serif); }
+.front-scene .scene-caption-sizes { display: grid; grid-template-columns: minmax(0, 1fr); visibility: hidden; }
+.front-scene .scene-caption-sizes > div { grid-area: 1 / 1; }
+.front-scene .scene-caption-current { position: absolute; inset: 10px 0 0; }
+.front-scene figcaption strong { display: block; color: var(--ink); font: 650 15px/1.3 var(--sans); }
+.front-scene figcaption strong:empty { display: none; }
+@media (max-width: 699px) and (orientation: portrait) {
+  .front-scene svg.front-art-desktop { display: none; }
+  .front-scene svg.front-art-phone { display: block; }
+  .front-scene figcaption { min-height: 8em; }
+}
+"""
 
 
 def _exam(data: dict[str, Any], old: str) -> str:
@@ -300,11 +710,17 @@ def render(data: dict[str, Any], slug: str | None = None) -> str:
     head_match = re.search(r"<head\b", old, re.I)
     doc_open = old[:head_match.start()] if head_match else '<!doctype html>\n<html lang="pt-BR">\n'
     page_head = _head(old)
+    if data.get("scene"):
+        inline_drawing_css = f'<style data-front-drawing-css>{SCENE_CSS}</style>'
     if inline_drawing_css:
         page_head = page_head.replace("</head>", inline_drawing_css + "\n</head>")
-    body_cls = ' class="front-map"' if drawing and drawing.get('map') else ''
-    body = (f'{doc_open}{page_head}\n<body{body_cls}>\n{_topbar(old, data)}\n{_title(data)}\n<main class="front-main">'
-            f'{_drawing(data, course)}{_exam(data, old)}{"" if data.get("index") == "drawing" else _register(data, course)}{_bibliografia(data)}'
+    scene = data.get("scene")
+    body_cls = ' class="front-map"' if scene or (drawing and drawing.get("map")) else ''
+    title = "" if scene else _title(data)
+    hero = (f'<div class="front-scene-hero">{_title(data)}{_scene_drawing(data, course)}</div>'
+            if scene else _drawing(data, course))
+    body = (f'{doc_open}{page_head}\n<body{body_cls}>\n{_topbar(old, data)}\n{title}\n<main class="front-main">'
+            f'{hero}{_exam(data, old)}{"" if data.get("index") == "drawing" else _register(data, course)}{_bibliografia(data)}'
             f'</main>\n<p class="endnote">{data.get("endnote_html") or ""}</p>\n{_scripts(old)}\n</body>\n</html>')
     return body
 
