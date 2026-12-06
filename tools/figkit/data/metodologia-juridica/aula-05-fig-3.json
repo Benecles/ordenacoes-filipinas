@@ -1,0 +1,92 @@
+{
+  "title": "Grandes impérios, pequenos livros: escala editorial e circulação glocal",
+  "caption": "Do tratado in-fólio de biblioteca universitária às cartillas e manuais em oitavo que cruzavam oceanos, o formato físico dos livros definia quem podia acessar, traduzir e disputar a normatividade imperial.",
+  "genre": "objeto",
+  "does": "comparar · o leitor contrasta a escala do in-fólio fechado com os volumes portáteis nas rotas → compreende como o formato viabilizou a circulação glocal",
+  "desktop_vb": [
+    0,
+    -106,
+    760,
+    630
+  ],
+  "mobile_vb": [
+    62,
+    56,
+    636,
+    298
+  ],
+  "art_svg": "<g data-art>\n  <rect x=\"78\" y=\"72\" width=\"604\" height=\"266\" rx=\"3\" fill=\"var(--paper)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/>\n  <rect x=\"86\" y=\"80\" width=\"588\" height=\"250\" fill=\"none\" stroke=\"var(--dif)\" stroke-width=\"0.8\"/>\n  <line x1=\"230\" y1=\"80\" x2=\"230\" y2=\"330\" stroke=\"var(--rule)\" stroke-width=\"0.7\"/>\n  <line x1=\"370\" y1=\"80\" x2=\"370\" y2=\"330\" stroke=\"var(--rule)\" stroke-width=\"0.7\"/>\n  <line x1=\"510\" y1=\"80\" x2=\"510\" y2=\"330\" stroke=\"var(--rule)\" stroke-width=\"0.7\"/>\n  <line x1=\"86\" y1=\"164\" x2=\"674\" y2=\"164\" stroke=\"var(--rule)\" stroke-width=\"0.7\"/>\n  <line x1=\"86\" y1=\"248\" x2=\"674\" y2=\"248\" stroke=\"var(--rule)\" stroke-width=\"0.7\"/>\n  <line x1=\"370\" y1=\"248\" x2=\"244\" y2=\"108\" stroke=\"var(--dif-wash)\" stroke-width=\"0.9\"/>\n  <line x1=\"370\" y1=\"248\" x2=\"496\" y2=\"108\" stroke=\"var(--dif-wash)\" stroke-width=\"0.9\"/>\n  <line x1=\"370\" y1=\"248\" x2=\"652\" y2=\"144\" stroke=\"var(--dif-wash)\" stroke-width=\"0.9\"/>\n  <line x1=\"370\" y1=\"248\" x2=\"564\" y2=\"322\" stroke=\"var(--dif-wash)\" stroke-width=\"0.9\"/>\n  <circle cx=\"370\" cy=\"248\" r=\"22\" fill=\"var(--paper)\" stroke=\"var(--dif)\" stroke-width=\"0.9\"/>\n  <polygon points=\"370,224 374,244 394,248 374,252 370,272 366,252 346,248 366,244\" fill=\"var(--dif-wash)\" stroke=\"var(--dif)\" stroke-width=\"0.9\"/>\n  <circle cx=\"370\" cy=\"248\" r=\"3\" fill=\"var(--conc)\" stroke=\"var(--ink)\" stroke-width=\"0.7\"/>\n  <path d=\"M236 96 C262 94, 286 108, 282 134 C272 146, 250 144, 236 132 Z\" fill=\"var(--dif-wash)\" stroke=\"var(--dif)\" stroke-width=\"0.9\"/>\n  <path d=\"M342 94 C368 92, 392 104, 386 126 C378 136, 356 134, 344 122 Z\" fill=\"var(--dif-wash)\" stroke=\"var(--dif)\" stroke-width=\"0.9\"/>\n  <path d=\"M388 168 C416 164, 444 180, 448 208 C436 220, 404 214, 388 198 Z\" fill=\"var(--dif-wash)\" stroke=\"var(--dif)\" stroke-width=\"0.9\"/>\n  <path d=\"M446 254 C484 252, 524 272, 520 310 C496 324, 460 314, 448 290 Z\" fill=\"var(--dif-wash)\" stroke=\"var(--dif)\" stroke-width=\"0.9\"/>\n  <path d=\"M622 128 C646 126, 666 142, 662 168 C648 178, 628 170, 622 152 Z\" fill=\"var(--dif-wash)\" stroke=\"var(--dif)\" stroke-width=\"0.9\"/>\n  <path d=\"M262 120 C310 132, 346 158, 412 188\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"1.4\" stroke-dasharray=\"5 3\"/>\n  <path d=\"M262 120 C302 104, 336 106, 366 116\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/>\n  <path d=\"M412 188 C446 218, 466 252, 488 290\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"1.4\" stroke-dasharray=\"5 3\"/>\n  <path d=\"M412 188 C490 176, 568 164, 642 152\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"1.4\" stroke-dasharray=\"5 3\"/>\n  <circle cx=\"262\" cy=\"120\" r=\"4.5\" fill=\"var(--conc)\" stroke=\"var(--ink)\" stroke-width=\"0.9\"/>\n  <circle cx=\"366\" cy=\"116\" r=\"4\" fill=\"var(--conc)\" stroke=\"var(--ink)\" stroke-width=\"0.9\"/>\n  <circle cx=\"412\" cy=\"188\" r=\"4.5\" fill=\"var(--conc)\" stroke=\"var(--ink)\" stroke-width=\"0.9\"/>\n  <circle cx=\"488\" cy=\"290\" r=\"4.5\" fill=\"var(--conc)\" stroke=\"var(--ink)\" stroke-width=\"0.9\"/>\n  <circle cx=\"642\" cy=\"152\" r=\"4.5\" fill=\"var(--conc)\" stroke=\"var(--ink)\" stroke-width=\"0.9\"/>\n  <rect x=\"96\" y=\"102\" width=\"126\" height=\"214\" rx=\"2\" fill=\"var(--paper-2)\" stroke=\"none\"/>\n  <rect x=\"90\" y=\"96\" width=\"124\" height=\"214\" rx=\"2\" fill=\"var(--dif-wash)\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/>\n  <rect x=\"90\" y=\"96\" width=\"22\" height=\"214\" fill=\"var(--dif)\" stroke=\"var(--ink)\" stroke-width=\"1.4\"/>\n  <line x1=\"90\" y1=\"126\" x2=\"112\" y2=\"126\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/>\n  <line x1=\"90\" y1=\"162\" x2=\"112\" y2=\"162\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/>\n  <line x1=\"90\" y1=\"198\" x2=\"112\" y2=\"198\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/>\n  <line x1=\"90\" y1=\"234\" x2=\"112\" y2=\"234\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/>\n  <line x1=\"90\" y1=\"270\" x2=\"112\" y2=\"270\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/>\n  <rect x=\"122\" y=\"110\" width=\"80\" height=\"186\" fill=\"none\" stroke=\"var(--dif)\" stroke-width=\"1.1\"/>\n  <rect x=\"130\" y=\"118\" width=\"64\" height=\"170\" fill=\"none\" stroke=\"var(--ink-2)\" stroke-width=\"0.8\"/>\n  <polygon points=\"162,152 178,174 162,196 146,174\" fill=\"var(--paper)\" stroke=\"var(--dif)\" stroke-width=\"1\"/>\n  <line x1=\"142\" y1=\"216\" x2=\"182\" y2=\"216\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <line x1=\"146\" y1=\"226\" x2=\"178\" y2=\"226\" stroke=\"var(--ink-2)\" stroke-width=\"0.9\"/>\n  <rect x=\"210\" y=\"142\" width=\"14\" height=\"14\" rx=\"1\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/>\n  <rect x=\"210\" y=\"246\" width=\"14\" height=\"14\" rx=\"1\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/>\n  <rect x=\"284\" y=\"166\" width=\"52\" height=\"72\" rx=\"2\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/>\n  <rect x=\"284\" y=\"166\" width=\"9\" height=\"72\" fill=\"var(--dif-wash)\" stroke=\"var(--ink)\" stroke-width=\"1\"/>\n  <line x1=\"298\" y1=\"184\" x2=\"328\" y2=\"184\" stroke=\"var(--ink-2)\" stroke-width=\"1\"/>\n  <line x1=\"298\" y1=\"194\" x2=\"324\" y2=\"194\" stroke=\"var(--muted)\" stroke-width=\"0.9\"/>\n  <path d=\"M336 196 C344 194, 348 200, 352 204\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"1.1\"/>\n  <path d=\"M336 202 C344 206, 346 212, 350 216\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"1.1\"/>\n  <rect x=\"454\" y=\"116\" width=\"50\" height=\"68\" rx=\"2\" fill=\"var(--paper)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/>\n  <rect x=\"454\" y=\"116\" width=\"8\" height=\"68\" fill=\"var(--dif-wash)\" stroke=\"var(--ink)\" stroke-width=\"1\"/>\n  <line x1=\"468\" y1=\"134\" x2=\"496\" y2=\"134\" stroke=\"var(--ink-2)\" stroke-width=\"1\"/>\n  <line x1=\"468\" y1=\"144\" x2=\"492\" y2=\"144\" stroke=\"var(--muted)\" stroke-width=\"0.9\"/>\n  <rect x=\"498\" y=\"148\" width=\"12\" height=\"18\" fill=\"var(--conc-wash)\" stroke=\"var(--conc)\" stroke-width=\"0.9\"/>\n  <rect x=\"532\" y=\"246\" width=\"38\" height=\"52\" rx=\"1\" fill=\"var(--conc-wash)\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <line x1=\"538\" y1=\"246\" x2=\"538\" y2=\"298\" stroke=\"var(--ink-2)\" stroke-width=\"0.9\"/>\n  <line x1=\"544\" y1=\"262\" x2=\"564\" y2=\"262\" stroke=\"var(--conc)\" stroke-width=\"1\"/>\n  <line x1=\"544\" y1=\"270\" x2=\"562\" y2=\"270\" stroke=\"var(--conc)\" stroke-width=\"1\"/>\n  <line x1=\"544\" y1=\"278\" x2=\"560\" y2=\"278\" stroke=\"var(--conc)\" stroke-width=\"1\"/>\n  <circle cx=\"628\" cy=\"238\" r=\"6\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/>\n  <line x1=\"626\" y1=\"244\" x2=\"594\" y2=\"314\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <line x1=\"630\" y1=\"244\" x2=\"656\" y2=\"312\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <path d=\"M606 286 C618 294, 634 294, 646 286\" fill=\"none\" stroke=\"var(--dif)\" stroke-width=\"1\"/>\n</g>",
+  "desktop_labels_svg": "<line class=\"sp-leader\" x1=\"642.0\" y1=\"152.0\" x2=\"642.0\" y2=\"54.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"642.0\" cy=\"152.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(571.2, 15.9)\" data-label-id=\"p2_manila\"><rect class=\"lbl-bg\" x=\"-7.976068019866943\" y=\"-18.183881759643555\" width=\"157.5025634765625\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Escala até Manila</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">Alcance transoceânico do</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">livro</text></g><line class=\"sp-leader\" x1=\"628.0\" y1=\"284.0\" x2=\"628.0\" y2=\"340.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"628.0\" cy=\"284.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(567.4, 358.2)\" data-label-id=\"p2_compasso\"><rect class=\"lbl-bg\" x=\"-9.202253341674805\" y=\"-18.183881759643555\" width=\"139.66786193847656\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Compasso náutico</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">Escala de distâncias e</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">formatos</text></g><line class=\"sp-leader\" x1=\"154.0\" y1=\"174.0\" x2=\"154.0\" y2=\"70.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"154.0\" cy=\"174.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(93.6, 16.4)\" data-label-id=\"p2_infolio\"><rect class=\"lbl-bg\" x=\"-9.202253341674805\" y=\"-18.183881759643555\" width=\"139.21951293945312\" height=\"71.78597259521484\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Tratado in-fólio</text><text class=\"lbl-title\" x=\"0\" y=\"15.5\" fill=\"var(--ink)\">erudito</text><text class=\"lbl-sub\" x=\"0\" y=\"31\" fill=\"var(--ink-2)\">De iustitia et iure com</text><text class=\"lbl-sub\" x=\"0\" y=\"45.5\" fill=\"var(--ink-2)\">fechos</text></g><line class=\"sp-leader\" x1=\"551.0\" y1=\"272.0\" x2=\"521.4\" y2=\"343.8\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"551.0\" cy=\"272.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(394.1, 361.9)\" data-label-id=\"p2_cartilla\"><rect class=\"lbl-bg\" x=\"-7.213514804840088\" y=\"-18.183881759643555\" width=\"134.51644897460938\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Cartilla de viagem</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">Formato mínimo em</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">dezesseis-avos</text></g><line class=\"sp-leader\" x1=\"262.0\" y1=\"120.0\" x2=\"283.3\" y2=\"68.5\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"262.0\" cy=\"120.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(290.3, 30.4)\" data-label-id=\"p2_iberia\"><rect class=\"lbl-bg\" x=\"-7\" y=\"-18.183881759643555\" width=\"149.9830322265625\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Salamanca e Sevilha</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">Centros de edição e</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">embarque</text></g><line class=\"sp-leader\" x1=\"479.0\" y1=\"150.0\" x2=\"479.0\" y2=\"-18.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"479.0\" cy=\"150.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(408.5, -71.6)\" data-label-id=\"p2_tratos\"><rect class=\"lbl-bg\" x=\"-7.939465522766113\" y=\"-18.183881759643555\" width=\"156.87220764160156\" height=\"71.78597259521484\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Manual mercantil</text><text class=\"lbl-title\" x=\"0\" y=\"15.5\" fill=\"var(--ink)\">portátil</text><text class=\"lbl-sub\" x=\"0\" y=\"31\" fill=\"var(--ink-2)\">Tratos y contratos de uso</text><text class=\"lbl-sub\" x=\"0\" y=\"45.5\" fill=\"var(--ink-2)\">prático</text></g><line class=\"sp-leader\" x1=\"310.0\" y1=\"202.0\" x2=\"291.2\" y2=\"356.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"310.0\" cy=\"202.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(156.8, 374.2)\" data-label-id=\"p2_manual\"><rect class=\"lbl-bg\" x=\"-7.939465522766113\" y=\"-18.183881759643555\" width=\"142.34329223632812\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Volume em oitavo</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">Manual de confessores</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">portátil</text></g><line class=\"sp-leader\" x1=\"412.0\" y1=\"188.0\" x2=\"314.5\" y2=\"436.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"412.0\" cy=\"188.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(156.5, 454.2)\" data-label-id=\"p2_rotas\"><rect class=\"lbl-bg\" x=\"-7\" y=\"-18.183881759643555\" width=\"164.91183471679688\" height=\"71.78597259521484\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Rotas de circulação</text><text class=\"lbl-title\" x=\"0\" y=\"15.5\" fill=\"var(--ink)\">glocal</text><text class=\"lbl-sub\" x=\"0\" y=\"31\" fill=\"var(--ink-2)\">Cartagena, México, Lima e</text><text class=\"lbl-sub\" x=\"0\" y=\"45.5\" fill=\"var(--ink-2)\">reducciones</text></g>",
+  "mobile_items": [
+    {
+      "num": 1,
+      "id": "p2_infolio",
+      "text": "Tratado in-fólio erudito",
+      "subtext": "De iustitia et iure com fechos",
+      "left_pct": 14.47,
+      "top_pct": 39.6
+    },
+    {
+      "num": 2,
+      "id": "p2_iberia",
+      "text": "Salamanca e Sevilha",
+      "subtext": "Centros de edição e embarque",
+      "left_pct": 31.45,
+      "top_pct": 21.48
+    },
+    {
+      "num": 3,
+      "id": "p2_manual",
+      "text": "Volume em oitavo",
+      "subtext": "Manual de confessores portátil",
+      "left_pct": 38.99,
+      "top_pct": 48.99
+    },
+    {
+      "num": 4,
+      "id": "p2_tratos",
+      "text": "Manual mercantil portátil",
+      "subtext": "Tratos y contratos de uso prático",
+      "left_pct": 65.57,
+      "top_pct": 31.54
+    },
+    {
+      "num": 5,
+      "id": "p2_cartilla",
+      "text": "Cartilla de viagem",
+      "subtext": "Formato mínimo em dezesseis-avos",
+      "left_pct": 76.89,
+      "top_pct": 72.48
+    },
+    {
+      "num": 6,
+      "id": "p2_rotas",
+      "text": "Rotas de circulação glocal",
+      "subtext": "Cartagena, México, Lima e reducciones",
+      "left_pct": 55.03,
+      "top_pct": 44.3
+    },
+    {
+      "num": 7,
+      "id": "p2_manila",
+      "text": "Escala até Manila",
+      "subtext": "Alcance transoceânico do livro",
+      "left_pct": 91.19,
+      "top_pct": 32.21
+    },
+    {
+      "num": 8,
+      "id": "p2_compasso",
+      "text": "Compasso náutico",
+      "subtext": "Escala de distâncias e formatos",
+      "left_pct": 88.99,
+      "top_pct": 76.51
+    }
+  ],
+  "verify": {
+    "overlaps": 0,
+    "artCrossings": 0,
+    "edgeClips": 0,
+    "scale": 1.289
+  }
+}

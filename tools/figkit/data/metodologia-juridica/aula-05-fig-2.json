@@ -1,0 +1,100 @@
+{
+  "title": "O crivo da tradução e a balança da ars inveniendi",
+  "caption": "Entre a avalanche de cédulas e autoridades e a sentença casuística, dois gestos práticos calibravam a normatividade: o filtro editorial que autorizava textos e o sopesamento concreto diante do caso individual.",
+  "genre": "medida",
+  "does": "comparar · o leitor confronta o crivo seletivo à esquerda com a balança à direita → compreende como filtragem e sopesamento calibram a norma",
+  "desktop_vb": [
+    -23,
+    -95,
+    783,
+    539
+  ],
+  "mobile_vb": [
+    62,
+    54,
+    636,
+    302
+  ],
+  "art_svg": "<g data-art>\n  <rect x=\"78\" y=\"70\" width=\"604\" height=\"270\" rx=\"4\" fill=\"var(--paper)\" stroke=\"var(--rule)\" stroke-width=\"0.9\"/>\n  <line x1=\"382\" y1=\"84\" x2=\"382\" y2=\"326\" stroke=\"var(--rule)\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/>\n  <path d=\"M138 92 L226 84 L232 126 L144 134 Z\" fill=\"var(--paper-2)\" stroke=\"var(--ink-2)\" stroke-width=\"1\"/>\n  <path d=\"M196 80 L286 92 L280 134 L190 122 Z\" fill=\"var(--paper)\" stroke=\"var(--ink)\" stroke-width=\"1\"/>\n  <path d=\"M162 90 L258 88 L260 132 L164 134 Z\" fill=\"var(--paper)\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <line x1=\"176\" y1=\"100\" x2=\"246\" y2=\"99\" stroke=\"var(--muted)\" stroke-width=\"0.9\"/>\n  <line x1=\"176\" y1=\"108\" x2=\"242\" y2=\"107\" stroke=\"var(--muted)\" stroke-width=\"0.9\"/>\n  <line x1=\"176\" y1=\"116\" x2=\"236\" y2=\"115\" stroke=\"var(--muted)\" stroke-width=\"0.9\"/>\n  <line x1=\"176\" y1=\"124\" x2=\"224\" y2=\"123\" stroke=\"var(--muted)\" stroke-width=\"0.9\"/>\n  <path d=\"M210 86 L210 135\" stroke=\"var(--conc)\" stroke-width=\"1.4\"/>\n  <path d=\"M162 111 L260 111\" stroke=\"var(--conc)\" stroke-width=\"1.3\"/>\n  <circle cx=\"210\" cy=\"111\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--ink)\" stroke-width=\"0.8\"/>\n  <line x1=\"138\" y1=\"138\" x2=\"132\" y2=\"168\" stroke=\"var(--ink-2)\" stroke-width=\"0.9\"/>\n  <line x1=\"286\" y1=\"138\" x2=\"292\" y2=\"168\" stroke=\"var(--ink-2)\" stroke-width=\"0.9\"/>\n  <path d=\"M126 168 L142 204 C156 218, 268 218, 282 204 L298 168 Z\" fill=\"var(--dif-wash)\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/>\n  <ellipse cx=\"212\" cy=\"168\" rx=\"86\" ry=\"15\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/>\n  <ellipse cx=\"212\" cy=\"168\" rx=\"76\" ry=\"11\" fill=\"var(--dif-wash)\" stroke=\"var(--dif)\" stroke-width=\"0.9\"/>\n  <line x1=\"156\" y1=\"163\" x2=\"268\" y2=\"163\" stroke=\"var(--dif)\" stroke-width=\"0.7\"/>\n  <line x1=\"146\" y1=\"168\" x2=\"278\" y2=\"168\" stroke=\"var(--dif)\" stroke-width=\"0.7\"/>\n  <line x1=\"158\" y1=\"173\" x2=\"266\" y2=\"173\" stroke=\"var(--dif)\" stroke-width=\"0.7\"/>\n  <line x1=\"172\" y1=\"159\" x2=\"172\" y2=\"177\" stroke=\"var(--dif)\" stroke-width=\"0.7\"/>\n  <line x1=\"192\" y1=\"157\" x2=\"192\" y2=\"179\" stroke=\"var(--dif)\" stroke-width=\"0.7\"/>\n  <line x1=\"212\" y1=\"157\" x2=\"212\" y2=\"179\" stroke=\"var(--dif)\" stroke-width=\"0.7\"/>\n  <line x1=\"232\" y1=\"157\" x2=\"232\" y2=\"179\" stroke=\"var(--dif)\" stroke-width=\"0.7\"/>\n  <line x1=\"252\" y1=\"159\" x2=\"252\" y2=\"177\" stroke=\"var(--dif)\" stroke-width=\"0.7\"/>\n  <path d=\"M192 222 L236 220 L238 250 L194 252 Z\" fill=\"var(--paper)\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <line x1=\"200\" y1=\"229\" x2=\"230\" y2=\"228\" stroke=\"var(--ink-2)\" stroke-width=\"0.9\"/>\n  <line x1=\"200\" y1=\"236\" x2=\"226\" y2=\"235\" stroke=\"var(--ink-2)\" stroke-width=\"0.9\"/>\n  <circle cx=\"228\" cy=\"244\" r=\"4.5\" fill=\"var(--conc)\" stroke=\"var(--ink)\" stroke-width=\"0.8\"/>\n  <path d=\"M168 232 L188 230 L189 250 L169 252 Z\" fill=\"var(--paper-2)\" stroke=\"var(--ink-2)\" stroke-width=\"0.9\"/>\n  <circle cx=\"182\" cy=\"245\" r=\"3\" fill=\"var(--conc)\" stroke=\"var(--ink)\" stroke-width=\"0.7\"/>\n  <path d=\"M142 276 L278 270 L294 294 L158 302 Z\" fill=\"var(--dif-wash)\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/>\n  <path d=\"M142 276 L158 302 L158 326 L142 300 Z\" fill=\"var(--dif)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/>\n  <path d=\"M158 302 L294 294 L294 318 L158 326 Z\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/>\n  <line x1=\"164\" y1=\"310\" x2=\"288\" y2=\"302\" stroke=\"var(--muted)\" stroke-width=\"0.8\"/>\n  <line x1=\"164\" y1=\"317\" x2=\"288\" y2=\"309\" stroke=\"var(--muted)\" stroke-width=\"0.8\"/>\n  <rect x=\"194\" y=\"280\" width=\"44\" height=\"12\" rx=\"1\" fill=\"var(--paper)\" stroke=\"var(--dif)\" stroke-width=\"0.9\"/>\n  <ellipse cx=\"536\" cy=\"276\" rx=\"40\" ry=\"9\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/>\n  <path d=\"M518 274 L528 258 L544 258 L554 274 Z\" fill=\"var(--dif-wash)\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <rect x=\"532\" y=\"114\" width=\"8\" height=\"144\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/>\n  <circle cx=\"536\" cy=\"108\" r=\"7\" fill=\"var(--dif-wash)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/>\n  <path d=\"M434 126 L638 118\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n  <circle cx=\"536\" cy=\"122\" r=\"4\" fill=\"var(--conc)\" stroke=\"var(--ink)\" stroke-width=\"1\"/>\n  <line x1=\"536\" y1=\"122\" x2=\"534\" y2=\"96\" stroke=\"var(--conc)\" stroke-width=\"1.2\"/>\n  <line x1=\"438\" y1=\"126\" x2=\"412\" y2=\"212\" stroke=\"var(--ink-2)\" stroke-width=\"0.9\"/>\n  <line x1=\"438\" y1=\"126\" x2=\"464\" y2=\"212\" stroke=\"var(--ink-2)\" stroke-width=\"0.9\"/>\n  <line x1=\"438\" y1=\"126\" x2=\"438\" y2=\"212\" stroke=\"var(--rule)\" stroke-width=\"0.8\"/>\n  <path d=\"M404 212 C416 226, 460 226, 472 212 Z\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/>\n  <path d=\"M416 192 L462 188 L466 210 L420 214 Z\" fill=\"var(--conc-wash)\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <line x1=\"424\" y1=\"198\" x2=\"454\" y2=\"196\" stroke=\"var(--conc)\" stroke-width=\"1\"/>\n  <line x1=\"426\" y1=\"205\" x2=\"452\" y2=\"203\" stroke=\"var(--conc)\" stroke-width=\"1\"/>\n  <line x1=\"634\" y1=\"118\" x2=\"608\" y2=\"204\" stroke=\"var(--ink-2)\" stroke-width=\"0.9\"/>\n  <line x1=\"634\" y1=\"118\" x2=\"660\" y2=\"204\" stroke=\"var(--ink-2)\" stroke-width=\"0.9\"/>\n  <line x1=\"634\" y1=\"118\" x2=\"634\" y2=\"204\" stroke=\"var(--rule)\" stroke-width=\"0.8\"/>\n  <path d=\"M600 204 C612 218, 656 218, 668 204 Z\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/>\n  <rect x=\"608\" y=\"168\" width=\"52\" height=\"34\" fill=\"var(--dif-wash)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/>\n  <rect x=\"608\" y=\"168\" width=\"10\" height=\"34\" fill=\"var(--dif)\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <line x1=\"622\" y1=\"176\" x2=\"654\" y2=\"176\" stroke=\"var(--ink-2)\" stroke-width=\"0.9\"/>\n  <line x1=\"622\" y1=\"184\" x2=\"654\" y2=\"184\" stroke=\"var(--ink-2)\" stroke-width=\"0.9\"/>\n  <line x1=\"622\" y1=\"192\" x2=\"654\" y2=\"192\" stroke=\"var(--ink-2)\" stroke-width=\"0.9\"/>\n  <path d=\"M412 296 L562 296 L574 334 L402 334 Z\" fill=\"var(--paper)\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <line x1=\"487\" y1=\"296\" x2=\"488\" y2=\"334\" stroke=\"var(--rule)\" stroke-width=\"0.9\"/>\n  <line x1=\"418\" y1=\"306\" x2=\"478\" y2=\"306\" stroke=\"var(--muted)\" stroke-width=\"0.8\"/>\n  <line x1=\"416\" y1=\"314\" x2=\"478\" y2=\"314\" stroke=\"var(--muted)\" stroke-width=\"0.8\"/>\n  <line x1=\"414\" y1=\"322\" x2=\"472\" y2=\"322\" stroke=\"var(--muted)\" stroke-width=\"0.8\"/>\n  <line x1=\"498\" y1=\"306\" x2=\"554\" y2=\"306\" stroke=\"var(--muted)\" stroke-width=\"0.8\"/>\n  <line x1=\"498\" y1=\"314\" x2=\"556\" y2=\"314\" stroke=\"var(--muted)\" stroke-width=\"0.8\"/>\n  <line x1=\"498\" y1=\"322\" x2=\"548\" y2=\"322\" stroke=\"var(--muted)\" stroke-width=\"0.8\"/>\n  <circle cx=\"622\" cy=\"284\" r=\"5\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/>\n  <line x1=\"620\" y1=\"289\" x2=\"582\" y2=\"334\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <line x1=\"624\" y1=\"289\" x2=\"658\" y2=\"332\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <path d=\"M598 315 C612 322, 628 322, 644 314\" fill=\"none\" stroke=\"var(--dif)\" stroke-width=\"1\"/>\n  <path d=\"M404 204 C350 206, 336 124, 296 112\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/>\n  <path d=\"M302 108 L292 112 L301 117\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"1.2\"/>\n</g>",
+  "desktop_labels_svg": "<line class=\"sp-leader\" x1=\"622.0\" y1=\"318.0\" x2=\"622.0\" y2=\"356.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"622.0\" cy=\"318.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(552.4, 374.2)\" data-label-id=\"p1_compasso\"><rect class=\"lbl-bg\" x=\"-7.463632106781006\" y=\"-18.183881759643555\" width=\"154.1909942626953\" height=\"71.78597259521484\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Compasso de pontas</text><text class=\"lbl-title\" x=\"0\" y=\"15.5\" fill=\"var(--ink)\">secas</text><text class=\"lbl-sub\" x=\"0\" y=\"31\" fill=\"var(--ink-2)\">Medição sobre fólio de</text><text class=\"lbl-sub\" x=\"0\" y=\"45.5\" fill=\"var(--ink-2)\">loci</text></g><line class=\"sp-leader\" x1=\"634.0\" y1=\"184.0\" x2=\"634.0\" y2=\"106.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"634.0\" cy=\"184.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(576.6, 52.4)\" data-label-id=\"p1_infolio\"><rect class=\"lbl-bg\" x=\"-7.152510643005371\" y=\"-18.183881759643555\" width=\"129.12371826171875\" height=\"71.78597259521484\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">In-fólio de direito</text><text class=\"lbl-title\" x=\"0\" y=\"15.5\" fill=\"var(--ink)\">comum</text><text class=\"lbl-sub\" x=\"0\" y=\"31\" fill=\"var(--ink-2)\">Peso da autoridade</text><text class=\"lbl-sub\" x=\"0\" y=\"45.5\" fill=\"var(--ink-2)\">erudita</text></g><line class=\"sp-leader\" x1=\"128.0\" y1=\"176.0\" x2=\"106.0\" y2=\"176.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"128.0\" cy=\"176.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(1.0, 166.0)\" data-label-id=\"p1_crivo\"><rect class=\"lbl-bg\" x=\"-7.225715637207031\" y=\"-18.183881759643555\" width=\"112.18389892578125\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Crivo seletivo</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">Efeito gargalo da</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">tradução</text></g><line class=\"sp-leader\" x1=\"210.0\" y1=\"92.0\" x2=\"210.0\" y2=\"70.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"210.0\" cy=\"92.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(138.8, 31.9)\" data-label-id=\"p1_cedulas\"><rect class=\"lbl-bg\" x=\"-7.976068019866943\" y=\"-18.183881759643555\" width=\"158.3629150390625\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Cédulas dispersas</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">Avalanche de informação</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">normativa</text></g><line class=\"sp-leader\" x1=\"220.0\" y1=\"318.0\" x2=\"220.0\" y2=\"340.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"220.0\" cy=\"318.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(150.5, 358.2)\" data-label-id=\"p1_volume\"><rect class=\"lbl-bg\" x=\"-7\" y=\"-18.183881759643555\" width=\"152.92759704589844\" height=\"71.78597259521484\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Compilação</text><text class=\"lbl-title\" x=\"0\" y=\"15.5\" fill=\"var(--ink)\">estabilizada</text><text class=\"lbl-sub\" x=\"0\" y=\"31\" fill=\"var(--ink-2)\">Volume encadernado em</text><text class=\"lbl-sub\" x=\"0\" y=\"45.5\" fill=\"var(--ink-2)\">1680</text></g><line class=\"sp-leader\" x1=\"536.0\" y1=\"112.0\" x2=\"496.4\" y2=\"72.4\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"536.0\" cy=\"112.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(369.7, 18.8)\" data-label-id=\"p1_balanca\"><rect class=\"lbl-bg\" x=\"-7.054903984069824\" y=\"-18.183881759643555\" width=\"133.7640838623047\" height=\"71.78597259521484\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Balança da ars</text><text class=\"lbl-title\" x=\"0\" y=\"15.5\" fill=\"var(--ink)\">inveniendi</text><text class=\"lbl-sub\" x=\"0\" y=\"31\" fill=\"var(--ink-2)\">Sopesamento no caso</text><text class=\"lbl-sub\" x=\"0\" y=\"45.5\" fill=\"var(--ink-2)\">concreto</text></g><line class=\"sp-leader\" x1=\"236.0\" y1=\"238.0\" x2=\"354.8\" y2=\"356.8\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"236.0\" cy=\"238.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(361.8, 375.0)\" data-label-id=\"p1_selados\"><rect class=\"lbl-bg\" x=\"-7\" y=\"-18.183881759643555\" width=\"110.164794921875\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Fólios selados</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">Textos filtrados e</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">autorizados</text></g><line class=\"sp-leader\" x1=\"348.0\" y1=\"146.0\" x2=\"348.0\" y2=\"-22.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"348.0\" cy=\"146.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(289.1, -60.1)\" data-label-id=\"p1_retorno\"><rect class=\"lbl-bg\" x=\"-7.939465522766113\" y=\"-18.183881759643555\" width=\"133.7761688232422\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Retorno recursivo</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">Retroalimentação da</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">prática local</text></g><line class=\"sp-leader\" x1=\"438.0\" y1=\"200.0\" x2=\"516.3\" y2=\"10.5\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"438.0\" cy=\"200.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(524.3, -27.6)\" data-label-id=\"p1_caderno\"><rect class=\"lbl-bg\" x=\"-7.976068019866943\" y=\"-18.183881759643555\" width=\"142.21023559570312\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Caderno de prática</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">Anotações locais em</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">terracota</text></g>",
+  "mobile_items": [
+    {
+      "num": 1,
+      "id": "p1_cedulas",
+      "text": "Cédulas dispersas",
+      "subtext": "Avalanche de informação normativa",
+      "left_pct": 23.27,
+      "top_pct": 12.58
+    },
+    {
+      "num": 2,
+      "id": "p1_crivo",
+      "text": "Crivo seletivo",
+      "subtext": "Efeito gargalo da tradução",
+      "left_pct": 10.38,
+      "top_pct": 40.4
+    },
+    {
+      "num": 3,
+      "id": "p1_selados",
+      "text": "Fólios selados",
+      "subtext": "Textos filtrados e autorizados",
+      "left_pct": 27.36,
+      "top_pct": 60.93
+    },
+    {
+      "num": 4,
+      "id": "p1_volume",
+      "text": "Compilação estabilizada",
+      "subtext": "Volume encadernado em 1680",
+      "left_pct": 24.84,
+      "top_pct": 87.42
+    },
+    {
+      "num": 5,
+      "id": "p1_retorno",
+      "text": "Retorno recursivo",
+      "subtext": "Retroalimentação da prática local",
+      "left_pct": 44.97,
+      "top_pct": 30.46
+    },
+    {
+      "num": 6,
+      "id": "p1_caderno",
+      "text": "Caderno de prática",
+      "subtext": "Anotações locais em terracota",
+      "left_pct": 59.12,
+      "top_pct": 48.34
+    },
+    {
+      "num": 7,
+      "id": "p1_infolio",
+      "text": "In-fólio de direito comum",
+      "subtext": "Peso da autoridade erudita",
+      "left_pct": 89.94,
+      "top_pct": 43.05
+    },
+    {
+      "num": 8,
+      "id": "p1_balanca",
+      "text": "Balança da ars inveniendi",
+      "subtext": "Sopesamento no caso concreto",
+      "left_pct": 74.53,
+      "top_pct": 19.21
+    },
+    {
+      "num": 9,
+      "id": "p1_compasso",
+      "text": "Compasso de pontas secas",
+      "subtext": "Medição sobre fólio de loci",
+      "left_pct": 88.05,
+      "top_pct": 87.42
+    }
+  ],
+  "verify": {
+    "overlaps": 0,
+    "artCrossings": 0,
+    "edgeClips": 0,
+    "scale": 1.252
+  }
+}

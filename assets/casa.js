@@ -312,6 +312,55 @@ document.querySelectorAll('.switcher').forEach(function (box) {
     document.querySelectorAll('[data-go]').forEach(el => {
       el.addEventListener('click', () => { const u = el.getAttribute('data-go'); if (u) location.href = u; });
     });
+
+    // 5. Clickable primary-source drawer ([data-src-pin] reading #course-sources JSON)
+    const srcEl = document.getElementById('course-sources');
+    const pins = [].slice.call(document.querySelectorAll('button.src-pin[data-src-pin]'));
+    if (srcEl && pins.length) {
+      let bank = {};
+      try { bank = JSON.parse(srcEl.textContent || '{}'); } catch (e) { bank = {}; }
+      const drawer = document.createElement('aside');
+      drawer.className = 'src-drawer';
+      drawer.setAttribute('role', 'dialog');
+      drawer.setAttribute('aria-label', 'Fonte primária');
+      drawer.hidden = true;
+      drawer.innerHTML =
+        '<div class="src-drawer-head">' +
+          '<div class="src-drawer-cite" data-cite></div>' +
+          '<button type="button" class="src-drawer-close" aria-label="Fechar fonte">Fechar ×</button>' +
+        '</div>' +
+        '<blockquote class="src-drawer-quote" data-quote></blockquote>';
+      document.body.appendChild(drawer);
+      const citeEl = drawer.querySelector('[data-cite]');
+      const quoteEl = drawer.querySelector('[data-quote]');
+      const closeBtn = drawer.querySelector('.src-drawer-close');
+      let activeBtn = null;
+      const closeDrawer = () => {
+        drawer.hidden = true;
+        if (activeBtn) { activeBtn.setAttribute('aria-expanded', 'false'); activeBtn = null; }
+      };
+      closeBtn.addEventListener('click', closeDrawer);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !drawer.hidden) closeDrawer(); });
+      document.addEventListener('click', (e) => {
+        if (!drawer.hidden && !drawer.contains(e.target) && !e.target.closest('button.src-pin')) closeDrawer();
+      });
+      pins.forEach(btn => {
+        btn.setAttribute('aria-expanded', 'false');
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const key = btn.getAttribute('data-src-pin');
+          const entry = bank[key];
+          if (!entry) return;
+          if (activeBtn === btn && !drawer.hidden) { closeDrawer(); return; }
+          if (activeBtn) activeBtn.setAttribute('aria-expanded', 'false');
+          activeBtn = btn;
+          btn.setAttribute('aria-expanded', 'true');
+          citeEl.textContent = (entry.author || '') + ' · p. ' + (entry.printed_page || entry.pdf_page || '');
+          quoteEl.textContent = entry.excerpt || '';
+          drawer.hidden = false;
+        });
+      });
+    }
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

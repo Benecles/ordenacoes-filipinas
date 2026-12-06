@@ -1,0 +1,92 @@
+{
+  "title": "A balança escalonada do direito subsidiário nas Ordenações",
+  "caption": "A escada de fontes nas Ordenações: prioridade do direito do reino, filtro do pecado e passagem de Acúrsio e Bártolo à opinio communis.",
+  "genre": "medida",
+  "does": "medir · o leitor percorre os degraus calibrados da balança do topo à base → compreende a hierarquia subsidiária e a válvula da opinio communis",
+  "desktop_vb": [
+    0,
+    -22,
+    769,
+    530
+  ],
+  "mobile_vb": [
+    70,
+    56,
+    620,
+    298
+  ],
+  "art_svg": "<g data-art>\n  <!-- Graduated cream paper backing plate -->\n  <rect x=\"86\" y=\"72\" width=\"588\" height=\"266\" rx=\"4\" fill=\"var(--paper)\" stroke=\"var(--rule)\" stroke-width=\"1\"/>\n  <rect x=\"94\" y=\"80\" width=\"572\" height=\"250\" rx=\"2\" fill=\"var(--paper-2)\" opacity=\"0.45\" stroke=\"var(--rule)\" stroke-width=\"0.7\"/>\n\n  <!-- Left vertical graduated scale (tiers I to III) -->\n  <line x1=\"112\" y1=\"92\" x2=\"112\" y2=\"318\" stroke=\"var(--ink-2)\" stroke-width=\"1\"/>\n  <path d=\"M104 128 H120 M108 144 H116 M108 160 H116 M108 176 H116 M104 198 H120 M108 214 H116 M108 230 H116 M108 246 H116 M104 282 H120 M108 298 H116 M108 314 H116\" stroke=\"var(--ink-2)\" stroke-width=\"0.9\"/>\n  <!-- Horizontal subtle tier reference rules -->\n  <line x1=\"124\" y1=\"146\" x2=\"652\" y2=\"146\" stroke=\"var(--rule)\" stroke-width=\"0.7\" stroke-dasharray=\"4 4\"/>\n  <line x1=\"124\" y1=\"226\" x2=\"652\" y2=\"226\" stroke=\"var(--rule)\" stroke-width=\"0.7\" stroke-dasharray=\"4 4\"/>\n  <line x1=\"124\" y1=\"282\" x2=\"652\" y2=\"282\" stroke=\"var(--rule)\" stroke-width=\"0.7\" stroke-dasharray=\"4 4\"/>\n\n  <!-- Central vertical brass column & pedestal -->\n  <rect x=\"375\" y=\"92\" width=\"10\" height=\"226\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/>\n  <line x1=\"380\" y1=\"92\" x2=\"380\" y2=\"318\" stroke=\"var(--muted)\" stroke-width=\"0.7\"/>\n  <path d=\"M332 328 L346 316 H414 L428 328 Z\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/>\n  <rect x=\"318\" y=\"328\" width=\"124\" height=\"7\" rx=\"2\" fill=\"var(--ink-2)\"/>\n\n  <!-- TIER 1 (Top dominant pan): Ordenações do Reino + Slate-blue master weight -->\n  <path d=\"M242 146 H518 L506 154 H254 Z\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/>\n  <line x1=\"340\" y1=\"154\" x2=\"375\" y2=\"168\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <line x1=\"420\" y1=\"154\" x2=\"385\" y2=\"168\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <!-- Master blue-slate weight on left of top pan -->\n  <path d=\"M262 146 L268 118 H296 L302 146 Z\" fill=\"var(--dif)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/>\n  <rect x=\"275\" y=\"112\" width=\"14\" height=\"6\" rx=\"2\" fill=\"var(--dif-wash)\" stroke=\"var(--ink)\" stroke-width=\"1\"/>\n  <circle cx=\"282\" cy=\"109\" r=\"3.5\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1\"/>\n  <!-- Notebook of the Ordenações do Reino on center-right of top pan -->\n  <rect x=\"326\" y=\"102\" width=\"154\" height=\"44\" rx=\"2\" fill=\"var(--dif-wash)\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/>\n  <rect x=\"332\" y=\"106\" width=\"142\" height=\"36\" fill=\"var(--paper)\" stroke=\"var(--ink-2)\" stroke-width=\"0.9\"/>\n  <line x1=\"403\" y1=\"106\" x2=\"403\" y2=\"142\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <path d=\"M342 115 H394 M342 123 H394 M342 131 H386 M412 115 H464 M412 123 H464 M412 131 H456\" stroke=\"var(--dif)\" stroke-width=\"1\"/>\n\n  <!-- TIER 2 (Middle balance beam): Critério do Pecado (Leis Imperiais vs Santos Cânones) -->\n  <!-- Graduated terracotta arc for sin-filter needle -->\n  <path d=\"M352 178 A30 30 0 0 1 408 178\" fill=\"var(--conc-wash)\" stroke=\"var(--conc)\" stroke-width=\"1.1\"/>\n  <line x1=\"380\" y1=\"148\" x2=\"380\" y2=\"156\" stroke=\"var(--conc)\" stroke-width=\"1\"/>\n  <line x1=\"362\" y1=\"154\" x2=\"366\" y2=\"161\" stroke=\"var(--conc)\" stroke-width=\"0.9\"/>\n  <line x1=\"398\" y1=\"154\" x2=\"394\" y2=\"161\" stroke=\"var(--conc)\" stroke-width=\"0.9\"/>\n  <!-- Pivoting balance beam (slightly tilted toward Santos Cânones on right) -->\n  <line x1=\"210\" y1=\"192\" x2=\"550\" y2=\"180\" stroke=\"var(--ink)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n  <circle cx=\"380\" cy=\"186\" r=\"7\" fill=\"var(--paper)\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/>\n  <!-- Terracotta fulcrum needle (fiel do critério do pecado) -->\n  <polygon points=\"380,156 376,184 384,184\" fill=\"var(--conc)\" stroke=\"var(--ink)\" stroke-width=\"0.8\"/>\n  <circle cx=\"380\" cy=\"186\" r=\"2.5\" fill=\"var(--conc)\"/>\n\n  <!-- Left suspended pan: Leis Imperiais -->\n  <line x1=\"210\" y1=\"192\" x2=\"176\" y2=\"232\" stroke=\"var(--ink-2)\" stroke-width=\"0.9\"/>\n  <line x1=\"210\" y1=\"192\" x2=\"244\" y2=\"232\" stroke=\"var(--ink-2)\" stroke-width=\"0.9\"/>\n  <path d=\"M168 232 H252 C246 242 174 242 168 232 Z\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/>\n  <rect x=\"184\" y=\"214\" width=\"52\" height=\"18\" rx=\"2\" fill=\"var(--dif-wash)\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <line x1=\"192\" y1=\"220\" x2=\"228\" y2=\"220\" stroke=\"var(--dif)\" stroke-width=\"1\"/>\n  <line x1=\"192\" y1=\"226\" x2=\"222\" y2=\"226\" stroke=\"var(--ink-2)\" stroke-width=\"0.9\"/>\n\n  <!-- Right suspended pan: Santos Cânones -->\n  <line x1=\"550\" y1=\"180\" x2=\"516\" y2=\"220\" stroke=\"var(--ink-2)\" stroke-width=\"0.9\"/>\n  <line x1=\"550\" y1=\"180\" x2=\"584\" y2=\"220\" stroke=\"var(--ink-2)\" stroke-width=\"0.9\"/>\n  <path d=\"M508 220 H592 C586 230 514 230 508 220 Z\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/>\n  <rect x=\"524\" y=\"200\" width=\"52\" height=\"20\" rx=\"2\" fill=\"var(--conc-wash)\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <line x1=\"550\" y1=\"204\" x2=\"550\" y2=\"216\" stroke=\"var(--conc)\" stroke-width=\"1.2\"/>\n  <line x1=\"544\" y1=\"209\" x2=\"556\" y2=\"209\" stroke=\"var(--conc)\" stroke-width=\"1.2\"/>\n\n  <!-- TIER 3 (Lower graduated Vernier rail): Acúrsio, Bártolo & Opinio Communis -->\n  <rect x=\"154\" y=\"276\" width=\"452\" height=\"12\" rx=\"2\" fill=\"var(--paper)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/>\n  <!-- Fine calibration ticks along the lower rail -->\n  <path d=\"M174 276 V282 M194 276 V282 M214 276 V284 M234 276 V282 M254 276 V282 M274 276 V282 M294 276 V282 M314 276 V284 M334 276 V282 M354 276 V282 M404 276 V282 M424 276 V282 M444 276 V282 M464 276 V282 M484 276 V284 M504 276 V282 M524 276 V282 M544 276 V282 M564 276 V282 M584 276 V282\" stroke=\"var(--ink-2)\" stroke-width=\"0.8\"/>\n\n  <!-- Stepped marker 1: Glosa de Acúrsio -->\n  <rect x=\"206\" y=\"266\" width=\"26\" height=\"28\" rx=\"2\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/>\n  <polygon points=\"219,294 214,304 224,304\" fill=\"var(--ink-2)\"/>\n  <line x1=\"219\" y1=\"266\" x2=\"219\" y2=\"256\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/>\n  <circle cx=\"219\" cy=\"254\" r=\"3\" fill=\"var(--paper)\" stroke=\"var(--ink)\" stroke-width=\"1\"/>\n\n  <!-- Stepped marker 2: Bártolo -->\n  <rect x=\"304\" y=\"266\" width=\"28\" height=\"28\" rx=\"2\" fill=\"var(--dif-wash)\" stroke=\"var(--dif)\" stroke-width=\"1.3\"/>\n  <polygon points=\"318,294 313,304 323,304\" fill=\"var(--dif)\"/>\n  <line x1=\"318\" y1=\"266\" x2=\"318\" y2=\"256\" stroke=\"var(--dif)\" stroke-width=\"1.2\"/>\n  <circle cx=\"318\" cy=\"254\" r=\"3\" fill=\"var(--dif-wash)\" stroke=\"var(--dif)\" stroke-width=\"1\"/>\n\n  <!-- Movable terracotta Vernier rider: Opinio communis (1521/1603) -->\n  <path d=\"M474 282 H492 M550 282 H568\" stroke=\"var(--conc)\" stroke-width=\"1.2\" stroke-dasharray=\"2 2\"/>\n  <rect x=\"496\" y=\"262\" width=\"50\" height=\"36\" rx=\"3\" fill=\"var(--conc-wash)\" stroke=\"var(--conc)\" stroke-width=\"1.5\"/>\n  <line x1=\"521\" y1=\"262\" x2=\"521\" y2=\"298\" stroke=\"var(--conc)\" stroke-width=\"1.1\"/>\n  <polygon points=\"521,298 515,310 527,310\" fill=\"var(--conc)\"/>\n  <circle cx=\"521\" cy=\"254\" r=\"5\" fill=\"var(--conc)\" stroke=\"var(--ink)\" stroke-width=\"1\"/>\n  <line x1=\"521\" y1=\"259\" x2=\"521\" y2=\"262\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/>\n</g>",
+  "desktop_labels_svg": "<line class=\"sp-leader\" x1=\"219.0\" y1=\"296.0\" x2=\"219.0\" y2=\"352.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"219.0\" cy=\"296.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(157.8, 370.2)\" data-label-id=\"l1_acursio\"><rect class=\"lbl-bg\" x=\"-7\" y=\"-18.183881759643555\" width=\"136.3023223876953\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Glosa de Acúrsio</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">degrau interpretativo</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">ordinário</text></g><line class=\"sp-leader\" x1=\"210.0\" y1=\"224.0\" x2=\"210.0\" y2=\"56.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"210.0\" cy=\"224.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(144.0, 17.9)\" data-label-id=\"l1_imperiais\"><rect class=\"lbl-bg\" x=\"-7\" y=\"-18.183881759643555\" width=\"145.91152954101562\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Leis Imperiais</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">direito romano na falta</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">de pecado</text></g><line class=\"sp-leader\" x1=\"550.0\" y1=\"210.0\" x2=\"550.0\" y2=\"344.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"550.0\" cy=\"210.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(481.8, 362.2)\" data-label-id=\"l1_canones\"><rect class=\"lbl-bg\" x=\"-7.939465522766113\" y=\"-18.183881759643555\" width=\"152.24771118164062\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Santos Cânones</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">prevalecem onde houver</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">pecado</text></g><line class=\"sp-leader\" x1=\"521.0\" y1=\"280.0\" x2=\"447.5\" y2=\"353.5\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"521.0\" cy=\"280.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(320.6, 371.7)\" data-label-id=\"l1_opinio\"><rect class=\"lbl-bg\" x=\"-7\" y=\"-18.183881759643555\" width=\"133.89093017578125\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Opinio communis</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">válvula móvel (1521 e</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">1603)</text></g><line class=\"sp-leader\" x1=\"282.0\" y1=\"126.0\" x2=\"297.3\" y2=\"54.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"282.0\" cy=\"126.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(305.2, 15.9)\" data-label-id=\"l1_peso\"><rect class=\"lbl-bg\" x=\"-7.939465522766113\" y=\"-18.183881759643555\" width=\"149.43203735351562\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Peso dominante</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">prioridade absoluta das</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">Ordenações</text></g><line class=\"sp-leader\" x1=\"318.0\" y1=\"296.0\" x2=\"301.0\" y2=\"436.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"318.0\" cy=\"296.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(163.0, 454.2)\" data-label-id=\"l1_bartolo\"><rect class=\"lbl-bg\" x=\"-7.939465522766113\" y=\"-18.183881759643555\" width=\"145.97854614257812\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Opinião de Bártolo</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">autoridade recebida na</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">praxe</text></g><line class=\"sp-leader\" x1=\"403.0\" y1=\"106.0\" x2=\"458.1\" y2=\"50.9\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"403.0\" cy=\"106.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(465.1, 12.8)\" data-label-id=\"l1_ordenacoes\"><rect class=\"lbl-bg\" x=\"-7\" y=\"-18.183881759643555\" width=\"120.81610870361328\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Direito do Reino</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">lei, estilo da corte e</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">costume</text></g><line class=\"sp-leader\" x1=\"380.0\" y1=\"158.0\" x2=\"608.2\" y2=\"63.8\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"380.0\" cy=\"158.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(617.4, 25.7)\" data-label-id=\"l1_fiel\"><rect class=\"lbl-bg\" x=\"-9.202253341674805\" y=\"-18.183881759643555\" width=\"144.59970092773438\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Critério do pecado</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">fiel entre foro secular e</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">espiritual</text></g>",
+  "mobile_items": [
+    {
+      "num": 1,
+      "id": "l1_ordenacoes",
+      "text": "Direito do Reino",
+      "subtext": "lei, estilo da corte e costume",
+      "left_pct": 53.71,
+      "top_pct": 16.78
+    },
+    {
+      "num": 2,
+      "id": "l1_peso",
+      "text": "Peso dominante",
+      "subtext": "prioridade absoluta das Ordenações",
+      "left_pct": 34.19,
+      "top_pct": 23.49
+    },
+    {
+      "num": 3,
+      "id": "l1_fiel",
+      "text": "Critério do pecado",
+      "subtext": "fiel entre foro secular e espiritual",
+      "left_pct": 50,
+      "top_pct": 34.23
+    },
+    {
+      "num": 4,
+      "id": "l1_imperiais",
+      "text": "Leis Imperiais",
+      "subtext": "direito romano na falta de pecado",
+      "left_pct": 22.58,
+      "top_pct": 56.38
+    },
+    {
+      "num": 5,
+      "id": "l1_canones",
+      "text": "Santos Cânones",
+      "subtext": "prevalecem onde houver pecado",
+      "left_pct": 77.42,
+      "top_pct": 51.68
+    },
+    {
+      "num": 6,
+      "id": "l1_acursio",
+      "text": "Glosa de Acúrsio",
+      "subtext": "degrau interpretativo ordinário",
+      "left_pct": 24.03,
+      "top_pct": 80.54
+    },
+    {
+      "num": 7,
+      "id": "l1_bartolo",
+      "text": "Opinião de Bártolo",
+      "subtext": "autoridade recebida na praxe",
+      "left_pct": 40,
+      "top_pct": 80.54
+    },
+    {
+      "num": 8,
+      "id": "l1_opinio",
+      "text": "Opinio communis",
+      "subtext": "válvula móvel (1521 e 1603)",
+      "left_pct": 72.74,
+      "top_pct": 75.17
+    }
+  ],
+  "verify": {
+    "overlaps": 0,
+    "artCrossings": 0,
+    "edgeClips": 0,
+    "scale": 1.274
+  }
+}

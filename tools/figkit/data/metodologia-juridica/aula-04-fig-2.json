@@ -1,0 +1,92 @@
+{
+  "title": "Geometria polissinodal das duas repúblicas",
+  "caption": "Na Monarquia polissinodal dos Habsburgos, a sobreposição entre Padroado régio, jurisdição conciliar e autonomia comunitária produz linguagens concorrentes de poder.",
+  "genre": "medida",
+  "does": "comparar · o leitor mede os anéis concêntricos do astrolábio → identifica zonas de atrito jurisdicional",
+  "desktop_vb": [
+    0,
+    -34,
+    846,
+    545
+  ],
+  "mobile_vb": [
+    62,
+    54,
+    636,
+    302
+  ],
+  "art_svg": "<g data-art>\n  <rect x=\"78\" y=\"70\" width=\"604\" height=\"270\" rx=\"4\" fill=\"var(--paper)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/>\n  <rect x=\"85\" y=\"77\" width=\"590\" height=\"256\" rx=\"2\" fill=\"none\" stroke=\"var(--rule)\" stroke-width=\"0.8\"/>\n  <line x1=\"92\" y1=\"206\" x2=\"668\" y2=\"206\" stroke=\"var(--rule)\" stroke-width=\"0.7\" stroke-dasharray=\"4 3\"/>\n  <line x1=\"380\" y1=\"84\" x2=\"380\" y2=\"330\" stroke=\"var(--rule)\" stroke-width=\"0.7\" stroke-dasharray=\"4 3\"/>\n  <circle cx=\"380\" cy=\"79\" r=\"5\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/>\n  <path d=\"M368 92 Q380 80 392 92 Z\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <circle cx=\"380\" cy=\"206\" r=\"118\" fill=\"var(--dif-wash)\" stroke=\"var(--dif)\" stroke-width=\"1.6\"/>\n  <circle cx=\"380\" cy=\"206\" r=\"105\" fill=\"var(--paper)\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <line x1=\"380\" y1=\"88\" x2=\"380\" y2=\"101\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <line x1=\"380\" y1=\"311\" x2=\"380\" y2=\"324\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <line x1=\"262\" y1=\"206\" x2=\"275\" y2=\"206\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <line x1=\"485\" y1=\"206\" x2=\"498\" y2=\"206\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <line x1=\"296\" y1=\"122\" x2=\"306\" y2=\"132\" stroke=\"var(--dif)\" stroke-width=\"1\"/>\n  <line x1=\"464\" y1=\"122\" x2=\"454\" y2=\"132\" stroke=\"var(--dif)\" stroke-width=\"1\"/>\n  <line x1=\"296\" y1=\"290\" x2=\"306\" y2=\"280\" stroke=\"var(--dif)\" stroke-width=\"1\"/>\n  <line x1=\"464\" y1=\"290\" x2=\"454\" y2=\"280\" stroke=\"var(--dif)\" stroke-width=\"1\"/>\n  <line x1=\"321\" y1=\"104\" x2=\"327\" y2=\"115\" stroke=\"var(--ink-2)\" stroke-width=\"0.8\"/>\n  <line x1=\"439\" y1=\"104\" x2=\"433\" y2=\"115\" stroke=\"var(--ink-2)\" stroke-width=\"0.8\"/>\n  <line x1=\"278\" y1=\"147\" x2=\"289\" y2=\"153\" stroke=\"var(--ink-2)\" stroke-width=\"0.8\"/>\n  <line x1=\"482\" y1=\"147\" x2=\"471\" y2=\"153\" stroke=\"var(--ink-2)\" stroke-width=\"0.8\"/>\n  <line x1=\"278\" y1=\"265\" x2=\"289\" y2=\"259\" stroke=\"var(--ink-2)\" stroke-width=\"0.8\"/>\n  <line x1=\"482\" y1=\"265\" x2=\"471\" y2=\"259\" stroke=\"var(--ink-2)\" stroke-width=\"0.8\"/>\n  <line x1=\"321\" y1=\"308\" x2=\"327\" y2=\"297\" stroke=\"var(--ink-2)\" stroke-width=\"0.8\"/>\n  <line x1=\"439\" y1=\"308\" x2=\"433\" y2=\"297\" stroke=\"var(--ink-2)\" stroke-width=\"0.8\"/>\n  <circle cx=\"380\" cy=\"206\" r=\"93\" fill=\"var(--paper-2)\" stroke=\"var(--ink-2)\" stroke-width=\"1.1\"/>\n  <circle cx=\"380\" cy=\"206\" r=\"85\" fill=\"none\" stroke=\"var(--dif)\" stroke-width=\"0.8\" stroke-dasharray=\"3 3\"/>\n  <circle cx=\"380\" cy=\"206\" r=\"75\" fill=\"var(--dif-wash)\" opacity=\"0.65\" stroke=\"var(--dif)\" stroke-width=\"1.4\"/>\n  <circle cx=\"380\" cy=\"206\" r=\"67\" fill=\"var(--paper)\" stroke=\"var(--ink-2)\" stroke-width=\"0.8\"/>\n  <circle cx=\"340\" cy=\"214\" r=\"42\" fill=\"var(--dif-wash)\" opacity=\"0.55\" stroke=\"var(--dif)\" stroke-width=\"1.5\"/>\n  <circle cx=\"420\" cy=\"214\" r=\"42\" fill=\"var(--conc-wash)\" opacity=\"0.65\" stroke=\"var(--conc)\" stroke-width=\"1.5\"/>\n  <path d=\"M380 176 Q364 196 364 214 Q364 232 380 252 Q396 232 396 214 Q396 196 380 176 Z\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"0.9\" stroke-dasharray=\"2 2\"/>\n  <line x1=\"371\" y1=\"196\" x2=\"389\" y2=\"196\" stroke=\"var(--conc)\" stroke-width=\"0.8\"/>\n  <line x1=\"368\" y1=\"205\" x2=\"392\" y2=\"205\" stroke=\"var(--conc)\" stroke-width=\"0.8\"/>\n  <line x1=\"368\" y1=\"223\" x2=\"392\" y2=\"223\" stroke=\"var(--conc)\" stroke-width=\"0.8\"/>\n  <line x1=\"372\" y1=\"232\" x2=\"388\" y2=\"232\" stroke=\"var(--conc)\" stroke-width=\"0.8\"/>\n  <polygon points=\"274,158 282,152 486,254 478,260\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <line x1=\"278\" y1=\"155\" x2=\"482\" y2=\"257\" stroke=\"var(--ink-2)\" stroke-width=\"0.8\"/>\n  <circle cx=\"380\" cy=\"206\" r=\"6\" fill=\"var(--conc)\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <circle cx=\"380\" cy=\"206\" r=\"2\" fill=\"var(--paper)\"/>\n  <circle cx=\"462\" cy=\"154\" r=\"9\" fill=\"var(--conc-wash)\" stroke=\"var(--conc)\" stroke-width=\"1.3\"/>\n  <path d=\"M456 148 L468 160 M468 148 L456 160\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"1.4\"/>\n  <circle cx=\"304\" cy=\"264\" r=\"9\" fill=\"var(--conc-wash)\" stroke=\"var(--conc)\" stroke-width=\"1.3\"/>\n  <path d=\"M298 258 L310 270 M310 258 L298 270\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"1.4\"/>\n  <circle cx=\"468\" cy=\"256\" r=\"10\" fill=\"var(--conc-wash)\" stroke=\"var(--conc)\" stroke-width=\"1.4\"/>\n  <path d=\"M462 250 L474 262 M474 250 L462 262\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"1.4\"/>\n  <path d=\"M454 244 A18 18 0 0 1 482 268\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"1\" stroke-dasharray=\"2 2\"/>\n  <rect x=\"114\" y=\"114\" width=\"14\" height=\"184\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1\"/>\n  <line x1=\"114\" y1=\"138\" x2=\"128\" y2=\"138\" stroke=\"var(--dif)\" stroke-width=\"1.4\"/>\n  <line x1=\"114\" y1=\"178\" x2=\"128\" y2=\"178\" stroke=\"var(--ink-2)\" stroke-width=\"1.2\"/>\n  <line x1=\"114\" y1=\"218\" x2=\"128\" y2=\"218\" stroke=\"var(--dif)\" stroke-width=\"1.4\"/>\n  <line x1=\"114\" y1=\"258\" x2=\"128\" y2=\"258\" stroke=\"var(--conc)\" stroke-width=\"1.4\"/>\n  <line x1=\"128\" y1=\"138\" x2=\"152\" y2=\"138\" stroke=\"var(--muted)\" stroke-width=\"0.8\"/>\n  <line x1=\"128\" y1=\"178\" x2=\"148\" y2=\"178\" stroke=\"var(--muted)\" stroke-width=\"0.8\"/>\n  <line x1=\"128\" y1=\"218\" x2=\"152\" y2=\"218\" stroke=\"var(--muted)\" stroke-width=\"0.8\"/>\n  <line x1=\"128\" y1=\"258\" x2=\"148\" y2=\"258\" stroke=\"var(--conc)\" stroke-width=\"0.9\"/>\n  <circle cx=\"606\" cy=\"126\" r=\"8\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/>\n  <circle cx=\"606\" cy=\"126\" r=\"2.5\" fill=\"var(--ink)\"/>\n  <path d=\"M602 133 L564 272 L570 274 L608 135 Z\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <path d=\"M610 133 L648 272 L642 274 L604 135 Z\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <path d=\"M568 252 Q606 268 644 252\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"1.1\" stroke-dasharray=\"3 2\"/>\n  <line x1=\"582\" y1=\"212\" x2=\"630\" y2=\"212\" stroke=\"var(--ink-2)\" stroke-width=\"1\"/>\n</g>",
+  "desktop_labels_svg": "<line class=\"sp-leader\" x1=\"380.0\" y1=\"92.0\" x2=\"380.0\" y2=\"54.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"380.0\" cy=\"92.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(301.1, 0.4)\" data-label-id=\"padroado-conselho\"><rect class=\"lbl-bg\" x=\"-7\" y=\"-18.183881759643555\" width=\"171.78248596191406\" height=\"71.78597259521484\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Padroado · Conselho de</text><text class=\"lbl-title\" x=\"0\" y=\"15.5\" fill=\"var(--ink)\">Índias</text><text class=\"lbl-sub\" x=\"0\" y=\"31\" fill=\"var(--ink-2)\">anel externo da Coroa</text><text class=\"lbl-sub\" x=\"0\" y=\"45.5\" fill=\"var(--ink-2)\">habsburga</text></g><line class=\"sp-leader\" x1=\"290.0\" y1=\"152.0\" x2=\"279.3\" y2=\"52.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"290.0\" cy=\"152.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(127.7, 13.9)\" data-label-id=\"vice-rei-audiencias\"><rect class=\"lbl-bg\" x=\"-7\" y=\"-18.183881759643555\" width=\"158.62283325195312\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Vice-Rei e Audiências</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">mediação régia e justiça</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">territorial</text></g><line class=\"sp-leader\" x1=\"468.0\" y1=\"256.0\" x2=\"468.0\" y2=\"358.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"468.0\" cy=\"256.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(400.2, 376.2)\" data-label-id=\"sinodo-1655\"><rect class=\"lbl-bg\" x=\"-7.176912307739258\" y=\"-18.183881759643555\" width=\"150.03875732421875\" height=\"71.78597259521484\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Atrito · Sínodo de</text><text class=\"lbl-title\" x=\"0\" y=\"15.5\" fill=\"var(--ink)\">1655</text><text class=\"lbl-sub\" x=\"0\" y=\"31\" fill=\"var(--ink-2)\">conflito jurisdicional em</text><text class=\"lbl-sub\" x=\"0\" y=\"45.5\" fill=\"var(--ink-2)\">Buenos Aires</text></g><line class=\"sp-leader\" x1=\"462.0\" y1=\"154.0\" x2=\"501.5\" y2=\"58.3\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"462.0\" cy=\"154.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(508.5, 20.2)\" data-label-id=\"friccao-huarochiri\"><rect class=\"lbl-bg\" x=\"-7\" y=\"-18.183881759643555\" width=\"151.94607543945312\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Fricção · Huarochirí</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">disputa entre costumes e</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">doutrina</text></g><line class=\"sp-leader\" x1=\"304.0\" y1=\"264.0\" x2=\"295.1\" y2=\"358.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"304.0\" cy=\"264.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(139.9, 376.2)\" data-label-id=\"friccao-encomiendas\"><rect class=\"lbl-bg\" x=\"-7\" y=\"-18.183881759643555\" width=\"162.18539428710938\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Tensão · Encomiendas</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">choque entre tributo e</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">tutela</text></g><line class=\"sp-leader\" x1=\"380.0\" y1=\"281.0\" x2=\"569.5\" y2=\"359.3\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"380.0\" cy=\"281.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(578.6, 377.5)\" data-label-id=\"magisterio-conciliar\"><rect class=\"lbl-bg\" x=\"-9.104645729064941\" y=\"-18.183881759643555\" width=\"149.78533935546875\" height=\"71.78597259521484\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Magistério Conciliar</text><text class=\"lbl-title\" x=\"0\" y=\"15.5\" fill=\"var(--ink)\">Provincial</text><text class=\"lbl-sub\" x=\"0\" y=\"31\" fill=\"var(--ink-2)\">jurisdição eclesiástica</text><text class=\"lbl-sub\" x=\"0\" y=\"45.5\" fill=\"var(--ink-2)\">provincial</text></g><line class=\"sp-leader\" x1=\"322.0\" y1=\"214.0\" x2=\"317.8\" y2=\"438.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"322.0\" cy=\"214.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(153.2, 456.2)\" data-label-id=\"rep-espanhois\"><rect class=\"lbl-bg\" x=\"-7\" y=\"-18.183881759643555\" width=\"171.69766235351562\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">República de espanhóis</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">cabildos urbanos e foros</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">castelhanos</text></g><line class=\"sp-leader\" x1=\"438.0\" y1=\"214.0\" x2=\"686.0\" y2=\"214.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"438.0\" cy=\"214.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(693.0, 204.0)\" data-label-id=\"rep-indios\"><rect class=\"lbl-bg\" x=\"-7\" y=\"-18.183881759643555\" width=\"143.71826171875\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">República de índios</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">caciques, cabildos e</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">costumes locais</text></g>",
+  "mobile_items": [
+    {
+      "num": 1,
+      "id": "padroado-conselho",
+      "text": "Padroado · Conselho de Índias",
+      "subtext": "anel externo da Coroa habsburga",
+      "left_pct": 50,
+      "top_pct": 12.58
+    },
+    {
+      "num": 2,
+      "id": "vice-rei-audiencias",
+      "text": "Vice-Rei e Audiências",
+      "subtext": "mediação régia e justiça territorial",
+      "left_pct": 35.85,
+      "top_pct": 32.45
+    },
+    {
+      "num": 3,
+      "id": "rep-espanhois",
+      "text": "República de espanhóis",
+      "subtext": "cabildos urbanos e foros castelhanos",
+      "left_pct": 40.88,
+      "top_pct": 52.98
+    },
+    {
+      "num": 4,
+      "id": "friccao-encomiendas",
+      "text": "Tensão · Encomiendas",
+      "subtext": "choque entre tributo e tutela",
+      "left_pct": 38.05,
+      "top_pct": 69.54
+    },
+    {
+      "num": 5,
+      "id": "magisterio-conciliar",
+      "text": "Magistério Conciliar Provincial",
+      "subtext": "jurisdição eclesiástica provincial",
+      "left_pct": 50,
+      "top_pct": 75.17
+    },
+    {
+      "num": 6,
+      "id": "sinodo-1655",
+      "text": "Atrito · Sínodo de 1655",
+      "subtext": "conflito jurisdicional em Buenos Aires",
+      "left_pct": 63.84,
+      "top_pct": 66.89
+    },
+    {
+      "num": 7,
+      "id": "rep-indios",
+      "text": "República de índios",
+      "subtext": "caciques, cabildos e costumes locais",
+      "left_pct": 59.12,
+      "top_pct": 52.98
+    },
+    {
+      "num": 8,
+      "id": "friccao-huarochiri",
+      "text": "Fricção · Huarochirí",
+      "subtext": "disputa entre costumes e doutrina",
+      "left_pct": 62.89,
+      "top_pct": 33.11
+    }
+  ],
+  "verify": {
+    "overlaps": 0,
+    "artCrossings": 0,
+    "edgeClips": 0,
+    "scale": 1.158
+  }
+}

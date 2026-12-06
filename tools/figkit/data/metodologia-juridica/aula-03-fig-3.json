@@ -1,0 +1,92 @@
+{
+  "title": "Prancha III — O arsenal de Palafox e a harpa barroca do governo",
+  "caption": "A estética barroca da não-uniformidade: a harpa de cordas desiguais, o arsenal de armaduras sob medida e o molde de vestido sobre mapas americanos traduzem o ajuste contínuo da lei às regiões e estamentos.",
+  "genre": "objeto",
+  "does": "comparar · o leitor articula a harpa desigual, o arsenal de armas e o molde sobre mapas → reconhece que a harmonia barroca exige normas ajustadas a tempos, regiões e estamentos",
+  "desktop_vb": [
+    0,
+    -112,
+    760,
+    618
+  ],
+  "mobile_vb": [
+    62,
+    58,
+    636,
+    294
+  ],
+  "art_svg": "<g data-art>\n  <!-- Councillor of the Indies desk surface frame -->\n  <rect x=\"78\" y=\"74\" width=\"604\" height=\"262\" rx=\"3\" fill=\"var(--paper)\" stroke=\"var(--rule)\" stroke-width=\"1\"/>\n  <line x1=\"86\" y1=\"326\" x2=\"674\" y2=\"326\" stroke=\"var(--ink-2)\" stroke-width=\"0.9\"/>\n\n  <!-- LEFT: Arsenal of Juan de Palafox (Armor of Saul & Sling of David) -->\n  <!-- Heavy bronze cuirass (Arnês de Saul) -->\n  <path d=\"M 134 114 Q 160 122 186 114 L 204 128 L 198 164 L 188 214 Q 160 226 132 214 L 122 164 L 116 128 Z\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/>\n  <!-- Shoulder pauldrons -->\n  <path d=\"M 116 128 Q 100 136 102 156 Q 112 162 122 158 Z\" fill=\"var(--dif-wash)\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <path d=\"M 204 128 Q 220 136 218 156 Q 208 162 198 158 Z\" fill=\"var(--dif-wash)\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <!-- Central breastplate ridge & shading -->\n  <line x1=\"160\" y1=\"120\" x2=\"160\" y2=\"218\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <path d=\"M 132 156 Q 160 166 188 156\" fill=\"none\" stroke=\"var(--ink-2)\" stroke-width=\"0.9\"/>\n  <path d=\"M 134 186 Q 160 196 186 186\" fill=\"none\" stroke=\"var(--ink-2)\" stroke-width=\"0.9\"/>\n  <!-- Tasset lames below waist -->\n  <path d=\"M 136 216 L 184 216 L 188 232 Q 160 240 132 232 Z\" fill=\"var(--dif-wash)\" stroke=\"var(--ink)\" stroke-width=\"1\"/>\n  <!-- Rivet dots -->\n  <circle cx=\"136\" cy=\"132\" r=\"1.5\" fill=\"var(--ink)\"/>\n  <circle cx=\"184\" cy=\"132\" r=\"1.5\" fill=\"var(--ink)\"/>\n  <circle cx=\"140\" cy=\"204\" r=\"1.5\" fill=\"var(--ink)\"/>\n  <circle cx=\"180\" cy=\"204\" r=\"1.5\" fill=\"var(--ink)\"/>\n\n  <!-- Light sling of David & smooth river stones -->\n  <path d=\"M 122 276 C 138 258, 166 266, 178 282 C 194 302, 224 294, 244 274\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"1.4\"/>\n  <path d=\"M 122 276 C 142 292, 164 294, 178 282\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"1.1\" stroke-dasharray=\"3 2\"/>\n  <ellipse cx=\"184\" cy=\"285\" rx=\"16\" ry=\"9\" transform=\"rotate(-12 184 285)\" fill=\"var(--conc-wash)\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <!-- Three smooth stones -->\n  <ellipse cx=\"222\" cy=\"304\" rx=\"7\" ry=\"5\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1\"/>\n  <ellipse cx=\"238\" cy=\"300\" rx=\"6\" ry=\"4.5\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1\"/>\n  <ellipse cx=\"230\" cy=\"312\" rx=\"5.5\" ry=\"4\" fill=\"var(--dif-wash)\" stroke=\"var(--ink-2)\" stroke-width=\"0.9\"/>\n\n  <!-- Small hourglass (Ocasião e variação dos tempos) -->\n  <line x1=\"254\" y1=\"158\" x2=\"288\" y2=\"158\" stroke=\"var(--ink)\" stroke-width=\"1.4\"/>\n  <line x1=\"254\" y1=\"224\" x2=\"288\" y2=\"224\" stroke=\"var(--ink)\" stroke-width=\"1.4\"/>\n  <line x1=\"258\" y1=\"158\" x2=\"258\" y2=\"224\" stroke=\"var(--ink-2)\" stroke-width=\"0.9\"/>\n  <line x1=\"284\" y1=\"158\" x2=\"284\" y2=\"224\" stroke=\"var(--ink-2)\" stroke-width=\"0.9\"/>\n  <path d=\"M 262 162 Q 262 184 271 191 Q 280 184 280 162 Z\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1\"/>\n  <path d=\"M 271 191 Q 262 198 262 220 L 280 220 Q 280 198 271 191 Z\" fill=\"var(--conc-wash)\" stroke=\"var(--ink)\" stroke-width=\"1\"/>\n  <line x1=\"271\" y1=\"191\" x2=\"271\" y2=\"212\" stroke=\"var(--conc)\" stroke-width=\"1\" stroke-dasharray=\"2 2\"/>\n\n  <!-- CENTER: Baroque Harp with visibly unequal strings -->\n  <!-- Carved base pedestal -->\n  <path d=\"M 308 312 L 368 312 L 376 324 L 302 324 Z\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/>\n  <!-- Tall fluted forepillar -->\n  <path d=\"M 314 96 L 324 96 L 328 312 L 314 312 Z\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/>\n  <circle cx=\"319\" cy=\"92\" r=\"6\" fill=\"var(--conc-wash)\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <!-- Sweeping S-curved harmonic neck -->\n  <path d=\"M 322 96 C 360 80, 408 110, 456 144 L 448 156 C 406 126, 360 98, 324 112 Z\" fill=\"var(--dif-wash)\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/>\n  <!-- Tapered diagonal soundbox -->\n  <path d=\"M 446 154 L 460 150 L 368 312 L 344 312 Z\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/>\n  <line x1=\"452\" y1=\"158\" x2=\"358\" y2=\"308\" stroke=\"var(--conc)\" stroke-width=\"0.9\"/>\n\n  <!-- Nine harp strings of visibly unequal length and thickness -->\n  <line x1=\"336\" y1=\"108\" x2=\"336\" y2=\"312\" stroke=\"var(--ink)\" stroke-width=\"1.9\"/>\n  <line x1=\"349\" y1=\"105\" x2=\"349\" y2=\"306\" stroke=\"var(--ink)\" stroke-width=\"1.7\"/>\n  <line x1=\"362\" y1=\"106\" x2=\"362\" y2=\"286\" stroke=\"var(--dif)\" stroke-width=\"1.5\"/>\n  <line x1=\"375\" y1=\"110\" x2=\"375\" y2=\"266\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/>\n  <line x1=\"388\" y1=\"116\" x2=\"388\" y2=\"246\" stroke=\"var(--dif)\" stroke-width=\"1.15\"/>\n  <line x1=\"401\" y1=\"123\" x2=\"401\" y2=\"226\" stroke=\"var(--ink)\" stroke-width=\"1\"/>\n  <line x1=\"414\" y1=\"131\" x2=\"414\" y2=\"206\" stroke=\"var(--dif)\" stroke-width=\"0.85\"/>\n  <line x1=\"427\" y1=\"140\" x2=\"427\" y2=\"186\" stroke=\"var(--ink-2)\" stroke-width=\"0.7\"/>\n  <line x1=\"439\" y1=\"148\" x2=\"439\" y2=\"168\" stroke=\"var(--ink-2)\" stroke-width=\"0.6\"/>\n  <!-- Subtle resonance vibration arcs -->\n  <path d=\"M 358 174 Q 354 192 358 210 M 366 174 Q 370 192 366 210\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"0.9\"/>\n  <path d=\"M 397 156 Q 394 172 397 188 M 405 156 Q 408 172 405 188\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"0.85\"/>\n\n  <!-- RIGHT: Partial Maps of New Spain & Peru, Tailor's Dress Pattern, Melted Wax -->\n  <!-- Upper map sheet (Nova Espanha) -->\n  <rect x=\"498\" y=\"92\" width=\"166\" height=\"122\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <path d=\"M 510 118 Q 536 132 548 158 Q 568 176 598 182 Q 624 176 648 194 L 648 206 L 510 206 Z\" fill=\"var(--dif-wash)\" stroke=\"var(--dif)\" stroke-width=\"1\"/>\n  <line x1=\"504\" y1=\"146\" x2=\"658\" y2=\"146\" stroke=\"var(--rule)\" stroke-width=\"0.7\" stroke-dasharray=\"2 3\"/>\n  <line x1=\"582\" y1=\"98\" x2=\"582\" y2=\"208\" stroke=\"var(--rule)\" stroke-width=\"0.7\" stroke-dasharray=\"2 3\"/>\n\n  <!-- Lower overlapping map sheet (Peru) -->\n  <rect x=\"514\" y=\"196\" width=\"154\" height=\"114\" fill=\"var(--paper)\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <path d=\"M 530 206 Q 546 238 564 264 Q 582 288 614 298 L 656 298 L 656 206 Z\" fill=\"var(--dif-wash)\" stroke=\"var(--dif)\" stroke-width=\"1\"/>\n  <!-- Andean ridge hachure strokes -->\n  <path d=\"M 564 218 L 570 226 L 578 238 L 590 256 L 606 276\" fill=\"none\" stroke=\"var(--ink-2)\" stroke-width=\"1\" stroke-dasharray=\"2 2\"/>\n  <!-- Small compass rose on lower map -->\n  <circle cx=\"642\" cy=\"282\" r=\"10\" fill=\"var(--paper)\" stroke=\"var(--ink-2)\" stroke-width=\"0.8\"/>\n  <path d=\"M 642 272 L 642 292 M 632 282 L 652 282\" stroke=\"var(--ink)\" stroke-width=\"0.8\"/>\n\n  <!-- Tailor's paper dress pattern overlaid on the maps -->\n  <path d=\"M 556 126 Q 582 138 608 126 L 626 146 L 614 166 L 618 228 Q 582 238 546 228 L 550 166 L 538 146 Z\" fill=\"var(--paper)\" stroke=\"var(--ink)\" stroke-width=\"1.2\" stroke-dasharray=\"4 2.5\"/>\n  <path d=\"M 562 136 Q 582 146 602 136 L 608 220 Q 582 228 556 220 Z\" fill=\"var(--conc-wash)\" stroke=\"var(--conc)\" stroke-width=\"0.9\"/>\n  <line x1=\"582\" y1=\"138\" x2=\"582\" y2=\"226\" stroke=\"var(--ink-2)\" stroke-width=\"0.8\" stroke-dasharray=\"2 2\"/>\n\n  <!-- Small tailor's shears at upper right corner -->\n  <line x1=\"636\" y1=\"112\" x2=\"660\" y2=\"140\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/>\n  <line x1=\"658\" y1=\"110\" x2=\"634\" y2=\"142\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/>\n  <circle cx=\"634\" cy=\"108\" r=\"4.5\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <circle cx=\"660\" cy=\"106\" r=\"4.5\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n\n  <!-- Melted terracotta wax puddle & brass signet bell (Direito de cera / Proteu) -->\n  <path d=\"M 508 292 C 516 280, 536 278, 550 284 C 566 288, 578 298, 568 308 C 556 318, 526 316, 512 308 C 504 303, 504 297, 508 292 Z\" fill=\"var(--conc-wash)\" stroke=\"var(--conc)\" stroke-width=\"1.3\"/>\n  <path d=\"M 520 296 Q 538 290 554 298 Q 542 306 524 302 Z\" fill=\"var(--conc)\" stroke=\"none\"/>\n  <!-- Small tilted signet stamp resting beside the wax -->\n  <path d=\"M 556 266 L 568 262 L 574 282 L 552 288 Z\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <circle cx=\"561\" cy=\"260\" r=\"4\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n</g>",
+  "desktop_labels_svg": "<line class=\"sp-leader\" x1=\"638.0\" y1=\"242.0\" x2=\"638.0\" y2=\"346.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"638.0\" cy=\"242.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(573.8, 364.2)\" data-label-id=\"cartas-indias\"><rect class=\"lbl-bg\" x=\"-7.457531929016113\" y=\"-18.183881759643555\" width=\"143.3275604248047\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Províncias indianas</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">Diversidade de Peru e</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">Nova Espanha</text></g><line class=\"sp-leader\" x1=\"160.0\" y1=\"164.0\" x2=\"160.0\" y2=\"86.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"160.0\" cy=\"164.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(86.2, 47.9)\" data-label-id=\"arnes-saul\"><rect class=\"lbl-bg\" x=\"-7.463632106781006\" y=\"-18.183881759643555\" width=\"162.58843994140625\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Arnês de Saul</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">Máxima pesada para caso</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">leve</text></g><line class=\"sp-leader\" x1=\"184.0\" y1=\"285.0\" x2=\"184.0\" y2=\"341.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"184.0\" cy=\"285.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(119.3, 359.2)\" data-label-id=\"funda-davi\"><rect class=\"lbl-bg\" x=\"-7.976068019866943\" y=\"-18.183881759643555\" width=\"145.33656311035156\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Funda de Davi</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">Arsenal de máximas de</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">Palafox</text></g><line class=\"sp-leader\" x1=\"582.0\" y1=\"178.0\" x2=\"582.0\" y2=\"74.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"582.0\" cy=\"178.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(505.8, 20.4)\" data-label-id=\"molde-vestido\"><rect class=\"lbl-bg\" x=\"-7.457531929016113\" y=\"-18.183881759643555\" width=\"167.283935546875\" height=\"71.78597259521484\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Molde de vestido sob</text><text class=\"lbl-title\" x=\"0\" y=\"15.5\" fill=\"var(--ink)\">medida</text><text class=\"lbl-sub\" x=\"0\" y=\"31\" fill=\"var(--ink-2)\">Norma cortada à figura da</text><text class=\"lbl-sub\" x=\"0\" y=\"45.5\" fill=\"var(--ink-2)\">região</text></g><line class=\"sp-leader\" x1=\"542.0\" y1=\"296.0\" x2=\"520.7\" y2=\"347.5\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"542.0\" cy=\"296.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(383.2, 365.7)\" data-label-id=\"direito-cera\"><rect class=\"lbl-bg\" x=\"-7.213514804840088\" y=\"-18.183881759643555\" width=\"144.76788330078125\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Direito de cera</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">Flexibilidade e</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">metamorfose de Proteu</text></g><line class=\"sp-leader\" x1=\"271.0\" y1=\"191.0\" x2=\"289.9\" y2=\"56.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"271.0\" cy=\"191.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(297.8, 17.9)\" data-label-id=\"ocasiao-tempos\"><rect class=\"lbl-bg\" x=\"-7.976068019866943\" y=\"-18.183881759643555\" width=\"142.27081298828125\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Ocasião fugaz</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">A variação dos tempos</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">regula a lei</text></g><line class=\"sp-leader\" x1=\"405.0\" y1=\"244.0\" x2=\"326.7\" y2=\"433.5\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"405.0\" cy=\"244.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(162.0, 451.7)\" data-label-id=\"acorde-barroco\"><rect class=\"lbl-bg\" x=\"-7.054903984069824\" y=\"-18.183881759643555\" width=\"171.76467895507812\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Acorde dos estamentos</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">Saavedra Fajardo e duque</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">de la Palata</text></g><line class=\"sp-leader\" x1=\"375.0\" y1=\"168.0\" x2=\"482.4\" y2=\"-24.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"375.0\" cy=\"168.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(489.6, -77.6)\" data-label-id=\"harpa-desigual\"><rect class=\"lbl-bg\" x=\"-7.152510643005371\" y=\"-18.183881759643555\" width=\"145.1431121826172\" height=\"71.78597259521484\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Harpa de cordas</text><text class=\"lbl-title\" x=\"0\" y=\"15.5\" fill=\"var(--ink)\">desiguais</text><text class=\"lbl-sub\" x=\"0\" y=\"31\" fill=\"var(--ink-2)\">Harmonia política pela</text><text class=\"lbl-sub\" x=\"0\" y=\"45.5\" fill=\"var(--ink-2)\">diferença</text></g>",
+  "mobile_items": [
+    {
+      "num": 1,
+      "id": "harpa-desigual",
+      "text": "Harpa de cordas desiguais",
+      "subtext": "Harmonia política pela diferença",
+      "left_pct": 49.21,
+      "top_pct": 37.41
+    },
+    {
+      "num": 2,
+      "id": "acorde-barroco",
+      "text": "Acorde dos estamentos",
+      "subtext": "Saavedra Fajardo e duque de la Palata",
+      "left_pct": 53.93,
+      "top_pct": 63.27
+    },
+    {
+      "num": 3,
+      "id": "arnes-saul",
+      "text": "Arnês de Saul",
+      "subtext": "Máxima pesada para caso leve",
+      "left_pct": 15.41,
+      "top_pct": 36.05
+    },
+    {
+      "num": 4,
+      "id": "funda-davi",
+      "text": "Funda de Davi",
+      "subtext": "Arsenal de máximas de Palafox",
+      "left_pct": 19.18,
+      "top_pct": 77.21
+    },
+    {
+      "num": 5,
+      "id": "ocasiao-tempos",
+      "text": "Ocasião fugaz",
+      "subtext": "A variação dos tempos regula a lei",
+      "left_pct": 32.86,
+      "top_pct": 45.24
+    },
+    {
+      "num": 6,
+      "id": "molde-vestido",
+      "text": "Molde de vestido sob medida",
+      "subtext": "Norma cortada à figura da região",
+      "left_pct": 81.76,
+      "top_pct": 40.82
+    },
+    {
+      "num": 7,
+      "id": "cartas-indias",
+      "text": "Províncias indianas",
+      "subtext": "Diversidade de Peru e Nova Espanha",
+      "left_pct": 90.57,
+      "top_pct": 62.59
+    },
+    {
+      "num": 8,
+      "id": "direito-cera",
+      "text": "Direito de cera",
+      "subtext": "Flexibilidade e metamorfose de Proteu",
+      "left_pct": 75.47,
+      "top_pct": 80.95
+    }
+  ],
+  "verify": {
+    "overlaps": 0,
+    "artCrossings": 0,
+    "edgeClips": 0,
+    "scale": 1.289
+  }
+}

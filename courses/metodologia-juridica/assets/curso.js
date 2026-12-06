@@ -39,14 +39,18 @@
   var bar = document.createElement('div');
   bar.className = 'read-progress';
   bar.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(bar);
   function upd() {
     var h = document.documentElement.scrollHeight - innerHeight;
     bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 0) + ')';
   }
+  function mountBar() {
+    if (!document.body || bar.parentNode) return;
+    document.body.appendChild(bar);
+    upd();
+  }
+  if (document.body) mountBar(); else document.addEventListener('DOMContentLoaded', mountBar);
   addEventListener('scroll', upd, { passive: true });
   addEventListener('resize', upd);
-  upd();
   try {
     var t = document.title.split(' · ')[0];
     localStorage.setItem('ordenacoes-read:' + location.pathname, '1');

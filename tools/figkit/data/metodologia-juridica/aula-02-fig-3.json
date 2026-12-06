@@ -1,0 +1,92 @@
+{
+  "title": "A mesa do Humanismo 'a meio fundo' e dos comentadores iluminados",
+  "caption": "A tensão quinhentista entre a cátedra humanista e o foro bartolista: volta direta aos textos, recuo diante da historicização e ausência de dialéctica.",
+  "genre": "objeto",
+  "does": "contrastar · o leitor confronta o caderno filológico e a régua com o grosso tomo praxístico → enxerga o divórcio entre escola humanista e foro",
+  "desktop_vb": [
+    0,
+    -99,
+    760,
+    523
+  ],
+  "mobile_vb": [
+    60,
+    56,
+    640,
+    298
+  ],
+  "art_svg": "<g data-art>\n  <!-- Open study desk surface in soft library light -->\n  <rect x=\"76\" y=\"72\" width=\"608\" height=\"266\" rx=\"4\" fill=\"var(--paper-2)\" stroke=\"var(--rule)\" stroke-width=\"1\"/>\n  <!-- Soft diagonal library light band across the humanist study side -->\n  <polygon points=\"78,74 368,74 228,336 78,336\" fill=\"var(--paper)\" opacity=\"0.45\"/>\n  <!-- Subtle separation shadow between humanist desk cluster and forensic treatise -->\n  <line x1=\"516\" y1=\"88\" x2=\"516\" y2=\"322\" stroke=\"var(--rule)\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/>\n\n  <!-- Left: Bound exemplar of Ordenações portuguesas -->\n  <rect x=\"94\" y=\"100\" width=\"144\" height=\"190\" rx=\"4\" fill=\"var(--dif-wash)\" stroke=\"var(--ink)\" stroke-width=\"1.4\"/>\n  <rect x=\"94\" y=\"100\" width=\"22\" height=\"190\" rx=\"2\" fill=\"var(--dif)\" opacity=\"0.45\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <!-- Spine raised bands -->\n  <path d=\"M94 126 H116 M94 158 H116 M94 190 H116 M94 222 H116 M94 254 H116\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/>\n  <!-- Blind-tooled cover frame & central royal cartouche -->\n  <rect x=\"126\" y=\"114\" width=\"98\" height=\"162\" rx=\"2\" fill=\"none\" stroke=\"var(--dif)\" stroke-width=\"1.1\"/>\n  <rect x=\"134\" y=\"122\" width=\"82\" height=\"146\" fill=\"var(--paper)\" opacity=\"0.65\" stroke=\"var(--ink-2)\" stroke-width=\"0.8\"/>\n  <rect x=\"150\" y=\"164\" width=\"50\" height=\"54\" rx=\"2\" fill=\"var(--dif-wash)\" stroke=\"var(--dif)\" stroke-width=\"1.1\"/>\n  <circle cx=\"175\" cy=\"191\" r=\"14\" fill=\"var(--paper)\" stroke=\"var(--ink-2)\" stroke-width=\"0.9\"/>\n  <!-- Page fore-edge on right of Ordenações -->\n  <rect x=\"234\" y=\"106\" width=\"6\" height=\"178\" fill=\"var(--paper)\" stroke=\"var(--ink-2)\" stroke-width=\"0.8\"/>\n\n  <!-- Center: Open humanist philological notebook -->\n  <rect x=\"260\" y=\"112\" width=\"222\" height=\"178\" rx=\"3\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/>\n  <path d=\"M266 118 L368 122 L368 284 L266 280 Z\" fill=\"var(--paper)\" stroke=\"var(--ink)\" stroke-width=\"1\"/>\n  <path d=\"M372 122 L476 118 L476 280 L372 284 Z\" fill=\"var(--paper)\" stroke=\"var(--ink)\" stroke-width=\"1\"/>\n  <line x1=\"370\" y1=\"120\" x2=\"370\" y2=\"286\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n\n  <!-- Left page of philological notebook: clean source lines + slate-blue etymological notes -->\n  <path d=\"M304 138 H358 M304 148 H358 M304 158 H352 M304 172 H358 M304 182 H358 M304 192 H354 M304 206 H358 M304 216 H358 M304 226 H348 M304 240 H358 M304 250 H352\" stroke=\"var(--ink-2)\" stroke-width=\"1\"/>\n  <!-- Slate-blue marginal etymological annotations -->\n  <rect x=\"272\" y=\"136\" width=\"26\" height=\"46\" rx=\"1\" fill=\"var(--dif-wash)\" stroke=\"var(--dif)\" stroke-width=\"0.9\"/>\n  <path d=\"M276 144 H294 M276 152 H292 M276 160 H294 M276 168 H290\" stroke=\"var(--dif)\" stroke-width=\"0.9\"/>\n  <!-- Stylized pointing manicule (digitum ad fontes intendere) -->\n  <path d=\"M276 226 H290 L296 224 L290 229 H276 Z\" fill=\"var(--dif)\" stroke=\"var(--ink)\" stroke-width=\"0.7\"/>\n  <line x1=\"297\" y1=\"226\" x2=\"303\" y2=\"226\" stroke=\"var(--dif)\" stroke-width=\"1.2\"/>\n  <path d=\"M274 238 H296 M274 246 H292\" stroke=\"var(--dif)\" stroke-width=\"0.85\"/>\n\n  <!-- Right page of philological notebook: terracotta critical strike-throughs on glosses -->\n  <path d=\"M382 216 H462 M382 226 H462 M382 236 H456 M382 246 H462 M382 256 H450 M382 266 H458\" stroke=\"var(--muted)\" stroke-width=\"1\"/>\n  <line x1=\"380\" y1=\"224\" x2=\"464\" y2=\"220\" stroke=\"var(--conc)\" stroke-width=\"1.6\"/>\n  <line x1=\"380\" y1=\"244\" x2=\"464\" y2=\"248\" stroke=\"var(--conc)\" stroke-width=\"1.6\"/>\n  <path d=\"M388 214 L454 264 M454 214 L388 264\" stroke=\"var(--conc)\" stroke-width=\"1.2\" opacity=\"0.75\"/>\n  <rect x=\"380\" y=\"212\" width=\"84\" height=\"58\" fill=\"var(--conc-wash)\" opacity=\"0.35\" stroke=\"var(--conc)\" stroke-width=\"0.8\" stroke-dasharray=\"3 2\"/>\n\n  <!-- Overlapping 16th/18th-c. title-page sheet of Cujas (Cujácio) -->\n  <rect x=\"394\" y=\"84\" width=\"108\" height=\"122\" rx=\"1\" fill=\"var(--paper)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/>\n  <rect x=\"402\" y=\"92\" width=\"92\" height=\"106\" fill=\"none\" stroke=\"var(--ink-2)\" stroke-width=\"0.9\"/>\n  <rect x=\"406\" y=\"96\" width=\"84\" height=\"98\" fill=\"none\" stroke=\"var(--rule)\" stroke-width=\"0.6\"/>\n  <!-- Typographic title lines & printer's medallion on Cujas sheet -->\n  <line x1=\"418\" y1=\"110\" x2=\"478\" y2=\"110\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/>\n  <line x1=\"424\" y1=\"120\" x2=\"472\" y2=\"120\" stroke=\"var(--ink-2)\" stroke-width=\"1.2\"/>\n  <line x1=\"430\" y1=\"128\" x2=\"466\" y2=\"128\" stroke=\"var(--dif)\" stroke-width=\"1\"/>\n  <circle cx=\"448\" cy=\"154\" r=\"14\" fill=\"var(--paper-2)\" stroke=\"var(--ink-2)\" stroke-width=\"0.9\"/>\n  <polygon points=\"448,144 456,154 448,164 440,154\" fill=\"var(--dif-wash)\" stroke=\"var(--dif)\" stroke-width=\"0.9\"/>\n  <line x1=\"422\" y1=\"180\" x2=\"474\" y2=\"180\" stroke=\"var(--muted)\" stroke-width=\"0.9\"/>\n\n  <!-- Brass alignment ruler across bottom margins -->\n  <rect x=\"242\" y=\"298\" width=\"260\" height=\"18\" rx=\"1\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/>\n  <path d=\"M254 298 V305 M266 298 V303 M278 298 V307 M290 298 V303 M302 298 V305 M314 298 V303 M326 298 V307 M338 298 V303 M350 298 V305 M362 298 V303 M374 298 V307 M386 298 V303 M398 298 V305 M410 298 V303 M422 298 V307 M434 298 V303 M446 298 V305 M458 298 V303 M470 298 V307 M482 298 V303 M494 298 V305\" stroke=\"var(--ink-2)\" stroke-width=\"0.8\"/>\n\n  <!-- Right: Thick forensic praxística volume ready for the courtroom -->\n  <!-- Heavy lower block showing massive page thickness -->\n  <polygon points=\"546,120 662,120 672,136 672,306 556,306 546,290\" fill=\"var(--paper)\" stroke=\"var(--ink)\" stroke-width=\"1.3\"/>\n  <!-- Dense striated page-block edges -->\n  <path d=\"M552 294 H666 M554 298 H668 M556 302 H670 M664 128 V302 M668 134 V304\" stroke=\"var(--muted)\" stroke-width=\"0.7\"/>\n  <!-- Heavy dark top cover of praxística tome -->\n  <rect x=\"536\" y=\"110\" width=\"124\" height=\"180\" rx=\"3\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/>\n  <rect x=\"536\" y=\"110\" width=\"20\" height=\"180\" rx=\"2\" fill=\"var(--ink-2)\" opacity=\"0.3\" stroke=\"var(--ink)\" stroke-width=\"1.1\"/>\n  <rect x=\"564\" y=\"124\" width=\"84\" height=\"152\" fill=\"none\" stroke=\"var(--ink-2)\" stroke-width=\"1\"/>\n  <!-- Heavy brass clasps -->\n  <rect x=\"652\" y=\"148\" width=\"14\" height=\"10\" rx=\"1\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1\"/>\n  <rect x=\"652\" y=\"240\" width=\"14\" height=\"10\" rx=\"1\" fill=\"var(--paper-2)\" stroke=\"var(--ink)\" stroke-width=\"1\"/>\n  <!-- Protruding courtroom citation tabs in terracotta -->\n  <polygon points=\"660,174 676,174 672,184 660,184\" fill=\"var(--conc-wash)\" stroke=\"var(--conc)\" stroke-width=\"1\"/>\n  <polygon points=\"660,204 678,204 674,214 660,214\" fill=\"var(--conc-wash)\" stroke=\"var(--conc)\" stroke-width=\"1\"/>\n  <polygon points=\"660,264 674,264 670,274 660,274\" fill=\"var(--conc-wash)\" stroke=\"var(--conc)\" stroke-width=\"1\"/>\n</g>",
+  "desktop_labels_svg": "<line class=\"sp-leader\" x1=\"175.0\" y1=\"114.0\" x2=\"175.0\" y2=\"58.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"175.0\" cy=\"114.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(90.8, 19.9)\" data-label-id=\"l2_ordenacoes\"><rect class=\"lbl-bg\" x=\"-7\" y=\"-18.183881759643555\" width=\"182.40956115722656\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Ordenações portuguesas</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">direito pátrio sob o</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">olhar erudito</text></g><line class=\"sp-leader\" x1=\"604.0\" y1=\"200.0\" x2=\"604.0\" y2=\"96.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"604.0\" cy=\"200.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(541.5, 57.9)\" data-label-id=\"l2_praxistica\"><rect class=\"lbl-bg\" x=\"-7.939465522766113\" y=\"-18.183881759643555\" width=\"140.81646728515625\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Tomo de praxística</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">uso bartolista pronto</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">para o tribunal</text></g><line class=\"sp-leader\" x1=\"516.0\" y1=\"196.0\" x2=\"502.0\" y2=\"54.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"516.0\" cy=\"196.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(357.9, 15.9)\" data-label-id=\"l2_divorcio\"><rect class=\"lbl-bg\" x=\"-7.939465522766113\" y=\"-18.183881759643555\" width=\"152.08578491210938\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Divórcio escola–foro</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">sola ratione frente à</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">praxe</text></g><line class=\"sp-leader\" x1=\"448.0\" y1=\"110.0\" x2=\"542.7\" y2=\"15.3\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"448.0\" cy=\"110.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(549.7, -22.8)\" data-label-id=\"l2_cujacio\"><rect class=\"lbl-bg\" x=\"-7\" y=\"-18.183881759643555\" width=\"123.43350219726562\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Folha de Cujácio</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">exegese direta e</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">historicização</text></g><line class=\"sp-leader\" x1=\"368.0\" y1=\"308.0\" x2=\"368.0\" y2=\"346.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"368.0\" cy=\"308.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(294.1, 364.2)\" data-label-id=\"l2_regua\"><rect class=\"lbl-bg\" x=\"-7\" y=\"-18.183881759643555\" width=\"161.82186889648438\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Régua de alinhamento</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">rigor textual sem síntese</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">dialéctica</text></g><line class=\"sp-leader\" x1=\"286.0\" y1=\"226.0\" x2=\"235.1\" y2=\"349.3\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"286.0\" cy=\"226.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(76.5, 367.5)\" data-label-id=\"l2_digitum\"><rect class=\"lbl-bg\" x=\"-7.152510643005371\" y=\"-18.183881759643555\" width=\"165.7479248046875\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Digitum ad fontes</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">Humanismo 'a meio fundo'</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">nas fontes</text></g><line class=\"sp-leader\" x1=\"322.0\" y1=\"138.0\" x2=\"322.0\" y2=\"-26.0\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"322.0\" cy=\"138.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(259.6, -64.1)\" data-label-id=\"l2_caderno\"><rect class=\"lbl-bg\" x=\"-7\" y=\"-18.183881759643555\" width=\"138.87124633789062\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Caderno filológico</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">notas etimológicas em</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">azul-ardósia</text></g><line class=\"sp-leader\" x1=\"422.0\" y1=\"256.0\" x2=\"461.5\" y2=\"351.7\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2.5\"></line><circle class=\"sp-dot\" cx=\"422.0\" cy=\"256.0\" r=\"3.5\" fill=\"var(--conc)\" stroke=\"var(--paper)\" stroke-width=\"1.4\"></circle><g transform=\"translate(468.5, 369.9)\" data-label-id=\"l2_rasuras\"><rect class=\"lbl-bg\" x=\"-7\" y=\"-18.183881759643555\" width=\"121.08269500732422\" height=\"56.285972595214844\" fill=\"var(--paper)\" fill-opacity=\"0.97\" stroke=\"var(--rule)\" stroke-width=\"0.9\"></rect><text class=\"lbl-title\" x=\"0\" y=\"0\" fill=\"var(--ink)\">Rasuras críticas</text><text class=\"lbl-sub\" x=\"0\" y=\"15.5\" fill=\"var(--ink-2)\">rejeição da glosa</text><text class=\"lbl-sub\" x=\"0\" y=\"30\" fill=\"var(--ink-2)\">acrítica</text></g>",
+  "mobile_items": [
+    {
+      "num": 1,
+      "id": "l2_ordenacoes",
+      "text": "Ordenações portuguesas",
+      "subtext": "direito pátrio sob o olhar erudito",
+      "left_pct": 17.97,
+      "top_pct": 19.46
+    },
+    {
+      "num": 2,
+      "id": "l2_caderno",
+      "text": "Caderno filológico",
+      "subtext": "notas etimológicas em azul-ardósia",
+      "left_pct": 40.94,
+      "top_pct": 27.52
+    },
+    {
+      "num": 3,
+      "id": "l2_digitum",
+      "text": "Digitum ad fontes",
+      "subtext": "Humanismo 'a meio fundo' nas fontes",
+      "left_pct": 35.31,
+      "top_pct": 57.05
+    },
+    {
+      "num": 4,
+      "id": "l2_rasuras",
+      "text": "Rasuras críticas",
+      "subtext": "rejeição da glosa acrítica",
+      "left_pct": 56.56,
+      "top_pct": 67.11
+    },
+    {
+      "num": 5,
+      "id": "l2_cujacio",
+      "text": "Folha de Cujácio",
+      "subtext": "exegese direta e historicização",
+      "left_pct": 60.62,
+      "top_pct": 18.12
+    },
+    {
+      "num": 6,
+      "id": "l2_regua",
+      "text": "Régua de alinhamento",
+      "subtext": "rigor textual sem síntese dialéctica",
+      "left_pct": 48.13,
+      "top_pct": 84.56
+    },
+    {
+      "num": 7,
+      "id": "l2_divorcio",
+      "text": "Divórcio escola–foro",
+      "subtext": "sola ratione frente à praxe",
+      "left_pct": 71.25,
+      "top_pct": 46.98
+    },
+    {
+      "num": 8,
+      "id": "l2_praxistica",
+      "text": "Tomo de praxística",
+      "subtext": "uso bartolista pronto para o tribunal",
+      "left_pct": 85,
+      "top_pct": 48.32
+    }
+  ],
+  "verify": {
+    "overlaps": 0,
+    "artCrossings": 0,
+    "edgeClips": 0,
+    "scale": 1.289
+  }
+}
