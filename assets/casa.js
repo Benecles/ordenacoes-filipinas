@@ -251,11 +251,17 @@ document.querySelectorAll('.switcher').forEach(function (box) {
 (() => {
   const isPhone = () => matchMedia('(max-width: 760px) and (orientation: portrait)').matches;
   const place = () => document.querySelectorAll('.margin-run > figure, .spread > figure').forEach(f => {
-    f.classList.remove('casa-still'); f.style.removeProperty('--stick');
-    if (isPhone()) { f.classList.add('casa-still'); return; }
+    f.classList.remove('casa-still', 'casa-sticky'); f.style.removeProperty('--stick');
+    const parent = f.parentElement;
+    const isStaticHost = parent && (parent.classList.contains('gloss-run') || parent.classList.contains('history-spread'));
     const h = f.getBoundingClientRect().height, vh = innerHeight;
-    if (h > vh - 64 || !f.querySelector('svg, img, canvas')) { f.classList.add('casa-still'); return; }
+    const sibH = parent ? Math.max(0, ...[...parent.children].filter(c => c !== f).map(c => c.getBoundingClientRect().height)) : 0;
+    if (isPhone() || isStaticHost || h > vh - 64 || !f.querySelector('svg, img, canvas') || sibH < h + 80) {
+      f.classList.add('casa-still');
+      return;
+    }
     f.style.setProperty('--stick', Math.max(32, Math.round((vh - h) / 2)) + 'px');
+    f.classList.add('casa-sticky');
   });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place); else place();
   addEventListener('load', place); let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(place, 120); });

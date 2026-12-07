@@ -96,8 +96,8 @@ def build_desktop(rows):
     o.append(t(CX, 26, 'A CONSTITUIÇÃO DE 1988', 13, SANS, 700, 'middle', 'var(--dif)', track=.14)
              + t(CX, 46, 'a camada viva; as cartas de antes ficam dentro', 15.5, SERIF, 400, 'middle', 'var(--ink-2)', italic=True))
     # the history, from the heartwood out
-    ha = math.radians(-66)
-    for k, R in ((1, 0), (2, 56), (3, 84), (4, 143)):
+    ha = math.radians(-78)
+    for k, R in ((1, 0), (2, 54), (3, 86), (4, 130)):
         x, y = CX + R * math.cos(ha), CY + R * math.sin(ha)
         m.add(k, x, y, SHORT[k], 'start')
     # what keeps it standing, on the living layer
@@ -106,7 +106,7 @@ def build_desktop(rows):
         a = math.radians(deg)
         x, y = CX + RV * math.cos(a), CY + RV * math.sin(a)
         c = math.cos(a)
-        out = 44 if k == 7 else 22
+        out = 44 if k == 7 else (28 if k == 12 else 22)
         lx, ly = CX + (RV + out) * math.cos(a), CY + (RV + out) * math.sin(a)
         anchor = 'start' if c > .25 else 'end' if c < -.25 else 'middle'
         dy = 5 if anchor != 'middle' else (-6 if math.sin(a) < 0 else 16)
@@ -116,9 +116,9 @@ def build_desktop(rows):
     lx, ly = CX + (RV + 30) * math.cos(a7) + 4, CY + (RV + 30) * math.sin(a7) + 2
     o.append(f'<path class="lock" d="M{num(lx - 7)} {num(ly - 2)}h14v11h-14z M{num(lx - 4)} {num(ly - 2)}v-4a4 4 0 0 1 8 0v4"/>')
     a12 = math.radians(152)
-    p0 = (CX + 330 * math.cos(a12), CY + 330 * math.sin(a12) + 40)
-    p1 = (CX + (RV + 16) * math.cos(a12), CY + (RV + 16) * math.sin(a12))
-    o.append(f'<path class="fromout" d="M{num(p0[0])} {num(p0[1])}Q{num(p0[0] + 40)} {num(p1[1] + 10)} {num(p1[0] - 6)} {num(p1[1] + 4)}"/>'
+    p0 = (CX + 315 * math.cos(a12) + 30, CY + 315 * math.sin(a12) + 46)
+    p1 = (CX + (RV + 22) * math.cos(a12), CY + (RV + 22) * math.sin(a12) + 28)
+    o.append(f'<path class="fromout" d="M{num(p0[0])} {num(p0[1])}Q{num(p0[0] + 34)} {num(p1[1] + 18)} {num(p1[0])} {num(p1[1])}"/>'
              + t(p0[0] + 4, p0[1] + 20, 'de fora', 14, SERIF, 400, 'start', 'var(--ink-2)', italic=True))
     # the rights grow out of the living layer
     SX = CX + RV + 11

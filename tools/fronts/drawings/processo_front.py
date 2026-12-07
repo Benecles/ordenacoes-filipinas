@@ -66,10 +66,10 @@ def build_desktop(rows):
     o.append(lab(416, 177, 'sem mérito', fill='var(--conc)') + lab(536, 177, 'mérito e parciais') + lab(706, 177, 'julgar conforme o estado'))
     # the evidence table and the scale
     o.append('<circle class="table-r" cx="650" cy="285" r="64"/>'
-             '<path class="scale" d="M650 248V300M622 300h56M626 256h48M626 256l-10 20h20zM674 256l-10 20h20z"/>'
-             '<path class="pan" d="M616 276a10 5 0 0 0 20 0M664 276a10 5 0 0 0 20 0"/>')
-    m.add(21, 650, 322, blue=True)
-    o.append(lab(650, 346, 'ônus', 'middle', 'var(--dif)', 13))
+             '<path class="scale" d="M650 240V290M622 290h56M626 248h48M626 248l-10 20h20zM674 248l-10 20h20z"/>'
+             '<path class="pan" d="M616 268a10 5 0 0 0 20 0M664 268a10 5 0 0 0 20 0"/>')
+    m.add(21, 650, 314, blue=True)
+    o.append(lab(650, 338, 'ônus', 'middle', 'var(--dif)', 13))
     m.add(18, 566, 252); m.add(19, 566, 316); m.add(20, 734, 252); m.add(22, 734, 316)
     o.append(lab(550, 257, 'teoria da prova', 'end') + lab(550, 321, 'objeto da prova', 'end')
              + lab(750, 257, 'valoração') + lab(750, 321, 'máximas de experiência'))
@@ -79,7 +79,7 @@ def build_desktop(rows):
     m.add(12, 430, 400); m.add(13, 540, 400)
     o.append(f'<circle class="san" cx="650" cy="400" r="17"/>')
     m.add(14, 650, 400, blue=True)
-    o.append(lab(430, 384, 'nulidades', 'middle') + lab(540, 384, 'estabilização', 'middle')
+    o.append(lab(430, 379, 'nulidades', 'middle') + lab(540, 379, 'estabilização', 'middle')
              + t(650, 440, 'SANEAMENTO', 11.5, SANS, 700, 'middle', 'var(--dif)', track=.14))
     # julgar já: from the bar to the bench, around the evidence
     o.append('<path class="short blue" d="M668 400C800 400 930 400 930 330V230C930 196 912 186 880 180"/><path class="tipb" d="M888 174l-9 6l9 6"/>'
@@ -101,7 +101,7 @@ def build_desktop(rows):
     # improcedência liminar: the judge can end it before the defendant is even called
     o.append('<path class="short conc" d="M400 440C364 400 372 260 392 196"/>')
     m.add(2, 374, 300)
-    o.append(lab(358, 305, 'improcedência liminar', 'end', 'var(--conc)'))
+    o.append(lab(328, 305, 'improcedência liminar', 'end', 'var(--conc)'))
     # third parties, at the side doors
     o.append(f'<path class="enter" d="M282 458H{L + 18}"/><path class="enter" d="M1018 458H{R - 18}"/>')
     m.add(4, 268, 458)

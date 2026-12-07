@@ -507,10 +507,10 @@ def build_bridge(rows):
     W, H = 1300, 600
     R = {r['n']: r for r in rows}
     m, o = cf.Marks(R), []
-    DECK, TL, TR, TOP, LOW = 330, 360, 940, 110, 290
+    DECK, TL, TR, TOP, LOW = 330, 360, 940, 110, 270
     cab = lambda x: TOP + (LOW - TOP) * (1 - ((x - 650) / (TR - 650)) ** 2)
-    def lab(x, y, s_, anchor='start', fill='var(--ink)', size=15.5):
-        return t(x, y, s_, size, SERIF, 400, anchor, fill, italic=True, cls='sl halo')
+    def lab(x, y, s_, anchor='start', fill='var(--ink)', size=15.5, cls='sl halo'):
+        return t(x, y, s_, size, SERIF, 400, anchor, fill, italic=True, cls=cls)
     # water and the negotiation rope
     for k, yy in enumerate((462, 492, 522)):
         o.append('<path class="wave" d="M' + 'L'.join(f'{x} {num(yy + 3 * math.sin(x / 17 + k))}' for x in range(262, 1040, 6)) + '"/>')
@@ -541,26 +541,26 @@ def build_bridge(rows):
     m.add(1, 650, 362, 'acordo de vontades', 'middle')
     m.add(5, 490, 362); m.add(6, 810, 362)
     o.append(lab(474, 367, 'classificar', 'end') + lab(826, 367, 'exceção'))
-    o.append(f'<path class="plaque" d="M634 {DECK - 34}h32v22h-32z"/>'
-             f'<circle class="loupe" cx="672" cy="{DECK - 36}" r="9"/><path class="loupe" d="M678 {DECK - 30}l8 8"/>')
+    o.append(f'<path class="plaque" d="M634 {DECK - 34}h30v20h-30z"/>'
+             f'<circle class="loupe" cx="679" cy="{DECK - 28}" r="7.5"/><path class="loupe" d="M684.3 {DECK - 22.7}l6 6"/>')
     m.add(7, 618, DECK - 23)
     o.append(lab(602, DECK - 18, 'interpretação', 'end'))
-    m.add(4, 480, 268)
-    o.append(lab(496, 273, 'incidentes'))
-    o.append(f'<path class="buckle" d="M820 {num(cab(820) + 22)}l5 8l-5 8l-5 -8z"/>')
+    m.add(4, 470, 272)
+    o.append(lab(486, 277, 'incidentes'))
+    o.append(f'<path class="buckle" d="M820 {num(cab(820) + 18)}l5 8l-5 8l-5 -8z"/>')
     m.add(9, 820, 272)
     o.append(lab(836, 277, 'revisão'))
     # the principles anchor it
     m.add(2, 128, 432)
-    o.append(lab(128, 464, 'princípios', 'middle') + lab(128, 482, 'o que ancora', 'middle', 'var(--ink-2)', 14))
+    o.append(lab(128, 464, 'princípios', 'middle', cls='sl halo-bank') + lab(128, 486, 'o que ancora', 'middle', 'var(--ink-2)', 14, cls='sl halo-bank'))
     # cessão: someone else takes one side
     o.append('<circle class="who out" cx="1074" cy="366" r="6"/><circle class="who" cx="1106" cy="366" r="6"/><path class="hand" d="M1081 366h16"/>')
     m.add(8, 1090, 410)
-    o.append(lab(1090, 440, 'cessão', 'middle'))
+    o.append(lab(1090, 440, 'cessão', 'middle', cls='sl halo-bank'))
     # extinção: at the far anchorage the bond is let go; the orange cut is resolução
     o.append('<path class="cut" d="M1128 340l10 -14"/>')
     m.add(10, 1196, 420)
-    o.append(lab(1196, 452, 'extinção', 'middle') + lab(1262, 490, 'distrato · resolução · resilição', 'end', 'var(--ink-2)', 14))
+    o.append(lab(1196, 452, 'extinção', 'middle', cls='sl halo-bank') + lab(1262, 490, 'distrato · resolução · resilição', 'end', 'var(--ink-2)', 14, cls='sl halo-bank'))
     o.append(t(1260, 40, 'P1 · aulas 01 a 05', 12, MONO, 500, 'end', 'var(--conc)') + t(1260, 60, 'P2 · aulas 06 a 10', 12, MONO, 500, 'end', 'var(--conc)'))
     idle = ('<g class="idle" aria-hidden="true">' + t(40, H - 10, 'Obligatio est iuris vinculum', 16, SERIF, 400, 'start', 'var(--ink-2)', italic=True)
             + t(260, H - 10, 'Inst. 3.13', 11.5, MONO, 400, 'start', 'var(--ink-2)') + '</g>')
@@ -589,6 +589,7 @@ BRIDGE_CSS = """
 .vias-fig .hand { fill: none; stroke: var(--ink-2); stroke-width: 1.2; }
 .vias-fig .cut { fill: none; stroke: var(--conc); stroke-width: 2.4; stroke-linecap: round; }
 .vias-fig .halo { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+.vias-fig .halo-bank { paint-order: stroke; stroke: var(--paper-2); stroke-width: 5px; stroke-linejoin: round; }
 """
 
 
