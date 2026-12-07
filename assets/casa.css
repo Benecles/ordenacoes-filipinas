@@ -212,8 +212,8 @@ aside.fonte.wide-source footer { column-span: all; }
    accompany a bigger piece of text"): text never follows text. Glosses, source notes and rails sit beside the paragraph
    they gloss. Only a drawing may follow its run, and it holds at the screen's vertical centre (casa.js sets --stick). */
 .margin-run > aside.gloss, .margin-run > aside.source-note, .margin-run > .rail, .spread > aside:not(.fonte) { position: static !important; top: auto !important; }
-.margin-run > figure, .spread > figure, .spread > figure.instrument { top: var(--stick, 32px) !important; }
-.margin-run > figure.casa-still, .spread > figure.casa-still { position: static !important; }
+.margin-run > figure.casa-sticky, .spread > figure.casa-sticky { position: sticky !important; top: var(--stick, 32px) !important; }
+.margin-run > figure.casa-still, .spread > figure.casa-still { position: static !important; top: auto !important; }
 
 /* BUGS.md mobile table row-label guard (house-wide): prevent auto-width .compare th from collapsing to 1 char/line on phones */
 .compare tbody th, .compare thead th:first-child { overflow-wrap: normal; hyphens: manual; }
@@ -237,12 +237,12 @@ aside.fonte.wide-source footer { column-span: all; }
 
   /* Spread: stack drawing first, then text; never sticky */
   .spread, .spread.wide-right { grid-template-columns: 1fr; gap: 22px; }
-  .spread > figure, .spread > figure.instrument { order: -1; position: static !important; top: auto !important; }
+  .spread > figure, .spread > figure.instrument, .spread > figure.casa-sticky { order: -1; position: static !important; top: auto !important; }
   .spread > aside:not(.fonte) { position: static !important; top: auto !important; }
 
   /* Margin run: glosses move inline as indented serif italic with a left hairline, no box */
   .margin-run { grid-template-columns: 1fr; gap: 18px; }
-  .margin-run > figure, .margin-run > aside.gloss, .margin-run > aside.source-note, .margin-run > .rail { position: static !important; top: auto !important; }
+  .margin-run > figure, .margin-run > figure.casa-sticky, .margin-run > aside.gloss, .margin-run > aside.source-note, .margin-run > .rail { position: static !important; top: auto !important; }
   .margin-run > aside.gloss, .margin-run > .rail > aside.gloss, aside.gloss {
     background: none; border: 0; border-left: 1.5px solid var(--rule); padding: 4px 0 4px 16px;
     margin: 12px 0 18px !important; font: italic 400 16.5px/1.55 var(--serif); color: var(--ink-2);

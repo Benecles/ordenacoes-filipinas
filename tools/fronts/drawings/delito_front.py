@@ -112,14 +112,14 @@ def build_desktop(rows):
     # tipicidade holds two halves: what happened outside, and what the agent knew and wanted
     mid = 556
     o.append(f'<path class="divide" d="M{mid} {BANDS[1][0] + 8}V{BANDS[1][1] - 6}"/>'
-             + t(mid - 12, BANDS[1][0] + 22, 'tipo objetivo', 14, SERIF, 400, 'end', 'var(--ink-2)', italic=True)
-             + t(mid + 12, BANDS[1][0] + 22, 'tipo subjetivo', 14, SERIF, 400, 'start', 'var(--dif)', italic=True))
+             + t(mid - 12, BANDS[1][0] + 20, 'tipo objetivo', 14, SERIF, 400, 'end', 'var(--ink-2)', italic=True)
+             + t(mid + 12, BANDS[1][0] + 20, 'tipo subjetivo', 14, SERIF, 400, 'start', 'var(--dif)', italic=True))
     # each lesson sits in the screen it studies
-    POS = {1: (300, 112), 2: (560, 112),
-           3: (352, 180), 7: (352, 210), 8: (352, 240),
-           4: (580, 180), 5: (580, 210), 6: (580, 240),
-           9: (398, 288), 10: (398, 316),
-           11: (434, 358), 12: (434, 386), 13: (582, 358)}
+    POS = {1: (314, 112), 2: (560, 112),
+           3: (374, 190), 7: (374, 218), 8: (374, 246),
+           4: (580, 190), 5: (580, 218), 6: (580, 246),
+           9: (414, 288), 10: (414, 316),
+           11: (434, 358), 12: (434, 386), 13: (574, 358)}
     def mark(n, x, y, anchor='start', blue=False):
         r = R[n]
         nx = x + 16 if anchor == 'start' else x - 16

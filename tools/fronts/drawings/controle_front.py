@@ -139,8 +139,8 @@ def build_desktop(rows):
              '<path class="doc-l" d="M184 318h26M184 328h26M184 338h18"/>'
              '<path class="stopbar" d="M136 292V364"/><path class="draftline" d="M110 330H130"/>')
     m.add(9, 136, 384)
-    o.append(t(100, 262, 'PREVENTIVO', 12, SANS, 700, 'middle', 'var(--conc)', track=.1)
-             + t(100, 280, 'a lei ainda não existe', 15.5, SERIF, 400, 'middle', 'var(--ink-2)', italic=True))
+    o.append(t(96, 268, 'PREVENTIVO', 12, SANS, 700, 'middle', 'var(--conc)', track=.1)
+             + t(96, 287, 'a lei ainda não existe', 15.5, SERIF, 400, 'middle', 'var(--ink-2)', italic=True))
     m.add(10, 198, 384)
     m.add(8, 198, 420, 'nula desde o começo?', 'start')
     o.append(t(232, 296, 'A LEI', 12, SANS, 700, 'start', 'var(--ink)', track=.12)
@@ -157,7 +157,7 @@ def build_desktop(rows):
     o.append(t(191, 58, 'IV · SISTEMAS', 12, SANS, 700, 'middle', 'var(--ink)', track=.1)
              + '<path class="lead" d="M130 110H252"/>')
     m.add(11, 191, 110)
-    m.add(12, 191, 226, 'o Brasil cumula os dois', 'middle')
+    m.add(12, 152, 208, 'o Brasil cumula os dois', 'middle')
     # the states' own temple, which answers to the Supreme Court by RE
     sx = 1172
     o.append(f'<path class="small" d="M{sx - 62} 124L{sx} 92L{sx + 62} 124Z M{sx - 56} 124h112v8h-112z M{sx - 62} 176h124v8h-124z'
@@ -170,7 +170,7 @@ def build_desktop(rows):
     # the diffuse stair: one case climbs, judge by judge
     st = 'M1270 492' + ''.join('h-28v-24' for _ in range(8))
     o.append(f'<path class="stair" d="{st}"/><path class="re" d="M1046 300C1030 300 1012 288 {X1 + 8} 276"/>'
-             + t(1030, 296, 'RE', 12, MONO, 600, 'end', 'var(--conc)'))
+             + t(1032, 276, 'RE', 12, MONO, 600, 'middle', 'var(--conc)'))
     o.append('<circle class="case" cx="1270" cy="484" r="5"/>' + t(1270, 516, 'um caso', 15, SERIF, 400, 'end', 'var(--ink)', italic=True))
     o.append('<circle class="landing" cx="1200" cy="420" r="3.5"/>' + t(1210, 412, 'juiz', 15, SERIF, 400, 'start', 'var(--ink)', italic=True))
     o.append('<circle class="landing" cx="1144" cy="372" r="3.5"/>' + t(1154, 364, 'tribunal', 15, SERIF, 400, 'start', 'var(--ink)', italic=True))
