@@ -64,6 +64,13 @@ def main():
         reads = re.findall(r'<div class="rd \w+" data-n="\d\d".*?</div>', h, re.S)
         h = re.sub(r'<div class="courts-read">.*', '', h, flags=re.S) + '</div>'
     h = re.sub(r'<text x="628" y="20"[^>]*>QUEM RESPONDEU A QUEM</text>', '', h)
+    # Sharpen coastlines: replace the 5 stacked fuzzy water-halo strokes with one crisp coastal stroke
+    h = re.sub(
+        r'(?:<use href="#fcourts-coast"[^>]*/>\s*){2,6}',
+        '<use href="#fcourts-coast" style="fill:none;stroke:var(--ink-2);stroke-width:1.1;stroke-linejoin:round;opacity:.82"/>',
+        h,
+    )
+    h = h.replace('stroke-width:.6;stroke-opacity:.55', 'stroke-width:.85;stroke-opacity:.78')
     idle = ('<div class="rd rd-idle"><p class="rd-k">Quem respondeu a quem</p>'
             '<p class="rd-q">Cinco cortes, uma conversa que atravessa o continente.</p>'
             '<p class="rd-s">Cada número no mapa é uma aula: uma decisão que respondeu a outra. Passe o cursor para ler o diálogo; a lista completa está abaixo.</p></div>')
