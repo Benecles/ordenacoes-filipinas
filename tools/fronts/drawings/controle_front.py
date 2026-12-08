@@ -185,51 +185,64 @@ def build_desktop(rows):
 
 
 def build_phone(rows):
-    W, CX = 360, 180
-    s, o = Stops(rows, phone=True), []
-    # Portrait temple: roof, techniques frieze, direct-action colonnade,
-    # constitutional bedrock, and the routes below the foundation.
-    o.append(f'<path class="pediment" d="M35 142L{CX} 38L325 142Z"/>')
-    o.append(t(CX, 72, 'SUPREMO TRIBUNAL FEDERAL', 11, SANS, 700, 'middle', 'var(--dif)', track=.12))
-    s.add(34, CX, 112, 'below')
-    o.append(t(CX, 153, 'VII · DECISÃO', 11, SANS, 700, 'middle', 'var(--dif)', track=.1))
-    o.append('<path class="frieze" d="M42 174H318V246H42Z"/>')
-    o.append(t(CX, 193, 'V · TÉCNICAS ATUAIS', 10, SANS, 700, 'middle', 'var(--ink)', track=.08))
-    for i, n in enumerate(range(13, 20)):
-        s.add(n, 74 + (i % 4) * 70, 222 + (i // 4) * 56)
-    o.append('<path class="step" d="M25 266H335V280H25Z M16 286H344V300H16Z"/>')
-    o.append(t(CX, 321, 'VI · AÇÕES DIRETAS', 11, SANS, 700, 'middle', 'var(--dif)', track=.1))
-    cols = (98, 262)
-    for i, n in enumerate(range(20, 34)):
-        x, y = cols[i % 2], 358 + (i // 2) * 62
-        o.append(f'<path class="col adi" d="M{x-15} {y-24}h30v6h-30z M{x-10} {y-18}v36 M{x+10} {y-18}v36 M{x-15} {y+18}h30v6h-30z"/>')
-        s.add(n, x, y, 'below', 'blue')
-    o.append('<path class="ground" d="M24 810H336"/><path class="rock" d="M30 816l14 16m8-16l14 16m8-16l14 16m8-16l14 16m8-16l14 16m8-16l14 16m8-16l14 16m8-16l14 16m8-16l14 16m8-16l14 16m8-16l14 16m8-16l14 16m8-16l14 16m8-16l14 16m8-16l14 16"/>')
-    o.append(t(CX, 862, 'A CONSTITUIÇÃO · A ROCHA', 11, SANS, 700, 'middle', 'var(--ink)', track=.1))
-    for i, n in enumerate(range(1, 8)):
-        x = (54, 138, 222, 306)[i] if i < 4 else (96, 180, 264)[i - 4]
-        s.add(n, x, 898 if i < 4 else 960, 'above')
-    o.append(t(CX, 1013, 'FUNDAMENTOS', 10, SANS, 700, 'middle', 'var(--ink-2)', track=.08))
-    o.append('<path class="road" d="M180 1026V1068 M180 1068C180 1090 100 1090 100 1114 M180 1068C180 1090 260 1090 260 1114"/>')
-    s.add(8, 72, 1114, 'left', 'ring')
-    s.add(9, 180, 1114, 'below')
-    s.add(10, 288, 1114, 'right')
-    o.append(t(180, 1164, 'III · CONTROLE NO BRASIL', 10, SANS, 700, 'middle', 'var(--ink)', track=.08))
-    o.append('<path class="spur" d="M180 1175C180 1200 95 1200 72 1223"/><path class="stopbar" d="M65 1210v26"/>')
-    s.add(11, 120, 1235, 'above')
-    s.add(12, 240, 1235, 'above')
-    o.append(t(180, 1287, 'IV · SISTEMAS · DIFUSO E CONCENTRADO', 9.5, SANS, 700, 'middle', 'var(--ink)', track=.04))
-    # One diffuse case climbs toward the court; the state route joins by RE.
-    o.append('<path class="stair" d="M48 1480h48v-36h48v-36h48v-36h48v-36h48"/><path class="re" d="M268 1336C268 1308 220 1300 196 1288"/>')
-    s.add(36, 72, 1458, 'above')
-    o.append(t(180, 1527, 'IX · CONTROLE DIFUSO · UM CASO SOBE', 10, SANS, 700, 'middle', 'var(--ink)', track=.06))
-    o.append('<path class="small" d="M128 1590l52-30 52 30z M133 1592h94v6h-94z M133 1642h94v6h-94z M145 1598v44m15-44v44m40-44v44m15-44v44"/>')
-    o.append(t(CX, 1581, 'VIII · NOS ESTADOS', 9.5, SANS, 700, 'middle', 'var(--ink)', track=.06))
-    s.add(35, CX, 1620, 'below')
-    o.append(t(CX, 1681, 'Constituição estadual · TJ · RE ao STF', 10, SERIF, 400, 'middle', 'var(--ink-2)', italic=True))
-    H = 1710
-    return (f'<svg class="vias-svg" viewBox="0 0 {W} {H}" role="group" aria-label="Tribunal em corte: a Constituição é a rocha, ações diretas formam colunas, técnicas ocupam o friso e a decisão está no frontão. As vias difusa e estadual chegam ao Supremo.">'
-            + ''.join(o) + ''.join(s.svg) + ''.join(s.hz) + '</svg>')
+    """Cut the courthouse into vertical storeys while keeping both routes visible."""
+    width, height = 360, 1100
+    stops = Stops(rows, phone=True)
+    art = [
+        '<path class="pediment" d="M31 140L180 31L329 140Z"/>',
+        t(180, 69, 'SUPREMO TRIBUNAL FEDERAL', 11, SANS, 700, 'middle', 'var(--dif)', track=.09),
+        t(180, 156, 'DECISÃO', 12, SANS, 700, 'middle', 'var(--dif)', track=.09),
+        '<path class="frieze" d="M32 176H328V300H32Z"/>',
+        t(180, 195, 'TÉCNICAS ATUAIS', 12, SANS, 700, 'middle', 'var(--ink)', track=.08),
+        '<path class="step" d="M19 304h322v12H19z M12 319h336v14H12z"/>',
+        t(180, 351, 'AÇÕES DIRETAS', 12, SANS, 700, 'middle', 'var(--dif)', track=.09),
+    ]
+    stops.add(34, 180, 110, 'below')
+    for n, x, y in [(13, 67, 221), (14, 142, 221), (15, 218, 221), (16, 293, 221),
+                    (17, 105, 273), (18, 180, 273), (19, 255, 273)]:
+        stops.add(n, x, y)
+    for column, x in enumerate((52, 116, 180, 244, 308)):
+        art.append(
+            f'<path class="phone-column" d="M{x-19} 364h38v8h-38z M{x-15} 372v108h30V372z M{x-19} 480h38v9h-38z"/>'
+            f'<path class="phone-flute" d="M{x-7} 376v100 M{x+7} 376v100"/>'
+        )
+        stops.add(20 + column, x, 389, 'below', 'blue')
+        stops.add(25 + column, x, 449, 'below', 'blue')
+    art.append('<path class="step" d="M18 495h324v9H18z"/>')
+    for (n, label), x in zip(OTHER, (47, 135, 224, 313)):
+        stops.add(n, x, 531, 'below', 'blue')
+        art.append(t(x, 569, label, 11, SANS, 650, 'middle', 'var(--dif)'))
+
+    art.append('<path class="ground" d="M14 588H346"/>')
+    art.append('<path class="rock" d="' + ''.join(f'M{x} 594l14 13' for x in range(20, 332, 16)) + '"/>')
+    art.append(t(180, 628, 'A CONSTITUIÇÃO · FUNDAMENTOS', 11.5, SANS, 700, 'middle', 'var(--ink)', track=.08))
+    for n, x, y in [(1, 56, 660), (2, 139, 660), (3, 221, 660), (4, 304, 660),
+                    (5, 96, 721), (6, 180, 721), (7, 264, 721)]:
+        stops.add(n, x, y)
+
+    art.append('<path class="draftline" d="M23 761h314"/>')
+    art.append(t(110, 789, 'TEORIA E MOMENTOS', 11, SANS, 700, 'middle', 'var(--ink)', track=.04))
+    art.append(t(282, 789, 'SISTEMAS', 11, SANS, 700, 'middle', 'var(--ink)', track=.04))
+    for n, x in zip(range(8, 13), (40, 108, 180, 248, 320)):
+        stops.add(n, x, 821)
+    for x, label in [(40, 'Teorias'), (108, 'Preventivo'), (180, 'Repressivo')]:
+        art.append(t(x, 873, label, 12, SERIF, 500, 'middle', 'var(--conc)' if x == 108 else 'var(--ink)'))
+
+    art.append('<path class="draftline" d="M23 899h314"/>')
+    art.append(t(90, 929, 'NOS ESTADOS', 11, SANS, 700, 'middle', 'var(--ink)', track=.04))
+    art.append(t(266, 929, 'VIA DIFUSA', 11, SANS, 700, 'middle', 'var(--ink)', track=.04))
+    art.append('<path class="small" d="M30 974l60-34 60 34z M33 980h114v7H33z M33 1039h114v7H33z M47 987v52m19-52v52m48-52v52m19-52v52"/>')
+    art.append('<path class="stair" d="M195 1042h34v-24h34v-24h34v-24h34"/>')
+    art.append('<path class="re" d="M90 949Q147 915 213 957"/>')
+    stops.add(35, 90, 1009, 'below')
+    stops.add(36, 265, 1018, 'below')
+    art.append(t(90, 1072, 'TJ e recurso ao STF', 12, SERIF, 500, 'middle', 'var(--ink)', italic=True))
+    art.append(t(265, 1072, 'Um caso sobe ao STF', 12, SERIF, 500, 'middle', 'var(--ink)', italic=True))
+    return (
+        f'<svg class="vias-svg court-phone" viewBox="0 0 {width} {height}" role="group" '
+        'aria-label="Tribunal em corte: a Constituição sustenta a colunata das ações diretas, as técnicas ocupam o friso e a decisão fica no frontão. A escada acompanha a via difusa. Os números abrem as aulas.">'
+        + ''.join(art) + ''.join(stops.svg) + ''.join(stops.hz) + '</svg>'
+    )
 
 
 CSS = """
@@ -261,6 +274,10 @@ CSS = """
 .vias-fig .medal.in { stroke-width: .8; stroke: var(--ink-2); }
 .vias-fig .stair { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
 .vias-fig .case { fill: var(--ink); }
+.vias-fig .phone-column { fill: var(--dif-wash); stroke: var(--dif); stroke-width: 1; }
+.vias-fig .phone-flute { fill: none; stroke: var(--dif); stroke-width: .55; opacity: .65; }
+.vias-fig .court-phone .sn { paint-order: stroke; stroke: var(--paper); stroke-width: 3.5px; stroke-linejoin: round; }
+
 .vias-fig .landing { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
 .vias-fig .stop.mk { stroke-width: 1.3; }
 .vias-fig .st.blue .stop.mk { stroke: var(--dif); }
