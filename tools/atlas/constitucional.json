@@ -1,0 +1,302 @@
+[
+  {
+    "id": "atlantico",
+    "kicker": "1689–1791",
+    "title": "Três margens, três limites ao poder",
+    "intro": "De Londres à Filadélfia e Paris, a contenção do governante muda de forma: Parlamento, poderes constituídos e direitos da Nação. Compare também quem fica fora de cada promessa.",
+    "stops": [
+      {
+        "id": "londres",
+        "label": "Londres",
+        "year": "1689",
+        "title": "O Parlamento vincula a Coroa",
+        "body": "Após a Revolução Gloriosa, a Declaração de Direitos apresentada a Guilherme e Maria e promulgada como lei em dezembro de 1689 proibiu a suspensão de leis e a cobrança de tributos pela prerrogativa régia sem consentimento parlamentar; também protegeu eleições e debates parlamentares. O eixo é uma monarquia limitada por instituições e direitos dos súditos, não um código constitucional único. A participação política seguia estreita: o documento protegia o Parlamento, não instituía sufrágio universal.",
+        "hinge": "Pergunte quem controla a Coroa: aqui, o Parlamento; não confunda soberania parlamentar com sufrágio democrático amplo.",
+        "source": {
+          "label": "UK Parliament · Bill of Rights 1689",
+          "url": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/parliamentaryauthority/revolution/collections1/collections-glorious-revolution/billofrights/"
+        },
+        "lesson": {
+          "label": "Aula 01 · Origens",
+          "href": "aula-01.html#c3"
+        },
+        "lon": -0.12,
+        "lat": 51.5
+      },
+      {
+        "id": "filadelfia",
+        "label": "Filadélfia",
+        "year": "1787",
+        "title": "A Constituição distribui competências",
+        "body": "A Constituição federal escrita separou Legislativo, Executivo e Judiciário, repartiu poderes entre União e Estados e criou freios recíprocos, como veto presidencial sujeito à superação por dois terços de cada Casa. A arquitetura contém cada órgão por competências e procedimentos, em vez de depender de um Parlamento soberano. Mas o texto original não trouxe catálogo geral de direitos individuais — as dez primeiras emendas vieram em 1791 — e acomodou a escravidão, inclusive ao contar três quintos de certas pessoas escravizadas para representação.",
+        "hinge": "Distinga limite institucional de garantia individual: a separação de poderes já estava no texto; a declaração de direitos veio depois.",
+        "source": {
+          "label": "National Archives · Constitution transcript, art. I, § 7 e art. VI",
+          "url": "https://www.archives.gov/founding-docs/constitution-transcript"
+        },
+        "lesson": {
+          "href": "aula-01.html#c6",
+          "label": "Aula 01 · A experiência norte-americana"
+        },
+        "lon": -75.1652,
+        "lat": 39.9526
+      },
+      {
+        "id": "paris",
+        "label": "Paris",
+        "year": "1789–1791",
+        "title": "Direitos e separação definem a Constituição",
+        "body": "A Declaração dos Direitos do Homem e do Cidadão, aprovada em 1789, tornou direitos e separação dos poderes critérios para que uma sociedade pudesse dizer que tem Constituição (art. 16). A Constituição de 1791 reorganizou a monarquia e distribuiu funções entre Legislativo, Executivo e Judiciário, mas preservou o trono hereditário e o voto censitário: a linguagem universal dos direitos convivia com cidadania política desigual, excluindo mulheres do voto e restringindo a participação por renda.",
+        "hinge": "A França formula um teste normativo de constitucionalidade; na prática, pergunte quem era reconhecido como cidadão ativo.",
+        "source": {
+          "label": "Légifrance · Déclaration de 1789, art. 16",
+          "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006527443"
+        },
+        "lesson": {
+          "href": "aula-01.html#c6",
+          "label": "Aula 01 · A experiência francesa"
+        },
+        "lon": 2.3522,
+        "lat": 48.8566,
+        "source_more": [
+          {
+            "label": "Constituição francesa de 1791, título III · Élysée",
+            "url": "https://www.elysee.fr/la-presidence/la-constitution-du-3-septembre-1791"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "imperio",
+    "kicker": "1822–1891",
+    "title": "Quem pode governar o território?",
+    "intro": "A autoridade desloca-se das Cortes sediadas em Lisboa para a Coroa no Rio e, depois, para uma federação republicana — mas a participação política permanece estreita.",
+    "stops": [
+      {
+        "id": "cortes",
+        "label": "Lisboa",
+        "year": "1822",
+        "title": "A Constituição das Cortes",
+        "body": "As Cortes constituintes afirmaram que a soberania residia essencialmente na Nação e organizaram a monarquia por separação entre poderes legislativo, executivo e judicial. O texto ainda definia o Reino Unido, incluindo Portugal, Brasil e Algarves: o centro constitucional estava em Lisboa, embora a representação pretendesse falar pela Nação inteira. A crise sobre quem representava o Brasil expôs o limite territorial desse projeto.",
+        "hinge": "A autoridade vem da Nação, mas quem a representa quando Lisboa e Brasil disputam o centro político?",
+        "source": {
+          "label": "Constituição de 1822, arts. 26 e 27",
+          "url": "https://www.parlamento.pt/Parlamento/Paginas/Constituicao-1822-2.aspx"
+        },
+        "lesson": {
+          "label": "Aula 03 · Império e Primeira República",
+          "href": "aula-03.html#c1"
+        },
+        "lon": -9.14,
+        "lat": 38.72
+      },
+      {
+        "id": "carta",
+        "label": "Rio de Janeiro",
+        "year": "1824",
+        "title": "A Carta do Imperador",
+        "body": "Dissolvida a Constituinte de 1823, D. Pedro I outorgou a Carta de 1824. Ela reconheceu quatro poderes e entregou privativamente ao Imperador o Poder Moderador, apresentado como chave da organização política e instrumento de equilíbrio. O voto era indireto e censitário, reservado a homens que cumprissem requisitos de idade e renda; a autoridade nacional concentrava-se na monarquia, com participação eleitoral socialmente restrita.",
+        "hinge": "A unidade do Império e o árbitro dos poderes ficam concentrados na Coroa; quem consegue participar da escolha dos representantes?",
+        "source": {
+          "label": "Constituição de 1824, arts. 10, 98 e 92",
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao24.htm"
+        },
+        "lesson": {
+          "href": "aula-03.html#c3",
+          "label": "Aula 03 · A Carta de 1824"
+        },
+        "lon": -43.2,
+        "lat": -22.91
+      },
+      {
+        "id": "republica",
+        "label": "Rio de Janeiro",
+        "year": "1891",
+        "title": "A República federativa",
+        "body": "Promulgada por um Congresso Constituinte após a queda da monarquia, a Constituição adotou a República federativa e uniu as antigas províncias em Estados. A autoridade passou a repartir-se entre União e Estados, sob regime representativo e presidencialista. O alistamento eleitoral excluía, entre outros, pessoas analfabetas, mendigos, praças e membros de ordens religiosas sujeitos a voto de obediência; a federação não significou sufrágio universal.",
+        "hinge": "O poder distribui-se pelo território entre União e Estados, enquanto as regras eleitorais delimitam quem integra o povo político.",
+        "source": {
+          "label": "Constituição de 1891, arts. 1, 15 e 70",
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao91.htm"
+        },
+        "lesson": {
+          "href": "aula-03.html#c6",
+          "label": "Aula 03 · A Constituição de 1891"
+        },
+        "lon": -43.2,
+        "lat": -22.91
+      }
+    ]
+  },
+  {
+    "id": "republica",
+    "kicker": "1934–1988",
+    "title": "O poder por dentro do texto",
+    "intro": "A capital sai do Rio rumo a Brasília. Em cada sede, os textos mostram quem podia instituir, suspender ou limitar o poder.",
+    "stops": [
+      {
+        "id": "constituinte-social",
+        "label": "Rio de Janeiro",
+        "year": "1934",
+        "title": "Constituinte, direitos e coordenação",
+        "body": "Promulgada em 16 de julho de 1934, a Constituição nasceu de uma Assembleia Nacional Constituinte e declarou que os poderes emanavam do povo. Legislativo, Executivo e Judiciário eram independentes e coordenados, dentro dos limites constitucionais. O texto combinou liberdades políticas com direitos sociais e ampliou a linguagem constitucional sobre trabalho e proteção social.",
+        "hinge": "Uma Constituição social ainda distribui e limita poderes: o Senado recebeu funções de coordenação, mas não substituiu a tripartição expressa no art. 3º.",
+        "source": {
+          "label": "Constituição de 1934, arts. 2º, 3º e 88",
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao34.htm"
+        },
+        "lesson": {
+          "label": "Aula 03 · República",
+          "href": "aula-03-republica.html#c10"
+        },
+        "lon": -43.17,
+        "lat": -22.91
+      },
+      {
+        "id": "estado-novo",
+        "label": "Rio de Janeiro",
+        "year": "1937",
+        "title": "Uma Constituição outorgada",
+        "body": "Em 10 de novembro de 1937, Getúlio Vargas decretou uma nova Constituição, sem Assembleia Constituinte. O art. 178 dissolveu Congresso, assembleias estaduais e câmaras municipais; o art. 180 autorizou o presidente a editar decretos-leis enquanto o Parlamento não se reunisse. O texto previa um plebiscito que nunca chegou a ser convocado.",
+        "hinge": "O preâmbulo fala em poder político emanado do povo; na prática instituinte, o presidente decretou a Carta e fechou os legislativos.",
+        "source": {
+          "label": "Constituição de 1937, arts. 178, 180 e 187",
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao37.htm"
+        },
+        "lesson": {
+          "label": "Aula 03 · República",
+          "href": "aula-03-republica.html#c12"
+        },
+        "lon": -43.17,
+        "lat": -22.91
+      },
+      {
+        "id": "nova-capital",
+        "label": "Brasília",
+        "year": "1960",
+        "title": "Os Três Poderes mudam de sede",
+        "body": "Em 21 de abril de 1960, Brasília tornou-se a capital federal. A Lei nº 3.273 fixou a data em cumprimento de uma previsão do Ato das Disposições Constitucionais Transitórias de 1946. Na inauguração, os Três Poderes foram instalados na nova cidade. O mapa muda de centro antes que os atos institucionais mudem a ordem política.",
+        "hinge": "A transferência da sede executou uma previsão constitucional. O AI-5, oito anos depois, alterou os limites do poder presidencial.",
+        "source": {
+          "label": "Lei nº 3.273/1957, art. 1º · Câmara dos Deputados",
+          "url": "https://www2.camara.leg.br/legin/fed/lei/1950-1959/lei-3273-1-outubro-1957-354630-publicacaooriginal-1-pl.html"
+        },
+        "lesson": {
+          "label": "Aula 03 · A Constituição de 1946",
+          "href": "aula-03-republica.html#c13"
+        },
+        "lon": -47.88,
+        "lat": -15.79
+      },
+      {
+        "id": "ai-cinco",
+        "label": "Brasília",
+        "year": "1968",
+        "title": "Uma exceção que legisla",
+        "body": "O Ato Institucional nº 5, de 13 de dezembro de 1968, manteve formalmente a Constituição de 1967, mas permitiu ao presidente fechar o Congresso e, durante o recesso, legislar sobre todas as matérias. Também autorizou cassações e suspendeu o habeas corpus em certos crimes. O ato foi editado em Brasília, então sede do governo federal.",
+        "hinge": "A Constituição seguia citada como vigente, enquanto o ato suspendia garantias e retirava limites ao exercício do poder presidencial.",
+        "source": {
+          "label": "Ato Institucional nº 5, de 13 de dezembro de 1968, arts. 1º, 2º, 4º e 10",
+          "url": "https://www.planalto.gov.br/ccivil_03/ait/ait-05-68.htm"
+        },
+        "lesson": {
+          "label": "Aula 03 · República",
+          "href": "aula-03-republica.html#c14"
+        },
+        "lon": -47.88,
+        "lat": -15.79
+      },
+      {
+        "id": "constituicao-cidada",
+        "label": "Brasília",
+        "year": "1988",
+        "title": "Poder popular e freios recíprocos",
+        "body": "Promulgada em 5 de outubro de 1988, a Constituição afirma que todo poder emana do povo e prevê seu exercício por representantes eleitos ou diretamente. Organiza Legislativo, Executivo e Judiciário como Poderes independentes e harmônicos. Em vez de concentrar a produção normativa no Executivo, estabelece competências, direitos e controles para uma ordem democrática.",
+        "hinge": "Depois de uma década de abertura, a nova ordem recoloca a soberania popular no texto e vincula cada poder a regras constitucionais comuns.",
+        "source": {
+          "label": "Constituição Federal de 1988, arts. 1º, parágrafo único, e 2º",
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+        },
+        "lesson": {
+          "label": "Aula 03 · República",
+          "href": "aula-03-republica.html#c16"
+        },
+        "lon": -47.88,
+        "lat": -15.79
+      }
+    ]
+  },
+  {
+    "id": "controle",
+    "kicker": "1803–1988",
+    "title": "Quem guarda a Constituição?",
+    "intro": "A supremacia constitucional ganha formas diferentes: um juiz afasta a lei no caso, um tribunal especializado examina normas, e o Brasil combina as duas vias.",
+    "stops": [
+      {
+        "id": "marbury",
+        "label": "Washington",
+        "year": "1803",
+        "title": "A regra cede no caso concreto",
+        "body": "William Marbury pediu à Suprema Corte um mandado para que James Madison entregasse sua comissão de juiz de paz. Marshall concluiu que Marbury tinha direito à comissão, mas a Corte não podia conceder o mandado: a lei que ampliava sua competência originária contrariava a Constituição. O pedido foi, portanto, indeferido por falta de jurisdição. A decisão articulou a supremacia constitucional e a tarefa judicial de aplicar a norma superior no conflito concreto.",
+        "hinge": "O marco do controle judicial não foi uma ordem favorável a Marbury: a Corte negou o remédio e afastou a base legal de sua própria jurisdição.",
+        "source": {
+          "label": "Marbury v. Madison, 5 U.S. (1 Cranch) 137 (1803), United States Reports · Library of Congress",
+          "url": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep005/usrep005137/usrep005137.pdf#page=14"
+        },
+        "lesson": {
+          "label": "Aula 04 · Supremacia e guarda",
+          "href": "aula-04.html#c4"
+        },
+        "lon": -77.04,
+        "lat": 38.89
+      },
+      {
+        "id": "viena",
+        "label": "Viena",
+        "year": "1920",
+        "title": "Um tribunal constitucional especializado",
+        "body": "A Constituição austríaca de 1920 confiou ao Tribunal Constitucional, já estabelecido em 1919, competências ampliadas para examinar a constitucionalidade de leis federais a pedido de governos provinciais e, em certas hipóteses, por iniciativa própria. Consolidou-se ali um modelo concentrado: a revisão normativa se reúne num órgão especializado. Isso não significa que a Áustria tenha inventado o controle judicial; a inovação institucional foi organizar uma jurisdição constitucional centralizada.",
+        "hinge": "Concentrado descreve quem decide a revisão; não é sinônimo de abstrato, nem uma alegação de prioridade histórica sobre toda forma de controle.",
+        "source": {
+          "label": "The History of the Constitutional Court: An Overview · Verfassungsgerichtshof da Áustria",
+          "url": "https://www.vfgh.gv.at/verfassungsgerichtshof/geschichte/history_overview.en.html"
+        },
+        "lesson": {
+          "label": "Aula 04 · Modelos de controle",
+          "href": "aula-04.html#c7"
+        },
+        "lon": 16.37,
+        "lat": 48.21
+      },
+      {
+        "id": "brasil",
+        "label": "Brasília",
+        "year": "1988",
+        "title": "Duas portas, um sistema misto",
+        "body": "A Constituição de 1988 preservou o controle difuso em casos concretos e estruturou ações abstratas no STF, com legitimados definidos no art. 103. Após o STF fixar incidentalmente critério proporcional para vereadores no RE 197.917, o TSE editou regra geral. Na ADI 3.345, o Supremo reconheceu a densidade normativa da resolução e julgou a ação improcedente por maioria. O caso não converteu todo precedente concreto em norma geral.",
+        "hinge": "A combinação brasileira permite rotas distintas; a ADI 3.345 sustentou a fidelidade daquela resolução ao julgamento anterior, sem apagar os limites do controle concreto.",
+        "source": {
+          "label": "ADI 3.345/DF, processo e documentos · Supremo Tribunal Federal",
+          "url": "https://portal.stf.jus.br/peticaoInicial/verPeticaoInicial.asp?base=ADI&numProcesso=3345"
+        },
+        "lesson": {
+          "label": "Aula 04 · Caso ADI 3.345",
+          "href": "aula-04.html#c9"
+        },
+        "lon": -47.88,
+        "lat": -15.79,
+        "source_more": [
+          {
+            "label": "Constituição de 1988, arts. 102 e 103",
+            "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+          },
+          {
+            "label": "RE 197.917/SP, acórdão · Supremo Tribunal Federal",
+            "url": "https://portal.stf.jus.br/jurisprudencia/obterInteiroTeor.asp?classe=RE&numero=197917"
+          }
+        ]
+      }
+    ]
+  }
+]

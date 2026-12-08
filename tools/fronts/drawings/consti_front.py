@@ -143,46 +143,60 @@ def build_desktop(rows):
 
 
 def build_phone(rows):
-    W, X, LX = 360, 46, 120
-    s, o, y = Stops(rows, R=17), [], 24
-    o.append(t(X - 18, y, 'ORIGENS E HISTÓRIA', 11.5, SANS, 700, 'start', 'var(--ink)', track=.1))
-    y0 = y + 10
-    for k, yr in ((1, ''), (2, ''), (3, '1824 · 1891'), (4, '1934 – 1967')):
-        y += 36
-        s.add(k, X, y, 'left')
-        o.append(name(X + 22, y + 5, SHORT[k], 'start', 16, False) + (t(W - 4, y + 5, yr, 11, MONO, 500, 'end', 'var(--ink-2)') if yr else ''))
-    y += 50
-    ny = y
-    o.append(f'<path class="line" d="M{X} {y0}V{ny - 26}"/><circle class="node" cx="{X}" cy="{ny}" r="26"/>'
-             + t(X, ny - 2, 'CF', 12, SANS, 700, 'middle', 'var(--dif)') + t(X, ny + 13, '1988', 11, MONO, 600, 'middle', 'var(--dif)')
-             + t(X + 40, ny + 4, 'A CONSTITUIÇÃO', 11.5, SANS, 700, 'start', 'var(--dif)', track=.1))
-    # the orbit as a loop to the right
-    top = ny + 30
-    yy = top
-    for k in range(5, 13):
-        yy += 34
-        s.add(k, LX - 30, yy, 'left')
-        o.append(name(LX - 8, yy + 5, SHORT[k], 'start', 15.5))
-    o.append(f'<path class="orbit" d="M{X + 20} {ny + 16}C{LX - 30} {ny + 30} {LX - 30} {top} {LX - 30} {top + 20}V{yy + 10}C{LX - 30} {yy + 40} {X} {yy + 30} {X} {yy + 60}"/>')
-    o.append(f'<path class="line conc" d="M{X} {ny + 26}V{yy + 60}"/>')
-    y = yy + 70
-    o.append(t(X + 22, y + 4, 'DIREITOS FUNDAMENTAIS', 11.5, SANS, 700, 'start', 'var(--dif)', track=.1))
-    for k in range(13, 18):
-        y += 34
-        s.add(k, X, y, 'left')
-        o.append(name(X + 22, y + 5, SHORT[k], 'start', 15.5))
-    o.append(f'<path class="line conc" d="M{X} {yy + 60}V{y + 30}"/>')
-    fy = y + 30
-    y += 40
-    o.append(t(X + 22, y + 4, 'EM ESPÉCIE', 11.5, SANS, 700, 'start', 'var(--dif)', track=.1))
-    for k in range(18, 27):
-        y += 34
-        o.append(f'<path class="ray" d="M{X} {fy}C{X} {fy + 20} {X + 40} {y} {X + 70} {y}"/>')
-        s.add(k, X + 70, y, 'left')
-        o.append(name(X + 92, y + 5, SHORT[k], 'start', 16, False))
-    H = y + 30
-    return (f'<svg class="vias-svg" viewBox="0 0 {W} {H}" role="group" aria-label="A Carta; cada aula é uma parada numerada.">'
-            + ''.join(o) + ''.join(s.svg) + ''.join(s.hz) + '</svg>')
+    """Keep the growth rings and root them in two branches on a narrow sheet."""
+    width, height = 360, 742
+    cx, cy, radius = 180, 177, 118
+    marks = Stops(rows, R=26)
+    drawing = [
+        t(12, 21, 'ORIGENS E HISTÓRIA', 12, SANS, 700, 'start', 'var(--ink)', track=.10),
+        f'<path class="core" d="{ring(cx, cy, 18)}"/>',
+    ]
+    rings = [(31, '1824'), (47, '1891'), (62, '1934'), (77, '1937'), (92, '1946'), (106, '1967')]
+    for index, (age, year) in enumerate(rings):
+        drawing.append(f'<path class="tree" d="{ring(cx, cy, age)}"/>')
+        offset = -5 if index % 2 == 0 else 31
+        y = cy + math.sqrt(age * age - offset * offset)
+        drawing.append(t(cx + offset, y + 4, year, 11.5, MONO, 500, 'middle', 'var(--ink-2)', cls='yr'))
+    drawing.append(f'<path class="live-band" d="{ring(cx, cy, radius)}"/>')
+    drawing.append(f'<path class="live" d="{ring(cx, cy, radius + 8)}"/>')
+    drawing.append(t(cx, cy + radius + 25, '1988 · CONSTITUIÇÃO EM VIGOR', 12, SANS, 700, 'middle', 'var(--dif)', track=.07))
+
+    for k, x, y, side in [(1, 144, 163, 'left'), (2, 188, 117, 'right'),
+                          (3, 223, 161, 'right'), (4, 138, 226, 'left')]:
+        marks.add(k, x, y, side)
+    angles = {5: -60, 6: -90, 7: -121, 8: -151, 9: 178, 10: 146, 11: -25, 12: 9}
+    for k, degree in angles.items():
+        theta = math.radians(degree)
+        x, y = cx + radius * math.cos(theta), cy + radius * math.sin(theta)
+        side = 'left' if x < cx - 10 else 'right'
+        marks.add(k, x, y, side, 'blue')
+
+    drawing.extend([
+        '<path class="branch" d="M180 307v37C180 363 168 363 159 383s14 38 21 50 7 34 7 59"/>',
+        t(12, 359, 'TEORIA DOS DIREITOS', 12, SANS, 700, 'start', 'var(--dif)', track=.08),
+        t(12, 485, 'DIREITOS EM ESPÉCIE', 12, SANS, 700, 'start', 'var(--dif)', track=.08),
+    ])
+    for k, x, y in [(13, 42, 394), (14, 109, 427), (15, 174, 406), (16, 241, 430), (17, 313, 397)]:
+        elbow = 159 + (x - 159) * .42
+        drawing.append(f'<path class="ray" d="M159 383Q{num(elbow)} {y + 11} {x} {y}"/>')
+        marks.add(k, x, y, 'above', 'blue')
+
+    for branch, x in enumerate((58, 180, 302)):
+        tip = x + (-16 if branch == 0 else 16 if branch == 2 else 9)
+        direction = 1 if branch == 0 else -1 if branch == 2 else 0
+        drawing.append(f'<path class="branch" d="M187 492C187 514 {x} 509 {x} 568S{tip} 667 {tip} 711"/>')
+        for leaf, y in enumerate((546, 608, 670)):
+            k = 18 + branch * 3 + leaf
+            lx = x + (18 if leaf % 2 == 0 else -14) * (direction or 1)
+            outline = f'M{x} {y + 20}Q{lx - 20} {y + 8} {lx} {y}Q{lx + 17} {y + 25} {x} {y + 20}Z'
+            drawing.append(f'<path class="frond" d="{outline}"/>')
+            marks.add(k, lx, y, 'left' if branch == 2 else 'right', 'blue')
+
+    return (
+        f'<svg class="vias-svg carta-phone" viewBox="0 0 {width} {height}" role="group" '
+        'aria-label="As constituições brasileiras formam os anéis de uma árvore. Da Constituição de 1988 crescem a teoria dos direitos e os direitos em espécie. Os números abrem as aulas.">'
+        + ''.join(drawing) + ''.join(marks.svg) + ''.join(marks.hz) + '</svg>'
+    )
 
 
 CSS_EXTRA = """
@@ -206,6 +220,9 @@ CSS_EXTRA = """
 .vias-fig .arrive { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 4 4; }
 .vias-fig .ray { fill: none; stroke: var(--dif); stroke-width: 1.3; }
 .vias-fig .nm { transition: fill .15s ease; }
+.vias-fig .carta-phone .frond { fill: var(--dif-wash); stroke: var(--dif); stroke-width: 1; }
+.vias-fig .carta-phone .sn { paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
+.vias-fig .carta-phone .live-band { stroke-width: 15; }
 """
 
 
