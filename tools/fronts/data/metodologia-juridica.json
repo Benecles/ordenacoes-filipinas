@@ -7,7 +7,7 @@
   "title": "Metodologia Jurídica",
   "deck": "O direito comum, o peso dos casos e a formação dos sistemas.",
   "deck_flag": false,
-  "exam_html": "<aside class=\"exam-card\" aria-labelledby=\"exam-title\">\n    <h2 id=\"exam-title\">Por onde começar</h2>\n    <p>Ao terminar cada aula, use os testes para identificar o que precisa revisar.</p>\n    <a href=\"cartoes.html\"><span>Revisar com os cartões</span><span aria-hidden=\"true\">→</span></a><a href=\"aula-01.html\"><span>Começar pela Aula 01</span><span aria-hidden=\"true\">→</span></a>\n  </aside>",
+  "exam_html": "<aside class=\"exam-card\" aria-labelledby=\"exam-title\">\n    <h2 id=\"exam-title\">Por onde começar</h2>\n    <p>Ao terminar cada aula, use os testes para identificar o que precisa revisar.</p>\n    <a href=\"exames.html\"><span>Preparar as duas provas</span><span aria-hidden=\"true\">→</span></a><a href=\"cartoes.html\"><span>Revisar com os cartões</span><span aria-hidden=\"true\">→</span></a><a href=\"aula-01.html\"><span>Começar pela Aula 01</span><span aria-hidden=\"true\">→</span></a>\n  </aside>",
   "review_href": "cartoes.html",
   "units": [
     {
@@ -186,13 +186,13 @@
   "bibliografia": {
     "basica": [
       "CIRNE LIMA, Ruy. Lei e costume [1958] [Notas de tradução e de edição por Henrique Cirne Lima, Estéfano Risso e Alfredo de J. Flores]. Revista da Faculdade de Direito da UFRGS, Porto Alegre, n. 62, out. 2026 (no prelo).",
+      "CIRNE LIMA, Ruy. Relação e norma [1958] [Notas de tradução e de edição por Henrique Cirne Lima, Estéfano Risso e Alfredo de J. Flores]. Revista da Faculdade de Direito da UFRGS, Porto Alegre, n. 60, p. 11-26, jul. 2026. (*)",
       "HESPANHA, António Manuel. A história do Direito na história social. Lisboa: Livraria Horizonte, 1978. p. 70-164.",
       "HESPANHA, António Manuel. História das instituições: épocas medieval e moderna. Coimbra: Almedina, 1982.",
       "SAVIGNY, Friedrich Carl von. Sobre a vocação do nosso tempo para a legislação e a ciência do Direito. Tradução de Jürgen Volker Dittberner e Luiz Maurício Timm dos Reis. Gravataí: Círculo Jurídico, 2026.",
       "TAU ANZOÁTEGUI, Víctor. O desenvolvimento da ideia de sistema na sociedade. [Tradução de Rafael Ruiz González e Alfredo de J. Flores]. Revista da Faculdade de Direito da UFRGS, n. 61, ago. 2026 [no prelo]."
     ],
     "complementar": [
-      "CIRNE LIMA, Ruy. Relação e norma [1958] [Notas de tradução e de edição por Henrique Cirne Lima, Estéfano Risso e Alfredo de J. Flores]. Revista da Faculdade de Direito da UFRGS, Porto Alegre, n. 60, p. 11-26, jul. 2026. (*)",
       "DUVE, Thomas. Literatura normativa pragmática e a produção de conhecimento normativo nos Impérios ibéricos do início da Idade Moderna (séculos XVI-XVII). [Tradução de Gregório Schroder Sliwka e Alfredo de J. Flores]. Revista da Faculdade de Direito da UFRGS, Porto Alegre, n. 42, p. 03-43, abr. 2020. (*)",
       "FLORES, Alfredo de J. ‘Que á los condenados á muerte se les dé la Eucaristia’: Toribio de Mogrovejo e a mediação eclesial do Magistério conciliar limense (1582-1583) nos conflitos envolvendo indígenas. In: ALMEIDA, C. et alii (org.). Violência e poder: reflexões brasileiras e alemãs sobre o Medievo e a contemporaneidade. Porto Alegre: DM, 2017. p. 153-180. (*)",
       "FLORES, Alfredo de J.; SLIWKA, Gregório Schroder. A recepção da Lei da Boa Razão na prática jurídica brasileira: uma leitura a partir de propostas de António Manuel Hespanha. In: MARQUES, Claudia Lima; CERQUEIRA, Gustavo (org.). A função modernizadora do direito comparado: 250 anos da Lei da Boa Razão – homenagem à memória de António Manuel Hespanha e Ruy Rosado de Aguiar Júnior. São Paulo: YK editora, 2020. p. 541-553. (*)",
@@ -215,6 +215,30 @@
     {
       "page": "index.html",
       "reason": "Front page; the shared renderer regenerates this file."
+    },
+    {
+      "page": "exames.html",
+      "reason": "Material complementar de preparação para as provas, fora do índice das 15 aulas."
+    },
+    {
+      "page": "exames-1.html",
+      "reason": "Material complementar de preparação para as provas, fora do índice das 15 aulas."
+    },
+    {
+      "page": "exames-2.html",
+      "reason": "Material complementar de preparação para as provas, fora do índice das 15 aulas."
+    },
+    {
+      "page": "exames-3.html",
+      "reason": "Material complementar de preparação para as provas, fora do índice das 15 aulas."
+    },
+    {
+      "page": "exames-palestras.html",
+      "reason": "Material complementar de preparação para as provas, fora do índice das 15 aulas."
+    },
+    {
+      "page": "exames-bibliografia.html",
+      "reason": "Material complementar de preparação para as provas, fora do índice das 15 aulas."
     }
   ],
   "reg": {

@@ -1,0 +1,2686 @@
+{
+  "lessons": [
+    {
+      "aula": "01",
+      "coverage": [
+        {
+          "source": "Hespanha 1982",
+          "locator": "pp. 439–488; capítulo 14, §§ 14.1–14.3.5",
+          "status": "partial",
+          "note": "A aula cobre o deslocamento para a dogmática, pluralismo e recepção subsidiária; os blocos sobre corpus e fatores de recepção, formação/unificação, glosadores, comentadores, método escolástico, crise e escolas estão presentes, mas a cadeia técnica de operações e as diferenças entre fases não recebem desenvolvimento equivalente. O trecho final sobre condicionantes sociais da recepção deve conservar a ressalva historiográfica de Hespanha."
+        }
+      ],
+      "sections": [
+        {
+          "title": "A recepção não se explica por uma única causa",
+          "paragraphs": [
+            "A recepção do direito justinianeu não pode ser deduzida apenas de sua suposta superioridade técnica nem de uma necessidade mercantil. Hespanha registra que ainda faltava descrição histórica suficiente do fenômeno e desloca a pergunta para seus contextos culturais e político-sociais: faculdades, formas de argumentação, mudanças no conteúdo da ordem jurídica e redistribuição de poder em favor dos juristas letrados.",
+            "A hipótese econômica — estabilidade, flexibilidade e individualismo úteis às trocas — é uma explicação historiográfica influente, mas simplifica o quadro. Muitos direitos locais também serviam ao comércio, e o direito romano recebido era cristianizado em aspectos relevantes. É preciso distinguir a hipótese tradicional das questões que a pesquisa posterior ainda precisava resolver."
+          ],
+          "source": "Hespanha 1982",
+          "locator": "pp. 448–449"
+        },
+        {
+          "title": "O comentário transforma texto em solução",
+          "paragraphs": [
+            "Os glosadores trabalhavam junto ao texto do Corpus iuris: explicavam palavras e passagens, conciliavam contradições e articulavam fragmentos em torno da autoridade textual. A Glosa de Acúrsio tornou-se referência acumulada desse trabalho. Os comentadores, por sua vez, aplicavam o material romano às relações e instituições de seu próprio tempo, recorrendo a distinções, questões e casos; Bártolo representa a autoridade dessa prática, sem que isso faça do direito medieval uma simples repetição do direito antigo."
+          ],
+          "source": "Hespanha 1982",
+          "locator": "cap. 14, §§ 14.3.2–14.3.3, pp. 457–477"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Em um reino, a lei local não resolve uma controvérsia e o juiz consulta o direito romano aprendido na universidade. Qual caracterização melhor descreve esse uso?",
+          "choices": [
+            "Substituição integral dos direitos locais pelo Corpus iuris.",
+            "Aplicação direta do direito romano clássico sem mediação medieval.",
+            "Exclusão do direito comum por ausência de legislação régia.",
+            "Recepção subsidiária do direito comum, compatível com a permanência das fontes locais."
+          ],
+          "answer": 3,
+          "why": "A recepção europeia ocorreu em regra como fonte subsidiária; não eliminou em bloco os direitos locais e mobilizou um direito medieval erudito.",
+          "source": "Hespanha 1982, pp. 442–443"
+        },
+        {
+          "prompt": "Qual conjunto corresponde às quatro partes do Corpus iuris civilis?",
+          "choices": [
+            "Glosa, Digesto, Decretais e Novelas.",
+            "Digesto Velho, Digesto Novo, Infortiatum e Volumen parvum.",
+            "Institutiones, Código, Libri feudorum e Clementinas.",
+            "Institutiones, Digesto, Código e Novelas."
+          ],
+          "answer": 3,
+          "why": "Essas são as quatro partes da compilação justinianéia; a divisão escolar medieval em cinco volumes é outra organização material.",
+          "source": "Hespanha 1982, cap. 14.1, trecho sobre o Corpus iuris civilis"
+        },
+        {
+          "prompt": "Por que “direito comum” é uma designação mais abrangente do que “romanismo jurídico”?",
+          "choices": [
+            "Porque exclui o direito canônico e os direitos locais da ciência jurídica.",
+            "Porque destaca a harmonização de fontes, o objeto e os métodos compartilhados e a circulação universitária em latim.",
+            "Porque identifica uma lei promulgada conjuntamente pelos monarcas europeus.",
+            "Porque indica que só o direito romano era válido em cada reino."
+          ],
+          "answer": 1,
+          "why": "O nome exprime as dimensões de unidade doutrinal, científica, universitária e linguística que Hespanha enumera.",
+          "source": "Hespanha 1982, pp. 441–442"
+        },
+        {
+          "prompt": "Um historiador afirma que o direito romano foi recebido porque era necessariamente mais adequado ao comércio que qualquer direito local. Qual ressalva é mais fiel a Hespanha?",
+          "choices": [
+            "A explicação é falsa porque a economia mercantil não existia entre os séculos XIII e XVI.",
+            "A explicação é uma hipótese tradicional, mas insuficiente; faltava descrição global e devem ser estudados contextos culturais, sociais e políticos.",
+            "A explicação é irrelevante porque Hespanha nega qualquer relação entre direito e economia.",
+            "A explicação é demonstrada pelo fato de os direitos locais terem desaparecido."
+          ],
+          "answer": 1,
+          "why": "Hespanha apresenta a tese econômica como patrimônio simplificador e assinala lacunas de pesquisa e explicações contextuais mais amplas.",
+          "source": "Hespanha 1982, pp. 448–449"
+        },
+        {
+          "prompt": "Qual diferença descreve melhor a atividade de glosadores e comentadores?",
+          "choices": [
+            "Glosadores produziram as leis imperiais; comentadores limitaram-se a traduzi-las.",
+            "Glosadores julgavam casos locais; comentadores rejeitaram os textos romanos.",
+            "Glosadores defendiam o direito canônico; comentadores só ensinavam direito régio.",
+            "Glosadores explicavam e conciliavam o texto; comentadores desenvolveram instrumentos para aplicá-lo a problemas contemporâneos."
+          ],
+          "answer": 3,
+          "why": "A primeira fase se organiza em torno da leitura textual; a tradição dos comentadores amplia a adaptação prática por questões e distinções.",
+          "source": "Hespanha 1982, cap. 14.3.2–14.3.3, pp. 457–477"
+        }
+      ],
+      "gaps": [
+        "A passagem de Hespanha sobre as razões econômicas tradicionais é explicitamente provisória; não converter em conclusão causal comprovada."
+      ]
+    },
+    {
+      "aula": "02",
+      "coverage": [
+        {
+          "source": "Hespanha 1982",
+          "locator": "pp. 489–530; cap. 15 e seção sobre humanismo jurídico português",
+          "status": "partial",
+          "note": "A aula acompanha exemptio imperii/plenitudo potestatis, canais de recepção, estrangulamento local, fontes subsidiárias nas Ordenações, mudanças Afonsinas-Manuelinas-Filipinas, humanismo filológico e reação forense. Merecem contraste mais preciso a autoridade distinta de Acúrsio e Bártolo e a diferença entre crítica humanista e superação efetiva da praxe medieval."
+        }
+      ],
+      "sections": [
+        {
+          "title": "A autoridade de Acúrsio e a de Bártolo não eram idênticas",
+          "paragraphs": [
+            "Nas Ordenações Afonsinas, a descida às fontes comuns começava depois da lei do reino, do estilo da Corte e do costume. Na falta deles, o critério do pecado delimitava o conflito entre direito civil e cânones; depois, as glosas de Acúrsio resolviam antinomias e, se o caso permanecesse indeterminado, a opinião de Bártolo era preferida às dos demais doutores. Se ainda houvesse lacuna, a decisão voltava ao monarca e ao tribunal da Corte.",
+            "Hespanha distingue o peso conferido à Glosa da história da força de Bártolo: a autoridade decisória deste último é explicada pelas Ordenações como uso anterior, não como simples imposição régia originária. Em 1521, as Manuelinas ampliaram o critério do pecado e admitiram a boa razão do direito romano, mas permitiram que a opinião comum dos doutores afastasse Bártolo. As Filipinas preservaram a substância e deslocaram a regra para o livro processual."
+          ],
+          "source": "Hespanha 1982",
+          "locator": "pp. 500–503 [páginas impressas 12–15]"
+        },
+        {
+          "title": "O humanismo critica o método sem apagar o foro",
+          "paragraphs": [
+            "O humanismo jurídico investiu na depuração filológica e histórica das fontes: comparar manuscritos, recuperar o sentido original e corrigir interpolações parecia mais seguro do que multiplicar construções escolásticas sobre textos corrompidos. Essa crítica abalou a confiança automática nas autoridades medievais, mas não ofereceu por si só uma técnica uniforme para decidir cada litígio.",
+            "Em Portugal, a dificuldade prática persistiu. A formação humanista conviveu com a tradição do direito comum, enquanto a pluralidade de fontes e a insegurança dos julgadores favoreceram a praxística, as consultas, os estilos e a decisão régia como mecanismos de orientação. A mudança intelectual não equivaleu a uma substituição imediata da prática forense."
+          ],
+          "source": "Hespanha 1982",
+          "locator": "cap. 15, seção sobre humanismo jurídico; pp. 516–530"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Portugal não reconhecia sujeição política ao Imperador. Por que isso não impediu a recepção do direito romano?",
+          "choices": [
+            "A recusa da sujeição tornava automaticamente romanas todas as leis portuguesas.",
+            "A recepção podia apoiar-se na autoridade régia, na tradição universitária e na utilidade subsidiária, não apenas na sujeição imperial.",
+            "A recepção ocorreu apenas porque o direito canônico proibia fontes locais.",
+            "O direito romano só ingressou após Portugal aceitar a jurisdição imperial."
+          ],
+          "answer": 1,
+          "why": "Exemptio imperii não excluiu a recepção; a plenitudo potestatis e os canais acadêmicos e eclesiásticos deram-lhe bases próprias.",
+          "source": "Hespanha 1982, pp. 489–491"
+        },
+        {
+          "prompt": "Qual sequência expressa corretamente a ordem subsidiária afonsina diante de um caso?",
+          "choices": [
+            "Direito romano; lei do reino; opinião de qualquer doutor; tribunal local.",
+            "Lei do reino/estilo/costume; fontes comuns com critério do pecado; glosas de Acúrsio; Bártolo; recurso ao monarca na lacuna final.",
+            "Cânones em todo caso; rei; Acúrsio; costumes locais.",
+            "Bártolo; costume; direito canônico; lei do reino; decisão livre do juiz."
+          ],
+          "answer": 1,
+          "why": "A sequência preserva a primazia das fontes do reino e organiza os desempates para as lacunas subsequentes.",
+          "source": "Hespanha 1982, pp. 500–502"
+        },
+        {
+          "prompt": "Qual alteração caracteriza as Ordenações Manuelinas de 1521 em relação à solução afonsina?",
+          "choices": [
+            "O direito romano foi excluído por completo das fontes subsidiárias.",
+            "O juiz local recebeu liberdade irrestrita para criar a solução.",
+            "Bártolo passou a prevalecer sempre, mesmo contra a opinião comum.",
+            "A opinião comum dos doutores podia afastar Bártolo e o critério do pecado ganhou alcance ampliado."
+          ],
+          "answer": 3,
+          "why": "A reforma desamarra a autoridade fixa de Bártolo e amplia o critério do pecado, além de admitir o direito romano pela boa razão.",
+          "source": "Hespanha 1982, pp. 502–503"
+        },
+        {
+          "prompt": "Qual distinção melhor separa o programa humanista da prática jurídica cotidiana?",
+          "choices": [
+            "A praxística criou a crítica textual e eliminou consultas e estilos.",
+            "O humanismo rejeitava qualquer estudo histórico e resolvia os processos por costume oral.",
+            "O programa humanista substituiu imediatamente o direito comum nas decisões judiciais.",
+            "A crítica filológica buscava recuperar fontes e sentidos; o foro ainda precisava de regras de decisão e orientação prática."
+          ],
+          "answer": 3,
+          "why": "A crítica aos métodos medievais não forneceu por si só um mecanismo pronto que encerrasse a insegurança forense.",
+          "source": "Hespanha 1982, pp. 516–530"
+        },
+        {
+          "prompt": "As Filipinas transferiram a regra das fontes subsidiárias do Livro II para o Livro III. Que consequência Hespanha destaca?",
+          "choices": [
+            "O direito canônico foi abolido nos tribunais civis.",
+            "Bártolo foi restaurado como fonte única e superior.",
+            "A regra passou a aparecer como norma de julgamento no contexto processual.",
+            "A lei régia perdeu primazia diante dos costumes."
+          ],
+          "answer": 2,
+          "why": "A mudança de localização deu feição mais propriamente jurídica e processual a uma regra antes situada no quadro dos poderes temporal e espiritual.",
+          "source": "Hespanha 1982, p. 503"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "aula": "03",
+      "coverage": [
+        {
+          "source": "Tau 2024",
+          "locator": "pp. 29–70 [páginas impressas 1–42]",
+          "status": "partial",
+          "note": "A aula desenvolve crença casuísta, herança romana e comum, caso/fato/ocasião, providência e lei viva, probabilismo, barroco, desigualdade, Bermúdez, Solórzano, Matienzo, Mendoza e Cuzco. O recorte final concentra-se na argumentação até p. 35 e pouco examina a consequência institucional e epistemológica das páginas 36–70: ofícios e consultas, resolução prudencial, papel do letrado e a tensão entre caso e regra/sistema. Há ao menos seis itens de prova existentes; os tópicos finais precisam de complemento."
+        }
+      ],
+      "sections": [
+        {
+          "title": "A prudência letrada opera entre norma e circunstância",
+          "paragraphs": [
+            "A valorização do caso não elimina a norma nem transforma toda decisão em arbítrio pessoal. O jurista letrado recebe consultas, examina os fatos e suas circunstâncias, compara autoridades e propõe uma solução prudente para aquela situação. A decisão depende de experiência e discernimento porque casos diferentes podem exigir medidas distintas, mas continua vinculada à tradição jurídica, aos textos e à responsabilidade do ofício.",
+            "Essa mediação ajuda a entender por que o casuísmo podia conviver com leis régias e com uma ordem hierárquica. A lei fornece orientação geral; a prudência avalia se e como ela alcança aquele caso, lugar, tempo e sujeito. A prática casuísta é, portanto, uma forma de produção e ajuste do direito no trabalho institucional dos ministros."
+          ],
+          "source": "Tau 2024",
+          "locator": "pp. 36–44 [páginas impressas 8–16]"
+        },
+        {
+          "title": "A consulta integra governo e administração das Índias",
+          "paragraphs": [
+            "A consulta jurídica também organiza a relação entre autoridades distantes e realidades locais. Governadores, vice-reis e conselhos dependem de informações sobre pessoas, províncias e circunstâncias para decidir; os letrados traduzem essa informação em pareceres que permitem governar sem presumir que uma fórmula única antecipe todas as situações.",
+            "Esse mecanismo não garante igualdade nem neutralidade. O ajuste pode atender a diferenças locais e, ao mesmo tempo, reproduzir privilégios e estatutos desiguais. Por isso, a adaptação casuísta deve ser examinada junto das instituições e das posições sociais envolvidas, não como simples benevolência judicial."
+          ],
+          "source": "Tau 2024",
+          "locator": "pp. 45–58 [páginas impressas 17–30]"
+        },
+        {
+          "title": "O caso persiste dentro da disputa com o sistema",
+          "paragraphs": [
+            "A oposição entre casuísmo e sistema não deve ser projetada como se os juristas antigos escolhessem sempre entre decisões sem regra e códigos completos. O texto acompanha mudanças na maneira de ordenar o conhecimento jurídico: cresce a pressão por esquemas mais gerais, mas a diversidade dos fatos continua a desafiar sua aplicação. O caso permanece como teste da capacidade explicativa da regra e como unidade concreta da decisão.",
+            "Ler Tau exige, assim, separar a linguagem posterior de “casuísmo” da experiência histórica dos juristas e reconhecer que a sistematização não apaga automaticamente a prudência. A persistência do problema do caso ajuda a explicar a progressão gradual, em vez de uma ruptura instantânea, entre modos casuístas de argumentar e projetos de sistema."
+          ],
+          "source": "Tau 2024",
+          "locator": "pp. 59–70 [páginas impressas 31–42]"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "O que torna o casuísmo uma crença social, na interpretação retomada por Tau?",
+          "choices": [
+            "É uma disposição profunda de compreender a realidade, vivida como pressuposto antes de ser formulada como teoria explícita.",
+            "É uma reação exclusivamente americana contra toda lei régia.",
+            "É uma opinião individual que precisa ser provada a cada uso.",
+            "É uma técnica codificada pelos juristas do século XVI sob esse nome."
+          ],
+          "answer": 0,
+          "why": "Tau contrapõe a crença social, incorporada à percepção coletiva, à ideia explicitamente formulada e discutida.",
+          "source": "Tau 2024, pp. 2–3"
+        },
+        {
+          "prompt": "Que consequência a máxima de Bermúdez de Pedraza sobre a mudança dos fatos tem para a regra universal?",
+          "choices": [
+            "Pequenas variações fáticas podem alterar a solução, e uma exceção basta para expor limites da regra geral.",
+            "As circunstâncias são irrelevantes se houver uma definição jurídica.",
+            "A regra universal elimina a necessidade de apurar os fatos.",
+            "O rei deve proibir consultas sobre casos particulares."
+          ],
+          "answer": 0,
+          "why": "A variabilidade dos fatos e das circunstâncias torna difícil formular regra que cubra todas as hipóteses sem exceção.",
+          "source": "Tau 2024, pp. 32–33"
+        },
+        {
+          "prompt": "Como o exemplo do polvo invocado por Solórzano sustenta a adaptação jurídica?",
+          "choices": [
+            "A mudança de cor demonstra que os fatos não podem ser conhecidos.",
+            "O legislador deve impor uma única lei a todas as províncias para uniformizar os costumes.",
+            "A lei deve variar conforme províncias e circunstâncias, assim como o polvo muda de cor conforme o lugar.",
+            "As leis antigas são sempre superiores a qualquer adaptação local."
+          ],
+          "answer": 2,
+          "why": "A imagem serve para defender ajuste provincial da lei e rejeitar cumprimento uniforme em realidades diversas.",
+          "source": "Tau 2024, pp. 34–35"
+        },
+        {
+          "prompt": "Qual contraste aparece entre a abertura igualitária nas Índias do século XVI e a ordem do século XVII?",
+          "choices": [
+            "A ordem do século XVI já elimina distinções de estatuto e jurisdição.",
+            "A igualdade jurídica plena do século XVII substitui privilégios medievais.",
+            "Os foros especiais tornam impossível qualquer decisão casuísta.",
+            "A tendência inicial de igualdade essencial cede espaço a hierarquias, foros e estatutos diferenciados."
+          ],
+          "answer": 3,
+          "why": "Tau descreve equilíbrio quinhentista e posterior reforço da hierarquia e dos foros, em tensão com a crença casuísta.",
+          "source": "Tau 2024, pp. 30–32"
+        },
+        {
+          "prompt": "Por que a consulta jurídica é compatível com o casuísmo sem equivaler a arbítrio?",
+          "choices": [
+            "Porque o parecer ajusta textos e autoridades às circunstâncias por prudência institucional.",
+            "Porque transforma qualquer opinião em lei geral automaticamente.",
+            "Porque impede a consideração de provas e fatos locais.",
+            "Porque substitui toda norma por vontade pessoal do ministro."
+          ],
+          "answer": 0,
+          "why": "A solução particular é construída por um letrado dentro de uma prática institucional e argumentativa, não por decisão desvinculada de fontes.",
+          "source": "Tau 2024, pp. 36–44"
+        },
+        {
+          "prompt": "Qual leitura evita tratar casuísmo e sistema como uma oposição absoluta?",
+          "choices": [
+            "A chegada de qualquer projeto sistemático elimina por completo o caso concreto.",
+            "A generalização pode avançar enquanto o caso continua a testar a regra e a exigir interpretação prudencial.",
+            "Os juristas antigos usavam “casuísmo” como nome técnico uniforme para sua escola.",
+            "Casuísmo significa ausência de normas e sistema significa ausência de decisões."
+          ],
+          "answer": 1,
+          "why": "Tau apresenta uma transformação histórica gradual: a sistematização cresce, mas não faz desaparecer o problema da aplicação ao caso.",
+          "source": "Tau 2024, pp. 59–70"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "aula": "04",
+      "coverage": [
+        {
+          "source": "Flores 2017",
+          "locator": "pp. 153–180; seções 1–6",
+          "status": "partial",
+          "note": "A aula já articula Magistério regional, terminologia política, reduções e autonomia cotutelada. O artigo também fundamenta a leitura na crítica das fontes e nos pressupostos historiográficos; convém explicitar que tutela e proteção coexistiam com a incorporação imperial, sem reduzir a atuação eclesial a uma narrativa unívoca."
+        }
+      ],
+      "sections": [
+        {
+          "title": "A crítica das fontes e os limites da interpretação",
+          "paragraphs": [
+            "Flores propõe tratar o caso como problema de método: a atuação eclesial na América não se deixa explicar apenas como tutela opressora nem como proteção suficiente dos indígenas. O texto confronta leituras historiográficas distintas e pergunta quais critérios permitem compreender a mediação da Igreja no contexto da conquista. A legislação conciliar e sinodal é examinada em relação às práticas e aos conflitos locais, sem tomar a norma como descrição automática do que ocorria.",
+            "O artigo situa essa questão nas disputas sobre os títulos da Coroa castelhana, a liberdade e o trabalho indígena e a construção de uma ordem eclesial americana. A legislação canônica favorável aos indígenas é relevante, mas operava dentro dos domínios da monarquia e do Padroado. Assim, a análise deve preservar a tensão entre evangelização, jurisdição, proteção e poder político."
+          ],
+          "source": "Flores 2017",
+          "locator": "seções 1–2, pp. 159–164"
+        },
+        {
+          "title": "Reduções: autonomia sob cotutela",
+          "paragraphs": [
+            "A autonomia das reduções não significava soberania indígena separada da monarquia ou da Igreja. O arranjo combinava espaços de organização comunitária com tutela eclesial e enquadramento político colonial. Por isso, a noção de autonomia cotutelada descreve uma margem de organização que coexistia com poderes externos e com a evangelização conduzida por agentes eclesiásticos.",
+            "A leitura dos concílios limenses e da organização das reduções pede atenção à distância entre formulação normativa e implementação. As normas são indícios de projetos de governo e de resolução de conflitos, mas sua aplicação dependia dos agentes, das circunstâncias e das relações locais. Isso impede que se confunda a proteção prevista no Magistério com a eliminação das assimetrias coloniais."
+          ],
+          "source": "Flores 2017",
+          "locator": "seções 5–6, pp. 170–178"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Qual procedimento corresponde ao método proposto por Flores para estudar a atuação eclesial na América?",
+          "choices": [
+            "Ler normas conciliares junto aos conflitos e às interpretações historiográficas, sem presumir que a regra descreva sua execução.",
+            "Considerar a atuação da Igreja exclusivamente como resistência indígena ao domínio castelhano.",
+            "Tratar toda norma protetiva como prova de que a tutela colonial deixou de existir.",
+            "Explicar a ação eclesial somente pela política da Coroa, descartando a linguagem pastoral."
+          ],
+          "answer": 0,
+          "why": "O artigo relaciona legislação, prática e disputa historiográfica e recusa explicações monocausais.",
+          "source": "Flores 2017, seção 1, pp. 159–161"
+        },
+        {
+          "prompt": "Por que a legislação canônica favorável aos indígenas não resolve, por si só, a avaliação do poder eclesial?",
+          "choices": [
+            "Porque os indígenas não eram considerados no debate sobre liberdade e trabalho.",
+            "Porque a proteção normativa coexistia com o Padroado e com estruturas políticas da monarquia castelhana.",
+            "Porque os concílios limenses foram apenas reuniões sem efeitos normativos.",
+            "Porque a legislação não tinha qualquer relação com a administração colonial."
+          ],
+          "answer": 1,
+          "why": "Flores coloca as disposições canônicas dentro do contexto político e jurisdicional dos domínios castelhanos.",
+          "source": "Flores 2017, introdução, pp. 155–158"
+        },
+        {
+          "prompt": "Uma pesquisa encontra uma norma conciliar que prevê proteção indígena, mas registros locais mostram conflitos persistentes. Qual conclusão é mais compatível com o artigo?",
+          "choices": [
+            "A norma é irrelevante porque não impediu todos os conflitos.",
+            "A persistência do conflito prova que a norma não foi promulgada.",
+            "Os registros locais devem ser descartados em favor da norma oficial.",
+            "A distância entre norma e prática deve ser investigada como parte da história da mediação eclesial."
+          ],
+          "answer": 3,
+          "why": "O texto distingue prescrição normativa e realidade histórica, tratando sua relação como problema de pesquisa.",
+          "source": "Flores 2017, seção 1, pp. 159–162"
+        },
+        {
+          "prompt": "O que expressa melhor a ideia de autonomia cotutelada das reduções?",
+          "choices": [
+            "Ausência de qualquer projeto de evangelização ou de governo.",
+            "Substituição das autoridades indígenas por uma administração exclusivamente civil.",
+            "Organização local com margem de autonomia dentro de relações de tutela e de poder colonial.",
+            "Independência política completa em relação à Coroa e à Igreja."
+          ],
+          "answer": 2,
+          "why": "A formulação reúne margem organizativa e permanência de tutelas e enquadramentos externos.",
+          "source": "Flores 2017, seção 6, pp. 176–178"
+        },
+        {
+          "prompt": "Qual pergunta melhor orienta a leitura da terminologia de filosofia política nos documentos eclesiais limenses?",
+          "choices": [
+            "Como conceitos políticos se combinam com a linguagem religiosa e pastoral diante de conflitos concretos?",
+            "Como provar que os documentos reproduzem sem alterações o direito europeu?",
+            "Como eliminar toda referência religiosa para recuperar o sentido jurídico puro?",
+            "Como separar os concílios da organização das doutrinas e reduções?"
+          ],
+          "answer": 0,
+          "why": "A seção examina precisamente a mistura de léxico político e linguagem religiosa na mediação eclesial.",
+          "source": "Flores 2017, seção 4, pp. 168–170"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "aula": "05",
+      "coverage": [
+        {
+          "source": "Duve 2020",
+          "locator": "seções 1–8, pp. 3–43",
+          "status": "partial",
+          "note": "A aula já cobre intertextualidade diacrônica, saturação informacional, tradução, forum internum, teologia prática, definição funcional, livros em ação e circulação imperial. Reforçar a distinção entre informação e conhecimento normativo e a forma como a prática concretiza materiais heterogêneos, além da dimensão religiosa e secular."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Da informação ao conhecimento normativo",
+          "paragraphs": [
+            "Duve distingue a disponibilidade de informação da produção de conhecimento normativo. A circulação de textos, manuscritos, regras e autoridades não gera automaticamente uma solução jurídica: profissionais selecionam, traduzem e relacionam esses materiais diante de problemas concretos. O conhecimento aparece no trabalho de interpretação e concretização que transforma referências dispersas em orientação para agir.",
+            "Essa perspectiva evita imaginar o direito como simples aplicação dedutiva de uma norma pronta. Em situações específicas, juristas e teólogos articulavam textos de origens e estatutos diferentes; a prática jurídica era também uma atividade intelectual de escolha, comparação e justificação. A historicidade do direito pode, assim, ser estudada como processo de intertextualidade diacrônica: textos anteriores continuavam a operar em novos contextos."
+          ],
+          "source": "Duve 2020",
+          "locator": "seções 2 e 3, pp. 5–16"
+        },
+        {
+          "title": "Normatividade religiosa e secular em interação",
+          "paragraphs": [
+            "O artigo mostra que a produção de conhecimento normativo religioso e secular se desenvolveu em interação. A teologia prática não era exterior à resolução de problemas sociais: confissão, consciência e cura das almas envolviam juízos sobre condutas e relações. Ao mesmo tempo, as práticas jurídicas e os textos de governo recorriam a saberes religiosos e a autoridades teológicas.",
+            "Por isso, a literatura pragmática deve ser reconhecida por sua função, não por pertencer a uma única disciplina. Textos voltados a orientar decisões podiam atravessar fronteiras entre teologia, direito, governo e vida cotidiana. O critério central é observar como eram usados e que problemas ajudavam a tratar, inclusive quando circulavam em formatos pequenos e portáteis."
+          ],
+          "source": "Duve 2020",
+          "locator": "seções 4–6, pp. 17–26"
+        },
+        {
+          "title": "Livros em ação e escala imperial",
+          "paragraphs": [
+            "Estudar livros jurídicos em ação requer acompanhar práticas de leitura, ensino, consulta e uso, em vez de limitar-se ao conteúdo de tratados canônicos. O livro podia participar da decisão e da administração sem ser, por si só, uma lei promulgada. Seus efeitos dependiam dos leitores, das situações e das redes que o faziam circular.",
+            "A circulação de pequenos livros em grandes impérios evidencia que a produção normativa não se restringia aos centros metropolitanos nem aos grandes códigos. A pergunta de Duve é como objetos escritos modestos participavam da administração e da formação de saberes em territórios extensos. A circulação imperial envolvia apropriações locais e traduções, e não apenas transmissão linear de um modelo pronto."
+          ],
+          "source": "Duve 2020",
+          "locator": "seções 7–8, pp. 27–31"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Na abordagem de Duve, quando a circulação de informação se torna produção de conhecimento normativo?",
+          "choices": [
+            "Quando uma autoridade publica um código único para todo o império.",
+            "Quando a tradução elimina as diferenças entre os contextos locais.",
+            "Quando textos são reunidos em grande quantidade, independentemente do uso.",
+            "Quando agentes selecionam e interpretam materiais para orientar uma questão prática."
+          ],
+          "answer": 3,
+          "why": "O conhecimento normativo se produz pela seleção, interpretação e concretização em situações práticas.",
+          "source": "Duve 2020, seções 2–3, pp. 5–16"
+        },
+        {
+          "prompt": "O que significa dizer que a literatura pragmática é definida funcionalmente?",
+          "choices": [
+            "Que só textos escritos por juristas profissionais pertencem a ela.",
+            "Que sua identificação depende do uso para orientar práticas e decisões, não de uma disciplina única.",
+            "Que seu conteúdo deve ser uma norma promulgada pelo soberano.",
+            "Que qualquer texto antigo é automaticamente pragmático."
+          ],
+          "answer": 1,
+          "why": "A definição do artigo privilegia a função normativa do texto em vez de seu campo disciplinar.",
+          "source": "Duve 2020, seção 6, pp. 22–26"
+        },
+        {
+          "prompt": "Um pesquisador encontra um manual de confissão usado por clérigos para decidir casos de consciência. Qual leitura se aproxima mais de Duve?",
+          "choices": [
+            "Pode ser estudado como conhecimento normativo religioso em uso prático.",
+            "É matéria apenas espiritual e, portanto, alheia à produção normativa.",
+            "Só terá relevância jurídica se virar lei régia.",
+            "Deve ser tratado apenas como literatura devocional sem relação com decisões."
+          ],
+          "answer": 0,
+          "why": "O artigo inclui o forum internum e a teologia prática na análise do conhecimento normativo.",
+          "source": "Duve 2020, seções 4–5, pp. 17–21"
+        },
+        {
+          "prompt": "Por que a noção de intertextualidade diacrônica é útil para a história do direito?",
+          "choices": [
+            "Porque prova que os textos mantêm significado idêntico ao longo do tempo.",
+            "Porque limita o estudo às fontes contemporâneas de cada decisão.",
+            "Porque substitui a análise da prática por uma cronologia de livros.",
+            "Porque permite observar como textos anteriores são retomados e recontextualizados em problemas posteriores."
+          ],
+          "answer": 3,
+          "why": "O artigo acompanha a continuidade e a transformação de referências textuais através do tempo.",
+          "source": "Duve 2020, seção 2, pp. 5–10"
+        },
+        {
+          "prompt": "O que se perde ao estudar apenas grandes tratados e códigos, sem acompanhar livros modestos e seu uso?",
+          "choices": [
+            "A possibilidade de identificar autores individuais.",
+            "A distinção entre direito e teologia, que Duve considera universal.",
+            "A prova de que livros pequenos eram sempre mais influentes que códigos.",
+            "A possibilidade de investigar como o conhecimento normativo circulava e era empregado em práticas cotidianas."
+          ],
+          "answer": 3,
+          "why": "Duve propõe observar livros em ação e a circulação de formatos pragmáticos na administração e na prática.",
+          "source": "Duve 2020, seções 7–8, pp. 27–31"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "aula": "06",
+      "coverage": [
+        {
+          "source": "Flores e Risso 2022",
+          "locator": "pp. 81–99; seções 1–4",
+          "status": "partial",
+          "note": "A aula já apresenta trajetória de Solórzano, Política Indiana, quatro fontes, auctoritas e justiça. O artigo desenvolve com mais detalhe o contexto de publicação, a resposta a críticos e a classificação territorial e das intenções públicas; convém tornar explícitos os três sentidos de justiça e as tensões entre defesa imperial e prudência jurídica."
+        },
+        {
+          "source": "Jaeger Requejo, tradução brasileira",
+          "locator": "seções 1–3 e Conclusões; tradução de texto originalmente publicado em 1997, pp. 95–102",
+          "status": "added",
+          "note": "Leitura recomendada não está incorporada. Acrescentar a importância da Universidade de San Marcos, das redes familiares e da continuidade entre cátedra, magistratura, Cabildo e aconselhamento governamental, sem transformar o panorama prosopográfico em biografia de Solórzano."
+        }
+      ],
+      "sections": [
+        {
+          "title": "A justiça como linguagem de decisão",
+          "paragraphs": [
+            "Flores e Risso mostram que a Política Indiana mobiliza sentidos distintos de justiça para responder a problemas de governo e de legitimidade. A justiça pode referir-se à ordem jurídica e às autoridades invocadas, à decisão equitativa adequada ao caso e à pretensão de ordenar corretamente a comunidade política. A análise exige identificar qual sentido está em jogo, pois uma afirmação sobre justiça não é automaticamente uma descrição neutra das relações coloniais.",
+            "A posição de Solórzano combina defesa da monarquia com trabalho de jurista prático. Sua erudição e o recurso a fontes não eliminam o caráter situado da obra: a discussão sobre a conquista, a liberdade indígena, as encomiendas, o Patronato e a Fazenda Real integra o esforço de justificar e organizar o domínio. A leitura deve reconhecer simultaneamente a sofisticação jurídica e a finalidade política do tratado."
+          ],
+          "source": "Flores e Risso 2022",
+          "locator": "seção 3, pp. 90–95"
+        },
+        {
+          "title": "Juristas peruanos e instituições locais",
+          "paragraphs": [
+            "A leitura recomendada de Jaeger Requejo amplia o quadro para além de Solórzano. O panorama dos juristas peruanos do século XVII evidencia a Universidade de San Marcos como eixo de formação e continuidade intelectual. Juristas podiam circular entre cátedras, magistratura, funções eclesiásticas, Cabildo e aconselhamento de vice-reis; essas posições ligavam produção escrita, ensino e governo.",
+            "A formação desse grupo não foi homogênea: havia pessoas nascidas no Peru e outras vindas da Península ou de outros territórios, e trajetórias diversas de direito civil e canônico. Jaeger também destaca vínculos familiares e redes de poder, bem como o peso de questões indígenas, como mita, composição de terras e extirpação de idolatrias. A escala prosopográfica ajuda a compreender a infraestrutura humana da prática jurídica colonial, sem reduzir cada jurista a um simples executor das ordens régias."
+          ],
+          "source": "Jaeger Requejo",
+          "locator": "seções 1–3 e Conclusões"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Qual é a leitura mais adequada da relação entre a Política Indiana e a legitimidade do domínio espanhol?",
+          "choices": [
+            "É uma compilação oficial promulgada como código em 1647.",
+            "É um trabalho jurídico erudito que também participa da defesa e da organização do domínio monárquico.",
+            "É uma defesa exclusiva da autonomia indígena contra toda autoridade régia.",
+            "É uma obra puramente descritiva, sem finalidade política."
+          ],
+          "answer": 1,
+          "why": "O estudo associa a atuação prática e a erudição de Solórzano ao problema político de justificar e administrar as Índias.",
+          "source": "Flores e Risso 2022, seções 2–3, pp. 86–95"
+        },
+        {
+          "prompt": "Que mudança caracteriza a Política Indiana de 1647 em relação aos tomos latinos anteriores?",
+          "choices": [
+            "Reformulou os tratados de 1629 e 1639 em castelhano, acrescentando e reorganizando matérias.",
+            "Abandonou o direito romano e canônico em favor exclusivo de costumes indígenas.",
+            "Foi publicada antes do retorno de Solórzano da América.",
+            "Foi uma tradução literal sem alterações."
+          ],
+          "answer": 0,
+          "why": "O texto de 1647 é uma reformulação madura, não mera tradução, e reuniu matérias em seis livros.",
+          "source": "Flores e Risso 2022, seção 2, pp. 86–89"
+        },
+        {
+          "prompt": "Qual conjunto identifica as quatro fontes normativas destacadas para a oficina jurídica de Solórzano?",
+          "choices": [
+            "Direito romano, direito canônico, Ius Commune e cédulas e ordenanças régias.",
+            "Costume indígena, jurisprudência inglesa, direito comercial e decretos municipais.",
+            "Cédulas régias, apenas, interpretadas sem autoridades anteriores.",
+            "Direito natural, decisões inquisitoriais, leis francesas e tratados diplomáticos."
+          ],
+          "answer": 0,
+          "why": "A aula e o artigo indicam a articulação dessas quatro tradições no raciocínio de Solórzano.",
+          "source": "Flores e Risso 2022, seção 3, pp. 91–93"
+        },
+        {
+          "prompt": "Qual conclusão pode ser extraída do panorama de Jaeger Requejo sobre os juristas peruanos do século XVII?",
+          "choices": [
+            "A Universidade de San Marcos foi um eixo de formação ligado a carreiras jurídicas e políticas diversas.",
+            "Todos os juristas eram naturais de Lima e atuavam apenas como professores.",
+            "Os juristas não participavam de questões relativas à população indígena.",
+            "A imprensa chegou ao Peru apenas no fim do século XVII."
+          ],
+          "answer": 0,
+          "why": "Jaeger descreve a Universidade de San Marcos e trajetórias entre ensino, magistratura, Igreja e governo.",
+          "source": "Jaeger Requejo, seções 1–3 e Conclusões"
+        },
+        {
+          "prompt": "Como o estudo de redes familiares e carreiras institucionais complementa a análise de Solórzano?",
+          "choices": [
+            "Prova que as decisões jurídicas eram determinadas exclusivamente por parentesco.",
+            "Mostra a infraestrutura social que sustentava a produção e a prática jurídica colonial.",
+            "Demonstra que a Universidade de San Marcos não tinha papel relevante.",
+            "Substitui a leitura das obras por biografias individuais sem contexto."
+          ],
+          "answer": 1,
+          "why": "Jaeger situa os juristas em redes de universidade, magistratura, Cabildo e famílias, ampliando a escala da análise.",
+          "source": "Jaeger Requejo, Conclusões"
+        },
+        {
+          "prompt": "Qual alternativa descreve melhor o uso de auctoritas na argumentação de Solórzano?",
+          "choices": [
+            "A substituição da argumentação jurídica por citações literárias sem função.",
+            "A recusa de qualquer fonte anterior para afirmar originalidade absoluta.",
+            "A seleção de autoridades e textos para fundamentar uma solução a uma questão concreta.",
+            "A aplicação automática de uma única lei régia sem interpretação."
+          ],
+          "answer": 2,
+          "why": "Auctoritas e quæstio estruturam a seleção de fontes que sustenta a resposta prática do jurista.",
+          "source": "Flores e Risso 2022, seção 3, pp. 91–94"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "aula": "07",
+      "coverage": [
+        {
+          "source": "Tau 2023a",
+          "locator": "pp. 313–354 (revista)",
+          "status": "live",
+          "note": "Aula percorre a realidade local, mosaico consuetudinário, interação lei-costume, usos indígenas e espaço intelectual do costume; acrescenta o caso Beruti como ponte à historiografia posterior."
+        },
+        {
+          "source": "Tau 2023b",
+          "locator": "pp. 27–49 (revista)",
+          "status": "partial",
+          "note": "A cultura do código, a volta dogmática/histórica e a ambivalência do costume aparecem; faltam distinções mais explícitas entre retorno especulativo, positivo restrito e histórico necessário, e o contraste Gény/Altamira."
+        },
+        {
+          "source": "Hespanha 2006 (recomendado)",
+          "locator": "§§ 1–6; pp. 59–90 da revista",
+          "status": "partial",
+          "note": "Compatível com a autonomia jurídica colonial e pluralismo; a aula menciona o argumento indiretamente, sem desenvolver a tese brasileira da abertura do direito comum e os mecanismos de costume, graça e privilégio."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Autonomia colonial e pluralismo do ordenamento",
+          "paragraphs": [
+            "Hespanha adverte que a existência de um direito colonial brasileiro não se prova apenas procurando leis especiais para o Brasil. No Antigo Regime, a autonomia podia nascer do preenchimento local dos espaços de abertura e indeterminação do direito comum, por práticas judiciais e consuetudinárias.",
+            "Essa chave aproxima, sem confundir, as experiências portuguesa e hispano-americana: leis régias conviviam com costumes, privilégios, graça e decisões de magistrados. A ordem colonial era plural e ambivalente; práticas locais podiam contestar a aplicação de uma regra geral e adquirir estabilidade pela repetição. Por isso, a história jurídica deve observar a prática que concretizava o direito, além do inventário legislativo."
+          ],
+          "source": "Hespanha 2006",
+          "locator": "§§ 1–3.2; pp. 59–74 da revista"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Qual mudança caracteriza a chamada cultura do código?",
+          "choices": [
+            "O costume passa a prevalecer automaticamente sobre qualquer código.",
+            "A lei escrita passa a ser tratada como medida central do direito, também no ensino e na prática jurídica.",
+            "Os tribunais deixam de interpretar textos legais.",
+            "A legislação colonial é substituída por decisões locais sem escrita."
+          ],
+          "answer": 1,
+          "why": "Tau descreve a codificação como modelo que se expande para doutrina, ensino e jurisprudência, marginalizando o costume.",
+          "source": "Tau 2023b, pp. 27–31"
+        },
+        {
+          "prompt": "Como Tau caracteriza o retorno moderno do costume?",
+          "choices": [
+            "É amplo no pensamento jurídico, restrito no direito positivo e necessário para a história jurídica.",
+            "Restaura integralmente a antiga posição do costume como fonte central.",
+            "Elimina a distinção entre fato e norma.",
+            "Ocorre exclusivamente por códigos civis indígenas."
+          ],
+          "answer": 0,
+          "why": "O retorno não recompõe a ordem antiga: é especulativamente amplo, positivo e setorialmente limitado, e indispensável à pesquisa histórica.",
+          "source": "Tau 2023b, pp. 35–38"
+        },
+        {
+          "prompt": "Qual era o propósito histórico de Altamira ao estudar o costume?",
+          "choices": [
+            "Demonstrar que a lei régia sempre prevalecia na prática.",
+            "Reconstruir o direito vivido, incluindo práticas capazes de criar ou modificar o direito.",
+            "Restringir a história jurídica à legislação promulgada.",
+            "Defender que a codificação abolira os usos mercantis."
+          ],
+          "answer": 1,
+          "why": "Altamira considerava insuficiente uma história apenas legislativa e investigava lei aplicada e costume nascente.",
+          "source": "Tau 2023b, §§ 3.2–3.3, pp. 39–44"
+        },
+        {
+          "prompt": "No argumento de Hespanha, de onde podia decorrer a autonomia do direito colonial brasileiro?",
+          "choices": [
+            "Da aplicação literal e uniforme das leis metropolitanas.",
+            "Da ausência total de autoridade régia.",
+            "Da capacidade local de preencher aberturas e indeterminações do direito comum.",
+            "Somente da promulgação de códigos coloniais completos."
+          ],
+          "answer": 2,
+          "why": "A autonomia jurídica podia formar-se na prática local, inclusive judicial e consuetudinária, dentro dos espaços deixados pelo direito comum.",
+          "source": "Hespanha 2006, § 1, pp. 59–61"
+        },
+        {
+          "prompt": "Por que a prática de Beruti é historicamente relevante na aula?",
+          "choices": [
+            "Demonstra que todo costume era automaticamente válido sem intervenção judicial.",
+            "Marca a primeira codificação argentina.",
+            "Mostra que costumes mercantis podiam ser invocados e reconhecidos contra o confisco legal no caso concreto.",
+            "Prova que não existiam leis régias nas Índias."
+          ],
+          "answer": 2,
+          "why": "A restituição decidida no Conselho evidencia o papel da prática mercantil e da validação judicial, não a inexistência de legislação.",
+          "source": "Tau 2023b, § 3.2, pp. 41–43; aula 07"
+        }
+      ],
+      "gaps": [
+        "Tau 2023a: a fonte integral foi comparada; conservar detalhes de exemplos documentais por página caso a edição impressa seja disponibilizada."
+      ]
+    },
+    {
+      "aula": "08",
+      "coverage": [
+        {
+          "source": "Tau 2025a",
+          "locator": "pp. 12–51 (revista); texto PDF pp. 1–40",
+          "status": "live",
+          "note": "Aula acompanha precedente castelhano, fato e direito, peculiaridade indiana, conhecimento da terra e casuísmo de governo; complementa com casos e passagens do texto integral."
+        },
+        {
+          "source": "Tau 2023a",
+          "locator": "pp. 313–354",
+          "status": "partial",
+          "note": "Aula 07 já introduz variedade local e flexibilidade; a relação com a progressão casuística e com o fundamento social do costume pode ser explicitada."
+        }
+      ],
+      "sections": [
+        {
+          "title": "O caso como produção jurídica situada",
+          "paragraphs": [
+            "Na progressão do casuísmo, o caso não é apenas um exemplo ao qual se subsume uma regra pronta. A apreciação dos fatos, a diversidade das províncias e a distância em relação ao centro podiam orientar a formulação de soluções e a adaptação do direito recebido.",
+            "Tau destaca que a peculiaridade indiana prolongou tendências peninsulares, mas deu-lhes desenvolvimento próprio. A mutabilidade e a diversidade não significavam ausência de juridicidade: costumes, equidade, opiniões de juristas e providências locais participavam da resposta. O conhecimento da terra era, assim, condição prática para governar e julgar, embora a Monarquia também buscasse ordenar e uniformizar."
+          ],
+          "source": "Tau 2025a",
+          "locator": "§§ 2.1–3.3 e 4; PDF pp. 5–24"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Quais categorias Tau associa especialmente à progressão do casuísmo indiano?",
+          "choices": [
+            "Precedente vinculante, stare decisis e separação de poderes.",
+            "Costume imutável, centralização e território homogêneo.",
+            "Fato e caso concreto, diversidade, mutabilidade e distância.",
+            "Abstração, uniformidade, codificação e soberania popular."
+          ],
+          "answer": 2,
+          "why": "O artigo resume a peculiaridade indiana por essas categorias ligadas à experiência americana.",
+          "source": "Tau 2025a, resumo, PDF p. 1"
+        },
+        {
+          "prompt": "Por que a distância importava para a administração das Índias?",
+          "choices": [
+            "Dificultava governar de longe e favorecia respostas ajustadas às circunstâncias locais.",
+            "Impunha a aplicação exclusiva do direito romano.",
+            "Tornava desnecessário conhecer as províncias.",
+            "Eliminava a comunicação entre autoridades e súditos."
+          ],
+          "answer": 0,
+          "why": "Tau relaciona extensão e distância à necessidade de conhecimento local e à adaptação das decisões de governo.",
+          "source": "Tau 2025a, § 3.3, PDF pp. 19–22"
+        },
+        {
+          "prompt": "Como se relacionavam fato e direito no contexto indiano descrito por Tau?",
+          "choices": [
+            "A realidade americana podia participar da criação jurídica por soluções, costumes e interpretações locais.",
+            "A prática anulava de forma geral toda norma régia.",
+            "O fato era sempre irrelevante até sua conversão em lei peninsular.",
+            "O direito se reduzia ao texto da Recopilación."
+          ],
+          "answer": 0,
+          "why": "O artigo critica reduzir juridicidade à lei peninsular e descreve outras vias de elaboração jurídica no contexto colonial.",
+          "source": "Tau 2025a, § 2.2, PDF pp. 9–12"
+        },
+        {
+          "prompt": "Qual papel tinha o conhecimento da terra na progressão do casuísmo?",
+          "choices": [
+            "Servia somente à cartografia, sem relação com o governo.",
+            "Impedida a aplicação de qualquer regra castelhana.",
+            "Informava a adequação das soluções às condições sociais e territoriais americanas.",
+            "Era acessório, pois regras gerais resolviam por si todos os problemas."
+          ],
+          "answer": 2,
+          "why": "O conhecimento territorial sustentava decisões ajustadas, dentro de uma ordem que combinava referências peninsulares e experiência local.",
+          "source": "Tau 2025a, § 4, PDF pp. 27–31"
+        },
+        {
+          "prompt": "O que a expressão ‘peculiaridade indiana’ indica no argumento?",
+          "choices": [
+            "A aplicação direta de códigos contemporâneos.",
+            "Uma ruptura completa com a tradição jurídica peninsular.",
+            "Uma evolução própria na América hispânica a partir de matrizes peninsulares.",
+            "A uniformidade de todas as províncias americanas."
+          ],
+          "answer": 2,
+          "why": "Tau aponta continuidade de categorias peninsulares, mas desenvolvimento específico moldado pela realidade americana.",
+          "source": "Tau 2025a, resumo e § 1, PDF pp. 1–4"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "aula": "09",
+      "coverage": [
+        {
+          "source": "Tau 2025b",
+          "locator": "pp. 47–78 (revista)",
+          "status": "live",
+          "note": "Aula cobre crítica ao casuísmo, propostas sistemáticas, vocabulário de sistema/método/regra e coexistência com resistências sociais."
+        },
+        {
+          "source": "Tau 2025a",
+          "locator": "pp. 12–51 (revista)",
+          "status": "partial",
+          "note": "Aula recupera corretamente a sustentação social do casuísmo; a tensão entre inovação e continuidade poderia ser explicitada como desenvolvimento não linear."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Sistema em progresso, sem substituição instantânea",
+          "paragraphs": [
+            "Tau situa a articulação da ideia de sistema no mundo jurídico hispânico do século XVIII, mas rejeita a imagem de uma aceitação súbita. Elementos sistemáticos já circulavam havia tempo; faltava reuni-los numa elaboração capaz de criticar a jurisprudência casuística dominante.",
+            "A difusão de sistema, método, arte e regra acompanhou novas exigências de ordenação e previsibilidade. Ainda assim, a prática casuística conservou apoio social e resistiu. O ‘reinado absoluto’ do sistema é, portanto, uma figura retórica: a transformação foi gradual, desigual e sujeita a reações, inclusive ao historicismo no fim do século."
+          ],
+          "source": "Tau 2025b",
+          "locator": "§§ 1–4, pp. 47–72"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Em que sentido Tau afirma que a ideia de sistema já estava articulada no século XVIII?",
+          "choices": [
+            "O sistema foi importado pronto e sem antecedentes hispânicos.",
+            "A sociedade inteira abandonou de imediato a jurisprudência casuística.",
+            "Seus elementos amadureciam havia tempo e começaram a formar uma elaboração conjunta no fim do século.",
+            "A codificação já havia encerrado toda controvérsia jurídica."
+          ],
+          "answer": 2,
+          "why": "Tau distingue a presença anterior de elementos sistemáticos de sua consolidação em crítica organizada ao casuísmo.",
+          "source": "Tau 2025b, § 1, pp. 47–49"
+        },
+        {
+          "prompt": "Qual era uma crítica central das ‘vozes críticas’ à ordem casuística?",
+          "choices": [
+            "A jurisprudência não considerava fatos concretos.",
+            "A dispersão de leis, opiniões, costumes e arbítrio produzia incerteza e falta de método.",
+            "Os princípios gerais impediam a administração estatal.",
+            "A existência de costumes locais tornava impossível qualquer direito."
+          ],
+          "answer": 1,
+          "why": "Críticos como Castro descreviam a pluralidade e dispersão como labirinto, propondo um corpo metódico e mais certo.",
+          "source": "Tau 2025b, § 2, pp. 51–57"
+        },
+        {
+          "prompt": "Por que a ideia de sistema não eliminou prontamente o casuísmo?",
+          "choices": [
+            "Porque os tribunais não tinham casos para decidir.",
+            "Porque a concepção casuística continuava apoiada em um tecido social sólido e em práticas jurídicas estabelecidas.",
+            "Porque a Monarquia proibiu qualquer regra geral.",
+            "Porque o sistema era desconhecido dos juristas até o século XIX."
+          ],
+          "answer": 1,
+          "why": "A inovação sistemática enfrentava a permanência social e prática do casuísmo.",
+          "source": "Tau 2025b, § 1, pp. 48–50"
+        },
+        {
+          "prompt": "Que papel desempenham ‘método’ e ‘regra’ na transformação analisada?",
+          "choices": [
+            "Expressam uma aspiração de organizar matérias e soluções por critérios mais gerais e concatenados.",
+            "São vocábulos sem relação com ordenação jurídica.",
+            "Substituem a atividade dos juristas por decisões aleatórias.",
+            "Indicam retorno ao costume oral como única fonte."
+          ],
+          "answer": 0,
+          "why": "Tau examina essas palavras como marcas de transformação e de busca por ordenação sistemática.",
+          "source": "Tau 2025b, § 4, pp. 65–74"
+        },
+        {
+          "prompt": "Como deve ser entendida a expressão ‘reinado absoluto do sistema’?",
+          "choices": [
+            "Como sinônimo de casuísmo.",
+            "Como descrição literal de uma vitória completa e duradoura.",
+            "Como figura retórica, pois pluralidade e resistência persistiram mesmo nos momentos de maior força sistemática.",
+            "Como nome de uma instituição monárquica específica."
+          ],
+          "answer": 2,
+          "why": "Tau afirma que o sistema nunca abarcou completamente a riqueza e pluralidade da esfera jurídica.",
+          "source": "Tau 2025b, § 1, p. 48"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "aula": "10",
+      "coverage": [
+        {
+          "source": "Tau 2026",
+          "locator": "pp. 152–226 (revista); PDF pp. 1–75",
+          "status": "live",
+          "note": "Aula cobre desenvolvimento teórico, racionalismo, valores sociais, segurança, unificação e perfil sistemático do aparelho estatal, com exemplos das Índias e da administração setecentista."
+        },
+        {
+          "source": "Hespanha 2006 (recomendado)",
+          "locator": "§§ 1–6; pp. 59–90 da revista",
+          "status": "partial",
+          "note": "Aula usa o pluralismo e a prática colonial como contraste, mas não resume a tese específica de Hespanha sobre direito colonial brasileiro; é leitura recomendada, não eixo da aula."
+        }
+      ],
+      "sections": [
+        {
+          "title": "A sistematização também avançou no governo",
+          "paragraphs": [
+            "Tau amplia a explicação para além da filosofia: a ideia de sistema recebeu estímulos de mudanças na jurisprudência, na administração, na economia e nas valorações sociais. Segurança e certeza passaram a sustentar a preferência por regras gerais, enquanto o casuísmo tratava a incerteza como parte ordinária da resolução dos casos.",
+            "No governo das Índias, ordenanças, classificação de matérias, organização de arquivos e reforma administrativa revelam impulsos de método e uniformidade. Seus resultados foram parciais diante da distância e da diversidade provincial. O parecer de Porlier, em 1801, é especialmente revelador: ele chamou de sistema o antigo governo coordenado para resistir às Intendências, apropriando-se do prestígio da ordenação sistemática em defesa de uma organização anterior."
+          ],
+          "source": "Tau 2026",
+          "locator": "§§ 7.3–8; pp. 207–213 (PDF pp. 56–62)"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Por que Tau recomenda explicar a ideia de sistema por uma perspectiva social ampla?",
+          "choices": [
+            "Porque a filosofia recebeu estímulos de outros setores e o fenômeno também se manifestou na jurisprudência, no governo e na economia.",
+            "Porque sociedade e direito permaneceram isolados.",
+            "Porque o sistema surgiu exclusivamente de reformas administrativas.",
+            "Porque a filosofia foi irrelevante para o direito."
+          ],
+          "answer": 0,
+          "why": "Tau propõe investigar conexões entre direito, filosofia e transformações sociais, sem reduzir o sistema a uma causa única.",
+          "source": "Tau 2026, §§ 1–2, pp. 152–161"
+        },
+        {
+          "prompt": "Que promessa social fortaleceu a preferência setecentista por um direito sistemático?",
+          "choices": [
+            "Segurança e certeza por meio de regras gerais e ordenação abrangente.",
+            "Supressão de toda atividade administrativa.",
+            "Maior imprevisibilidade das decisões.",
+            "Retorno integral ao direito oral."
+          ],
+          "answer": 0,
+          "why": "A sistematização foi associada à previsibilidade, eficácia e garantia, em contraste com a dispersão percebida no casuísmo.",
+          "source": "Tau 2026, § 7.4, pp. 201–205 (PDF pp. 50–54)"
+        },
+        {
+          "prompt": "O que ilustram as ordenanças de povoamento de 1573 no argumento da aula?",
+          "choices": [
+            "Uma tentativa de antecipar e repetir um traçado geral para novas cidades.",
+            "A rejeição de qualquer planejamento territorial.",
+            "A codificação civil das Índias.",
+            "A independência jurídica das cidades frente à Monarquia."
+          ],
+          "answer": 0,
+          "why": "A repetibilidade do traçado mostra uma forma de ordenar previamente o conjunto, embora a execução dependesse das condições locais.",
+          "source": "Tau 2026, § 8, pp. 211–213 (PDF pp. 60–62)"
+        },
+        {
+          "prompt": "Como Porlier empregou a noção de sistema em 1801?",
+          "choices": [
+            "Para descrever o governo antigo das Índias como conjunto coordenado e contestar a reforma das Intendências.",
+            "Para negar qualquer relação entre justiça e arrecadação.",
+            "Para propor que cada província abandonasse toda organização.",
+            "Para defender as Intendências como ruptura completa com o governo anterior."
+          ],
+          "answer": 0,
+          "why": "Porlier atribuiu ao arranjo antigo uma coordenação semelhante a um todo perfeito, valendo-se do vocabulário sistemático contra as Intendências.",
+          "source": "Tau 2026, § 8, pp. 217–219 (PDF pp. 66–68)"
+        },
+        {
+          "prompt": "Qual limite Tau identifica para as tentativas de uniformização nas Índias?",
+          "choices": [
+            "Obtiveram resultados completos antes do século XVIII.",
+            "As reformas eliminaram toda resistência local.",
+            "Não havia órgãos de governo a organizar.",
+            "A variedade e a distância das províncias restringiram seus resultados, que permaneceram parciais."
+          ],
+          "answer": 3,
+          "why": "Tau reconhece avanços sistematizadores, mas enfatiza limites práticos impostos pela extensão, distância e diversidade territorial.",
+          "source": "Tau 2026, §§ 7.3–8, pp. 209–226"
+        }
+      ],
+      "gaps": [
+        "Hespanha é leitura recomendada vinculada à seção do curso, não capítulo nuclear de Aula 10; sua integração ficou limitada à comparação conceitual."
+      ]
+    },
+    {
+      "aula": "11",
+      "coverage": [
+        {
+          "source": "Hespanha 1978",
+          "locator": "cap. I, pp. 71–149 (edição impressa; OCR local pp. 1–34)",
+          "status": "partial",
+          "note": "A aula acompanha a explicação das condições sociais, profissionais, escolares e de público da prática dogmática, a mudança das fontes e a tensão entre lei e construção dos juristas. Também cobre o ensino reformado, gêneros de obras e usos práticos; faltam algumas distinções concretas e a conclusão do capítulo. O intervalo bibliográfico total pp. 70–164 inclui ainda o capítulo seguinte, sobre os Estatutos Pombalinos, que não é o foco desta aula."
+        },
+        {
+          "source": "Wehling e Wehling 2019",
+          "locator": "seções 1–4; páginas impressas 413–424, conforme cabeçalhos do artigo",
+          "status": "partial",
+          "note": "A aula incorpora argumentos do artigo por meio da discussão da Lei da Boa Razão, fontes e uniformização, mas não desenvolve seu enquadramento mais amplo da centralização administrativa nem as nuances das práticas judiciárias e das conclusões dos autores."
+        }
+      ],
+      "sections": [
+        {
+          "title": "O público real também altera a forma do saber",
+          "paragraphs": [
+            "Hespanha chama atenção para uma categoria particular do auditório: os juízes eleitos, com formação especializada inferior à dos magistrados letrados. A presença desse público podia levar os autores a simplificar a exposição e a privilegiar instrumentos de uso imediato. O gênero do livro, portanto, não depende apenas da intenção do escritor: também responde aos leitores concretos que o foro põe diante dele.",
+            "A prática judiciária não só recebia doutrina pronta. Usos reiterados e decisões podiam adquirir autoridade interpretativa, apesar da tentativa de reservar ao soberano a interpretação autêntica. A coexistência entre assentos, praxe e lei mostra que a centralização formal não eliminou a produção jurídica do foro."
+          ],
+          "source": "Hespanha 1978",
+          "locator": "cap. I, pp. 71–72 e 79–80"
+        },
+        {
+          "title": "A conclusão reúne método, escola e audiência",
+          "paragraphs": [
+            "A prática dogmática dos juristas oitocentistas não se explica por uma causa isolada. O direito que tomavam como objeto, a formação universitária, as exigências da vida profissional e o público a que escreviam condicionavam os conceitos e o estilo das obras. A arqueologia da ciência jurídica proposta por Hespanha investiga essas condições de produção do saber para compreender por que certos argumentos e gêneros se tornaram possíveis.",
+            "O exame de um tipo de obra não basta para medir toda a ciência jurídica: compêndios sistemáticos, comentários, repertórios legislativos e textos voltados ao foro cumprem tarefas distintas. A mudança de vocabulário e de fontes também deve ser lida junto das condições institucionais que davam utilidade a cada gênero."
+          ],
+          "source": "Hespanha 1978",
+          "locator": "cap. I, pp. 115–149"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Na explicação de Hespanha, por que a história da prática jurídica precisa observar o público das obras?",
+          "choices": [
+            "Porque a audiência eliminava diferenças entre tratados e manuais.",
+            "Porque o público determinava sozinho o conteúdo das leis promulgadas.",
+            "Porque só os estudantes podiam consultar obras jurídicas.",
+            "Porque os leitores efetivos podiam condicionar a forma e o grau de dificuldade da exposição."
+          ],
+          "answer": 3,
+          "why": "O auditório previsto e o real influem no gênero e na exposição; não substituem o legislador nem tornam todos os textos iguais.",
+          "source": "Hespanha 1978, cap. I, pp. 71–72"
+        },
+        {
+          "prompt": "O que a ideia de “arqueologia” da ciência jurídica propõe investigar?",
+          "choices": [
+            "A origem material dos manuscritos romanos exclusivamente.",
+            "As condições sociais, profissionais, escolares e de audiência em que o saber jurídico é produzido.",
+            "A separação completa entre direito e sociedade.",
+            "A cronologia das leis sem considerar seus intérpretes."
+          ],
+          "answer": 1,
+          "why": "A arqueologia reconstrói as circunstâncias da prática que condicionam a produção do discurso jurídico.",
+          "source": "Hespanha 1978, cap. I, pp. 71–72"
+        },
+        {
+          "prompt": "Qual era a consequência prática da orientação jusracionalista no ensino jurídico reformado descrita por Hespanha?",
+          "choices": [
+            "A universidade deveria abandonar toda aplicação prática.",
+            "A formação deveria aproximar o estudo teórico da resolução fundamentada de casos.",
+            "A jurisprudência deveria ser excluída do currículo e do foro.",
+            "O ensino deveria limitar-se à memorização de leis nacionais vigentes."
+          ],
+          "answer": 1,
+          "why": "Hespanha destaca o esforço de ligar cursus teórico e vida prática, com exercícios de encontrar e fundamentar soluções.",
+          "source": "Hespanha 1978, cap. I, pp. 106–114"
+        },
+        {
+          "prompt": "Por que os repertórios cronológicos de legislação eram importantes no século XIX português?",
+          "choices": [
+            "Revogavam as leis antigas sempre que uma nova edição era publicada.",
+            "Eram a única forma admitida de doutrina jurídica.",
+            "Supriam falhas na publicação e circulação eficaz das leis, permitindo conhecê-las e localizá-las.",
+            "Substituíam os tribunais por um cadastro de decisões."
+          ],
+          "answer": 2,
+          "why": "Hespanha relaciona a abundância desses repertórios à falta de um sistema eficaz de publicação legislativa.",
+          "source": "Hespanha 1978, cap. I, pp. 139–140"
+        },
+        {
+          "prompt": "Como Hespanha caracteriza a relação entre a definição legal das fontes e o trabalho dos juristas?",
+          "choices": [
+            "Os juristas passaram a aplicar somente precedentes judiciais.",
+            "A legislação pombalina aboliu a doutrina e a prática forense de imediato.",
+            "A definição legal tornou desnecessária a atividade interpretativa.",
+            "A lei procurou limitar as fontes, mas a prática dogmática continuou a constituir e reconstruir o direito aplicado."
+          ],
+          "answer": 3,
+          "why": "O capítulo mostra a distância entre o quadro normativo pretendido e o direito efetivamente elaborado pela prática jurídica.",
+          "source": "Hespanha 1978, cap. I, pp. 72–80"
+        }
+      ],
+      "gaps": [
+        "O arquivo entregue de Moodle apenas identifica a leitura recomendada como “Texto recomendado - Murilo de Carvalho”; não há HTML de Moodle nem arquivo correspondente a Murilo/Carvalho com esse título no material pesquisável, portanto não foi possível determinar o título bibliográfico exato.",
+        "A página da aula não dá destaque autônomo à função dos juízes eleitos no auditório, à autoridade interpretativa da praxe nem à função informacional dos repertórios de legislação.",
+        "O material Hespanha cobre o capítulo da prática dogmática até cerca da p. 149; o intervalo de bibliografia p. 70–164 também contém o capítulo posterior sobre os Estatutos Pombalinos, aparentemente fora do tema específico da aula."
+      ]
+    },
+    {
+      "aula": "12",
+      "coverage": [
+        {
+          "source": "Flores e Sliwka 2020",
+          "locator": "pp. 541–553 (capítulo; numeração impressa do livro pp. 541–553)",
+          "status": "partial",
+          "note": "A aula cobre a contextualização, o programa da Lei da Boa Razão, as hipóteses de Hespanha, usos em manuais brasileiros, disputas sobre costumes e a conclusão cautelosa. Lacunas: explicitar a proposta comparativa inconclusa com a literatura portuguesa e distinguir melhor a hipótese de recepção prática positiva da rejeição ideológica; a aula traz a comparação como ressalva, mas não organiza essas duas hipóteses com a mesma nitidez do artigo."
+        },
+        {
+          "source": "Wehling e Wehling 2019 (republicado/citado em Flores e Sliwka)",
+          "locator": "seções 1–4; páginas impressas 413–424 do artigo original",
+          "status": "partial",
+          "note": "A aula cita a síntese sobre centralização, uniformização e enquadramento das fontes, mas omite boa parte da crítica historiográfica à narrativa de ruptura e a análise da prática judiciária como solução de compromisso."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Uma agenda de comparação ainda em aberto",
+          "paragraphs": [
+            "Flores e Sliwka concluem a análise como um estudo objetivo das referências à lei de 1769 em manuais brasileiros de meados do século XIX. A evidência indica que a lei justificava uma ordem de fontes já em uso e, ao mesmo tempo, submetia costumes relevantes à prática brasileira a requisitos jurídicos. Isso sustenta uma recepção positiva no plano das citações e dos argumentos examinados, sem provar que o projeto político português tenha sido integralmente implantado no Brasil.",
+            "Os autores deixam uma comparação para pesquisas futuras: cotejar esses usos brasileiros com a literatura jurídica portuguesa contemporânea à promulgação e com seus desdobramentos. Sem esse cotejo, é possível apontar diferenças de ênfase e obstáculos institucionais, mas não medir plenamente a transformação do sistema de fontes nos dois contextos."
+          ],
+          "source": "Flores e Sliwka 2020",
+          "locator": "pp. 551–552"
+        },
+        {
+          "title": "Centralização não significou ruptura simples",
+          "paragraphs": [
+            "Wehling e Wehling advertem que a narrativa liberal de ruptura entre Antigo Regime e liberalismo pode ocultar continuidades na centralização administrativa. Também distinguem centralização política de centralização administrativa: reformas de burocracia, economia, educação e legislação podiam fortalecer a capacidade estatal sem produzir, por si, a ruptura revolucionária que a historiografia tradicional pressupunha.",
+            "No caso luso-brasileiro, a Lei da Boa Razão expressou a tentativa uniformizadora do absolutismo e o confronto com o direito comum, mas as práticas judiciais revelam nuances e compromissos. Ler o processo como simples vitória da lei nova sobre a tradição apaga a distância entre norma, instituições e operadores."
+          ],
+          "source": "Wehling e Wehling 2019",
+          "locator": "seções 1, 3 e 4; artigo, pp. 413–424"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Qual conclusão Flores e Sliwka extraem das referências à Lei da Boa Razão nos manuais brasileiros examinados?",
+          "choices": [
+            "A lei aboliu todo costume no direito brasileiro.",
+            "A lei foi ignorada por todos os autores brasileiros do século XIX.",
+            "A lei foi mobilizada para justificar fontes já usadas e para submeter o costume a requisitos legais.",
+            "A amostra demonstra a implantação integral do projeto pombalino no Brasil."
+          ],
+          "answer": 2,
+          "why": "A conclusão combina uso positivo da lei com adequação das práticas, sobretudo do costume, sem inferir implantação integral.",
+          "source": "Flores e Sliwka 2020, pp. 551–552"
+        },
+        {
+          "prompt": "Que pesquisa futura os autores apontam como necessária para medir melhor a diferença entre Portugal e Brasil?",
+          "choices": [
+            "Excluir da análise as referências ao costume.",
+            "Comparar os usos brasileiros com a literatura portuguesa próxima à promulgação e seus desdobramentos.",
+            "Contar apenas os processos judiciais brasileiros do século XX.",
+            "Substituir os manuais por códigos contemporâneos."
+          ],
+          "answer": 1,
+          "why": "A própria conclusão propõe o cotejo entre literatura portuguesa e brasileira para avaliar sentidos e efeitos distintos.",
+          "source": "Flores e Sliwka 2020, p. 551"
+        },
+        {
+          "prompt": "Qual é a diferença central entre os usos de Baptista e de Ribas sobre o costume?",
+          "choices": [
+            "Ribas trata apenas de assentos, enquanto Baptista trata somente de arbitragem.",
+            "Baptista procura impedir que usos nocivos revoguem leis escritas; Ribas admite discutir costumes contrários à lei e o desuso.",
+            "Baptista nega qualquer relevância à lei; Ribas exclui qualquer costume.",
+            "Ambos defendem que só o direito estrangeiro pode prevalecer."
+          ],
+          "answer": 1,
+          "why": "O artigo destaca a divergência de critérios sobre a força do costume e da lei escrita, não uma posição uniforme.",
+          "source": "Flores e Sliwka 2020, pp. 549–550"
+        },
+        {
+          "prompt": "Como a lei de 1769 aparece no uso que Teixeira de Freitas faz dela?",
+          "choices": [
+            "Como autorização para aplicar sempre legislação estrangeira diretamente.",
+            "Como proibição de citar qualquer autoridade jurídica.",
+            "Como parâmetro para a ordem das fontes, para requisitos do costume e para criticar argumentação forense sem foco na causa.",
+            "Como código civil brasileiro já promulgado."
+          ],
+          "answer": 2,
+          "why": "Freitas a mobiliza em tarefas do juiz, do advogado e na validade de estilos antigos conformes à boa razão.",
+          "source": "Flores e Sliwka 2020, pp. 550–551"
+        },
+        {
+          "prompt": "Que distinção historiográfica Wehling e Wehling propõem ao estudar o despotismo ilustrado?",
+          "choices": [
+            "Explicar a Lei da Boa Razão apenas como uma reforma educacional.",
+            "Distinguir centralização política de centralização administrativa e investigar continuidades institucionais.",
+            "Reduzir o absolutismo à ausência de burocracia estatal.",
+            "Tratar toda reforma administrativa como revolução liberal consumada."
+          ],
+          "answer": 1,
+          "why": "Os autores criticam a narrativa de ruptura simples e enfatizam a centralização administrativa e suas continuidades.",
+          "source": "Wehling e Wehling 2019, seção 1, pp. 413–416"
+        }
+      ],
+      "gaps": [
+        "A aula discute o costume em detalhe, mas não explicita suficientemente que ‘legalismo’ é uma conclusão sobre a relação entre fontes nos manuais, não prova de adesão a uma filosofia política de exclusividade legal.",
+        "A conclusão original declara que a comparação com a literatura portuguesa do período da promulgação ainda está por fazer; a aula deveria deixar mais visível que essa é uma agenda futura, não um resultado do estudo.",
+        "O Moodle identifica a leitura suplementar de Murilo apenas pelo rótulo “Texto recomendado - Murilo de Carvalho”; nenhum arquivo com nome de Murilo/Carvalho foi localizado no diretório de materiais indicado, e o conteúdo entregue não continha o HTML do Moodle necessário para recuperar o título exato."
+      ]
+    },
+    {
+      "aula": "13",
+      "coverage": [
+        {
+          "source": "Savigny 2026",
+          "locator": "Sobre a vocação do nosso tempo, capítulos 9–10 (edição: pp. 171–200) e Apêndice I (pp. 221–253); Moodle id 6415141, identificado como ‘parte final’",
+          "status": "partial",
+          "note": "A aula explica a controvérsia, a formação jurídica sob códigos existentes, a comparação do ensino francês, a unidade científica comum e a réplica a Thibaut. O arquivo local disponível é a parte final: não comprova cobertura do prefácio e dos capítulos 1–8 citados no sumário da edição; a bibliografia do plano dá o título integral sem delimitar páginas."
+        }
+      ],
+      "sections": [
+        {
+          "title": "O alcance da edição indicada no Moodle",
+          "paragraphs": [
+            "A edição de 2026 contém mais do que a controvérsia imediata com Thibaut. O PDF disponível no Moodle identifica-se como ‘parte final’ e seu sumário começa, no arquivo, por ‘O que deve ser feito nos códigos existentes’ (cap. 9), seguindo-se ‘O elemento comum’, ‘Proposta de Thibaut’, ‘Fim’ e o Apêndice I. A aula atual usa justamente esse bloco final, que permite estudar a resistência à codificação geral e a proposta de unificar a formação científica.",
+            "A bibliografia do plano, porém, cita a obra integral sem intervalo de páginas. Assim, a cobertura é suficiente para o tema anunciado da Aula 13, mas o material disponível não permite afirmar que a leitura exigida se limite aos capítulos 9–10 e ao apêndice. Para distinguir as edições, use o título completo ‘Sobre a vocação do nosso tempo para a legislação e a ciência do Direito’, tradução de Dittberner e Timm dos Reis, Gravataí, Círculo Jurídico, 2026; ‘Da vocação (parte final)’ é o nome do arquivo Moodle, não outra obra."
+          ],
+          "source": "Savigny 2026",
+          "locator": "Sumário da edição, pp. 201–255; capítulos finais e Apêndice I, pp. 171–253"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Por que Savigny não defendia revogar os códigos da Prússia e da Áustria, embora criticasse a codificação geral?",
+          "choices": [
+            "Porque considerava que a legislação estatal sempre expressava o costume sem alteração.",
+            "Porque entendia que esses códigos já haviam unificado juridicamente toda a Alemanha.",
+            "Porque códigos já vigentes eram fatos históricos consolidados cuja revogação produziria desordem, salvo prejuízo grave ao espírito público.",
+            "Porque queria substituir os códigos territoriais pelo Código Napoleônico."
+          ],
+          "answer": 2,
+          "why": "Savigny distingue conservar códigos existentes de criar um código geral: o custo histórico e a confusão da revogação pesavam, enquanto a codificação geral poderia dividir e empobrecer o direito comum.",
+          "source": "Savigny 2026, cap. 9",
+          "locator": "pp. 171–173"
+        },
+        {
+          "prompt": "Qual era a crítica de Savigny à formação jurídica francesa apresentada como contraste?",
+          "choices": [
+            "A França recusava qualquer ensino universitário de processo.",
+            "A universidade francesa ensinava exclusivamente direito romano e proibia estudar o Código Civil.",
+            "Os estudantes franceses tinham de fazer primeiro exame de direito comum e só depois estudar os códigos.",
+            "O ensino centrado nos códigos e a exclusão prática da história jurídica não ofereciam a ciência necessária para completar e interpretar o próprio código."
+          ],
+          "answer": 3,
+          "why": "O problema era circular: os redatores diziam que o código precisava de ciência jurídica para sua aplicação, mas o ensino se orientava quase exclusivamente pelo próprio código.",
+          "source": "Savigny 2026, cap. 9",
+          "locator": "pp. 176–180"
+        },
+        {
+          "prompt": "Por que a revisão judicial dos códigos não bastaria, por si só, para corrigir seus defeitos?",
+          "choices": [
+            "A prática judicial não produz qualquer informação sobre a aplicação da lei.",
+            "Os juízes não podem interpretar textos legislativos em casos concretos.",
+            "Os tribunais só revelam problemas nos dispositivos alcançados pelos litígios que recebem; a amostra é contingente e deixa outros defeitos sem exame.",
+            "Os tribunais aplicam sempre o direito comum, sem consultar os códigos."
+          ],
+          "answer": 2,
+          "why": "O exame judicial é valioso, mas depende dos casos que chegam à justiça; a teoria pode também confrontar o conjunto do texto com as razões de sua formulação.",
+          "source": "Savigny 2026, cap. 9",
+          "locator": "pp. 173–175"
+        },
+        {
+          "prompt": "Em que resultado Savigny e Thibaut concordavam, apesar de divergirem sobre o meio?",
+          "choices": [
+            "Queriam conservar a fragmentação territorial como ideal político.",
+            "Queriam abolir o direito romano e deixar cada tribunal criar regras próprias.",
+            "Queriam fortalecer a segurança jurídica e a unidade nacional; divergiam entre código geral e formação científica comum fundada nas fontes.",
+            "Queriam substituir universidades por comissões legislativas permanentes."
+          ],
+          "answer": 2,
+          "why": "Savigny explicita que compartilha o objetivo de segurança e unidade, mas rejeita a crença de que um código geral fosse o instrumento adequado naquele momento.",
+          "source": "Savigny 2026, cap. 10",
+          "locator": "pp. 201–203"
+        },
+        {
+          "prompt": "Qual era a resposta de Savigny à previsão de Thibaut de que a oposição à codificação geraria direitos particulares em cada Estado?",
+          "choices": [
+            "A previsão não demonstrava que, sem a oposição, um código geral teria sido promulgado; a crítica pública ainda poderia conter a arbitrariedade dos governos.",
+            "Thibaut previa a adoção do Código Napoleônico em toda a Alemanha.",
+            "Savigny aceitava a previsão e defendia códigos separados para cada território.",
+            "Savigny dizia que a ciência jurídica dependia de uma única lei estadual."
+          ],
+          "answer": 0,
+          "why": "Savigny questiona o nexo causal atribuído por Thibaut à crítica escrita e lembra a tendência governamental de afastar-se do direito comum.",
+          "source": "Savigny 2026, Apêndice I",
+          "locator": "pp. 239–251"
+        },
+        {
+          "prompt": "Como Savigny responde à ideia de Feuerbach de que a história mostra apenas como o direito surgiu, não o que ele é no presente?",
+          "choices": [
+            "A legislação elimina a necessidade de compreender a formação histórica.",
+            "O presente de uma formação orgânica só se compreende em conexão genética com seu passado.",
+            "A história é útil apenas para decidir casos já julgados.",
+            "O direito vivo deve ser descrito sem qualquer referência às fontes."
+          ],
+          "answer": 1,
+          "why": "Para Savigny, o estado atual de uma formação orgânica deve ser compreendido pelo seu desenvolvimento; a história integra a explicação do direito vivo.",
+          "source": "Savigny 2026, Apêndice I",
+          "locator": "pp. 251–253"
+        }
+      ],
+      "gaps": [
+        "O Moodle oferece a parte final; o plano cita a obra de 2026 sem delimitar páginas. Confirmar com o docente se capítulos anteriores também são exigidos."
+      ]
+    },
+    {
+      "aula": "14",
+      "coverage": [
+        {
+          "source": "Pimenta; Flores 2025",
+          "locator": "Revista do Instituto Histórico e Geográfico Brasileiro, v. 186, n. 497, pp. 11–28 (2025)",
+          "status": "live",
+          "note": "A leitura e a aula cobrem a controvérsia sobre a tradição de Coimbra, os Estatutos de 1825, o curso projetado no Rio e a lei de 1827, com comparação de disciplinas e continuidade institucional. Moodle lista links duplicados; a cópia local correta da leitura está na pasta Course Corpus com o título de Pimenta e Flores."
+        },
+        {
+          "source": "Petersen; Flores 2018",
+          "locator": "‘Os sistemas administrativos, do Império à Primeira República’, Revista Brasileira de História do Direito (texto local com esse título)",
+          "status": "added",
+          "note": "Não é a leitura de Aula 14 e não deve ser citada como ‘Os Estatutos do Visconde da Cachoeira’. Trata de justiça dual e jurisdição única. A bibliografia e a aula atribuem a leitura obrigatória a Pimenta; Flores 2025."
+        },
+        {
+          "source": "Flores; Gonçalves 1854",
+          "locator": "‘A fundação do Instituto Histórico-Geográfico del Río de la Plata (1854)’ (texto OCR local)",
+          "status": "partial",
+          "note": "É um texto local adicional sem identificação na bibliografia ou nos itens Moodle da Aula 14. Não oferece base para substituir a leitura obrigatória sobre os Estatutos da Cachoeira."
+        }
+      ],
+      "sections": [
+        {
+          "title": "O curso de 1825 não foi uma academia instalada",
+          "paragraphs": [
+            "O decreto de 9 de janeiro de 1825 projetou um curso jurídico na Corte e aprovou estatutos elaborados pelo Visconde da Cachoeira; o curso do Rio não chegou a funcionar. O artigo distingue esse projeto das academias efetivamente criadas pela lei de 11 de agosto de 1827 em São Paulo e Olinda. A lei aproveitou os estatutos como referência, mas reorganizou a disposição das cadeiras.",
+            "Essa distinção evita atribuir ao projeto de 1825 a instalação efetiva do ensino jurídico. O documento projetado foi relevante porque forneceu um modelo normativo que circulou na discussão e na organização posterior."
+          ],
+          "source": "Pimenta; Flores 2025",
+          "locator": "pp. 18–22"
+        },
+        {
+          "title": "A continuidade de Coimbra não se mede só pela grade",
+          "paragraphs": [
+            "O texto não reduz a herança portuguesa a uma reprodução exata de disciplinas. A formação dos primeiros lentes em Coimbra, as prerrogativas docentes, os signos acadêmicos e as rotinas institucionais também dão evidência de continuidade. Ao mesmo tempo, as academias reorganizaram cadeiras e ajustaram o programa às necessidades do Império independente.",
+            "Por isso, comparar as grades de Coimbra, do projeto de Cachoeira e da lei de 1827 permite identificar mudanças concretas, mas não esgota a pergunta sobre a tradição. A influência coimbrã convive com a tentativa de construir um Estado e uma identidade política independentes."
+          ],
+          "source": "Pimenta; Flores 2025",
+          "locator": "pp. 11–19, 25–28"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Qual é a diferença central entre o projeto de 1825 e a criação de 1827?",
+          "choices": [
+            "Os estatutos de 1825 foram aprovados apenas depois da abertura das academias.",
+            "A lei de 1827 instituiu o curso jurídico na Corte e aboliu os estatutos de 1825.",
+            "O projeto de 1825 instalou a universidade do Rio, e a lei de 1827 apenas a transferiu para Olinda.",
+            "O curso previsto para o Rio em 1825 não se efetivou; a lei de 1827 criou cursos em São Paulo e Olinda e reorganizou seu funcionamento."
+          ],
+          "answer": 3,
+          "why": "O projeto do Rio permaneceu no papel; os Estatutos foram referência para os cursos efetivamente estabelecidos em São Paulo e Olinda pela lei de 1827.",
+          "source": "Pimenta; Flores 2025",
+          "locator": "pp. 10–12"
+        },
+        {
+          "prompt": "Como o artigo caracteriza a relação entre Independência e tradição de Coimbra?",
+          "choices": [
+            "Como abandono imediato de toda instituição portuguesa após 1822.",
+            "Como simples transferência física da Universidade de Coimbra para o Brasil.",
+            "Como uma convivência de ruptura política com continuidade intelectual e institucional, mediada por egressos de Coimbra.",
+            "Como prova de que a Independência não alterou a organização estatal."
+          ],
+          "answer": 2,
+          "why": "Os agentes que procuravam superar a dependência política e educacional eram, paradoxalmente, em grande parte formados em Coimbra; o artigo mobiliza a ideia de cumplicidade/ruptura.",
+          "source": "Pimenta; Flores 2025",
+          "locator": "pp. 13–16"
+        },
+        {
+          "prompt": "Qual foi uma diferença curricular relevante entre os Estatutos de Cachoeira e a lei de 1827?",
+          "choices": [
+            "Cachoeira previa Institutas no primeiro ano, enquanto a lei não conservou essa cadeira própria e redistribuiu as matérias.",
+            "Cachoeira previa Economia Política no primeiro ano, e a lei a suprimiu completamente.",
+            "A lei de 1827 eliminou o Direito Pátrio e manteve apenas Direito Romano.",
+            "A lei transferiu todo o curso para três anos, sem Direito Civil."
+          ],
+          "answer": 0,
+          "why": "O artigo compara os programas: as Institutas aparecem no primeiro ano de Cachoeira, mas não como cadeira autônoma na grade estabelecida em 1827.",
+          "source": "Pimenta; Flores 2025",
+          "locator": "pp. 23–26"
+        },
+        {
+          "prompt": "O que a mudança de posição da Economia Política ajuda a demonstrar?",
+          "choices": [
+            "Que a lei de 1827 suprimiu a Economia Política por influência de Coimbra.",
+            "Que a disciplina era ensinada apenas em cursos preparatórios.",
+            "Que os Estatutos de 1825 tinham duração menor que a metade do curso legal.",
+            "Que a lei de 1827 reorganizou as matérias: no projeto aparecia no quarto ano e na lei passou ao quinto."
+          ],
+          "answer": 3,
+          "why": "A comparação textual das grades mostra mudança de lugar da disciplina, sendo um dado concreto contra a ideia de repetição curricular exata.",
+          "source": "Pimenta; Flores 2025",
+          "locator": "pp. 24–26"
+        },
+        {
+          "prompt": "Por que a tradição portuguesa não pode ser reduzida à sequência de disciplinas?",
+          "choices": [
+            "Porque o artigo conclui que Coimbra não exerceu influência alguma.",
+            "Porque também envolve formação dos lentes, prerrogativas, signos acadêmicos e práticas institucionais, ao lado das alterações curriculares.",
+            "Porque a lei de 1827 reproduziu integralmente o currículo de 1772.",
+            "Porque os cursos brasileiros não tinham disciplinas jurídicas."
+          ],
+          "answer": 1,
+          "why": "Os autores dizem que a continuidade é mais ampla que a reprodução de matérias ou rotinas específicas, embora haja elementos de influência curricular.",
+          "source": "Pimenta; Flores 2025",
+          "locator": "pp. 26–28"
+        },
+        {
+          "prompt": "Que afirmação sobre o texto de Petersen e Flores de 2018 está correta para a Aula 14?",
+          "choices": [
+            "É uma tradução do modelo de Coimbra citada como leitura obrigatória no syllabus.",
+            "É a versão de 2018 do artigo de Pimenta e Flores de 2025.",
+            "O texto local com essa autoria trata de sistemas administrativos e não é a leitura sobre os Estatutos do Visconde da Cachoeira.",
+            "É o próprio Estatuto de Cachoeira publicado em 1825."
+          ],
+          "answer": 2,
+          "why": "O arquivo de 2018 tem título e objeto diferentes (modelos de controle administrativo); o syllabus nomeia Pimenta e Flores (2025) para Aula 14.",
+          "source": "Petersen; Flores 2018 e Pimenta; Flores 2025",
+          "locator": "resumos dos textos; syllabus Aula 14"
+        }
+      ],
+      "gaps": [
+        "Há versões/link-mirror repetidos no Moodle, mas a fonte correta é Pimenta; Flores, RIHB 2025, pp. 11–28. O arquivo de Petersen; Flores 2018 é uma divergência de título/conteúdo no inventário e não substitui essa leitura.",
+        "Flores; Gonçalves 1854 não consta como leitura do plano ou item atribuído à Aula 14; não o usar como leitura obrigatória sem confirmação."
+      ]
+    },
+    {
+      "aula": "15",
+      "coverage": [
+        {
+          "source": "Cirne Lima, Relação e norma (1958; republicação/edição 2026b)",
+          "locator": "Revista da Faculdade de Direito da UFRGS, n. 60, pp. 11–26; texto local inclui a reprodução, notas editoriais e aparato (PDF pp. 1–16)",
+          "status": "live",
+          "note": "A aula acompanha a distinção entre relação, fato, norma, ordenamento, direito positivo e natural e cobre a leitura republicada de 2026b."
+        },
+        {
+          "source": "Cirne Lima, Lei e costume (1958; edição 2026a)",
+          "locator": "Revista da Faculdade de Direito da UFRGS, n. 62, out. 2026, no prelo segundo o syllabus",
+          "status": "partial",
+          "note": "É leitura autônoma obrigatória listada no plano, mas não aparece como item na seção 15 do Moodle nem foi localizada nos arquivos locais consultados. O texto de Relação e norma não é essa edição e não permite reconstruir suas teses."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Duas leituras diferentes no plano de Aula 15",
+          "paragraphs": [
+            "O syllabus atribui à Aula 15 dois textos distintos de Ruy Cirne Lima, ambos de 1958: ‘Lei e costume’ (2026a, edição no prelo, RFD/UFRGS n. 62) e ‘Relação e norma’ (2026b, RFD/UFRGS n. 60, pp. 11–26). A seção Moodle fornece links para Relação e norma, mas não tem recurso identificado para Lei e costume.",
+            "A aula disponível desenvolve conceitos do segundo texto. Não se deve atribuir a ‘Lei e costume’ o argumento ontológico de Relação e norma, nem inferir seu conteúdo apenas pelo título. A cobertura de 2026a permanece pendente da cópia ou indicação bibliográfica/paginação definitiva."
+          ],
+          "source": "Syllabus DIR03044 2026/2 e Moodle Aula 15",
+          "locator": "Syllabus, Unidade III, Aula 15; Moodle section 15; Relação e norma, pp. 11–26"
+        },
+        {
+          "title": "Relação jurídica: ordem, inerência e coaptação",
+          "paragraphs": [
+            "Em ‘Relação e norma’, Cirne Lima parte da relação como categoria ontológica. A qualificação jurídica é uma determinação per accidens; a ordem entre os termos não é uma terceira entidade acrescentada a eles. Cada extremo tem aptidão para o outro (inerência, esse in), e a coaptação exprime o ordenamento (esse ad), produzido pelo princípio de ordem.",
+            "Esse ponto orienta a passagem do plano ontológico para o jurídico: relação, fato e norma não se confundem. O fato jurídico condiciona a relação, e a norma integra a ordem positiva que torna inteligível o vínculo. O argumento do texto é o vínculo entre os dois planos, não uma exposição específica de lei e costume."
+          ],
+          "source": "Cirne Lima, Relação e norma",
+          "locator": "pp. 11–14"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "No argumento de Cirne Lima, o que significa dizer que a relação jurídica é determinada per accidens?",
+          "choices": [
+            "Que toda relação jurídica depende de um acidente imprevisível e sem fundamento real.",
+            "Que apenas relações criadas por contrato podem ser jurídicas.",
+            "Que uma relação recebida como categoria geral adquire uma qualificação jurídica por determinação concomitante, sem que essa qualificação seja sua essência metafísica geral.",
+            "Que a relação jurídica é uma comparação produzida exclusivamente pelo intelecto."
+          ],
+          "answer": 2,
+          "why": "O texto recebe a categoria relação da metafísica e explica sua singularização jurídica por uma determinação acrescida, indicada pela expressão per accidens.",
+          "source": "Cirne Lima, Relação e norma",
+          "locator": "p. 11"
+        },
+        {
+          "prompt": "Como se distinguem esse in e esse ad na exposição da relação real?",
+          "choices": [
+            "Esse in designa a lei natural e esse ad o direito positivo.",
+            "Esse in é a norma escrita e esse ad é a decisão judicial.",
+            "Esse in é uma relação de razão e esse ad uma relação sem termos.",
+            "Esse in indica a inerência/fundamento nos termos; esse ad indica a referência ou ordenamento de um termo ao outro."
+          ],
+          "answer": 3,
+          "why": "Cirne Lima usa a distinção para explicar os dois aspectos da relação: sua presença nos extremos e sua direção ordenadora entre eles.",
+          "source": "Cirne Lima, Relação e norma",
+          "locator": "pp. 11–13"
+        },
+        {
+          "prompt": "Por que a ordem não pode ser tratada como uma entidade adicional entre os termos da relação?",
+          "choices": [
+            "Porque os termos de uma relação não podem existir ao mesmo tempo.",
+            "Porque ordem e relação são conceitos que Cirne Lima considera incompatíveis.",
+            "Porque somente normas escritas podem produzir ordem.",
+            "Porque, se fosse outra entidade, também precisaria ser ordenada; a ordem consiste na coaptação dos termos sob um princípio de ordem."
+          ],
+          "answer": 3,
+          "why": "O texto recusa reificar a ordem; a realidade da relação como ordem é a coaptação, enquanto o princípio de ordem opera sobre os termos.",
+          "source": "Cirne Lima, Relação e norma",
+          "locator": "pp. 12–13"
+        },
+        {
+          "prompt": "Qual função o fato jurídico exerce na estrutura conceitual do artigo?",
+          "choices": [
+            "É uma decisão estatal que cria necessariamente todas as relações.",
+            "É sinônimo de norma e, por isso, dispensa a relação jurídica.",
+            "É apenas uma representação intelectual sem efeito sobre a relação.",
+            "É condição da relação jurídica, cujo fundamento ou causa envolve a disposição do sujeito diante do termo."
+          ],
+          "answer": 3,
+          "why": "A seção III do artigo afirma que o fato jurídico, assim conceituado, condiciona a relação; não o identifica com a norma nem com a própria relação.",
+          "source": "Cirne Lima, Relação e norma",
+          "locator": "pp. 16–18"
+        },
+        {
+          "prompt": "Como o artigo descreve a relação entre o direito positivo e o direito natural?",
+          "choices": [
+            "O direito natural é uma codificação estatal que substitui o direito positivo.",
+            "Direito natural e costume são sinônimos, ambos independentes de qualquer norma.",
+            "O artigo nega que haja qualquer sistema de normas acima do direito positivo.",
+            "O sistema positivo de normas busca responder à realidade ontológica da relação; o texto chama de direito natural o sistema universal e necessário que se promulga nas consciências."
+          ],
+          "answer": 3,
+          "why": "Na parte final, o autor associa o sistema de normas jurídicas capaz de responder à realidade da relação ao direito natural e o caracteriza por universalidade e necessidade.",
+          "source": "Cirne Lima, Relação e norma",
+          "locator": "pp. 21–22"
+        },
+        {
+          "prompt": "Qual é a conclusão correta sobre a leitura ‘Lei e costume’ no curso?",
+          "choices": [
+            "É uma segunda leitura obrigatória, edição 2026a no prelo, sem recurso Moodle/local confirmado nesta verificação; não pode ser substituída por Relação e norma.",
+            "É a versão de 1958 republicada como número 60 da Revista da Faculdade de Direito da UFRGS.",
+            "É apenas um capítulo de Relação e norma com outro título, já coberto pelas páginas 11–26.",
+            "É uma leitura recomendada que não aparece no syllabus."
+          ],
+          "answer": 0,
+          "why": "O syllabus lista separadamente Lei e costume (2026a, n. 62) e Relação e norma (2026b, n. 60); Moodle e arquivo local confirmam apenas a segunda.",
+          "source": "Syllabus DIR03044 2026/2; Moodle items; inventário local",
+          "locator": "Aula 15 e bibliografia, itens 2026a/2026b"
+        }
+      ],
+      "gaps": [
+        "Cirne Lima, Lei e costume [1958], edição 2026a (RFD/UFRGS n. 62, outubro de 2026, no prelo): leitura obrigatória do syllabus, ausente do Moodle e sem texto/PDF local identificado. A paginação final e o conteúdo devem ser confirmados quando a edição estiver disponível."
+      ]
+    }
+  ],
+  "readings": [
+    {
+      "aula": "01",
+      "title": "Hespanha, História das instituições, épocas medieval e moderna, pp. 439–488",
+      "priority": "assigned",
+      "status": "found",
+      "moodle_ids": [
+        "6314041"
+      ]
+    },
+    {
+      "aula": "02",
+      "title": "Hespanha, História das instituições, épocas medieval e moderna, pp. 489–530",
+      "priority": "assigned",
+      "status": "found",
+      "moodle_ids": [
+        "6314042"
+      ]
+    },
+    {
+      "aula": "03",
+      "title": "Tau Anzoátegui, Casuísmo e sistema: O caso (2024)",
+      "priority": "assigned",
+      "status": "found",
+      "moodle_ids": [
+        "6319193"
+      ]
+    },
+    {
+      "aula": "04",
+      "title": "Flores, “Que á los condenados á muerte se les dé la Eucaristia” (2017), pp. 153–180",
+      "priority": "assigned",
+      "status": "found",
+      "moodle_ids": [
+        "6314070",
+        "6314069",
+        "6314084"
+      ]
+    },
+    {
+      "aula": "05",
+      "title": "Duve, Literatura normativa pragmática (2020), pp. 3–43",
+      "priority": "assigned",
+      "status": "found",
+      "moodle_ids": [
+        "6314058",
+        "6314057"
+      ]
+    },
+    {
+      "aula": "06",
+      "title": "Flores; Risso, Juan de Solórzano Pereira e a Política Indiana (2022), pp. 81–99",
+      "priority": "assigned",
+      "status": "found",
+      "moodle_ids": [
+        "6314081",
+        "6314082"
+      ]
+    },
+    {
+      "aula": "07",
+      "title": "Tau Anzoátegui, O fundamento consuetudinário do Direito indiano (2023a), pp. 313–354",
+      "priority": "assigned",
+      "status": "found",
+      "moodle_ids": [
+        "6314043",
+        "6314044"
+      ]
+    },
+    {
+      "aula": "07",
+      "title": "Tau Anzoátegui, O costume entre a dogmática jurídica e a história (2023b), pp. 27–49",
+      "priority": "assigned",
+      "status": "found",
+      "moodle_ids": [
+        "6314045",
+        "6314046"
+      ]
+    },
+    {
+      "aula": "08",
+      "title": "Tau Anzoátegui, A progressão do casuísmo através da peculiaridade indiana (2025a)",
+      "priority": "assigned",
+      "status": "found",
+      "moodle_ids": [
+        "6319520",
+        "6319523"
+      ]
+    },
+    {
+      "aula": "09",
+      "title": "Tau Anzoátegui, O sistema, ideia racional em progresso: as marcas de uma mudança (2025b), pp. 47–78",
+      "priority": "assigned",
+      "status": "found",
+      "moodle_ids": []
+    },
+    {
+      "aula": "10",
+      "title": "Tau Anzoátegui, O desenvolvimento da ideia de sistema na sociedade (2026)",
+      "priority": "assigned",
+      "status": "found",
+      "moodle_ids": [
+        ""
+      ]
+    },
+    {
+      "aula": "11",
+      "title": "Hespanha, A história do Direito na história social (1978), pp. 70–164",
+      "priority": "assigned",
+      "status": "found",
+      "moodle_ids": [
+        "6405953"
+      ]
+    },
+    {
+      "aula": "12",
+      "title": "Flores; Sliwka, A recepção da Lei da Boa Razão na prática jurídica brasileira (2020), pp. 541–553",
+      "priority": "assigned",
+      "status": "found",
+      "moodle_ids": [
+        "6412944",
+        "6412949"
+      ]
+    },
+    {
+      "aula": "13",
+      "title": "Savigny, Sobre a vocação do nosso tempo para a legislação e a ciência do Direito (2026)",
+      "priority": "assigned",
+      "status": "partial",
+      "moodle_ids": [
+        "6415141"
+      ],
+      "public_note": "O Moodle indica a parte final. O plano cita a edição de 2026 sem fixar páginas; os capítulos anteriores dessa edição ainda não foram conferidos."
+    },
+    {
+      "aula": "14",
+      "title": "Pimenta; Flores, Os Estatutos do Visconde da Cachoeira e o modelo de Coimbra (2025)",
+      "priority": "assigned",
+      "status": "found",
+      "moodle_ids": [
+        "6333353",
+        "6333352",
+        "6333351"
+      ]
+    },
+    {
+      "aula": "15",
+      "title": "Cirne Lima, Lei e costume (1958; ed. 2026)",
+      "priority": "assigned",
+      "status": "missing",
+      "moodle_ids": [],
+      "public_note": "A leitura integral ainda não foi localizada."
+    },
+    {
+      "aula": "15",
+      "title": "Cirne Lima, Relação e norma (1958; ed. 2026), pp. 11–26",
+      "priority": "assigned",
+      "status": "found",
+      "moodle_ids": [
+        "6333381",
+        "6333383"
+      ]
+    },
+    {
+      "aula": "06",
+      "title": "Jaeger Requejo, Vida e obra de juristas peruanos do s. XVII (2024), pp. 26–37",
+      "priority": "recommended",
+      "status": "found",
+      "moodle_ids": [
+        "6364003",
+        "6364004"
+      ],
+      "moodle_id": "6364003",
+      "aulas": [
+        "06"
+      ],
+      "sections": [
+        {
+          "title": "Juristas peruanos como grupo dirigente",
+          "paragraphs": [
+            "Jaeger Requejo compõe perfis biográficos de juristas do vice-reino no século XVII e propõe vê-los em gerações conectadas, não como figuras isoladas. ‘Peruano’ designa aqui também pessoas nascidas na Espanha que fizeram parte de sua vida e carreira nas Índias; a Universidade de San Marcos, a burocracia régia e os corpos eclesiásticos formam os principais espaços dessa continuidade.",
+            "Feliciano de la Vega ilustra a combinação de formação eclesiástica e jurídica: avançou pelas cátedras de Cânones e Leis, tornou-se reitor e ocupou posições no cabido e na hierarquia episcopal. O perfil mostra que a carreira acadêmica, a produção doutrinal e o serviço institucional se sobrepunham."
+          ],
+          "locator": "pp. 26–30"
+        },
+        {
+          "title": "Formação, governo e prática judicial",
+          "paragraphs": [
+            "Alberto de Acuña oferece um contraste: formado em Salamanca e Sevilha, transferiu-se jovem para a América, atuou como assessor de vice-rei e ocupou cargos de oidor nas Audiencias de Quito e Lima. Sua atividade em questões de minas e governo evidencia que o jurista não era apenas autor de livros: produzia pareceres e participava da administração e da justiça.",
+            "O texto é útil para a Aula 06 porque concretiza a figura do jurista hispano-colonial como mediador entre universidade, Igreja, tribunais e governo. Não se deve projetar a separação profissional contemporânea sobre essas trajetórias; autoridade jurídica era construída por títulos, ensino, ofícios e experiência administrativa."
+          ],
+          "locator": "pp. 29–37"
+        }
+      ]
+    },
+    {
+      "aula": "09",
+      "title": "Hespanha, Porque é que existe e em que é que consiste um direito colonial brasileiro (2006), pp. 59–81",
+      "priority": "recommended",
+      "status": "found",
+      "moodle_ids": [
+        "6314049"
+      ],
+      "moodle_id": "6314049",
+      "aulas": [
+        "09"
+      ],
+      "sections": [
+        {
+          "title": "Autonomia colonial sem legislação exclusiva",
+          "paragraphs": [
+            "Hespanha sustenta que a existência de um direito colonial brasileiro não se prova apenas pela busca de leis especiais da Coroa. No Antigo Regime, a autonomia podia surgir do preenchimento local das aberturas do direito comum por costumes, decisões judiciais, privilégios e práticas administrativas. A ordem era plural: direito romano-canônico, leis régias e estilos dos tribunais coexistiam.",
+            "Essa chave aproxima a leitura da Aula 09: casuísmo e sistema não são polos absolutos. Um repertório comum oferecia categorias e argumentos, enquanto práticas locais concretizavam soluções próprias; o direito colonial podia formar-se dentro das margens e indeterminações do ordenamento."
+          ],
+          "locator": "pp. 59–65"
+        },
+        {
+          "title": "Pluralismo, graça e práticas locais",
+          "paragraphs": [
+            "A ambivalência doutrinal do direito comum permitia argumentos divergentes, de modo que o tecido jurídico era feito também de problemas e controvérsias. Juízes dispunham de margem de equidade; a graça, os privilégios e os direitos dos corpos locais podiam ajustar a aplicação da regra geral. A repetição de abusos ou desvios também podia sedimentar práticas e costumes, embora isso não os tornasse automaticamente legítimos.",
+            "A consequência analítica é não confundir centralização normativa com uniformidade efetiva. Leis régias podiam ser contestadas, acomodadas ou suplementadas por ordens próximas e práticas locais. A autonomia colonial aparece como resultado histórico de jurisdição e uso, não como independência estatal nem como simples coleção de diplomas próprios."
+          ],
+          "locator": "pp. 65–81"
+        }
+      ]
+    },
+    {
+      "aula": "11",
+      "title": "Wehling; Wehling, Despotismo ilustrado e uniformização legislativa (1997), pp. 413–428",
+      "priority": "recommended",
+      "status": "found",
+      "moodle_ids": [
+        "6314047"
+      ],
+      "moodle_id": "6314047",
+      "aulas": [
+        "11",
+        "12"
+      ],
+      "sections": [
+        {
+          "title": "Centralização pombalina e persistência do direito comum",
+          "paragraphs": [
+            "Wehling e Wehling revisam a leitura segundo a qual o despotismo ilustrado teria eliminado o direito comum romano. A Lei da Boa Razão, de 18 de agosto de 1769, procurou subordinar seu uso nos tribunais a critérios estatais e a fontes consideradas racionais e modernas; não apagou de imediato o saber romanista nem sua presença na prática forense.",
+            "O programa centralizador deve ser distinguido de seus efeitos. O direito romano continuou a ser mobilizado, ainda que reclassificado como subsidiário e filtrado pela legislação régia. A lei de 3 de novembro de 1768 e a Lei da Boa Razão revelam a disputa sobre autoridade e ordem de fontes, não uma ruptura instantânea entre direito antigo e moderno."
+          ],
+          "locator": "pp. 413–419"
+        },
+        {
+          "title": "Lei, prática judiciária e mudança gradual",
+          "paragraphs": [
+            "Os autores confrontam teses historiográficas sobre o caráter antirromanista da reforma e mostram que a política estatal variou: a normatização pombalina restringiu o recurso ao direito comum, enquanto momentos posteriores reabriram espaço para seu emprego subsidiário. O resultado dependeu também de formação dos juristas, hábitos de foro e decisões concretas.",
+            "Para as Aulas 11–12, retenha a diferença entre uniformização pretendida e prática efetiva: centralizar fontes não equivale a substituir instantaneamente repertórios profissionais. A codificação liberal do século XIX é o horizonte de transformação mais amplo; até lá, o direito comum sobreviveu por mecanismos de aplicação judicial e pela própria legislação que o admitia em caráter subordinado."
+          ],
+          "locator": "pp. 420–428"
+        }
+      ]
+    },
+    {
+      "aula": "11",
+      "title": "Carvalho, A construção da ordem – Teatro das sombras (1996), pp. 64–105",
+      "priority": "recommended",
+      "status": "missing",
+      "moodle_ids": [
+        "6405954"
+      ],
+      "public_note": "A leitura integral ainda não foi localizada."
+    },
+    {
+      "aula": "14",
+      "title": "Flores; Gonçalves, A fundação do Instituto Histórico-Geográfico del Río de la Plata (1854) (2026)",
+      "priority": "recommended",
+      "status": "found",
+      "moodle_ids": [
+        "6333360",
+        "6333364"
+      ],
+      "moodle_id": "6333360",
+      "aulas": [
+        "14"
+      ],
+      "sections": [
+        {
+          "title": "Institutos históricos como infraestrutura de saber",
+          "paragraphs": [
+            "O estudo compara o IHGRP (Buenos Aires, 1854), o IHGB brasileiro e o IHGN uruguaio como associações que reuniam documentos, pesquisadores e redes intelectuais. O modelo do IHGB, criado em 1838 com apoio imperial e composto por membros ligados à burocracia, conectava produção historiográfica à construção da identidade nacional. O estatuto do IHGRP propunha reunir fontes e organizar estudos de história e geografia; a comparação mostra circulação institucional sem apagar diferenças políticas regionais."
+          ],
+          "locator": "pp. 143–155"
+        },
+        {
+          "title": "Arquivo, método e divulgação",
+          "paragraphs": [
+            "Para Mitre, documento não era papel isolado: a coleção deveria formar um conjunto correlacionado, capaz de se explicar e corrigir internamente, sustentando interpretação histórica. Os estatutos aproximavam os institutos em seus objetos, mas divergiam nos meios de divulgação: o IHGB manteve revista desde 1839; o IHGRP teve vida curta e não chegou a publicar a revista prevista. A infraestrutura editorial condicionava quais saberes podiam circular."
+          ],
+          "locator": "pp. 153–156"
+        },
+        {
+          "title": "Historiografia e disputa constitucional",
+          "paragraphs": [
+            "A fundação do IHGRP foi também ação política de Mitre durante as disputas constitucionais de Buenos Aires (1853–1854). Ao reunir intelectuais e documentos em torno de um relato nacional, o Instituto apoiava um projeto de unidade argentina e de interpretação da Revolução de Maio e da queda de Rosas. A versão espanhola enfatiza mais diretamente esse elo com a Constituição bonaerense e o direito público provincial; a portuguesa explicita a comparação institucional e a circulação de redes com Brasil e Uruguai. Leia-as como acentos distintos do mesmo argumento, não como estudos independentes."
+          ],
+          "locator": "pp. 156–160"
+        }
+      ]
+    },
+    {
+      "aula": "14",
+      "title": "Flores; Gonçalves, La fundación del Instituto Histórico-Geográfico del Río de la Plata (1854) (2026)",
+      "priority": "recommended",
+      "status": "found",
+      "moodle_ids": [
+        "6333375",
+        "6333376"
+      ],
+      "moodle_id": "6333375",
+      "aulas": [
+        "14"
+      ],
+      "sections": [
+        {
+          "title": "Versão em espanhol: fundação e conjuntura constitucional",
+          "paragraphs": [
+            "A versão espanhola no volume das Jornadas retoma o núcleo do artigo português: Mitre concebeu em 1854 um centro para reunir documentos dispersos e articular estudiosos, em meio à controvérsia constitucional de Buenos Aires. A narrativa espanhola explicita a relação entre a Constituição de 1853, o processo provincial de 1854 e a consolidação do direito público; esse enquadramento ajuda a conectar educação e instituições de saber à construção constitucional estudada na Aula 14."
+          ],
+          "locator": "pp. 128–140"
+        },
+        {
+          "title": "Ênfase comparativa em relação à versão portuguesa",
+          "paragraphs": [
+            "A versão portuguesa oferece desenvolvimento mais detalhado da comparação estatutária e editorial entre IHGRP, IHGB e IHGN, incluindo a ausência de revista do instituto platino e a longa continuidade da revista brasileira. A versão espanhola, ao contrário, organiza a abertura em torno da intenção de vincular a fundação às repercussões constitucionais e ao processo bonaerense. Em prova, cite a primeira para circulação institucional e imprensa; a segunda para a agenda constitucional de Mitre. Ambas convergem na tese de que narrativas historiográficas ajudavam a formar identidades e ordens políticas."
+          ],
+          "locator": "pp. 128–140"
+        }
+      ]
+    },
+    {
+      "aula": "15",
+      "title": "Taborda; Flores, Juristas e poder: itinerário de Ruy Cirne Lima e Hely Lopes Meirelles (2024), pp. 417–432",
+      "priority": "recommended",
+      "status": "missing",
+      "moodle_ids": [
+        "6418939",
+        "6418941"
+      ],
+      "public_note": "A leitura integral ainda não foi localizada."
+    },
+    {
+      "aula": "",
+      "title": "Decock, Rumo a uma ciência do direito jesuíta (2016), pp. 73–110",
+      "priority": "secondary",
+      "status": "found",
+      "moodle_ids": [
+        "6314052"
+      ],
+      "moodle_id": "6314052",
+      "aulas": [
+        "05"
+      ],
+      "sections": [
+        {
+          "title": "Da consciência à análise jurídica das relações",
+          "paragraphs": [
+            "Decock explica por que a teologia moral jesuíta incorporou instrumentos jurídicos: confessores precisavam orientar decisões concretas, avaliar obrigações e responder a dúvidas de consciência. A linguagem de direitos e deveres permitia decompor relações sociais em questões examináveis, em vez de tratar a moral apenas como um conjunto abstrato de preceitos.",
+            "A conjuntura pós-Trento de maior atenção à salvação e à confissão ampliou a produção de manuais entre cerca de 1550 e 1650. O artigo relaciona essa prática pastoral à tradição de Salamanca e à ideia tomista de que a graça aperfeiçoa a natureza: conhecer circunstâncias, contratos e deveres ajuda a aplicar a norma cristã à vida diária."
+          ],
+          "locator": "pp. 73–79"
+        },
+        {
+          "title": "Obrigação, contrato e elaboração doutrinal",
+          "paragraphs": [
+            "O texto distingue o uso instrumental do direito — resolver escrúpulos específicos — do interesse crescente pela própria teoria jurídica. Nos tratados de teologia moral, especialmente os de Leonardo Lessius, categorias do direito romano-canônico foram reorganizadas para pensar justiça, propriedade, promessa, empréstimo, juros e restituição.",
+            "Para prova, não reduza o fenômeno a uma simples secularização da religião: trata-se de uma juridificação da orientação moral, na qual a casuística dos confessores se alimenta de técnicas jurídicas e também contribui para reelaborar o direito das obrigações. A tensão entre atividade pastoral e estudo especializado aparece como problema institucional dos jesuítas."
+          ],
+          "locator": "pp. 78–84, 99–108"
+        }
+      ]
+    },
+    {
+      "aula": "",
+      "title": "Duve, A Escola de Salamanca: um caso de produção global de conhecimento (2021), pp. 3–52",
+      "priority": "secondary",
+      "status": "found",
+      "moodle_ids": [
+        "6314054",
+        "6314055"
+      ],
+      "moodle_id": "6314054",
+      "aulas": [
+        "05",
+        "06"
+      ],
+      "sections": [
+        {
+          "title": "A ‘Escola de Salamanca’ como categoria historiográfica",
+          "paragraphs": [
+            "Duve mostra que ‘Escola de Salamanca’ não deve ser tomada como uma instituição fechada, homogênea e limitada a uma universidade. O rótulo foi consolidado retrospectivamente por historiadores, sobretudo entre o fim do século XIX e o início do XX; ele pode ocultar diferenças entre autores, disciplinas e contextos.",
+            "A alternativa é tratar Salamanca como um centro importante de uma rede de produção de conhecimento normativo, que circulava por universidades, ordens religiosas, tribunais, impérios e territórios americanos. Assim, a participação americana não é mero eco periférico de uma doutrina europeia: agentes e práticas locais também produziam, traduziam e faziam circular conhecimento."
+          ],
+          "locator": "pp. 3–16, 35–43"
+        },
+        {
+          "title": "Comunidade de prática e circulação normativa",
+          "paragraphs": [
+            "A rede funcionava como comunidade epistêmica — compartilhava problemas, autoridades e modos de argumentar — e como comunidade de prática, pois o saber era produzido no ensino, na consulta moral e na solução de casos. Comentários à Suma, tratados De iustitia et iure e De legibus e relectiones eram parte de um processo de trabalho, não apenas um cânone de livros.",
+            "A conexão com as Aulas 05 e 06 está na relação entre literatura pragmática, formação dos juristas e circulação imperial. Para analisar um texto, pergunte quem o produziu, para qual problema, em que circuito de ensino ou prática, e como foi apropriado em outro lugar; isso evita confundir influência intelectual com transmissão unilateral."
+          ],
+          "locator": "pp. 17–34, 44–52"
+        }
+      ]
+    },
+    {
+      "aula": "",
+      "title": "Redmond, As regras de quantificação no “Siglo de oro” e na lógica atual (2022), pp. 5–20",
+      "priority": "secondary",
+      "status": "found",
+      "moodle_ids": [
+        "6314060",
+        "6314061"
+      ],
+      "moodle_id": "6314060",
+      "aulas": [
+        "01"
+      ],
+      "sections": [
+        {
+          "title": "Quantificadores e quadrado de oposição",
+          "paragraphs": [
+            "Redmond compara a lógica dos autores novo-hispanos do Siglo de Oro com regras da lógica atual. O núcleo é distinguir proposições universais (‘todo S é P’; ‘nenhum S é P’) e particulares ou existenciais (‘algum S é P’; ‘algum S não é P’). O exemplo didático dos três patetas fixa o universo de discurso e mostra que a validade depende de quais indivíduos se está considerando.",
+            "Há uma diferença conceitual importante: na leitura escolástica, uma universal podia carregar compromisso com a existência de sujeitos; na lógica contemporânea, em geral não o faz sem uma premissa existencial adicional. Logo, de ‘todo pateta é tonto’ só se conclui que alguém é tonto se também houver ao menos um pateta."
+          ],
+          "locator": "pp. 5–12"
+        },
+        {
+          "title": "Descenso, ascenso e escopo da negação",
+          "paragraphs": [
+            "As regras de descenso e ascenso explicitam passagens inferenciais: de ‘todos’ se desce a cada indivíduo; de um caso particular se sobe a uma afirmação existencial. A terminologia moderna costuma falar em eliminação do quantificador universal e introdução do existencial. A comparação esclarece uma continuidade de operações, embora os vocabulários e pressupostos não coincidam.",
+            "O artigo também diferencia regras afirmativas e negativas e examina como conjunções e disjunções alteram a inferência. Em questões objetivas, observe com cuidado o escopo: ‘todo S não é P’ pode equivaler a ‘nenhum S é P’, mas ‘nem todo S é P’ afirma que há ao menos um contraexemplo; não significa que nenhum S seja P. A lógica escolástica é apresentada como técnica rigorosa de argumentação, não como simples curiosidade medieval."
+          ],
+          "locator": "pp. 10–20"
+        }
+      ]
+    },
+    {
+      "aula": "",
+      "title": "Redmond, Uma nota histórica à “Lógica Mexicana” de Antonio Rubio (2022), pp. 29–52",
+      "priority": "secondary",
+      "status": "found",
+      "moodle_ids": [
+        "6314063",
+        "6314064"
+      ],
+      "moodle_id": "6314063",
+      "aulas": [
+        "05",
+        "06"
+      ],
+      "sections": [
+        {
+          "title": "A Lógica Mexicana como projeto pedagógico colonial",
+          "paragraphs": [
+            "Redmond reconstrói a produção e a publicação dos Comentários à lógica de Aristóteles de Antonio Rubio, conhecidos como Lógica Mexicana. Escrita substancialmente na Nova Espanha, a obra circulou em edições europeias e alcançou êxito acadêmico; sua trajetória evidencia que um texto produzido na América podia integrar o debate filosófico transatlântico.",
+            "Rubio declara como finalidade o aproveitamento dos estudantes. A lógica era etapa preparatória para teologia e direito, mas o ensino corrente podia sobrecarregar jovens com sutilezas que depois não serviam às matérias superiores. A experiência docente e teológica do autor justificava uma exposição aristotélico-tomista ajustada às necessidades do currículo."
+          ],
+          "locator": "pp. 29–38"
+        },
+        {
+          "title": "Prefácios, controvérsia e autoridade editorial",
+          "paragraphs": [
+            "Os prefácios e documentos preliminares são fontes para reconstruir a intenção pedagógica, as aprovações e a recepção do livro; não são simples ornamentos. A discussão sobre o cursus filosófico mostra escolhas curriculares concretas: Rubio omite tópicos que considera absorvidos por outros segmentos do curso ou mais próprios da retórica, e critica o ditado como método de ensino (pp. 38–41).",
+            "O episódio da controvérsia em torno da obra, envolvendo decreto, provisão real e edição abreviada, revela que circulação do saber dependia de instituições e autoridade. Relacione o caso às Aulas 05–06 como exemplo de literatura normativa e de produção intelectual situada: doutrina, ensino, império e mercado editorial atuam juntos, em vez de haver uma oposição simples entre centro europeu e periferia colonial."
+          ],
+          "locator": "pp. 38–52"
+        }
+      ]
+    },
+    {
+      "aula": "",
+      "title": "Flores, Augusto Teixeira de Freitas (1816–1883) (2006)",
+      "priority": "complementary",
+      "status": "found",
+      "moodle_ids": [
+        "6314066",
+        "6314067"
+      ],
+      "moodle_id": "6314066",
+      "aulas": [
+        "14",
+        "15"
+      ],
+      "sections": [
+        {
+          "title": "O jurista prático e o codificador",
+          "paragraphs": [
+            "A trajetória de Freitas ajuda a entender por que sua autoridade nasceu tanto do foro quanto da teoria: atuou como advogado, participou da fundação do Instituto dos Advogados Brasileiros e foi chamado ao Conselho de Estado. A Consolidação das Leis Civis (1857) organizou a legislação vigente para orientar a prática; o Esboço (1860–1865) foi um projeto de código, com ambição sistemática. Não confunda compilação utilizável com código promulgado: o Esboço não entrou em vigor no Brasil, embora tenha influenciado Vélez Sarsfield na Argentina."
+          ],
+          "locator": "pp. 797–798"
+        },
+        {
+          "title": "Sistema civil e unidade do direito privado",
+          "paragraphs": [
+            "O verbete destaca a classificação original do Esboço: direitos pessoais (obrigações e família), direitos reais (sobre coisa própria e alheia) e relações entre essas classes. Em 1867, Freitas também propôs reunir matérias civil e comercial em uma ordem comum, em vez de conservar a divisão de códigos como fronteira conceitual. A ideia de Código Geral, uma lei das leis, antecipa uma preocupação com categorias gerais do sistema; conecte-a à passagem da tradição casuística para a sistematização discutida nas Aulas 14–15."
+          ],
+          "locator": "pp. 798–799"
+        },
+        {
+          "title": "Pessoa por nascer e comparação legislativa",
+          "paragraphs": [
+            "O tratamento do nascituro mostra como uma categoria técnica pode organizar efeitos jurídicos concretos: Freitas reconhecia proteção à pessoa por nascer, solução que continuou presente na legislação argentina vinculada ao projeto de Vélez, embora tenha sido rejeitada no debate do Código brasileiro de 1916. Para a prova, use o caso como exemplo de circulação transnacional seletiva: influência intelectual não significa recepção integral do modelo."
+          ],
+          "locator": "p. 799"
+        }
+      ]
+    },
+    {
+      "aula": "",
+      "title": "Flores, El proyecto de modernización del ideario liberal republicano en Brasil en cuestión (2015), pp. 179–198",
+      "priority": "complementary",
+      "status": "found",
+      "moodle_ids": [
+        "6314072",
+        "6314073"
+      ],
+      "moodle_id": "6314072",
+      "aulas": [
+        "14",
+        "15"
+      ],
+      "sections": [
+        {
+          "title": "Modernização republicana e continuidade jurídica",
+          "paragraphs": [
+            "O artigo põe em dúvida a ideia de que a República de 1889 tenha produzido adesão social completa ao liberalismo republicano. A nova ordem buscava autonomia legislativa e um código civil, afastando-se das Ordenações Filipinas; ao mesmo tempo, a prática ainda dependia de instrumentos e livros herdados do Império. A Consolidação de Freitas não foi originalmente feita para revogar as Ordenações: servia para apresentar o estado da legislação civil e auxiliar o foro. A distinção entre projeto político de ruptura e continuidade da prática jurídica é central para relacionar esta leitura à Aula 14 (educação e formação jurídica) e à Aula 15 (tradição e dogmática)."
+          ],
+          "locator": "pp. 179–186"
+        },
+        {
+          "title": "As reedições como evidência de uso",
+          "paragraphs": [
+            "A permanência editorial da Consolidação torna a continuidade observável: houve reimpressão em 1896; a edição de 1910 incorporou legislação republicana em apêndice; a de 1915 acrescentou leis até 1913 e anotações de Martinho Garcez. Em vez de substituir simplesmente Freitas, essas edições adaptaram um texto imperial à consulta republicana, embora os acréscimos e índices produzissem uma obra editorialmente heterogênea. Diferencie validade formal do código novo de autoridade empírica de um livro ainda usado por juristas."
+          ],
+          "locator": "pp. 187–190"
+        },
+        {
+          "title": "Codificação de 1916 e memória de Freitas",
+          "paragraphs": [
+            "A tramitação do projeto de Clóvis Beviláqua (1899–1916), com comissões, revisões e debate legislativo, culminou no Código Civil de 1916, mas não apagou Freitas: a recepção posterior elogiou a capacidade organizadora da Consolidação e do Esboço. O artigo conclui que a modernização republicana foi real, mas suas edições da Consolidação tiveram poucas alterações de estrutura e puseram a legislação nova ao final. A história dos livros, portanto, corrige uma narrativa linear de substituição imediata do antigo pelo moderno."
+          ],
+          "locator": "pp. 191–198"
+        }
+      ]
+    },
+    {
+      "aula": "",
+      "title": "Flores, La interpretación jurídica en Freitas (2008), pp. 209–228",
+      "priority": "complementary",
+      "status": "found",
+      "moodle_ids": [
+        "6314075",
+        "6314076"
+      ],
+      "moodle_id": "6314075",
+      "aulas": [
+        "14",
+        "15"
+      ],
+      "sections": [
+        {
+          "title": "Codificar não é decidir um caso",
+          "paragraphs": [
+            "Flores separa a técnica legislativa, que formula regras gerais, da técnica de aplicação, que resolve uma controvérsia concreta. Freitas trabalha no primeiro plano ao construir o Esboço, mas a qualidade do sistema depende de acompanhar a realidade das relações jurídicas, e não de impor abstrações sem correspondência prática. Para a prova, compare a generalidade da norma codificada com o juízo do jurista no caso: o texto sustenta a sistematização sem reduzir o direito a dedução mecânica."
+          ],
+          "locator": "pp. 213–216"
+        },
+        {
+          "title": "Realismo clássico e construção de categorias",
+          "paragraphs": [
+            "O autor lê em Freitas uma concepção realista, de matriz aristotélica, na qual a técnica jurídica ordena relações e instituições que existem na experiência. A divisão do Esboço entre direitos pessoais, direitos reais e relações entre eles ilustra o método: categorias sistemáticas procuram tornar inteligível a matéria civil e harmonizar relações humanas. O exemplo liga a formação da ciência jurídica brasileira à tradição filosófica clássica sem negar a modernidade do projeto codificador."
+          ],
+          "locator": "pp. 216–223"
+        },
+        {
+          "title": "Pessoa, natureza e efeitos jurídicos",
+          "paragraphs": [
+            "A proteção do nascituro funciona como caso concreto para testar a tese realista: a categoria não é mero rótulo formal, pois conecta fatos da vida a consequências do sistema civil. O artigo também situa Freitas entre a tradição romanística e a experiência luso-brasileira, sem descrevê-lo como simples copista do direito romano. Relacione o argumento à Aula 15: dogmática é construção conceitual, mas sua legitimidade depende de responder às relações e aos problemas jurídicos efetivos."
+          ],
+          "locator": "pp. 223–228"
+        }
+      ]
+    },
+    {
+      "aula": "",
+      "title": "Flores, La relación entre fas e ius en la romanística contemporánea (2014), pp. 505–515",
+      "priority": "complementary",
+      "status": "found",
+      "moodle_ids": [
+        "6314078",
+        "6314079"
+      ],
+      "moodle_id": "6314078",
+      "aulas": [
+        "01",
+        "02",
+        "07",
+        "15"
+      ],
+      "sections": [
+        {
+          "title": "Fas e ius: distinguir sem projetar o Estado moderno",
+          "paragraphs": [
+            "O artigo examina como a romanística descreveu a relação entre o lícito religioso (fas) e o direito humano (ius). A oposição nítida de Jhering — fas como direito religioso, ius como esfera humana — é uma hipótese historiográfica, não uma definição atemporal da experiência romana. O debate importa para evitar que se leia a separação moderna entre Igreja e Estado diretamente na Roma arcaica."
+          ],
+          "locator": "pp. 505–509"
+        },
+        {
+          "title": "Do rito à instituição pública",
+          "paragraphs": [
+            "O papel ritual dos magistrados e a consulta aos deuses mostram que religião e política se encontravam no espaço público, ainda que a prática jurídica viesse a diferenciar âmbitos. A lex Ogulnia (c. 300 a.C.), associada à abertura de cargos sacerdotais aos plebeus, serve de exemplo de mudança institucional e laicização gradual, não de desaparecimento instantâneo da religião. O ius Flavianum também marca transformação no acesso e na publicidade do saber jurídico."
+          ],
+          "locator": "pp. 509–512"
+        },
+        {
+          "title": "Distinção, limite e complementaridade",
+          "paragraphs": [
+            "As leituras posteriores refinam a oposição: De Francisci associa fas est ao permitido conforme uma ordem divina; Guarino entende fas como o que não é nefas (não proibido) e vê o ius emergir como ordem subsidiária apoiada nos mores maiorum. Assim, distinção conceitual não implica independência histórica total. Para as Aulas 1–2 e 7, use o texto como alerta metodológico: categorias jurídicas e religiosas mudam de sentido com as instituições e não formam uma evolução simples rumo ao Estado laico."
+          ],
+          "locator": "pp. 511–515"
+        }
+      ]
+    },
+    {
+      "aula": "",
+      "title": "Palermo; Flores, O Uti Possidetis como contribuição latino-americana ao Direito Internacional (2022), pp. 136–151",
+      "priority": "complementary",
+      "status": "found",
+      "moodle_ids": [
+        "6314086",
+        "6314087"
+      ],
+      "moodle_id": "6314086",
+      "aulas": [
+        "03",
+        "08",
+        "09",
+        "10"
+      ],
+      "sections": [
+        {
+          "title": "Da posse privada à fronteira entre Estados",
+          "paragraphs": [
+            "Palermo e Flores acompanham a transposição do uti possidetis: de remédio romano ligado à posse de fato, a princípio empregado para tratar limites territoriais. No século XVIII, a negociação luso-espanhola culminou no Tratado de Madri (1750), associado ao reconhecimento de territórios efetivamente ocupados e à atuação de Alexandre de Gusmão. O ponto de prova é que a passagem ao direito internacional não é automática: ela adapta uma categoria privada a soberania, diplomacia e títulos territoriais."
+          ],
+          "locator": "pp. 136–142"
+        },
+        {
+          "title": "Litígios fronteiriços e prova de soberania",
+          "paragraphs": [
+            "A aplicação latino-americana aparece em controvérsias de limites, inclusive a questão de Palmas entre Brasil e Argentina, em que presença, ocupação e argumentos documentais foram mobilizados perante arbitragem. O artigo distingue uti possidetis juris, fundado em títulos jurídicos herdados, de uti possidetis de facto, fundado na posse efetiva; não os trate como sinônimos. A combinação de títulos, população e ocupação ajuda a explicar por que a solução arbitral exige mais que um mapa colonial."
+          ],
+          "locator": "pp. 142–146"
+        },
+        {
+          "title": "Uso contemporâneo e contribuição regional",
+          "paragraphs": [
+            "No século XX, o princípio foi invocado para estabilizar fronteiras após descolonização, inclusive no debate africano, e voltou ao centro das discussões após conflitos dos anos 1990. Os autores veem a experiência sul-americana de arbitragem e solução pacífica como contribuição regional ao direito internacional, sem afirmar que o princípio resolva por si só qualquer disputa. Conecte a tese às Aulas 8–10: conceitos jurídicos circulam e se reconfiguram conforme casos, instituições e contextos históricos."
+          ],
+          "locator": "pp. 146–151"
+        }
+      ]
+    },
+    {
+      "aula": "",
+      "title": "Petersen; Flores, Os sistemas administrativos, do Império à Primeira República (2018), pp. 75–92",
+      "priority": "complementary",
+      "status": "found",
+      "moodle_ids": [
+        "6314089",
+        "6314090"
+      ],
+      "moodle_id": "6314089",
+      "aulas": [
+        "11",
+        "12",
+        "14"
+      ],
+      "sections": [
+        {
+          "title": "Justiça dual no Segundo Reinado",
+          "paragraphs": [
+            "O artigo define os sistemas administrativos pelo órgão que controla atos do Executivo. No modelo dual, inspirado na França, a Justiça Administrativa integrava o Executivo e tinha no Conselho de Estado seu ápice; no modelo de jurisdição única, cabe ao Judiciário decidir as controvérsias. No Império, a fronteira entre direito individual e mero interesse limitava o controle: direito expressamente reconhecido por lei, regulamento ou contrato podia chegar ao contencioso; interesses eram deixados à administração graciosa e discricionária."
+          ],
+          "locator": "pp. 75–80, 90–92"
+        },
+        {
+          "title": "Jurisdição única não significa remédio efetivo para tudo",
+          "paragraphs": [
+            "A República adotou jurisdição única, mas o acesso ao controle dependia de instrumentos processuais e de seus limites. A Lei 221/1894 previa ação anulatória de ato administrativo, inclusive em certos casos discricionários, com exigência de demonstrar incompetência ou excesso de poder. Debates sobre interditos possessórios e habeas corpus mostram que a mudança orgânica não resolveu a extensão do controle judicial."
+          ],
+          "locator": "pp. 81–88"
+        },
+        {
+          "title": "Saúde pública e habeas corpus como casos-limite",
+          "paragraphs": [
+            "A tentativa de autoridades sanitárias de ingressar em residências durante a modernização do Rio de Janeiro ilustra o conflito entre polícia administrativa e tutela judicial: interditos foram buscados para impedir atos imediatos, mas o STF resistiu ao seu uso contra atos legítimos de polícia. Também houve discussão sobre o habeas corpus; a redação constitucional de 1891 era ampla e a revisão de 1926 restringiu-o à liberdade de locomoção. O exemplo distingue criação formal de jurisdição única de alcance real dos remédios."
+          ],
+          "locator": "pp. 84–92"
+        }
+      ]
+    }
+  ],
+  "talks": [
+    {
+      "moodle_id": "6314091",
+      "title": "O Papel Atual da História do Direito nos Cursos Jurídicos",
+      "speaker": "Paolo Grossi",
+      "status": "found",
+      "aulas": [
+        "01",
+        "02",
+        "04",
+        "05",
+        "06"
+      ],
+      "sections": [
+        {
+          "title": "Da lei estatal à juridicidade social",
+          "paragraphs": [
+            "Paolo Grossi descreve a modernidade jurídica, entre o fim do século XVIII e o XIX, como uma concentração da produção do direito no Estado: o código exprime a pretensão de organizar de cima para baixo uma sociedade inteira por normas gerais. A igualdade codificada pode ser formal sem remover desigualdades concretas, e a figura do jurista tende a se reduzir à exegese. O caso brasileiro, com a presença anterior do direito comum e das Ordenações Filipinas, teve trajetória distinta da francesa ou italiana, embora também tenha sido submetido ao legalismo. A comparação ajuda a evitar que a codificação seja tratada como evolução uniforme. (Transcrição, partes sobre modernidade jurídica e Brasil.)",
+            "Com Santi Romano, Grossi propõe olhar o direito como ordenamento que nasce da organização social, e não apenas como comando estatal. Constituições sociais, como Weimar (1919) e a italiana (1948), tornam visíveis valores formados historicamente; interpretação e aplicação também participam da transformação jurídica. A palestra ilumina a passagem entre pluralidade de práticas e centralização normativa, pertinente às aulas sobre direito comum, prática colonial e literatura normativa pragmática. (Transcrição, partes sobre crise do Estado e constituições sociais.)"
+          ]
+        },
+        {
+          "title": "O historiador como consciência crítica do jurista",
+          "paragraphs": [
+            "A imagem central é a do ponto e da linha: o direito vigente é o ponto presente; a história revela a linha de mudanças e continuidades em que ele se situa. O historiador relativiza a norma atual sem negar sua validade, mostrando suas origens, alternativas e possíveis transformações. Grossi usa a mudança de posição de Piero Calamandrei no pós-guerra para exemplificar como a jurisprudência pode perceber transformações sociais e antecipar questões que o legislador ainda não disciplinou. Isso distingue história jurídica de ornamento erudito e oferece uma chave metodológica para as aulas 01–06. (Transcrição, partes sobre ponto/linha e Calamandrei.)"
+          ]
+        }
+      ],
+      "source_quality": "Síntese a partir da transcrição em PDF identificada no acervo. Consulte a gravação para a formulação do palestrante."
+    },
+    {
+      "moodle_id": "6314092",
+      "title": "História da Codificação Moderna",
+      "speaker": "Carlos Petit",
+      "status": "found",
+      "aulas": [
+        "02",
+        "05",
+        "06",
+        "12",
+        "13",
+        "15"
+      ],
+      "sections": [
+        {
+          "title": "Codificação como história comparada de textos e conceitos",
+          "paragraphs": [
+            "Carlos Petit sustenta que não há história puramente nacional da codificação: até um projeto local deve ser lido ao lado de modelos, textos antecedentes, traduções e recepções posteriores. O projeto espanhol de 1821, por exemplo, só se entende em relação a códigos e projetos prussianos, francês, austríaco, siciliano, de Vaud e de Parma. A abundância de fontes não produz por si só uma narrativa; é necessário selecionar e comparar. A abordagem ilumina a recepção do direito comum e o debate sobre modelos e codificação nas aulas 02, 12 e 13. (Transcrição, “Fontes demais e a dificuldade do relato”.)",
+            "O próprio termo código tem história: Petit liga a passagem material do volumen ao codex de folhas encadernadas à consolidação gradual do sentido jurídico da palavra. Códigos civis também variam em estrutura e conteúdo: o francês de 1804, o BGB, os russos e o chinês não distribuem matérias do mesmo modo. A organização formal não determina automaticamente uma concepção única das fontes ou da sociedade. A distinção entre forma codificada, sistema e escolhas institucionais é útil para a aula 15. (Transcrição, “O sentido da palavra ‘código’”, “Do volumen ao codex” e “A diversidade dos códigos civis”.)"
+          ]
+        },
+        {
+          "title": "Autoria, recepção e vida posterior do código",
+          "paragraphs": [
+            "A palestra trata o código como livro jurídico: autoria intelectual, autoria material e autoridade política podem pertencer a agentes diferentes. Também examina como traduções, circulação e usos posteriores mudam a vida do texto. O Código Civil russo, por exemplo, foi elaborado em etapas, enquanto o holandês deixou títulos em branco para legislação futura; isso contrasta com a imagem de uma promulgação única e completa. Petit ainda diferencia o espaço contratual, no qual a autonomia privada tem grande peso, do direito de família, mais institucional e imperativo. Esses exemplos permitem perguntar quem sistematiza o direito, com que alcance e sob quais pressupostos, em diálogo com as aulas 05, 06 e 13. (Transcrição, “Conteúdo, família e direitos da personalidade” e “A vida posterior do texto”.)"
+          ]
+        }
+      ],
+      "source_quality": "Síntese a partir da transcrição em PDF identificada no acervo. Consulte a gravação para a formulação do palestrante."
+    },
+    {
+      "moodle_id": "6314093",
+      "title": "La Escuela de Salamanca",
+      "speaker": "Thomas Duve",
+      "status": "found",
+      "aulas": [
+        "04",
+        "05",
+        "06"
+      ],
+      "sections": [
+        {
+          "title": "A Escola de Salamanca como categoria historiográfica",
+          "paragraphs": [
+            "Thomas Duve apresenta a Escola de Salamanca como objeto cuja própria definição deve ser historicizada. Filósofos, teólogos e historiadores não usam necessariamente a expressão para designar o mesmo grupo, corpus ou problema. A narrativa dominante — Vitoria, Universidade de Salamanca, tomismo e origem do direito internacional — formou-se em contexto de recuperação intelectual espanhola, sobretudo no fim do século XIX. Duve não descarta esses elementos; pergunta como se tornaram centrais e que outras experiências deixam de aparecer quando a classificação é tomada como essência. A distinção entre objeto histórico e categoria do pesquisador é um cuidado metodológico importante para as aulas 04 e 06. (Transcrição, “Uma apresentação sobre como construir o objeto” e “A noção dominante e sua formação histórica”.)",
+            "Duve questiona a concentração em tratados doutrinários e em Salamanca como único centro produtor. Sermões, pareceres, manuais, consultas, materiais de ensino e práticas de teologia moral também participavam da produção normativa sobre contratos, propriedade, comércio, restituição, guerra e consciência. Uma história global pergunta por quem leu e mobilizou essas ideias, por quais meios e em resposta a quais problemas, incluindo a transformação delas nos territórios americanos. Assim, circulação não equivale a recepção passiva: os usos locais integram a produção do conhecimento normativo. Isso aproxima a palestra da prática jurídica colonial e da literatura pragmática das aulas 04–06. (Transcrição, “Os limites da narrativa centrada em Salamanca” e “Além da escola como doutrina”.)"
+          ]
+        }
+      ],
+      "source_quality": "Síntese a partir da transcrição em PDF identificada no acervo. Consulte a gravação para a formulação do palestrante."
+    },
+    {
+      "moodle_id": "6314094",
+      "title": "Modelos jurídicos circulam? Produção e tradução de conhecimento normativo",
+      "speaker": "Samuel Barbosa, with Mônica Dantas",
+      "status": "found",
+      "aulas": [
+        "04",
+        "05",
+        "06",
+        "12"
+      ],
+      "sections": [
+        {
+          "title": "Livingston e as escolhas legislativas brasileiras",
+          "paragraphs": [
+            "Mônica Dantas reconstrói como os projetos de Edward Livingston chegaram ao debate brasileiro e foram consultados na elaboração dos códigos Criminal de 1830 e de Processo Criminal de 1832. A palestra não afirma que o código brasileiro seja cópia do norte-americano: compara projetos, emendas e texto promulgado para localizar influências pontuais. Entre os exemplos estão a formulação de insurreição escrava, a regulação do habeas corpus, o júri de acusação e de sentença e a possibilidade de réus exercerem individualmente a recusa de jurados. Esses casos mostram referências estrangeiras submetidas a decisões e justificativas locais, e iluminam a prática jurídica colonial e a recepção brasileira de modelos. (Transcrição, “O projeto de Livingston e sua chegada ao Brasil” e “Do código de Livingston aos códigos brasileiros”.)",
+            "A pesquisa parte de um termo que parece deslocado: ‘insurreição’ no código brasileiro, mas ausente dos dicionários portugueses consultados. Seguir a palavra por dicionários e legislações de diferentes idiomas revela vias distintas de circulação e a especificidade de sua associação a levantes escravos em fontes norte-americanas. O percurso demonstra como uma investigação histórico-jurídica pode partir de uma anomalia textual e cruzar vocabulário, fontes legislativas, manuscritos de emendas e contexto político. Isso oferece método para estudar a prática dos juristas e a produção normativa nas aulas 04, 05 e 06. (Transcrição, “Mônica Dantas: uma investigação que começa por um termo estranho”.)"
+          ]
+        },
+        {
+          "title": "Circulação como tradução, não transplante automático",
+          "paragraphs": [
+            "Samuel Barbosa distingue circulação, transplante e tradução. Conceitos nativos usados pelos atores históricos devem ser separados das categorias analíticas do pesquisador; olhar só para a semelhança entre dois textos apaga mídia, agentes, contexto, assimetria e transformação. O caso de Livingston mostra que uma solução podia ser traduzida, debatida, modificada ou usada para contestar práticas existentes. Essa perspectiva é relevante para a aula 12: recepção não é simples importação de um modelo acabado, mas processo em que repertórios externos ganham sentido em disputas brasileiras. (Transcrição, “Conceitos nativos e categorias analíticas”, “Da transplantação à tradução” e “O que circula”.)"
+          ]
+        }
+      ],
+      "source_quality": "Síntese a partir da transcrição em PDF identificada no acervo. Consulte a gravação para a formulação do palestrante."
+    },
+    {
+      "moodle_id": "6314095",
+      "title": "Circulação de Modelos Jurídicos",
+      "speaker": "Sylvain Soleil",
+      "status": "found",
+      "aulas": [
+        "02",
+        "04",
+        "06",
+        "12",
+        "13"
+      ],
+      "sections": [
+        {
+          "title": "Quem escolhe o modelo jurídico",
+          "paragraphs": [
+            "Sylvain Soleil desloca a explicação baseada em ‘influência’, que pode sugerir difusão unilateral, para as escolhas de legisladores, elites e comissões que procuram soluções em outros lugares. Na Bolívia, o código francês serviu de estrutura, mas a disciplina dos esponsais veio do direito castelhano; no Império Otomano, a tradução do código comercial francês atendeu a necessidades de reforma e integração; no Japão Meiji, circularam também especialistas e técnicas de codificação. Cada episódio combina recepção e seleção. Para as aulas 02, 04 e 12, a comparação ajuda a distinguir circulação transnacional de cópia integral. (Transcrição, “Quatro experiências”.)",
+            "Soleil enumera funções históricas da comparação: descrever diversidade, fornecer dados, administrar ordens plurais, promover unificação, sustentar teorias e orientar reformas por modelos e contramodelos. A comparação não é instrumento neutro: simplifica sistemas complexos e seleciona o que preservar, rejeitar ou adaptar. Esse ponto ajuda a ler tanto a recepção do direito comum quanto o debate oitocentista sobre codificação sem supor que um modelo estrangeiro determine sozinho o resultado. (Transcrição, “Seis funções da comparação no século XIX”.)"
+          ]
+        },
+        {
+          "title": "Modelos, prestígio e ideologia",
+          "paragraphs": [
+            "A circulação depende da iniciativa do emissor, que busca prestígio ou influência, e da necessidade do receptor, que pode precisar organizar rapidamente instituições e leis. O exemplo japonês liga a reforma jurídica à tentativa de superar tratados desiguais; a escolha de especialistas e do modelo francês fazia parte de uma estratégia política mais ampla. A palestra ressalta que modelos transportam concepções sociais e políticas junto com técnicas. Isso ilumina a discussão de codificação da aula 13 e a formação histórica do jurista na aula 06. (Transcrição, “Fatores da circulação” e “O Japão e a sucessão de modelos”.)"
+          ]
+        }
+      ],
+      "source_quality": "Síntese a partir da transcrição em PDF identificada no acervo. Consulte a gravação para a formulação do palestrante."
+    },
+    {
+      "moodle_id": "6314096",
+      "title": "Enjeux d'une critique fondée sur l'histoire du droit: présentation de la Revue Tribonien",
+      "speaker": "Nicolas Cornu Thénard and Nicolas Laurent-Bonne",
+      "status": "found",
+      "aulas": [
+        "04",
+        "05",
+        "06",
+        "11",
+        "12",
+        "13"
+      ],
+      "sections": [
+        {
+          "title": "História como crítica do direito atual, não como atalho de autoridade",
+          "paragraphs": [
+            "Na abertura, Nicolas Cornu Thénard e Nicolas Laurent-Bonne apresentam a Revue Tribonien, fundada três anos antes, como um periódico de direito contemporâneo cuja crítica combina direito positivo, história jurídica e direito comparado. Recuperar uma origem romana ou uma continuidade antiga não resolve por si só uma controvérsia atual: o historiador precisa identificar a questão, o contexto e o uso argumentativo que a fonte sustenta. Essa articulação oferece à aula 04–06 um critério concreto para distinguir investigação histórica de citação ornamental.",
+            "Dois exemplos mostram como o passado pode ser recrutado por projetos opostos. Na retirada de ‘bon père de famille’ do Código Civil francês, a origem romana da expressão foi invocada para contestar sua permanência, embora a sua interpretação também tivesse sido moldada por jurisprudência posterior a 1804. Nos debates franceses sobre a lei de 17 de maio de 2013, a definição de Modestino sobre casamento foi citada contra a abertura do matrimônio a casais do mesmo sexo, como se uma formulação do século III provasse uma essência imutável. Em ambos os casos, a genealogia precisa ser verificada antes de ser usada para legitimar uma conclusão."
+          ]
+        },
+        {
+          "title": "A competência da Cour de cassation também tem história",
+          "paragraphs": [
+            "Na parte dedicada à Cour de cassation, Cornu Thénard examina o discurso de Pierre Louvel, primeiro presidente da corte, que propôs ampliar a atuação da instância suprema do controle do direito para a apreciação dos fatos. O debate não é apenas uma disputa técnica sobre competência: a definição do papel dos juízes superiores depende de relações institucionais e de aspirações políticas. O periódico publicou estudos sobre esse problema, confrontando as propostas contemporâneas com experiências históricas e comparadas.",
+            "A exposição encerra com a imagem do Digesto como repositório de ciência jurídica capaz de alimentar a doutrina por longa duração, não como código que entregue uma resposta pronta. Para a aula 11–13, a distinção ajuda a testar argumentos de continuidade: a história pode revelar alternativas e pressupostos esquecidos, mas não elimina a necessidade de justificar a solução atual."
+          ]
+        }
+      ],
+      "source_quality": "Síntese a partir da transcrição em PDF identificada no acervo. Consulte a gravação para a formulação do palestrante."
+    },
+    {
+      "moodle_id": "6314097",
+      "title": "As três fases de Michel Villey: romanista, historiador do Direito e jusfilósofo",
+      "speaker": "Rabbi-Baldi Cabanillas",
+      "status": "found",
+      "aulas": [
+        "15"
+      ],
+      "sections": [
+        {
+          "title": "Villey entre romanística, história da filosofia e jusfilosofia",
+          "paragraphs": [
+            "A palestra situa Villey em três momentos: o trabalho romanístico de 1945–1955, a história da filosofia do direito aproximadamente entre 1955 e 1975 e a etapa de filósofo do direito até sua morte em 1987. O ASR oscila ao nomear a primeira etapa (‘formalista’ numa frase, romanista na explicação cronológica seguinte), por isso a etiqueta inicial deve ser tratada com cautela. A sequência verificável importa para a aula 15 porque mostra que a teoria de Villey se forma por etapas intelectuais, não como uma posição sem história.",
+            "A tese metodológica exposta é que o direito não se reduz à lei nem ao poder subjetivo de fazer tudo o que se deseja. O expositor aproxima Villey da filosofia prática de Aristóteles e da tópica: o justo se determina por argumentação situada, com princípios e razões que precisam ser confrontados no caso. A referência a Tomás de Aquino, por sua vez, apresenta o direito como aquilo que corresponde a cada um. Isso não elimina regras positivas; contesta sua aplicação como dedução automática sem atenção às circunstâncias."
+          ]
+        },
+        {
+          "title": "O depósito e a arma: regra, propriedade e justiça concreta",
+          "paragraphs": [
+            "O exemplo do depósito torna a diferença examinável: em regra, o depositário deve devolver o bem; se o depositante enlouqueceu e pede uma arma, a restituição imediata pode ser perigosa e injusta. A arma continua pertencendo ao depositante, mas essa titularidade não resolve sozinha o que se deve fazer naquela situação. O exemplo não autoriza decisão arbitrária: exige explicar qual circunstância altera a aplicação da regra e como a solução ainda se relaciona com o justo."
+          ]
+        },
+        {
+          "title": "Direitos humanos e uma tensão interna da crítica",
+          "paragraphs": [
+            "O expositor observa uma tensão entre a crítica teórica de Villey ao individualismo e aos direitos subjetivos e o uso, em sua análise de casos, de dignidade pessoal e direitos derivados dela. A formulação evita transformar a palestra em adesão sem ressalvas: a genealogia de uma categoria ajuda a compreender o argumento, mas a consistência de Villey ainda pode ser discutida. A conclusão relaciona a determinação do direito à prudência e ao caso concreto, sem confundir crítica à dedução rígida com licença para o intérprete decidir por preferência pessoal."
+          ]
+        }
+      ],
+      "source_quality": "Síntese a partir da transcrição em PDF identificada no acervo. Consulte a gravação para a formulação do palestrante."
+    },
+    {
+      "moodle_id": "6314098",
+      "title": "A crítica ao direito subjetivo na visão de Michel Villey",
+      "speaker": "Alfredo Storck",
+      "status": "missing"
+    },
+    {
+      "moodle_id": "6314099",
+      "title": "O papel do direito romano em Teixeira de Freitas",
+      "speaker": "Alfredo de J. Flores",
+      "status": "found",
+      "aulas": [
+        "12",
+        "14",
+        "15"
+      ],
+      "sections": [
+        {
+          "title": "Teixeira de Freitas: romanista sem disciplina universitária de romano",
+          "paragraphs": [
+            "Flores abre com uma pergunta ainda em disputa: a tradição luso-brasileira seria continuidade efetiva de formas de argumentação de Coimbra, ou uma construção posterior que serviu a objetivos políticos? A classe jurídica imperial se sobrepunha em grande medida à classe política: deputados, ministros e senadores eram frequentemente formados em direito. Por isso, não convém tratar a tradição como esfera autônoma da política. A palestra também pergunta se o legalismo republicano retrospectivamente modelou uma imagem de tradição para legitimar o novo Estado. Para as aulas 12 e 14, isso recomenda rastrear quem mobiliza uma tradição e em que contexto institucional, em vez de presumir uma transmissão neutra."
+          ]
+        },
+        {
+          "title": "Codificação como seleção e reorganização",
+          "paragraphs": [
+            "A palestra insiste que o papel do direito romano varia no tempo. No Antigo Regime, ele estava incorporado à legislação e à prática portuguesas: reis e príncipes adaptavam materiais romanos segundo necessidades próprias. No início do Império brasileiro, a formação jurídica também não se apoiou numa cadeira autônoma: os estatutos cogitados em 1825 não a incluíam, as faculdades começaram a funcionar em 1827, e a disciplina só entrou no currículo em 1854. Teixeira de Freitas formou-se em Olinda nos anos 1830. Assim, chamá-lo de romanista não prova que recebeu uma formação universitária especializada em romano; Flores distingue o uso dogmático da gramática romanística de uma romanística humanista, científica e filológica.",
+            "A palestra não descreve a Consolidação das Leis Civis e o Esboço como simples cópia de um modelo romano ou europeu. Teixeira reuniu legislação vigente, materiais portugueses e conceitos romanísticos, impondo organização sistemática a uma matéria que não chegara ao Brasil como código coerente. Codificar, nessa leitura, atualiza materiais herdados e produz nova inteligibilidade; não apaga a história anterior nem começa do zero. Isso conversa com a aula 12 sobre recepção da Lei da Boa Razão e com a aula 15 sobre tradição: a recepção deve ser demonstrada por operações concretas de classificação, adaptação e sistematização, e não presumida por um rótulo como ‘romanista’."
+          ]
+        },
+        {
+          "title": "Redes latino-americanas e cuidado com leituras retrospectivas",
+          "paragraphs": [
+            "O Esboço circulou para além do Império: a palestra liga Teixeira a Vélez Sarsfield e Andrés Bello por livros, projetos, referências e redes de juristas, sem depender de contato pessoal direto. Flores observa também que o jurista era sobretudo advogado e parecerista, não professor universitário nem autor de tratado filosófico; seu pensamento sistemático aparece na insistência em ordenar racionalmente a matéria e buscar rigor lógico, em meio a camadas de latinismo, retórica, tradição ibérica, jusnaturalismo e circulação de livros franceses. Ao mesmo tempo, recomenda cautela com interpretações posteriores, como a tese de um subsistema latino-americano mais contínuo com o direito romano do que a Europa pandectista. Separe a evidência sobre circulação da hipótese historiográfica que lhe atribui sentido."
+          ]
+        }
+      ],
+      "source_quality": "Síntese a partir da transcrição em PDF identificada no acervo. Trechos aproximados: 0:00–8:00 (tradição, política e perguntas); 8:00–18:40 (variação histórica do romano, currículo e formação de Teixeira); 19:05–27:20 (projeções posteriores e redes de codificação); 27:20–39:49 (prática, sistematização e síntese). Consulte a gravação para a formulação do palestrante."
+    },
+    {
+      "moodle_id": "6314100",
+      "title": "Ensino do direito romano no Brasil",
+      "speaker": "Bernardo de Moraes",
+      "status": "found",
+      "aulas": [
+        "14",
+        "15"
+      ],
+      "sections": [
+        {
+          "title": "O recorte paulistano e as perguntas de Orestano",
+          "paragraphs": [
+            "Bernardo de Moraes delimita a exposição ao Largo de São Francisco: ele chama a experiência de paulistana, sem apresentá-la como panorama completo do ensino brasileiro. A escolha das fontes didáticas — manuais, apostilas, cátedras e materiais efetivamente usados por estudantes — permite acompanhar como o direito romano foi ensinado em épocas distintas. A análise de Riccardo Orestano organiza o problema em três perguntas: o que é a experiência jurídica romana, como estudá-la e como ensiná-la. Para as aulas 14–15, isso transforma currículo e método em objetos de história, e torna a delimitação do corpus parte da própria conclusão.",
+            "A exposição contrapõe história e sistema como uma tensão que atravessa os manuais, não uma escolha simples entre ensinar fatos históricos ou ensinar categorias. Alexandre Correia aparece como agente de mudança na forma de estudar o direito romano em São Paulo; o manual de Thomas Marky, por sua vez, tornou-se texto de preparação para provas no Largo. Moreira Alves entra como exemplo de manual surgido no contexto específico de uma disputada cátedra dos anos 1960, o que liga o conteúdo pedagógico às instituições que o produzem."
+          ]
+        },
+        {
+          "title": "A monitoria de Marky não equivale por si só a um método histórico",
+          "paragraphs": [
+            "Moraes apresenta a monitoria e os casos de Thomas Marky como uma adaptação didática à realidade brasileira e uma alternativa à erudição importada sem mediação. Mas, ao responder perguntas, ressalva que esse método continua essencialmente dogmático. A síntese anterior dizia que os casos ampliaram a participação dos estudantes; a transcrição não sustenta essa conclusão e a descreve com mais precisão como uma forma dogmática de ensino. O exemplo serve para a aula 15: método ativo e método histórico são dimensões diferentes e precisam ser avaliadas separadamente."
+          ]
+        },
+        {
+          "title": "A cronologia corrige saltos entre Roma e o Código de 2002",
+          "paragraphs": [
+            "Na discussão final, Moraes critica trabalhos que saltam do direito romano diretamente ao Código Civil de 2002, como se a passagem fosse imediata; ele aponta a omissão do Código de 1916 como anacronismo recorrente. A escolha de uma abordagem dogmática pode ser útil para ensinar, mas a pesquisa histórica precisa delimitar períodos e acompanhar mediações. O ponto complementa a comparação entre história e sistema: categorias atuais podem organizar perguntas, desde que não apaguem as experiências intermediárias nem sejam projetadas sobre Roma sem controle."
+          ]
+        }
+      ],
+      "source_quality": "Síntese a partir da transcrição em PDF identificada no acervo. Consulte a gravação para a formulação do palestrante."
+    },
+    {
+      "moodle_id": "6314101",
+      "title": "Romanística e usos do direito romano no Brasil - Língua latina no Brasil: ensino e cultura jurídica",
+      "speaker": "Hélcio Madeira",
+      "status": "found",
+      "aulas": [
+        "14",
+        "15"
+      ],
+      "sections": [
+        {
+          "title": "Antes da interpretação, construir o corpus",
+          "paragraphs": [
+            "Madeira propõe começar a história do latim no Brasil por inventários verificáveis de livros, edições, locais de impressão, autores, áreas e circuitos de circulação, em vez de partir de um julgamento pronto sobre jesuítas, colonialismo ou democratização. Seu levantamento usa repertórios como Sacramento Blake, Rubens Borba de Moraes e a bibliografia da Imprensa Régia. O exemplo de obras de brasileiros publicadas em centros europeus e de obras impressas no Brasil por autores estrangeiros mostra que ‘produção nacional’ precisa de definição empírica. Para a aula 14, o método deixa uma lição: a história da educação jurídica ganha precisão quando currículos e instituições são relacionados a livros e usos concretos, não apenas a slogans sobre influência cultural."
+          ]
+        },
+        {
+          "title": "Latim, retórica e formação jurídica no Brasil",
+          "paragraphs": [
+            "A exposição situa o latim numa formação mais ampla de gramática, retórica e dialética; ele era língua de leitura erudita, comunicação universitária e argumentação, e não apenas um requisito ornamental. No Brasil, escolas religiosas, seminários, colégios e circulação com Coimbra contribuíram para essa cultura. Anchieta, por exemplo, combina formação latina com produção em tupi e com uma epopeia latina sobre acontecimentos coloniais brasileiros: o idioma clássico participa de experiências locais em vez de apenas remeter a uma Europa abstrata. A conexão com a aula 14 está em perguntar que conhecimentos e práticas formavam o jurista, e como a língua ensinada condicionava o acesso a fontes e formas de raciocínio."
+          ]
+        },
+        {
+          "title": "O declínio como processo institucional e metodológico",
+          "paragraphs": [
+            "A universidade brasileira manteve uma situação ambígua: o latim podia ser pré-requisito de ingresso, aprendido em seminários ou cursos preparatórios, mas deixou de ser a língua comum de aula e de composição acadêmica. A cobrança de leitura das fontes, sem preparo linguístico suficiente, estimulou traduções; Madeira destaca a versão das Institutas de Justiniano feita por Coelho Rodrigues no Recife. Em paralelo, a reforma iluminista e pombalina reorganizou o material romano em ‘instituições’ e compêndios, forma pedagógica que difere das Institutas antigas e oferece uma via de ordenação ligada à codificação. O ganho de sistematicidade facilitava ensinar; o custo era afastar o estudante da controvérsia e do movimento das fontes.",
+            "Um caso concreto de ensino e circulação é Vândick Londres da Nóbrega: latinista e romanista ligado ao Colégio Pedro II, organizou a revista Romanitas e manteve interlocução com estudiosos europeus. Ele tentou transformar o colégio em uma escola de altos estudos para preservar um núcleo de pesquisa, biblioteca e formação rigorosa; a proposta não obteve apoio. Esse episódio complementa a cronologia curricular: a reforma de 1931 já havia deslocado o direito romano do bacharelado para o doutorado, e depois a disciplina perdeu centralidade ou foi acoplada ao direito civil. Para a aula 14, observe como decisão curricular e capacidade institucional moldam a tradição intelectual."
+          ]
+        },
+        {
+          "title": "Tradução das fontes como decisão de método",
+          "paragraphs": [
+            "Madeira relata que começou a traduzir o primeiro livro do Digesto para aprender sua estrutura, por incentivo pedagógico de Pierangelo Catalano; o último também lhe interessava por reunir conceitos e terminologia que associava à arquitetura do direito romano e à leitura de Teixeira de Freitas. A escolha entre conservar um étimo latino e seguir uma forma lusitana não é mecânica: uma versão muito livre pode apagar a estrutura da fonte, enquanto uma versão excessivamente literal é impossível entre gramáticas diferentes. O exemplo Institutas/Instituições mostra que nomes tradicionais carregam histórias pedagógicas distintas. A tradução amplia o acesso, mas torna visíveis as escolhas interpretativas que a aula 15 deve ensinar a controlar."
+          ]
+        }
+      ],
+      "source_quality": "Síntese a partir da transcrição em PDF identificada no acervo. Trechos aproximados: 8:29–16:40 (programa bibliográfico); 16:45–1:05 (formação latina, redes jesuíticas e retórica); 1:06–1:22 (declínio do latim e reformas); 1:23–1:50 (Vândick, Romanitas e currículo romano); 1:50–2:03 (tradução do Digesto e escolhas terminológicas). Consulte a gravação para a formulação do palestrante."
+    },
+    {
+      "moodle_id": "6314102",
+      "title": "Tradiciones jurídicas y traducciones culturales",
+      "speaker": "Ricardo Marcelo Fonseca",
+      "status": "found",
+      "aulas": [
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "sections": [
+        {
+          "title": "Tradução jurídica como negociação e transformação",
+          "paragraphs": [
+            "Ricardo Marcelo Fonseca apresenta tradução como operação histórica: lugares e épocas interpretam teorias jurídicas vindas de outros contextos, em vez de transportá-las intactas. Para explicar essa escolha, recorre a Umberto Eco, para quem traduzir envolve negociar sentido, e a George Steiner, que aproxima tradução e linguagem. A expressão ‘tradutor, traidor’ serve para destacar transformação, mas não libera o historiador de demonstrar o que mudou. A ligação com a aula 12 é direta: reconstruir circulação exige identificar a mediação, o contexto e a diferença entre fonte de partida e uso local.",
+            "A Consolidação das Leis Civis de Teixeira de Freitas, de 1857, é o estudo de caso. Ela se apresentava como compilação do direito civil pré-codificado, mas reorganizava os materiais em artigos e linguagem codificada. Fonseca usa o domínio para sustentar que a categoria resultante não correspondia simplesmente às referências disponíveis no direito brasileiro anterior; por isso descreve Freitas como tradutor que também inventa e atua como legislador. ‘Tradução criadora’ é, aqui, uma hipótese sobre a operação documental, não uma afirmação de cópia ou originalidade sem prova."
+          ]
+        },
+        {
+          "title": "Centro e periferia sem uma Europa uniforme",
+          "paragraphs": [
+            "Fonseca questiona a imagem de uma Europa homogênea que produz modelos enquanto uma América Latina apenas os recebe. França, territórios germânicos, Itália, Espanha e Portugal também traduzem e adaptam uns aos outros. Essa circulação não apaga a assimetria: a palestra lembra a escravidão negra e a destruição cultural indígena ao discutir o legado europeu no Brasil. O cuidado analítico é reconhecer a agência local sem tratar relações desiguais como intercâmbio entre partes equivalentes.",
+            "Ao transpor para a América Latina as categorias de pensamento jurídico e absolutismo jurídico de Paolo Grossi, Fonseca destaca que elas foram formuladas a partir de condições europeias — universidades consolidadas, formação profissional e densa tradição de juristas. No Brasil, grandes distâncias e a dificuldade de fazer chegar a administração às províncias alteram o problema. As categorias continuam úteis, mas precisam ser traduzidas para circunstâncias locais; não basta aplicá-las como se o país reproduzisse a Itália de Grossi."
+          ]
+        },
+        {
+          "title": "Câmaras locais e formas rústicas de produzir legitimidade",
+          "paragraphs": [
+            "Na conversa, Fonseca recorre ao estudo de Luiz Fernando Lopes Pereira sobre câmaras municipais, unidades administrativas básicas de cidades e vilas. Mesmo quando seu direito era ‘rústico’ ou citava referências de modo impróprio, as câmaras procuravam legitimar suas decisões por meio de repertórios jurídicos. O exemplo amplia a ideia de tradição para além da doutrina universitária: formas locais de ordenar e argumentar também são evidência histórica, sem que a sua desigualdade material desapareça."
+          ]
+        }
+      ],
+      "source_quality": "Síntese a partir da transcrição em PDF identificada no acervo. Consulte a gravação para a formulação do palestrante."
+    },
+    {
+      "moodle_id": "6421929",
+      "title": "Link - palestra sobre o tema no Chile",
+      "speaker": "Unknown",
+      "status": "ambiguous"
+    },
+    {
+      "moodle_id": "6421926",
+      "title": "Link - palestra sobre o tema na Argentina",
+      "speaker": "Unknown",
+      "status": "ambiguous"
+    }
+  ],
+  "past_exams": {
+    "sources": [
+      {
+        "label": "Metodologia Jurídica — P1, 28/04/2026 (Turma A)",
+        "locator": "Banco de Questões e Corpus/Colegas 2026-09-27/MJ P1 26_1.pdf, pp. 1–2; OCR companheiro consultado para leitura; questões visíveis 2–10",
+        "coverage": "Prova objetiva aplicada de P1. A cópia/OCR permite identificar enunciados sobre conhecimento normativo pragmático, casuísmo em Tau, Política indiana, costume, Duve, Mogrovejo e Carpintero. Há trechos de OCR corrompidos; não se usa aqui gabarito nem se afirma resposta a partir de opções ilegíveis."
+      },
+      {
+        "label": "Registros de provas antigas, 2023–2024",
+        "locator": "Metodologia_Juridica_Banco_de_Questoes.md, seção ‘Provas antigas (21 registros de prova)’, itens com indicação P1 jul/23, P1 nov/24, P1 dez/23 e P2 ago/24; índice de localização por página do PDF original ao fim da seção",
+        "coverage": "Registros transcritos e explicados a partir de páginas de provas antigas, com questões sobre costume, Duve, Solórzano, Salamanca, Teixeira de Freitas e reforma pombalina. Servem para reconhecer formatos de distratores e distinções conceituais; são de versões anteriores do curso e não provam a cobertura ou redação de 2026/2."
+      },
+      {
+        "label": "P1 antigas sem gabarito / P1 antigas com gabarito — coletânea OCR",
+        "locator": "Banco de Questões e Corpus/Colegas 2026-09-27/MJ P1 antigas sem gabarito - OCR tesseract.txt e MJ P1 antigas com gabarito - OCR tesseract.txt, pp. 1–7 indicadas nos próprios arquivos; PDFs correspondentes no mesmo diretório",
+        "coverage": "As duas transcrições compartilham questões de coletânea (Hespanha, costume, casuísmo e Solórzano), mas OCR incompleto e embaralhamento de páginas tornam incerta a identificação de cada prova, data e gabarito. Usadas apenas como confirmação de recorrência de distinções, não como autoridade para respostas."
+      },
+      {
+        "label": "Banco de Questões para Revisão (derivado do Compact Reference Corpus)",
+        "locator": "Banco de Questões e Corpus/Metodologia_Juridica_Banco_de_Questoes.md, nota de proveniência, seção ‘Provas antigas’ e índice de questões/páginas",
+        "coverage": "A própria nota distingue questões com justificativa, itens com apenas letra e materiais excluídos por extração truncada ou ilegível. Usei os registros explicitamente rotulados como provas antigas para comparar formulações; não tratei simulados, freestyle ou perguntas de treino como provas aplicadas."
+      },
+      {
+        "label": "Plano de Disciplina DIR03044 — 2026/2",
+        "locator": "work/mj/syllabus.txt, seções A) Conteúdo programático e cronograma e B) Avaliação",
+        "coverage": "Define 15 aulas em três unidades e avaliações objetivas: P1 relativa à Unidade I; P2 relativa às Unidades II e III. O plano não determina data nem antecipa enunciados ou distribuição de questões."
+      }
+    ],
+    "sections": [
+      {
+        "title": "O que as provas disponíveis mostram",
+        "paragraphs": [
+          "A cópia da P1 de 28/04/2026 mostra questões objetivas de reconhecimento conceitual e de leitura de autores, em geral com alternativas que distorcem uma tese por exagero, anacronismo, troca de autor ou confusão entre instituições. Entre os enunciados legíveis estão perguntas sobre o que Tau chama de casuísmo, o sentido de ‘costume imóvel’, a obra Política indiana, os regimes jurídicos nos impérios ibéricos e Carpintero sobre dialética legal. A leitura das alternativas sofre com OCR, então esses exemplos comprovam os temas e o tipo de distinção cobrado, não um gabarito reconstituído.",
+          "Os registros de 2023–2024 repetem esse formato de contraste: por exemplo, questões atribuídas a Tau distinguem costume dinâmico de estereótipo de imobilidade; itens sobre Solórzano distinguem Política indiana de uma recopilação legislativa; itens sobre Pombal contrapõem reforma curricular e método anterior. São bons exercícios de precisão conceitual, mas pertencem a outras ofertas e não permitem prever o papel de 2026/2.",
+          "O conjunto contém também simulado, banco de revisão e questões de treino. Esses materiais ajudam a praticar, mas não contam como novas ocorrências de prova aplicada. A pasta ‘Exercícios e provas’ está vazia; a comparação de provas reais disponíveis depende dos PDFs reunidos em ‘Banco de Questões e Corpus’ e dos registros antigos transcritos no banco."
+        ]
+      },
+      {
+        "title": "Armadilhas recorrentes de leitura",
+        "paragraphs": [
+          "Desconfie de alternativas totalizantes: ‘sempre’, ‘nunca’, ‘somente’, ‘eliminou por completo’ e ‘substituiu de uma vez’. Nas questões disponíveis, a ordem jurídica aparece como plural, historicamente variável e mediada por práticas; leis, costumes, juristas, instituições e casos podem coexistir ou tensionar-se.",
+          "Separe conceitos próximos antes de escolher: caso concreto não significa arbitrariedade; acumular normas não equivale automaticamente a formar um sistema; sistema não é sinônimo de código; circulação ou compilação não prova aplicação uniforme nem revogação do material omitido. A alternativa errada costuma transformar uma relação contingente em identidade ou consequência automática.",
+          "Confira o agente, o lugar e o momento da afirmação. Trocar Coroa por Igreja, Portugal por Espanha, Índias ocidentais por Índia asiática, ou século XVI por XIX altera a tese. Uma alternativa pode usar palavras do texto e ainda atribuir a ideia ao autor errado, deslocá-la de contexto ou convertê-la em juízo absoluto.",
+          "Trate exemplos de proteção, autonomia, costume e governo com ambivalência histórica. Uma norma protetiva não apaga coerção e domínio; autonomia local não significa independência; costume não é mera repetição nem necessariamente prática imóvel; a descrição de uma ordem não equivale à sua aprovação moral."
+        ]
+      },
+      {
+        "title": "Organize a revisão pelas unidades do plano",
+        "paragraphs": [
+          "O plano associa P1 à Unidade I, aulas 1–6: escolas medievais; recepção portuguesa e Humanismo; caso e casuísmo; prática jurídica colonial; literatura normativa pragmática; jurista hispano-colonial. Para cada aula, prepare uma distinção central e um exemplo: glosa/comentário; autoridade do direito comum/soberania régia; caso/arbitrariedade; princípio universal/mediação local; circulação/aplicação; repertório de autoridades/solução prática.",
+          "O plano associa P2 às Unidades II e III, aulas 7–15: costume; quatro etapas sobre casuísmo e sistema; prática oitocentista; Lei da Boa Razão; polêmica alemã da codificação; educação jurídica brasileira; dogmática e tradição. Compare costume e lei sem supor desaparecimento de um pelo outro; diferencie caso, ordenação e sistema; e acompanhe como instituições, ensino e juristas fazem as normas operar.",
+          "Essa divisão é o mapeamento oficial de conteúdo, não uma previsão da agenda de prova, do número de itens por aula ou da formulação que será usada. A amostra de 2026/1 ajuda a ensaiar leitura de alternativas; provas de semestres anteriores não devem substituir o estudo do texto e do recorte efetivamente indicado para cada uma das 15 aulas."
+        ]
+      },
+      {
+        "title": "Rotina curta para resolver questões objetivas",
+        "paragraphs": [
+          "Antes de olhar as alternativas, escreva em poucas palavras a tese do autor e o contexto histórico. Depois elimine opções que trocam fonte, agente, lugar ou período; que afirmam causalidade automática; ou que fazem a tese explicar tudo. Entre as restantes, prefira a formulação que preserva as qualificações e a relação entre norma, prática e caso.",
+          "Na revisão, faça cartões de pares contrastivos por aula e registre por que cada distrator falha. Use a pergunta antiga como treino de leitura, mas confirme a resposta no texto indicado no syllabus. Onde a extração não permite ler enunciado ou justificativa com segurança, marque como lacuna em vez de completar pela intuição."
+        ]
+      }
+    ],
+    "gaps": [
+      "‘Exercícios e provas’ não contém arquivos; os materiais pertinentes estão na pasta ‘Banco de Questões e Corpus’.",
+      "O OCR da P1 de 28/04/2026 tem trechos e alternativas corrompidos. A análise identifica temas e formulações legíveis, sem reconstruir gabarito.",
+      "Os registros antigos de 2023–2024 são selecionados e transcritos no banco, não um inventário exaustivo das provas anteriores; os PDFs agrupados de questões antigas não permitem atribuir com segurança todas as páginas a data/turma específica.",
+      "Não há, no material consultado, prova aplicada de 2026/2 nem indicação de data ou distribuição de questões. P1/P2 seguem apenas o vínculo do plano com as unidades."
+    ]
+  }
+}

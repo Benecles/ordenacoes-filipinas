@@ -446,3 +446,12 @@ b.gmark{display:inline-block;margin-right:6px;font-style:normal;vertical-align:1
 
 /* Paper: pinned on desktop and landscape (the page slides over the drafting table); in portrait it scrolls with the text (written on the paper). Chairman 07/10. iOS ignores fixed backgrounds, which is how this started. */
 @media (orientation:portrait) and (max-width:1099px){body{background-attachment:scroll}}
+
+.mj-exam-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--dif);
+  font: 650 14px/1.4 var(--sans);
+  text-underline-offset: .22em;
+}
