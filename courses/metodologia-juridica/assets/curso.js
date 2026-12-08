@@ -169,3 +169,18 @@
   mark();
   (mq.addEventListener ? mq.addEventListener('change', mark) : mq.addListener(mark));
 })();
+
+// A lesson opens its own section in the course's exam preparation.
+(() => {
+  const match = /\/aula-(\d{2})\.html$/.exec(location.pathname);
+  const hero = document.querySelector("header.hero");
+  if (!match || !hero) return;
+  const lesson = Number(match[1]);
+  if (lesson < 1 || lesson > 15) return;
+  const unit = lesson <= 6 ? 1 : lesson <= 10 ? 2 : 3;
+  const link = document.createElement("a");
+  link.className = "mj-exam-link";
+  link.href = "exames-" + unit + ".html#aula-" + match[1];
+  link.textContent = "Aprofundar e praticar para a prova →";
+  hero.append(link);
+})();
