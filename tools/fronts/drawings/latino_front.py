@@ -127,7 +127,7 @@ SCOPES = {
 COURTS = [
     ('Cidade do México', 'SCJN', -99.13, 19.43, -10, 14, 'end'),
     ('San José', 'Corte IDH', -84.09, 9.93, -10, 14, 'end'),
-    ('Bogotá', 'Corte Const. · C. Estado', -74.07, 4.71, 10, -8, 'start'),
+    ('Bogotá', 'Corte Const.', -74.07, 4.71, 10, -8, 'start'),
     ('Brasília', 'STF · STJ', -47.88, -15.79, 10, -8, 'start'),
     ('Sucre', 'TCP', -65.26, -19.03, -10, 4, 'end'),
     ('Buenos Aires', 'CSJN', -58.38, -34.60, -10, 4, 'end'),
@@ -144,23 +144,23 @@ LESSON_META = {
     3:  (1, 'ink', 'STF × Corte IDH · 2010', 'STF × Corte IDH', 'ADPF 153 × Gomes Lund',
          462, 143, None, 'ADPF 153 × Gomes Lund', 'start'),
     4:  (1, 'ink', '2013–2017 · Colômbia', 'Corte Constitucional', 'C-579 · C-694 · C-674 (JEP)',
-         394, 240, (-74.07, 4.71), 'transição · JEP', 'start'),
+         436, 186, (-74.07, 4.71), 'transição · JEP', 'start'),
     5:  (1, 'ink', 'Corte IDH × Uruguai · 2011–2013', 'Corte IDH × SCJ Uruguai', 'Gelman × Sentencia 20/2013',
-         289, 352, None, 'Gelman · Uruguai', 'end'),
+         246, 366, None, 'Gelman · Uruguai', 'end'),
     6:  (1, 'ink', 'TCP Bolívia × Corte IDH · 2017–2021', 'TCP Bolívia × Corte IDH', 'SCP 0084/2017 × OC-28/21',
-         317, 259, None, 'Bolívia · OC-28', 'end'),
+         258, 298, (-65.26, -19.03), 'Bolívia · OC-28', 'end'),
     7:  (2, 'dif', 'Colômbia ↔ Brasil · 1998–2023', 'Corte Const. ↔ STF', 'T-153/1998 × ADPF 347',
-         464, 261, None, 'T-153 · ADPF 347', 'start'),
+         466, 256, None, 'T-153 · ADPF 347', 'start'),
     8:  (2, 'dif', '2004–2009 · Colômbia', 'Corte Constitucional', 'T-025/2004 · Auto 008/2009',
-         342, 302, (-74.07, 4.71), 'T-025 · deslocados', 'end'),
+         232, 256, (-74.07, 4.71), 'T-025 · deslocados', 'end'),
     9:  (2, 'dif', '2009–2024 · Brasil', 'STF · Saúde', 'STA 175 · Tema 6 · Tema 1234',
-         570, 412, (-47.88, -15.79), 'Saúde · Tema 1234', 'start'),
+         568, 396, (-47.88, -15.79), 'Saúde · Tema 1234', 'start'),
     10: (3, 'conc', '1977–2025 · Brasil ↔ Colômbia', 'STF/STJ ↔ Corte Const./CE', 'RE 466.343 · IAC 20 × C-146/2021',
-         553, 196, None, 'bloco · convencionalidade', 'start'),
+         554, 188, None, 'bloco · convencionalidade', 'start'),
     11: (3, 'conc', '2011–2025 · Corte IDH ↔ AR & MX', 'CSJN Argentina ↔ SCJN México', 'Fontevecchia · CT 293/2011',
-         206, 224, None, 'Argentina · México', 'end'),
+         198, 206, None, 'Argentina · México', 'end'),
     12: (3, 'conc', '2013–2024 · Colômbia ↔ Brasil', 'Petro · C-030 · SU-381 ↔ STF', 'Art. 23.2 · ADI 5.526 · fulanização',
-         466, 404, None, 'mandatos · fulanização', 'end'),
+         542, 438, None, 'mandatos · fulanização', 'start'),
 }
 
 
@@ -230,30 +230,28 @@ def build_desktop(rows):
     o.append(
         '<g class="sea-labels" aria-hidden="true">'
         + t(304, 66, 'MAR DO CARIBE', 9.5, SERIF, 400, 'middle', 'var(--muted)', italic=True, track=.22)
-        + t(136, 326, 'OCEANO PACÍFICO', 9.5, SERIF, 400, 'middle', 'var(--muted)', italic=True, track=.24)
+        + t(116, 338, 'OCEANO PACÍFICO', 9.5, SERIF, 400, 'middle', 'var(--muted)', italic=True, track=.24)
         + t(626, 476, 'OCEANO ATLÂNTICO', 9.5, SERIF, 400, 'middle', 'var(--muted)', italic=True, track=.22)
         + '</g>'
     )
 
-    # 4. Dialogue routes across the three thematic groups (passing cleanly through medallions!)
+    # 4. 6 wide, non-crossing oceanic/continental dialogue routes across the 3 units
     r1 = [
-        f'M{num(p_bog[0])} {num(p_bog[1])}C368 296 402 420 {num(p_bue[0])} {num(p_bue[1])}',
         f'M{num(p_sjo[0])} {num(p_sjo[1])}C428 86 528 128 {num(p_bsb[0])} {num(p_bsb[1])}',
-        f'M{num(p_sjo[0])} {num(p_sjo[1])}C242 306 272 424 {num(p_mvd[0])} {num(p_mvd[1])}',
-        f'M{num(p_sjo[0])} {num(p_sjo[1])}C286 240 338 302 {num(p_suc[0])} {num(p_suc[1])}',
+        f'M{num(p_sjo[0])} {num(p_sjo[1])}C210 310 250 426 {num(p_mvd[0])} {num(p_mvd[1])}',
     ]
     o.append('<g class="scope-g" data-scope="1">' + ''.join(f'<path class="route r1" d="{d}" marker-end="url(#lat-arr-ink)"/>' for d in r1) + '</g>')
 
     r2 = [
-        f'M{num(p_bog[0])} {num(p_bog[1])}C458 246 484 272 {num(p_bsb[0])} {num(p_bsb[1])}',
+        f'M{num(p_bog[0])} {num(p_bog[1])}C458 242 484 268 {num(p_bsb[0])} {num(p_bsb[1])}',
     ]
     o.append('<g class="scope-g" data-scope="2">' + ''.join(f'<path class="route r2 flow" d="{d}" marker-end="url(#lat-arr-dif)"/>' for d in r2) + '</g>')
 
     r3 = [
-        f'M{num(p_bog[0])} {num(p_bog[1])}C558 120 620 224 {num(p_bsb[0])} {num(p_bsb[1])}',
-        f'M{num(p_sjo[0])} {num(p_sjo[1])}C248 164 218 142 {num(p_mex[0])} {num(p_mex[1])}',
-        f'M{num(p_sjo[0])} {num(p_sjo[1])}C144 218 188 372 {num(p_bue[0])} {num(p_bue[1])}',
-        f'M{num(p_bog[0])} {num(p_bog[1])}C418 378 474 456 {num(p_bsb[0])} {num(p_bsb[1])}',
+        f'M{num(p_bog[0])} {num(p_bog[1])}C558 118 620 220 {num(p_bsb[0])} {num(p_bsb[1])}',
+        f'M{num(p_sjo[0])} {num(p_sjo[1])}C240 162 214 140 {num(p_mex[0])} {num(p_mex[1])}',
+        f'M{num(p_sjo[0])} {num(p_sjo[1])}C146 218 190 378 {num(p_bue[0])} {num(p_bue[1])}',
+        f'M{num(p_bsb[0])} {num(p_bsb[1])}C562 418 538 456 {num(p_bue[0])} {num(p_bue[1])}',
     ]
     o.append('<g class="scope-g" data-scope="3">' + ''.join(f'<path class="route r3 flow" d="{d}" marker-end="url(#lat-arr-conc)"/>' for d in r3) + '</g>')
 
