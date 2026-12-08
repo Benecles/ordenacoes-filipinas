@@ -1,6 +1,12 @@
 {
   "source_note": "Source-established printed marks only; absent/unreadable marks remain unindicated. Canonical workshop exam-bank.json is unchanged.",
   "answers": {
+    "exam-2015-1-avaliacao-2-q5": {
+      "official_answer": "d",
+      "source_locator": "2015/1 Avaliação 2, original PDF de 24/06/2015, p. 1, Q5 highlighted answer.",
+      "explanation": "A prova é de 2015. O CPC de 1973 admitia pedido genérico nas hipóteses do art. 286. O CPC atual conserva essa possibilidade nas hipóteses do art. 324, § 1º.",
+      "legal_basis": "CPC de 1973, art. 286; CPC de 2015, arts. 322 e 324."
+    },
     "exam-2017-2-p1-q3": {
       "official_answer": "c",
       "source_locator": "2017/2 P1, original gabarito PDF p. 1, Q3 red key (#ff0000)."
@@ -20,12 +26,38 @@
     "exam-2018-2-p1-v2-q5": {
       "official_answer": "d",
       "source_locator": "2018/2 P1 v2, original gabarito PDF p. 1, Q5 highlighted answer.",
-      "status_note": "A chave impressa marca d; a resposta verificada no banco marca b. Divergência não resolvida."
+      "explanation": "Os pedidos de Florinda são cumulativos: ela pretende obter as duas tutelas. Na cumulação imprópria, apenas um dos pedidos pode ser acolhido. Os fatos não indicam vínculo entre a validade do empréstimo e o dano atribuído a Valquíria que autorize o litisconsórcio facultativo. A indenização diz respeito à conduta de Valquíria.",
+      "legal_basis": "CPC, arts. 113 e 327; Didier, Curso de Direito Processual Civil, v. 1, p. 640."
     },
     "exam-2018-2-p1-v2-q7": {
       "official_answer": "b",
       "source_locator": "2018/2 P1 v2, original gabarito PDF p. 2, Q7 highlighted answer.",
-      "status_note": "A chave impressa marca b; a resposta verificada no banco marca c. Divergência não resolvida."
+      "explanation": "Depois da desistência do pedido indenizatório, resta a validade do empréstimo e seus efeitos sobre as fianças. Segundo o gabarito, a controvérsia exige a presença de Adamastor, Raimundo e Francisco no polo passivo. O art. 114 do CPC exige a citação de todos quando a eficácia da sentença depende dela.",
+      "legal_basis": "CPC, arts. 114 e 115."
+    },
+    "exam-2018-2-p1-v1-q5": {
+      "official_answer": "d",
+      "source_locator": "2018/2 P1 v1, original gabarito PDF p. 1, Q5 highlighted answer.",
+      "explanation": "Os pedidos de Florinda são cumulativos: ela pretende obter as duas tutelas. Na cumulação imprópria, apenas um dos pedidos pode ser acolhido. Os fatos não indicam vínculo entre a validade do empréstimo e o dano atribuído a Valquíria que autorize o litisconsórcio facultativo. A indenização diz respeito à conduta de Valquíria.",
+      "legal_basis": "CPC, arts. 113 e 327; Didier, Curso de Direito Processual Civil, v. 1, p. 640."
+    },
+    "exam-2018-2-p1-v1-q6": {
+      "official_answer": "c",
+      "source_locator": "2018/2 P1 v1, original gabarito PDF p. 1, Q6 highlighted answer.",
+      "explanation": "R$ 150.000,00: some R$ 100.000,00 do negócio cuja validade se discute aos R$ 50.000,00 pedidos de indenização.",
+      "legal_basis": "CPC, art. 292, II, V e VI."
+    },
+    "exam-2018-2-p1-v2-q6": {
+      "official_answer": "a",
+      "source_locator": "2018/2 P1 v2, original gabarito PDF p. 1, Q6 highlighted answer.",
+      "explanation": "R$ 105.000,00: some R$ 100.000,00 do negócio cuja validade se discute aos R$ 5.000,00 pedidos de indenização.",
+      "legal_basis": "CPC, art. 292, II, V e VI."
+    },
+    "exam-2018-2-p1-v1-q7": {
+      "official_answer": "a",
+      "source_locator": "2018/2 P1 v1, original gabarito PDF p. 2, Q7 highlighted answer.",
+      "explanation": "Depois da desistência do pedido indenizatório, resta a validade do empréstimo e seus efeitos sobre as fianças. Segundo o gabarito, a controvérsia exige a presença de Adamastor, Raimundo e Francisco no polo passivo. O art. 114 do CPC exige a citação de todos quando a eficácia da sentença depende dela.",
+      "legal_basis": "CPC, arts. 114 e 115."
     }
   }
 }

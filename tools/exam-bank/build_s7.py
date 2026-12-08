@@ -85,6 +85,10 @@ def statute_text(index_path, article_id):
     return re.sub(r'\s+([,.;:])',r'\1',text).strip()
 
 def answer_details(q, official_keys=None):
+    key_record=(official_keys or {}).get(q.get('id'), {})
+    if 'explanation' in key_record:
+        return (key_record['official_answer'], key_record['explanation'],
+                key_record['legal_basis'], 'Fundamento')
     aps=q['appearances']; official=[]; verified=[]; basis=[]
     for a in aps:
         val=a.get('official_answer')
@@ -98,7 +102,6 @@ def answer_details(q, official_keys=None):
             # render only legal/doctrinal citations on the public page.
             if loc and not re.search(r'\b(?:PDF\s+p|original gabarito|compendium|compêndio|arquivo[- ]fonte)\b', str(loc), re.I) and loc not in basis:
                 basis.append(str(loc))
-    key_record=(official_keys or {}).get(q.get('id'))
     if key_record:
         val=key_record.get('official_answer')
         if val and val not in official: official.append(val)
@@ -115,13 +118,14 @@ def answer_details(q, official_keys=None):
     ans='; '.join(verified) if verified else 'Resposta verificada não registrada.'
     if key_record and key_record.get('status_note'):
         ans += ' ' + key_record['status_note']
-    return key,ans,('; '.join(basis) if basis else 'Base normativa não discriminada.')
+    return key,ans,('; '.join(basis) if basis else 'Base normativa não discriminada.'),'Resposta do banco'
 
 def render_question(q, official_keys=None):
     question=esc(q.get('verbatim_text',''))
     exams='; '.join(q['exam_labels'])
-    key,ans,basis=answer_details(q,official_keys)
-    return f'''<section class="bank-question" id="{esc(q['id'])}"><h4>{esc(exams)}</h4><p class="pergunta">{question}</p><details><summary>Gabarito comentado</summary><p><span class="answer-label">Gabarito oficial:</span> {esc(key)}</p><p><span class="answer-label">Resposta verificada:</span> {esc(ans)}</p><p><span class="answer-label">Base:</span> {esc(basis)}</p></details></section>'''
+    key,ans,basis,label=answer_details(q,official_keys)
+    card_id=esc(q['id'])
+    return f'''<section class="bank-question" id="{card_id}"><h4>{esc(exams)}</h4><p class="pergunta">{question}</p><a class="practice-link" href="cartoes.html?questao={card_id}">Praticar esta questão</a><details><summary>Gabarito comentado</summary><p><span class="answer-label">Gabarito oficial:</span> {esc(key)}</p><p><span class="answer-label">{label}:</span> {esc(ans)}</p><p><span class="answer-label">Base:</span> {esc(basis)}</p></details></section>'''
 
 def render_review(page, questions, index_path, official_keys=None):
     source=page.read_text()
@@ -152,17 +156,18 @@ def render_cards(path, questions, official_keys=None):
     source=path.read_text()
     cards=[]
     for q in questions:
-        key,ans,basis=answer_details(q,official_keys)
+        key,ans,basis,label=answer_details(q,official_keys)
         lesson=q.get('lesson_id','aula-01.html')
         m=re.search(r'aula-(\d+)',lesson); aula=(m.group(1) if m else '01')
         title=q.get('topic') or q['topic_title']
         exams=q['exam_labels']
-        r=f"Gabarito oficial: {key} Resposta verificada: {ans} Base: {basis}"
+        r=f"Gabarito oficial: {key}\n{label}: {ans}\nBase: {basis}"
         cards.append({'id':q['id'],'a':aula,'t':title,'topic':title,'week':q['topic_id'],'exam':exams,'q':q.get('verbatim_text',''),'r':r,'href':lesson})
     all_json=json.dumps(cards,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
     source=re.sub(r'(<script>\s*\(function\(\)\{\s*[\'\"]use strict[\'\"];var ALL=).*?(,KEY=)',lambda m:m.group(1)+all_json+m.group(2),source,count=1,flags=re.S)
     # Add source-generated controls and filtering metadata.
     source=source.replace('<span>90 perguntas das aulas</span>','<span>'+str(len(questions))+' questões da P1</span>')
+    source=re.sub(r'<span>\d+ questões da P1</span>',f'<span>{len(questions)} questões da P1</span>',source,count=1)
     if '../../assets/casa.css' not in source:
         source=source.replace('<link rel="stylesheet" href="assets/curso.css?v=32067c15c6">','<link rel="stylesheet" href="../../assets/casa.css">\n<link rel="stylesheet" href="assets/curso.css?v=32067c15c6">')
     source=source.replace('<select id="aula" aria-label="Filtrar por aula"><option value="">Todas as aulas</option></select>', '<select id="aula" aria-label="Filtrar por aula"><option value="">Todas as aulas</option></select><select id="exam" aria-label="Filtrar por prova"><option value="">Todas as provas</option></select><select id="topic" aria-label="Filtrar por tópico"><option value="">Todos os tópicos</option></select>')
