@@ -17,23 +17,47 @@
   <div class="kicker label"><span>Direito Latino-americano</span><span>DIR03057</span><span>UFRGS · 2026/2</span></div>
   <h1><span class="split">Bloco de constitucionalidade</span><span class="split">e convencionalidade</span></h1>
   <p class="deck">O Brasil colocou a Convenção Americana <strong class="dif">abaixo da Constituição</strong> e mesmo assim faz controle de convencionalidade. A Colômbia integrou tratados ao <strong class="conc">próprio bloco constitucional</strong> e recusa esse controle como via autônoma. Por que hierarquia e técnica não andam juntas?</p>
-  <svg class="hero-fork" viewBox="0 0 1080 185" aria-hidden="true">
-    <text x="270" y="24" text-anchor="middle" style="font:600 11px var(--mono);letter-spacing:1.2px;fill:var(--ink-2)">BRASIL · HIERARQUIA ESCALONADA</text>
-    <text x="810" y="24" text-anchor="middle" style="font:600 11px var(--mono);letter-spacing:1.2px;fill:var(--ink-2)">COLÔMBIA · BLOCO DE CONSTITUCIONALIDADE</text>
-    <path d="M540 16V170" style="stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 4;opacity:.4"/>
-    <rect x="110" y="42" width="320" height="34" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.6"/>
-    <text x="270" y="64" text-anchor="middle" style="font:600 12px var(--mono);fill:var(--ink)">CONSTITUIÇÃO + TRATADOS § 3º</text>
-    <path class="draw" d="M270 76V96" style="fill:none;stroke:var(--dif);stroke-width:2.5"/>
-    <rect x="110" y="96" width="320" height="34" style="fill:var(--dif-wash);stroke:var(--dif);stroke-width:1.8"/>
-    <text x="270" y="118" text-anchor="middle" style="font:600 12px var(--mono);fill:var(--ink)">CADH SUPRALEGAL (RE 466.343)</text>
-    <path class="draw" d="M270 130V146" style="fill:none;stroke:var(--dif);stroke-width:2.5"/>
-    <text x="270" y="165" text-anchor="middle" style="font:italic 15px var(--serif);fill:var(--ink)">paralisa leis e abre controle difuso (STJ: desacato, IAC 20)</text>
-    <rect x="640" y="42" width="340" height="58" style="fill:var(--conc-wash);stroke:var(--conc);stroke-width:1.8"/>
-    <text x="810" y="66" text-anchor="middle" style="font:600 12px var(--mono);fill:var(--ink)">BLOCO DE CONSTITUCIONALIDADE</text>
-    <text x="810" y="86" text-anchor="middle" style="font:11px var(--mono);fill:var(--ink-2)">C-225/1995 · stricto sensu / lato sensu</text>
-    <path class="draw" d="M810 100V122" style="fill:none;stroke:var(--conc);stroke-width:2.5"/>
-    <text x="810" y="142" text-anchor="middle" style="font:600 12px var(--mono);fill:var(--ink)">C-146/2021 · C-030/2023</text>
-    <text x="810" y="165" text-anchor="middle" style="font:italic 15px var(--serif);fill:var(--ink)">absorve no bloco; recusa controle autônomo</text>
+  <svg class="hero-fork" viewBox="0 0 1080 235" aria-hidden="true">
+    <text x="255" y="24" text-anchor="middle" style="font:600 11px var(--mono);letter-spacing:1.2px;fill:var(--ink-2)">BRASIL · ESTRATOS NORMATIVOS</text>
+    <text x="805" y="24" text-anchor="middle" style="font:600 11px var(--mono);letter-spacing:1.2px;fill:var(--ink-2)">COLÔMBIA · BLOCO CONCÊNTRICO</text>
+    <path d="M540 16V220" style="stroke:var(--ink);stroke-width:1;stroke-dasharray:3 5;opacity:.32"/>
+
+    <!-- Left: architectural datum strata (no boxes) -->
+    <defs>
+      <pattern id="a10-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <path d="M0 0V7" style="stroke:var(--ink-2);stroke-width:1.1;opacity:.35"/>
+      </pattern>
+    </defs>
+    <path d="M52 68H470" style="stroke:var(--ink);stroke-width:2.6"/>
+    <text x="52" y="57" style="font:600 12px var(--mono);fill:var(--ink)">CONSTITUIÇÃO + § 3º</text>
+    <path d="M52 122H470" style="stroke:var(--dif);stroke-width:3"/>
+    <path d="M52 122H470V140H52Z" style="fill:var(--dif-wash);opacity:.65"/>
+    <text x="52" y="112" style="font:600 12px var(--mono);fill:var(--ink)">CADH SUPRALEGAL (RE 466.343 · 5×4)</text>
+    <path d="M52 174H470V198H52Z" style="fill:url(#a10-hatch)"/>
+    <path d="M52 174H470" style="stroke:var(--ink-2);stroke-width:1.2;stroke-dasharray:5 4"/>
+    <text x="52" y="216" style="font:11.5px var(--mono);fill:var(--ink-2)">leis comuns · eficácia paralisada se conflitarem</text>
+    <!-- Two calibration plumb lines descending from CADH layer -->
+    <path class="draw" d="M350 122V164" style="fill:none;stroke:var(--dif);stroke-width:2"/>
+    <circle cx="350" cy="122" r="4.5" style="fill:var(--dif)"/><circle cx="350" cy="164" r="4" style="fill:var(--dif)"/>
+    <text x="362" y="154" style="font:italic 14px var(--serif);fill:var(--ink)">STJ · IAC 20</text>
+    <path class="draw" d="M446 164V132" style="fill:none;stroke:var(--conc);stroke-width:1.8;stroke-dasharray:3 3"/>
+    <circle cx="446" cy="132" r="4" style="fill:var(--conc)"/>
+    <text x="456" y="154" style="font:italic 14px var(--serif);fill:var(--ink-2)">desacato</text>
+
+    <!-- Right: concentric block circles & deflected tangential arc -->
+    <circle cx="790" cy="128" r="82" style="fill:var(--paper-2);fill-opacity:.5;stroke:var(--ink-2);stroke-width:1.3;stroke-dasharray:5 4"/>
+    <circle cx="790" cy="128" r="52" style="fill:var(--conc-wash);fill-opacity:.7;stroke:var(--conc);stroke-width:2"/>
+    <text x="790" y="124" text-anchor="middle" style="font:700 12px var(--mono);fill:var(--ink)">STRICTO</text>
+    <text x="790" y="140" text-anchor="middle" style="font:11px var(--mono);fill:var(--ink-2)">C-225 · art. 93</text>
+    <text x="790" y="38" text-anchor="middle" style="font:10.5px var(--mono);fill:var(--ink-2)">LATO SENSU · C-582</text>
+    <!-- Tangent deflection of autonomous conventionality (C-146/2021) -->
+    <path class="draw" d="M604 176C654 156 672 90 648 48" style="fill:none;stroke:var(--conc);stroke-width:2.2;stroke-dasharray:6 4"/>
+    <text x="615" y="214" text-anchor="middle" style="font:italic 14px var(--serif);fill:var(--ink)">C-146/2021 · recusa controle autônomo</text>
+    <!-- Council of State ray entering directly -->
+    <path class="draw" d="M994 96C936 106 894 118 842 126" style="fill:none;stroke:var(--dif);stroke-width:2"/>
+    <circle cx="842" cy="126" r="4" style="fill:var(--dif)"/>
+    <text x="996" y="66" text-anchor="end" style="font:italic 14px var(--serif);fill:var(--ink)">Conselho de Estado</text>
+    <text x="996" y="84" text-anchor="end" style="font:11px var(--mono);fill:var(--ink-2)">aplica CADH direto</text>
   </svg>
   <div class="titleblock label" role="list"><div role="listitem">Aula<b>P2 · Convencionalidade</b></div><div role="listitem">Leitura<b>≈ 22 min</b></div><div role="listitem">Antes<b>Aula 09 · Saúde</b></div><div role="listitem">Depois<b>Aula 11 · Última palavra</b></div></div>
 </header>
@@ -49,77 +73,109 @@
 <section class="chapter" aria-labelledby="c3"><span class="num dif" aria-hidden="true">03</span><h2 id="c3">O controle de convencionalidade na prática brasileira</h2><p class="lede">Sem autorização expressa do STF para o STJ, o controle de convencionalidade apareceu tanto em recuos sobre o desacato quanto em avanços sobre direitos trans.</p></section>
 <div class="scrolly">
  <div class="stage" aria-hidden="true"><figure class="latam-wide">
-  <svg class="panel fig figkit on" id="p-br0" viewBox="0 0 600 600" role="img" aria-label="Pirâmide normativa brasileira após o RE 466.343">
-    <text x="36" y="84" class="t-small" style="font-size:13px">BRASIL · ARQUITETURA APÓS O RE 466.343/SP</text>
-    <rect x="64" y="102" width="472" height="84" class="f-paper ink"/>
-    <text x="300" y="136" text-anchor="middle" class="t-mid" style="font-size:19px">CONSTITUIÇÃO + § 3º</text>
-    <text x="300" y="164" text-anchor="middle" class="t-small tc-muted" style="font-size:13px">supremacia formal e rito de emenda (3/5)</text>
-    <path d="M300 186V220" class="c-dif"/>
-    <rect x="52" y="220" width="496" height="90" class="w-dif ink"/>
-    <text x="300" y="256" text-anchor="middle" class="t-mid" style="font-size:19px">TRATADOS DE DH SUPRALEGAIS</text>
-    <text x="300" y="284" text-anchor="middle" class="t-small" style="font-size:13px">Pacto de San José · bloqueiam leis comuns</text>
-    <path d="M300 310V346" class="c-conc"/>
-    <rect x="44" y="346" width="512" height="88" class="f-paper ink"/>
-    <text x="300" y="382" text-anchor="middle" class="t-mid" style="font-size:19px">LEIS ORDINÁRIAS E DECRETOS</text>
-    <text x="300" y="410" text-anchor="middle" class="t-small tc-muted" style="font-size:13px">CC, CP e DL 911/69 com eficácia paralisada</text>
-    <rect x="64" y="468" width="472" height="74" class="w-grey ink"/>
-    <text x="300" y="498" text-anchor="middle" class="t-small" style="font-size:12px">CONSEQUÊNCIA INSTITUCIONAL</text>
-    <text x="300" y="524" text-anchor="middle" class="t-serif tc-dif" style="font-size:17px">controle difuso mesmo abaixo da Constituição</text>
+  <svg class="panel fig figkit on" id="p-br0" viewBox="0 0 600 600" role="img" aria-label="Cotas de hierarquia normativa no Brasil após o RE 466.343">
+    <defs>
+      <pattern id="br0-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <path d="M0 0V8" style="stroke:var(--ink-2);stroke-width:1.2;opacity:.38"/>
+      </pattern>
+    </defs>
+    <text x="42" y="84" class="t-small" style="font-size:13px">BRASIL · ESCALA DE HIERARQUIA (RE 466.343)</text>
+    <!-- Vertical surveyor rod on the left -->
+    <path d="M78 122V510M70 144H86M70 282H86M70 402H86" style="stroke:var(--ink);stroke-width:1.8"/>
+    <!-- Datum planes -->
+    <path d="M110 144H544" style="stroke:var(--ink);stroke-width:3"/>
+    <text x="116" y="132" class="t-mid" style="font-size:19px">CONSTITUIÇÃO + § 3º</text>
+    <text x="116" y="168" class="t-small tc-muted" style="font-size:13px">supremacia formal · rito qualificado (3/5, 2 turnos)</text>
+
+    <path d="M110 264H544V306H110Z" class="w-dif"/>
+    <path d="M110 264H544" style="stroke:var(--dif);stroke-width:3"/>
+    <text x="116" y="252" class="t-mid tc-dif" style="font-size:19px">SUPRALEGALIDADE (5 × 4)</text>
+    <text x="116" y="290" class="t-small" style="font-size:13px">CADH e tratados anteriores à EC 45 · acima da lei</text>
+
+    <path d="M110 388H544V462H110Z" style="fill:url(#br0-hatch)"/>
+    <path d="M110 388H544" style="stroke:var(--conc);stroke-width:2;stroke-dasharray:6 5"/>
+    <text x="116" y="376" class="t-mid" style="font-size:19px">LEGISLAÇÃO ORDINÁRIA</text>
+    <text x="116" y="422" class="t-small" style="font-size:13px">CC/1916, CC/2002, DL 911/69</text>
+    <text x="116" y="446" class="t-serif tc-conc" style="font-size:17px">eficácia paralisada se contrariar a CADH (SV 25)</text>
+    <path class="grow" d="M320 144V264" style="stroke:var(--ink-2);stroke-width:1.5;stroke-dasharray:3 4"/>
+    <path class="grow" d="M320 306V388" style="stroke:var(--conc);stroke-width:2.2"/>
+    <text x="300" y="532" text-anchor="middle" class="t-serif tc-dif" style="font-size:17px">filtro intermediário sem anular o texto constitucional</text>
   </svg>
-  <svg class="panel fig figkit" id="p-br1" viewBox="0 0 600 600" role="img" aria-label="STJ sobre o crime de desacato de 2016 a 2021">
-    <text x="36" y="84" class="t-small" style="font-size:13px">STJ · O DESACATO (ART. 331 CP × ART. 13 CADH)</text>
-    <path d="M74 115V485" class="ink"/>
-    <circle cx="74" cy="145" r="8" class="f-dif"/>
-    <rect x="102" y="102" width="458" height="92" class="w-dif ink"/>
-    <text x="122" y="134" class="t-small" style="font-size:13px">2016 · REsp 1.640.084/SP (5ª Turma)</text>
-    <text x="122" y="160" class="t-mid" style="font-size:19px">afasta o crime de desacato</text>
-    <text x="122" y="182" class="t-small tc-muted" style="font-size:13px">incompatibilidade com o art. 13 da CADH</text>
-    <circle cx="74" cy="285" r="8" class="f-conc"/>
-    <rect x="102" y="242" width="458" height="92" class="w-conc ink"/>
-    <text x="122" y="274" class="t-small" style="font-size:13px">2017 · HC 379.269/MS (3ª Seção)</text>
-    <text x="122" y="300" class="t-mid" style="font-size:19px">mantém o tipo penal</text>
-    <text x="122" y="322" class="t-small tc-muted" style="font-size:13px">distingue CIDH (recomendação) da Corte IDH</text>
-    <circle cx="74" cy="425" r="8" class="f-ink"/>
-    <rect x="102" y="382" width="458" height="92" class="f-paper ink"/>
-    <text x="122" y="414" class="t-small" style="font-size:13px">2021 · EDcl no REsp 1.640.084/SP</text>
-    <text x="122" y="440" class="t-mid" style="font-size:19px">5ª Turma alinha-se à 3ª Seção</text>
-    <text x="122" y="462" class="t-small tc-muted" style="font-size:13px">reverte o resultado após exame convencional</text>
-    <text x="300" y="532" text-anchor="middle" class="t-serif tc-conc" style="font-size:17px">mudou a conclusão, não a competência</text>
+  <svg class="panel fig figkit" id="p-br1" viewBox="0 0 600 600" role="img" aria-label="Movimento pendular do STJ no desacato entre 2016 e 2021">
+    <text x="42" y="84" class="t-small" style="font-size:13px">STJ · O PÊNDULO DO DESACATO (ART. 331 CP)</text>
+    <!-- Pivot & pendulum arc -->
+    <circle cx="300" cy="148" r="10" class="f-ink"/>
+    <text x="300" y="128" text-anchor="middle" class="t-small" style="font-size:13px">PIVÔ · EXAME DIANTE DO ART. 13 CADH</text>
+    <path d="M132 374A280 280 0 0 0 468 374" style="fill:none;stroke:var(--ink-2);stroke-width:1.5;stroke-dasharray:5 5"/>
+    <!-- Left swing: 2016 (afasta) -->
+    <path d="M300 148L154 344" style="stroke:var(--dif);stroke-width:2.6"/>
+    <circle cx="154" cy="344" r="22" class="w-dif" style="stroke:var(--dif);stroke-width:2"/>
+    <text x="154" y="349" text-anchor="middle" class="t-small tc-dif" style="font-size:12px">2016</text>
+    <text x="154" y="394" text-anchor="middle" class="t-mid" style="font-size:17px">5ª Turma (REsp 1.640.084)</text>
+    <text x="154" y="418" text-anchor="middle" class="t-small tc-muted" style="font-size:12px">afasta o crime por</text>
+    <text x="154" y="436" text-anchor="middle" class="t-small tc-muted" style="font-size:12px">convencionalidade</text>
+    <!-- Right swing: 2017 & 2021 (mantém) -->
+    <path d="M300 148L446 344" style="stroke:var(--conc);stroke-width:2.6"/>
+    <circle cx="446" cy="344" r="22" class="w-conc" style="stroke:var(--conc);stroke-width:2"/>
+    <text x="446" y="349" text-anchor="middle" class="t-small tc-conc" style="font-size:12px">17/21</text>
+    <text x="446" y="394" text-anchor="middle" class="t-mid" style="font-size:17px">3ª Seção (HC 379.269)</text>
+    <text x="446" y="418" text-anchor="middle" class="t-small tc-muted" style="font-size:12px">reverte e mantém o tipo;</text>
+    <text x="446" y="436" text-anchor="middle" class="t-small tc-muted" style="font-size:12px">5ª Turma segue em 2021</text>
+    <text x="300" y="518" text-anchor="middle" class="t-serif tc-conc" style="font-size:17px">mudou o resultado, manteve a técnica convencional</text>
   </svg>
-  <svg class="panel fig figkit" id="p-br2" viewBox="0 0 600 600" role="img" aria-label="IAC 20 do STJ sobre militares transgênero">
-    <text x="36" y="84" class="t-small" style="font-size:13px">STJ · IAC 20 (PRIMEIRA SEÇÃO, 2025)</text>
-    <rect x="44" y="102" width="512" height="84" class="f-paper ink"/>
-    <text x="300" y="136" text-anchor="middle" class="t-mid" style="font-size:19px">ORIGEM · ACP DA DPU (TRF2 → STJ)</text>
-    <text x="300" y="164" text-anchor="middle" class="t-small tc-muted" style="font-size:13px">reforma compulsória e nome social militar</text>
-    <path d="M300 186V226" class="c-dif"/>
-    <rect x="44" y="226" width="244" height="126" class="w-dif ink"/>
-    <text x="166" y="264" text-anchor="middle" class="t-mid" style="font-size:19px">SISTEMA IDH</text>
-    <text x="166" y="294" text-anchor="middle" class="t-small" style="font-size:13px">CADH + OC-24/2017</text>
-    <text x="166" y="320" text-anchor="middle" class="t-small tc-muted" style="font-size:12px">identidade de gênero</text>
-    <rect x="312" y="226" width="244" height="126" class="w-grey ink"/>
-    <text x="434" y="264" text-anchor="middle" class="t-mid" style="font-size:19px">PRECEDENTES STF</text>
-    <text x="434" y="294" text-anchor="middle" class="t-small" style="font-size:13px">ADI 4.275 · RE 670.422</text>
-    <text x="434" y="320" text-anchor="middle" class="t-small tc-muted" style="font-size:12px">autodeterminação</text>
-    <path d="M166 352L300 398M434 352L300 398" class="c-dif"/>
-    <rect x="44" y="398" width="512" height="122" class="w-dif ink"/>
-    <text x="300" y="434" text-anchor="middle" class="t-mid" style="font-size:19px">TESE UNÂNIME · MÉRITO</text>
-    <text x="300" y="462" text-anchor="middle" class="t-small" style="font-size:13px">nome social e registro funcional devidos</text>
-    <text x="300" y="488" text-anchor="middle" class="t-small" style="font-size:13px">vedada reforma ou saída por identidade trans</text>
+  <svg class="panel fig figkit" id="p-br2" viewBox="0 0 600 600" role="img" aria-label="Convergência da OC-24/2017 e precedentes do STF no IAC 20">
+    <text x="42" y="84" class="t-small" style="font-size:13px">STJ · IAC 20 (PRIMEIRA SEÇÃO, 2025)</text>
+    <!-- Converging curved optics from top two sources to center crest -->
+    <circle cx="152" cy="170" r="56" class="w-dif" style="stroke:var(--dif);stroke-width:1.8"/>
+    <text x="152" y="166" text-anchor="middle" class="t-mid" style="font-size:17px">CORTE IDH</text>
+    <text x="152" y="190" text-anchor="middle" class="t-small" style="font-size:12px">CADH · OC-24/17</text>
+
+    <circle cx="448" cy="170" r="56" class="w-grey" style="stroke:var(--ink);stroke-width:1.8"/>
+    <text x="448" y="166" text-anchor="middle" class="t-mid" style="font-size:17px">STF</text>
+    <text x="448" y="190" text-anchor="middle" class="t-small" style="font-size:12px">ADI 4275 · RE 670422</text>
+
+    <path class="grow" d="M196 208C242 252 268 272 284 298" style="fill:none;stroke:var(--dif);stroke-width:2.5"/>
+    <path class="grow" d="M404 208C358 252 332 272 316 298" style="fill:none;stroke:var(--ink);stroke-width:2.5"/>
+
+    <!-- Center IAC 20 crest -->
+    <circle cx="300" cy="332" r="44" class="f-paper" style="stroke:var(--dif);stroke-width:2.6"/>
+    <circle cx="300" cy="332" r="36" style="fill:none;stroke:var(--dif);stroke-width:1;stroke-dasharray:3 3"/>
+    <text x="300" y="328" text-anchor="middle" class="t-mid tc-dif" style="font-size:18px">IAC 20</text>
+    <text x="300" y="349" text-anchor="middle" class="t-small" style="font-size:12px">unânime</text>
+
+    <!-- 3 radiating policy rays -->
+    <path d="M268 364L132 456M300 376V468M332 364L468 456" style="stroke:var(--ink);stroke-width:1.6"/>
+    <circle cx="132" cy="456" r="5" class="f-dif"/><circle cx="300" cy="468" r="5" class="f-dif"/><circle cx="468" cy="456" r="5" class="f-dif"/>
+    <text x="132" y="486" text-anchor="middle" class="t-small" style="font-size:13px">nome social</text>
+    <text x="300" y="498" text-anchor="middle" class="t-small" style="font-size:13px">assentamentos</text>
+    <text x="468" y="486" text-anchor="middle" class="t-small" style="font-size:13px">sem reforma ex officio</text>
   </svg>
-  <svg class="panel fig figkit" id="p-br3" viewBox="0 0 600 600" role="img" aria-label="O paradoxo institucional brasileiro">
-    <text x="36" y="84" class="t-small" style="font-size:13px">SÍNTESE · O PARADOXO BRASILEIRO</text>
-    <rect x="52" y="108" width="496" height="106" class="f-paper ink"/>
-    <text x="300" y="148" text-anchor="middle" class="t-mid" style="font-size:19px">1. SEM BLOCO CONSTITUCIONAL</text>
-    <text x="300" y="178" text-anchor="middle" class="t-small tc-muted" style="font-size:13px">CADH segue supralegal (abaixo da Constituição)</text>
-    <path d="M300 214V256" class="ink"/>
-    <rect x="52" y="256" width="496" height="106" class="f-paper ink"/>
-    <text x="300" y="296" text-anchor="middle" class="t-mid" style="font-size:19px">2. SEM DELEGAÇÃO DO STF</text>
-    <text x="300" y="326" text-anchor="middle" class="t-small tc-muted" style="font-size:13px">ausência de regra delegando controle ao STJ</text>
-    <path d="M300 362V404" class="c-dif"/>
-    <rect x="52" y="404" width="496" height="114" class="w-dif ink"/>
-    <text x="300" y="446" text-anchor="middle" class="t-mid tc-dif" style="font-size:19px">PRÁTICA EXPLÍCITA NO STJ</text>
-    <text x="300" y="476" text-anchor="middle" class="t-small" style="font-size:13px">desacato (2016–2021) e IAC 20 (2025) aplicam</text>
-    <text x="300" y="498" text-anchor="middle" class="t-small" style="font-size:13px">diretamente a CADH e opiniões da Corte IDH</text>
+  <svg class="panel fig figkit" id="p-br3" viewBox="0 0 600 600" role="img" aria-label="Paradoxo em eixos cruzados: Brasil versus Colômbia">
+    <text x="42" y="84" class="t-small" style="font-size:13px">PARADOXO COMPARADO · BRASIL × COLÔMBIA</text>
+    <!-- Two continuous crossed arcs forming an X -->
+    <path d="M90 156H510" style="stroke:var(--ink-2);stroke-width:1;stroke-dasharray:3 4"/>
+    <path d="M90 482H510" style="stroke:var(--ink-2);stroke-width:1;stroke-dasharray:3 4"/>
+    <text x="90" y="144" class="t-small" style="font-size:12px">BLOCO NO TEXTO</text>
+    <text x="90" y="504" class="t-small tc-muted" style="font-size:12px">NÍVEL SUPRALEGAL</text>
+    <text x="510" y="144" text-anchor="end" class="t-small" style="font-size:12px">PRÁTICA AUTÔNOMA</text>
+    <text x="510" y="504" text-anchor="end" class="t-small tc-muted" style="font-size:12px">CONTROLE CONTIDO</text>
+
+    <!-- Brasil rises: low formal rank -> high practice -->
+    <path class="grow" d="M120 454C240 434 360 220 480 184" style="fill:none;stroke:var(--dif);stroke-width:3"/>
+    <circle cx="120" cy="454" r="7" class="f-dif"/><circle cx="480" cy="184" r="7" class="f-dif"/>
+    <text x="108" y="420" class="t-mid tc-dif" style="font-size:17px">Brasil</text>
+    <text x="108" y="438" class="t-small" style="font-size:12px">RE 466.343</text>
+    <text x="492" y="176" text-anchor="end" class="t-small" style="font-size:13px">STJ · IAC 20</text>
+    <text x="492" y="196" text-anchor="end" class="t-small tc-muted" style="font-size:12px">e desacato</text>
+
+    <!-- Colombia falls from high block to guarded control -->
+    <path class="grow" d="M120 184C240 210 360 416 480 454" style="fill:none;stroke:var(--conc);stroke-width:3"/>
+    <circle cx="120" cy="184" r="7" class="f-conc"/><circle cx="480" cy="454" r="7" class="f-conc"/>
+    <text x="108" y="214" class="t-mid tc-conc" style="font-size:17px">Colômbia</text>
+    <text x="108" y="232" class="t-small" style="font-size:12px">C-225/95</text>
+    <text x="492" y="424" text-anchor="end" class="t-small" style="font-size:13px">C-146/2021</text>
+    <text x="492" y="444" text-anchor="end" class="t-small tc-muted" style="font-size:12px">recusa autonomia</text>
+    <text x="300" y="544" text-anchor="middle" class="t-serif" style="font-size:17px">status no texto não determina a técnica de controle</text>
   </svg>
   <figcaption><span>Fig. 1 · Do RE 466.343 ao STJ</span><span class="stage-step">1 / 4</span></figcaption></figure></div>
  <div class="steps">
