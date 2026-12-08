@@ -3,7 +3,7 @@
   "code": "DIR03057",
   "area": "Direito Público",
   "prof": "Profa. Roberta Baggio",
-  "n_aulas": "nove",
+  "n_aulas": "doze",
   "title": "Direito Latino-americano",
   "deck": "Constituições, cortes e direitos humanos na América Latina.",
   "deck_flag": false,
@@ -15,10 +15,12 @@
   "exam_html": "<aside class=\"exam-card\" aria-labelledby=\"exam-title\">\n        <h2 id=\"exam-title\">Revisão da atividade</h2>\n        <p>Os oito eixos com respostas, três quadros comparativos e 10 problemas mistos resolvidos.</p>\n        <a href=\"revisao-atividade.html\"><span>Abrir revisão</span><span aria-hidden=\"true\">→</span></a>\n        <a href=\"cartoes.html\"><span>Cartões com revisão espaçada</span><span aria-hidden=\"true\">→</span></a>\n        <a class=\"resume\" href=\"#\" hidden><span>Continuar de onde parou</span><span aria-hidden=\"true\">→</span></a>\n      </aside>",
   "review_href": "revisao-atividade.html",
   "units": [],
-  "info_items_html": "<details class=\"fontes-i\"><summary aria-label=\"Fontes do curso\" title=\"Fontes do curso\">i</summary><div class=\"fontes-card\" role=\"dialog\" aria-label=\"Fontes do curso\"><h2>Fontes do curso</h2><h3>Do programa</h3><ul><li>Fabiano Engelmann e Júlia Veiga Vieira Mâncio Bandeira, “A construção da autonomia política do judiciário na América Latina” (<i>Dados</i>, 2017)</li></ul><h3>Decisões</h3><ul><li>STF: ADPF 153, ADPF 347, STA 175 e RE 566.471 (Tema 6)</li><li>Corte Interamericana de Direitos Humanos (Corte IDH): Gomes Lund vs. Brasil, Gelman vs. Uruguai e Opinião Consultiva 28/2021</li><li>Corte Constitucional da Colômbia: T‑153/1998, T‑025/2004, C‑579/2013 e C‑694/2015</li><li><i>Suprema Corte de Justicia</i> (Suprema Corte de Justiça; SCJ) do Uruguai (Sentencias 20/2013 e 65/2014) e Tribunal Constitucional Plurinacional (TCP) da Bolívia (SCP 0084/2017)</li></ul><h3>Do Moodle</h3><ul><li>Slides das aulas</li></ul><p>As principais, não a bibliografia completa.</p></div></details>",
+  "info_items_html": "<details class=\"fontes-i\"><summary aria-label=\"Fontes do curso\" title=\"Fontes do curso\">i</summary><div class=\"fontes-card\" role=\"dialog\" aria-label=\"Fontes do curso\"><h2>Fontes do curso</h2><h3>Do programa</h3><ul><li>Fabiano Engelmann e Júlia Veiga Vieira Mâncio Bandeira, “A construção da autonomia política do judiciário na América Latina” (<i>Dados</i>, 2017)</li><li>Jairo Andrés Castaño Peña, “El control de convencionalidad en Colombia. Estudio de la jurisprudencia de la Corte Constitucional y el Consejo de Estado” (<i>Revista de Estudios Políticos</i>, 2022)</li><li>Fabrício Castagna Lunardi, “Constitucionalismo abusivo e fulanização de julgamentos: os problemas da atuação circunstancial de uma Corte Constitucional” (<i>Revista de Investigações Constitucionais</i>, 2023)</li></ul><h3>Decisões</h3><ul><li>STF: ADPF 153, ADPF 347, STA 175, RE 566.471 (Tema 6), RE 466.343/SP, AC 4.070/DF, ADPF 402 e ADI 5.526/DF</li><li>STJ: REsp 1.640.084/SP, HC 379.269/MS (desacato) e IAC 20 (militares transgênero)</li><li>Corte IDH: Gomes Lund vs. Brasil, Gelman vs. Uruguai, Fontevecchia y D’Amico vs. Argentina, Petro Urrego vs. Colômbia e Opiniões Consultivas 24/2017 e 28/2021</li><li>Corte Constitucional e Conselho de Estado da Colômbia: C‑225/1995, C‑582/1999, C‑067/2003, T‑153/1998, T‑025/2004, C‑579/2013, C‑694/2015, SU‑355/2015, C‑146/2021, C‑030/2023 e SU‑381/2024</li><li>SCJ do Uruguai (Sentencias 20/2013 e 65/2014), TCP da Bolívia (SCP 0084/2017), CSJN da Argentina (Fontevecchia 2017) e SCJN do México (CT 293/2011)</li></ul><h3>Do Moodle</h3><ul><li>Slides das aulas</li></ul><p>As principais, não a bibliografia completa.</p></div></details>",
   "bibliografia": {
     "basica": [
-      "ENGELMANN, Fabiano; BANDEIRA, Júlia Veiga Vieira Mâncio. \"A construção da autonomia política do judiciário na América Latina: um estudo comparado entre Argentina, Brasil, Chile, Colômbia e Venezuela.\" DADOS, Revista de Ciências Sociais, Rio de Janeiro, vol. 60, nº 4, 2017, pp. 903-936."
+      "ENGELMANN, Fabiano; BANDEIRA, Júlia Veiga Vieira Mâncio. \"A construção da autonomia política do judiciário na América Latina: um estudo comparado entre Argentina, Brasil, Chile, Colômbia e Venezuela.\" DADOS, Revista de Ciências Sociais, Rio de Janeiro, vol. 60, nº 4, 2017, pp. 903-936.",
+      "CASTAÑO PEÑA, Jairo Andrés. \"El control de convencionalidad en Colombia. Estudio de la jurisprudencia de la Corte Constitucional y el Consejo de Estado.\" Revista de Estudios Políticos, 197, 2022, pp. 261-294.",
+      "LUNARDI, Fabrício Castagna. \"Constitucionalismo abusivo e fulanização de julgamentos: os problemas da atuação circunstancial de uma Corte Constitucional.\" Revista de Investigações Constitucionais, Curitiba, vol. 10, nº 2, e241, 2023."
     ],
     "complementar": [],
     "source_file": "Direito Latino Americano/Moodle/legacy scrape/DIR03057/00 - Programa da Disciplina.txt"
@@ -53,7 +55,12 @@
       },
       {
         "label": "Prova",
-        "date": "30/11"
+        "date": "30/11",
+        "covers": [
+          "aula-10.html",
+          "aula-11.html",
+          "aula-12.html"
+        ]
       }
     ],
     "units": [
@@ -100,6 +107,27 @@
         "title": "Direitos sociais, políticas públicas e diálogo institucional: o direito à saúde",
         "lessons": [
           "aula-09.html"
+        ]
+      },
+      {
+        "label": "P2 · Bloco",
+        "title": "Bloco de constitucionalidade e controle de convencionalidade: Brasil e Colômbia",
+        "lessons": [
+          "aula-10.html"
+        ]
+      },
+      {
+        "label": "P2 · Autoridade",
+        "title": "Diálogo, disputa de autoridade e a última palavra: Argentina e México",
+        "lessons": [
+          "aula-11.html"
+        ]
+      },
+      {
+        "label": "P2 · Mandatos",
+        "title": "Mandatos eletivos, convencionalidade e fulanização: Colômbia e Brasil",
+        "lessons": [
+          "aula-12.html"
         ]
       }
     ]
@@ -193,6 +221,36 @@
       "desc": "STA 175, Temas 500, 6 e 1234 e Súmulas Vinculantes 60 e 61: decisões de saúde e coordenação institucional.",
       "reg": {
         "does": "Aplicar os parâmetros dos Temas 6 e 1234 a pedidos de medicamentos no SUS."
+      }
+    },
+    {
+      "href": "aula-10.html",
+      "label": "Aula 10",
+      "title": "Bloco de constitucionalidade e convencionalidade",
+      "complementary": false,
+      "desc": "RE 466.343/SP e o STJ (desacato e IAC 20) diante do bloco colombiano (C-225/1995, C-582/1999, C-146/2021 e C-030/2023).",
+      "reg": {
+        "does": "Distinguir supralegalidade, bloco constitucional e controle de convencionalidade."
+      }
+    },
+    {
+      "href": "aula-11.html",
+      "label": "Aula 11",
+      "title": "A última palavra: Argentina e México",
+      "complementary": false,
+      "desc": "CSJN argentina em Fontevecchia (2017) e SCJN mexicana na CT 293/2011 e na Reforma Judicial de 2024–2025.",
+      "reg": {
+        "does": "Avaliar disputas pela última palavra entre cortes nacionais e a Corte IDH."
+      }
+    },
+    {
+      "href": "aula-12.html",
+      "label": "Aula 12",
+      "title": "Mandatos eletivos e fulanização",
+      "complementary": false,
+      "desc": "Caso Petro, Corte IDH, C-030/2023 e SU-381/2024 comparados a AC 4.070, ADPF 402, ADI 5.526 e fulanização (Lunardi).",
+      "reg": {
+        "does": "Confrontar limites a mandatos eleitos sob o art. 23.2 da CADH e a fulanização."
       }
     }
   ]
