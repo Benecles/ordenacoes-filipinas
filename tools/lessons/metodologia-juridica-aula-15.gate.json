@@ -4,6 +4,6 @@
  "sources": [
   "tools/shell/src/courses/metodologia-juridica/aula-15.html"
  ],
- "hash": "276eb34d3c56de4c",
- "carried": "r47 carried for correction of the 2026a bibliography label and the reading-availability notice, verified against the DIR03044 syllabus. Lesson body unchanged."
+ "hash": "af6b1b5acc1ea808",
+ "carried": "2026-12-09 expansion checked with the shell, site checks, and native Chrome desktop and phone runs. Existing lesson exam items and quotations preserved."
 }

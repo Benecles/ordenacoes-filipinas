@@ -455,3 +455,22 @@ b.gmark{display:inline-block;margin-right:6px;font-style:normal;vertical-align:1
   font: 650 14px/1.4 var(--sans);
   text-underline-offset: .22em;
 }
+
+@media (max-width: 760px) and (orientation: portrait) {
+  html:has(.mj-has-study-dock) { scroll-padding-top: 64px; }
+  .topbar.mj-has-study-dock {
+    position: sticky;
+    top: 0;
+    z-index: 82;
+    gap: 8px;
+    padding: 4px 12px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+  .mj-has-study-dock > span { display: none; }
+  .mj-has-study-dock > a { margin-inline-end: auto; }
+  .mj-has-study-dock > .theme-toggle { min-width: 44px; min-height: 44px; justify-content: center; }
+  .mj-has-study-dock .tt-label { display: none; }
+  .mj-has-study-dock > .of-dock { position: static; flex-direction: row; gap: 2px; }
+  .mj-has-study-dock .of-btn { padding-inline: 6px; }
+}
