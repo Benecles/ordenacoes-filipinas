@@ -4,5 +4,6 @@
  "sources": [
   "tools/shell/src/courses/metodologia-juridica/aula-02.html"
  ],
- "hash": "3ed3c9523920e0bb"
+ "hash": "2908fbc710e46d35",
+ "carried": "2026-12-09 expansion checked with the shell, site checks, and native Chrome desktop and phone runs. Existing lesson exam items and quotations preserved."
 }
