@@ -1,6 +1,15 @@
 """Carta, perfil de eclusa e pauta de Casuísmo e sistema II."""
 from . import svg as S
-from .mj08_carta import compass, label, line, path, port
+from .mj08_carta import compass, label as _label, line, path, port
+from .mj05_circuito import Map
+
+
+def label(x, y, value, *, kind="place", tone=S.INK, anchor=None, size=16):
+    """Rótulo com halo de papel, legível sobre a terra."""
+    family = {"place": S.SANS, "gloss": S.SERIF, "date": S.MONO}[kind]
+    return S.text(x, y, value, size=size, family=family, fill=tone, anchor=anchor,
+                  font_style="italic" if kind == "gloss" else None,
+                  paint_order="stroke", stroke=S.PAPER, stroke_width=4, stroke_linejoin="round")
 
 
 ATLANTIC = (
@@ -35,55 +44,49 @@ def rhumb(key, title, segments, points, legend, tone):
 
 
 def chart(portrait, variant):
+    """Carta atlântica sobre a costa Natural Earth (mj05_circuito.Map). Só aparecem lugares que a aula nomeia:
+    Castela, Santo Domingo, Nova Espanha (região, sombreada), Peru/Lima. As rotas são esquemáticas."""
     if portrait:
         width, height = 350, 385
-        coast = PORTRAIT
-        madrid, mexico, domingo, lima = (310, 60), (36, 172), (126, 168), (52, 277)
-        names = [(299, 44, "Madrid", "end"), (9, 122, "Nova Espanha", None),
-                 (95, 192, "Santo Domingo", None), (20, 297, "Lima", None)]
-        labels = [(161, 96), (45, 87), (184, 264)]
-        courses = [
-            ("M310,60 L211,100 126,168",),
-            ("M310,60 L213,70 36,172",),
-            ("M52,277 L244,196 310,60", "M310,60 L272,216 79,286"),
-        ]
-        dates = [(9, 140, "1524", None), (9, 157, "1535", None)]
-        rose = (218, 337)
+        M = Map(width, height, [(-122, 0), (-99, 28), (-70, 128), (-5, 308), (15, 350)], [(48, 20), (-20, 365)], 1)
+        labels = [(194, 158), (60, 60), (190, 290)]
+        dates = [(4, 198, "1524", None), (4, 216, "1535", None)]
+        rose = (262, 352)
+        nl, ll, cl = (6, 130, None), (120, 332, None), (300, 40, "end")
+        sdl = (92, 196, None)
     else:
         width, height = 790, 305
-        coast = ATLANTIC
-        madrid, mexico, domingo, lima = (666, 72), (67, 143), (237, 142), (207, 245)
-        names = [(677, 57, "Madrid", None), (18, 84, "Nova Espanha", None),
-                 (234, 163, "Santo Domingo", None), (193, 246, "Lima", "end")]
-        labels = [(390, 98), (260, 44), (432, 208)]
-        courses = [
-            ("M666,72 L483,103 237,142",),
-            ("M666,72 L399,60 67,143",),
-            ("M207,245 L500,151 666,72", "M666,72 L558,167 228,261"),
-        ]
-        if variant == "retorno":
-            courses[2] = ("M207,245 Q410,128 666,72", "M666,72 Q516,251 228,261")
-            labels[2] = (442, 239)
-        elif variant == "leque":
-            courses[0] = ("M666,72 L237,142 L67,143",)
-            courses[1] = ("M666,72 L457,28 67,143",)
-            courses[2] = ("M207,245 L666,72", "M666,72 L560,192 228,261")
-            labels = [(364, 112), (325, 40), (453, 216)]
-        dates = [(20, 105, "1524", None), (20, 125, "1535", None)]
-        rose = (678, 242)
-    out = [path(d, S.MUTED) for d in coast]
+        M = Map(width, height, [(-120, 0), (-99, 67), (-70, 237), (-5, 640), (15, 790)], [(50, 14), (-20, 300)], 1)
+        labels = [(400, 98), (270, 60), (432, 218)]
+        dates = [(8, 172, "1524", None), (8, 190, "1535", None)]
+        rose = (700, 250)
+        nl, ll, cl = (18, 106, None), (184, 272, "end"), (655, 40, "end")
+        sdl = (214, 176, None)
+    madrid, mexico = M.xy(-4, 40), M.xy(-102, 23)
+    domingo, lima = M.xy(-69.9, 18.5), M.xy(-77.0, -12.0)
+    mx, my = madrid
+    courses = [
+        (f"M{mx},{my} L{(mx+domingo[0])/2:.0f},{(my+domingo[1])/2-6:.0f} {domingo[0]},{domingo[1]}",),
+        (f"M{mx},{my} L{(mx+mexico[0])/2:.0f},{(my+mexico[1])/2-14:.0f} {mexico[0]},{mexico[1]}",),
+        (f"M{lima[0]},{lima[1]} L{(mx+lima[0])/2+20:.0f},{(my+lima[1])/2-30:.0f} {mx},{my}",
+         f"M{mx},{my} L{(mx+lima[0])/2+55:.0f},{(my+lima[1])/2+25:.0f} {lima[0]},{lima[1]}"),
+    ]
+    land = M.land(tol=.6, amin=10)
+    out = [S.path(land, fill="none", stroke=S.GRID, stroke_width=7, stroke_linejoin="round", opacity=.7),
+           S.path(land, fill=S.PAPER2, stroke=S.INK2, stroke_width=.6, stroke_linejoin="round"),
+           S.path(M.land(only=("MEX",), tol=.4, amin=4), fill="var(--conc-wash)", stroke=S.CONC,
+                  stroke_width=1.1, stroke_linejoin="round")]
     out.extend(compass(*rose))
-    for x, y, name, align in names:
-        out.append(label(x, y, name, anchor=align, size=16))
+    out.append(label(cl[0], cl[1], "Castela", anchor=cl[2], size=16))
+    out.append(label(nl[0], nl[1], "Nova Espanha", anchor=nl[2], size=16))
+    out.append(label(sdl[0], sdl[1], "Santo Domingo", anchor=sdl[2], size=16))
+    out.append(label(ll[0], ll[1], "Lima", anchor=ll[2], size=16))
     for x, y, date, align in dates:
         out.append(label(x, y, date, kind="date", anchor=align, size=14))
-    mx, my = mexico
-    out += [line(mx-8, my-6, mx-4, my+2, S.CONC), line(mx+8, my-7, mx+12, my+1, S.CONC)]
-    reply = (79, 286) if portrait else (228, 261)
     for key, title, segments, pins, pos, tone in zip(
         ("div", "mut", "dis"),
         ("Diversidade", "Mutabilidade", "Distância"),
-        courses, ((domingo,), (mexico,), (lima, reply)), labels, (S.DIF, S.CONC, S.CONC),
+        courses, ((domingo,), (mexico,), (lima,)), labels, (S.DIF, S.CONC, S.CONC),
     ):
         out.extend(rhumb(key, title, segments, pins, pos, tone))
     out.append(port(*madrid))
