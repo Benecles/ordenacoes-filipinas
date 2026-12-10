@@ -2,33 +2,67 @@
 // Without JS the first panel of each stage stays visible and the text reads normally.
 (function () {
   if (!('IntersectionObserver' in window)) return;
+  var stages = [];
   document.querySelectorAll('.scrolly').forEach(function (block) {
-    var panels = block.querySelectorAll('.panel');
+    var panels = block.querySelectorAll('.panel[id]');
+    var steps = Array.prototype.slice.call(block.querySelectorAll('.step[data-panel]'));
+    if (!panels.length || !steps.length) return;
+    block.setAttribute('data-curso-scrolly', '');
     var caption = block.querySelector('.stage-count');
-    var steps = Array.prototype.slice.call(block.querySelectorAll('.step'));
+    var counter = block.querySelector('.stage-step');
+    var fig = block.querySelector('figure, .stage');
+    var active = null;
+    var observer;
+
     function show(step) {
-      steps.forEach(function (s) { s.classList.toggle('on', s === step); });
+      if (active === step) return;
+      active = step;
       var id = step.getAttribute('data-panel');
-      panels.forEach(function (p) {
-        var on = p.id === id;
-        if (on && !p.classList.contains('on')) {
-          // restart draw-on strokes each time a panel comes back
-          p.querySelectorAll('.grow,.pop,.fade,.pulse').forEach(function (g) { g.style.animation = 'none'; g.getBoundingClientRect(); g.style.animation = ''; });
-        }
-        p.classList.toggle('on', on);
-      });
+      steps.forEach(function (s) { s.classList.toggle('on', s === step); });
+      panels.forEach(function (panel) { panel.classList.toggle('on', panel.id === id); });
       if (caption) caption.textContent = step.getAttribute('data-slides') || '';
-      var counter = block.querySelector('.stage-step');
       if (counter) counter.textContent = (steps.indexOf(step) + 1) + ' / ' + steps.length;
     }
-    // A drawing that stays in place beside its passage (not a pinned .stage) changes state when a paragraph enters the
-    // lower third, so the drawing is still on screen when it changes (owner 12/11: states arrived almost off screen).
-    var fig = block.querySelector('figure, .stage');
-    var inPlace = fig && getComputedStyle(fig).position !== 'sticky';
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) show(e.target); });
-    }, { rootMargin: inPlace ? '-62% 0px -30% 0px' : '-45% 0px -45% 0px' });
-    steps.forEach(function (s) { io.observe(s); });
+
+    function observe() {
+      if (observer) observer.disconnect();
+      // IntersectionObserver resolves percentage margins against width. Use height
+      // in pixels so the activation band stays in the viewport on wide displays.
+      var inPlace = fig && getComputedStyle(fig).position !== 'sticky';
+      var upper = innerHeight * (inPlace ? .62 : .45);
+      var lower = innerHeight * (inPlace ? .30 : .45);
+      var center = (upper + innerHeight - lower) / 2;
+      observer = new IntersectionObserver(function (entries) {
+        var closest = null;
+        var distance = Infinity;
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var rect = entry.boundingClientRect;
+          var gap = Math.abs((rect.top + rect.bottom) / 2 - center);
+          if (gap < distance) {
+            distance = gap;
+            closest = entry.target;
+          }
+        });
+        if (closest) show(closest);
+      }, { rootMargin: '-' + Math.round(upper) + 'px 0px -' + Math.round(lower) + 'px 0px' });
+      steps.forEach(function (step) { observer.observe(step); });
+    }
+
+    stages.push(observe);
+    observe();
+  });
+  if (!stages.length) return;
+  // Resize can arrive many times while the browser chrome or window is moving.
+  var width = innerWidth;
+  var height = innerHeight;
+  var pending;
+  addEventListener('resize', function () {
+    if (width === innerWidth && height === innerHeight) return;
+    width = innerWidth;
+    height = innerHeight;
+    clearTimeout(pending);
+    pending = setTimeout(function () { stages.forEach(function (observe) { observe(); }); }, 120);
   });
 })();
 
@@ -36,17 +70,35 @@
 (function () {
   var m = location.pathname.match(/aula-(\d\d)\.html$/);
   if (!m) return;
-  var bar = document.createElement('div');
-  bar.className = 'read-progress';
-  bar.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(bar);
-  function upd() {
-    var h = document.documentElement.scrollHeight - innerHeight;
-    bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 0) + ')';
+  function mountProgress() {
+    var bar = document.createElement('div');
+    bar.className = 'read-progress';
+    bar.setAttribute('data-metodologia-progress', '');
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+    var raf = 0;
+    var distance = 0;
+    function update() {
+      raf = 0;
+      bar.style.transform = 'scaleX(' + (distance > 0 ? Math.max(0, Math.min(1, scrollY / distance)) : 0) + ')';
+    }
+    function queue() {
+      if (!raf) raf = requestAnimationFrame(update);
+    }
+    function measure() {
+      distance = document.documentElement.scrollHeight - innerHeight;
+      queue();
+    }
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', measure);
+    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.body);
+    measure();
   }
-  addEventListener('scroll', upd, { passive: true });
-  addEventListener('resize', upd);
-  upd();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountProgress, { once: true });
+  } else {
+    mountProgress();
+  }
   try {
     var t = document.title.split(' · ')[0];
     localStorage.setItem('ordenacoes-read:' + location.pathname, '1');

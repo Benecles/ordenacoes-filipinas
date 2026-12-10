@@ -81,20 +81,22 @@
   });
   var tocDrawer = null, tocBtn = null, tocLinks = [];
   if (chapters.length >= 2) {
-    var prog = document.createElement('div');
-    prog.className = 'of-prog';
-    prog.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(prog);
+    if (!document.querySelector('[data-metodologia-progress]')) {
+      var prog = document.createElement('div');
+      prog.className = 'of-prog';
+      prog.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(prog);
 
-    var raf = false;
-    function updateProg() {
-      raf = false;
-      var h = document.documentElement.scrollHeight - window.innerHeight;
-      var pct = h > 0 ? Math.max(0, Math.min(100, (window.scrollY / h) * 100)) : 0;
-      prog.style.width = pct.toFixed(1) + '%';
+      var raf = false;
+      function updateProg() {
+        raf = false;
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = h > 0 ? Math.max(0, Math.min(100, (window.scrollY / h) * 100)) : 0;
+        prog.style.width = pct.toFixed(1) + '%';
+      }
+      window.addEventListener('scroll', function () { if (!raf) { raf = true; requestAnimationFrame(updateProg); } }, { passive: true });
+      updateProg();
     }
-    window.addEventListener('scroll', function () { if (!raf) { raf = true; requestAnimationFrame(updateProg); } }, { passive: true });
-    updateProg();
 
     tocBtn = document.createElement('button');
     tocBtn.type = 'button';

@@ -238,7 +238,7 @@ def consulta(p):
     b = []
     base, step = 196, 50
     xs = (30, 390, 730)
-    titles = ("Novara · 1227", "Modena · 1327", "Sicília · 1231")
+    titles = ("Novara · séc. XIII", "Modena · 1327", "Sicília · 1231")
     for x in xs:
         b.append(L(x - 20, base + 40, x + 320, base + 40, INK2, 1.4))
     stacks = [
