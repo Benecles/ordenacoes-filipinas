@@ -1,6 +1,6 @@
 {
-"version":"0016c59e1794",
-"bytes":69638337,
+"version":"d1865e771b88",
+"bytes":70281590,
 "reader":291,
 "files":[
 "assets/backstage-egg.js",
@@ -1634,7 +1634,7 @@
 "courses/metodologia-juridica/assets/curso.js":"856b96d285",
 "courses/metodologia-juridica/assets/exames.css":"c45339b947",
 "courses/metodologia-juridica/assets/exames.js":"f0f1721aa0",
-"courses/metodologia-juridica/aula-01.html":"a6f0f533ba",
+"courses/metodologia-juridica/aula-01.html":"c360ac1aeb",
 "courses/metodologia-juridica/aula-02.html":"edd2f4522d",
 "courses/metodologia-juridica/aula-03.html":"c32a7ae053",
 "courses/metodologia-juridica/aula-04.html":"9de9ead10e",
