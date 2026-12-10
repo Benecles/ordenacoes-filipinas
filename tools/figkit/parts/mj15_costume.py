@@ -3,8 +3,8 @@
 A stylised Atlantic map in the house atlas manner (same Natural Earth ground and halo labels as mj05_circuito), four
 cumulative states that follow the reading: 1 Roma (a experiência romana), 2 Alemanha (a Escola Histórica alemã),
 3 Portugal and Brasil (the legislador português ou brasileiro, Lei da Boa Razão), 4 São Paulo (a Junta de 1907, o alvará de
-1793 no Brasil, a revogação de 1926). Only places the lesson names are pinned; people, texts and acts that have no named place
-(canonical tradition, Cabedo, the 1926 act) are carried by a note box on the frame edge, never pinned to a place.
+1793 no Brasil, o Decreto 5.571 de 1928). Only places the lesson names are pinned; people, texts and acts that have no named place
+(canonical tradition, Cabedo, the 1928 decree) are carried by a note box on the frame edge, never pinned to a place.
 Elements that are new in a state carry class mj15-in (the page CSS fades them in when the panel becomes active).
 """
 from . import svg as S
@@ -30,14 +30,14 @@ ARIA = {
     1: "Mapa do Atlântico com Roma marcada: a experiência romana, do ius gentium, do ius civile e dos mores maiorum",
     2: "Mapa: além de Roma, a Alemanha, onde a Escola Histórica admite a força revogatória do costume",
     3: "Mapa: além de Roma e da Alemanha, Portugal e Brasil, onde o legislador português ou brasileiro reconheceu práticas contrárias à lei anterior",
-    4: "Mapa: em São Paulo, a Junta Comercial atesta o uso em 1907; no Brasil, o alvará de 1793 e a revogação do art. 74 em 1926",
+    4: "Mapa: em São Paulo, a Junta Comercial atesta o uso em 1907; no Brasil, o alvará de 1793 e o Decreto 5.571 de 1928, que desvincula as vantagens dos prepostos da nomeação escrita do art. 74",
 }
 TITLE = {1: "1 · ROMA", 2: "2 · ALEMANHA", 3: "3 · O LEGISLADOR", 4: "4 · SÃO PAULO"}
 NOTES = {
     1: ["ius gentium · ius civile", "mores maiorum, os costumes dos antepassados"],
     2: ["Escola Histórica: o costume revoga a lei", "Tradição canônica: ab-rogação indireta", "Cabedo: lei do reino e efeito material"],
     3: ["Lei da Boa Razão, 1769: costume conforme", "à razão, com mais de cem anos"],
-    4: ["1926: revogação expressa do art. 74", "do Código Comercial"],
+    4: ["1928: Decreto 5.571 desvincula as vantagens", "dos prepostos da nomeação escrita (art. 74)"],
 }
 
 
