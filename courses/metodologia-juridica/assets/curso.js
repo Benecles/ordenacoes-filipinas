@@ -213,3 +213,33 @@
     mountStudyDock();
   }
 })();
+
+// Fill each reading clock once, when a touch reader scrolls it into view.
+(function () {
+  if (!('IntersectionObserver' in window)
+      || !matchMedia('(hover: none) and (prefers-reduced-motion: no-preference)').matches) return;
+
+  function observeClocks() {
+    var register = document.querySelector('.register');
+    if (!register) return;
+    var clocks = register.querySelectorAll('.reg-clock');
+    if (!clocks.length) return;
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting || entry.intersectionRatio < 0.5) return;
+        entry.target.classList.add('is-revealed');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.5 });
+
+    register.classList.add('clocks-observed');
+    clocks.forEach(function (clock) { observer.observe(clock); });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', observeClocks, { once: true });
+  } else {
+    observeClocks();
+  }
+})();

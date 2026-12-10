@@ -2,9 +2,7 @@
 
 > **Front wall:** read the opening section of `IMPORTANT_CONTEXT.md` in this repo ("why this site exists", chairman, 01/12/2026) before any work. It is the project's reason for being; when in doubt, it decides.
 
-> **Factory workers** (a packet from `run.py` or `course.py` started you): the packet is your whole brief. Don't stop for files it doesn't name.
-
-Before changing anything in this repository, read the workshop's `CEO.md` (private repo `Benecles/ordenacoes-filipinas-workshop`), its `FACTORY.md` (how a course is built) and `HOUSE.md` (the page rulebook), and its open GitHub Issues when reachable. They say who owns what, what is in progress and what must not be redone. The workshop's `archive/Relay Baton.md` is frozen history (coordination moved to Issues on 01/10); only its "Build-process lessons" section is still required reading.
+For lesson work, use `kit/BRIEF.md` in the private workshop repository (`Benecles/ordenacoes-filipinas-workshop`) and Metodologia Jurídica Aula 01 as the example. Consult the current project status and open GitHub issues for overlapping work. The old Factory and House workflows are archived. Site checks below verify the build.
 
 - Work that happens in Claude Code **cloud** sessions is mirrored in the private workshop repository (formerly `benecles/study-lab-private`; same home-relative paths as the owner's Mac, text only). Bring its newest entries into your picture before starting new work.
 - Fixes may arrive on `claude/*` and `codex/*` branches before they reach `main`. Check open branches and PRs before publishing.

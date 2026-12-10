@@ -312,8 +312,8 @@
   .reg-row:focus-visible .reg-n { transition: none; }
   .reg-row:focus-visible .reg-clock-fill { animation: none; stroke-dasharray: var(--clock-fill) 100; opacity: .5; }
 }
-/* The outer arc tracks minutes after the first hour. */
-.reg-clock-lap { fill: none; stroke: var(--tone, var(--ink)); stroke-width: 3; stroke-dasharray: var(--clock-fill) 100; opacity: 0; transition: opacity .18s ease-out; }
+/* A darker pass over the same face shows minutes after the first hour. */
+.reg-clock-lap { fill: none; stroke: currentColor; stroke-width: 8; stroke-dasharray: var(--clock-fill) 100; opacity: 0; transition: opacity .18s ease-out; }
 .reg-row:focus-visible .reg-clock-lap { animation: reg-clock-wind .18s ease-out .18s both; opacity: .9; }
 .reg-row.is-demo-active .reg-clock-lap { opacity: .9; }
 @media (hover: hover) {
@@ -323,10 +323,20 @@
 @media (prefers-reduced-motion: reduce) {
   .reg-row:focus-visible .reg-clock-lap, .reg-row[href]:hover .reg-clock-lap { animation: none; }
 }
-/* Touch screens cannot hover: the clocks show their reading time at rest. */
+/* A static face is the fallback on touch screens. */
 @media (hover: none) {
   .reg-clock-fill { opacity: .5; transition: none; }
   .reg-clock-lap { opacity: .9; transition: none; }
+}
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .register.clocks-observed .reg-clock-fill,
+  .register.clocks-observed .reg-clock-lap { stroke-dasharray: 0 100; }
+  .register.clocks-observed .reg-clock.is-revealed .reg-clock-fill {
+    animation: reg-clock-wind .5s ease-out both;
+  }
+  .register.clocks-observed .reg-clock.is-revealed .reg-clock-lap {
+    animation: reg-clock-wind .3s ease-out .5s both;
+  }
 }
 .reg-fold { position: relative; display: flex; align-items: center; height: 34px; }
 .reg-fold::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1.5px dashed var(--tone); }
