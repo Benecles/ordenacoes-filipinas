@@ -1032,7 +1032,7 @@ def _plain(s):
     return re.sub(r' (?:tabindex|data-thread|data-lk)="[^"]*"| role="button"', "", s)
 
 
-def bands(src, title, specs, gap=22, minfs=11.5, smax=1.0, arrows=False, pw=PW):
+def bands(src, title, specs, gap=22, minfs=11.5, smax=1.0, arrows=False, pw=PW, fade=True, tag=""):
     """Re-lay a wide drawing for a portrait phone: each (x0, x1, y0, y1) slice of the same drawing becomes one band,
     the bands stack top to bottom, and rails that run across a cut continue at the edge of the next band."""
     body = _plain(_inner(src))
@@ -1042,10 +1042,22 @@ def bands(src, title, specs, gap=22, minfs=11.5, smax=1.0, arrows=False, pw=PW):
         s = min(smax, pw / w)
         bw, bh = w * s, h * s
         bb = re.sub(r'font-size="([\d.]+)"', lambda m: 'font-size="%g"' % max(float(m.group(1)), minfs / s), body) if minfs else body
-        cid = "pb%08x" % zlib.crc32(f"{title}|{n}".encode())
+        cid = "pb%08x" % zlib.crc32(f"{title}|{tag}|{n}".encode())
         ox = (pw - bw) / 2
-        out.append(f'<clipPath id="{cid}"><rect x="{ox:.1f}" y="{y:.1f}" width="{bw:.1f}" height="{bh:.1f}"/></clipPath>'
-                   f'<g clip-path="url(#{cid})" aria-hidden="true"><g transform="translate({ox - x0 * s:.2f} {y - y0 * s:.2f}) scale({s:.4f})">{bb}</g></g>')
+        fl = 14 if (n > 0 and fade) else 0
+        fr = 14 if (n < len(specs) - 1 and fade) else 0
+        mk = ""
+        if fl or fr:
+            mid = "pm" + cid[2:]
+            st = (f'<stop offset="0" stop-color="black"/><stop offset="{fl / bw:.4f}" stop-color="white"/>' if fl else '<stop offset="0" stop-color="white"/>')
+            st += (f'<stop offset="{1 - fr / bw:.4f}" stop-color="white"/><stop offset="1" stop-color="black"/>' if fr else '<stop offset="1" stop-color="white"/>')
+            mk = (f'<linearGradient id="{mid}g" gradientUnits="userSpaceOnUse" x1="{ox:.1f}" y1="0" x2="{ox + bw:.1f}" y2="0">{st}</linearGradient>'
+                  f'<mask id="{mid}" maskUnits="userSpaceOnUse" x="{ox:.1f}" y="{y:.1f}" width="{bw:.1f}" height="{bh:.1f}"><rect x="{ox:.1f}" y="{y:.1f}" width="{bw:.1f}" height="{bh:.1f}" fill="url(#{mid}g)"/></mask>')
+            mk_attr = f' mask="url(#{mid})"'
+        else:
+            mk_attr = ""
+        out.append(f'<clipPath id="{cid}"><rect x="{ox:.1f}" y="{y:.1f}" width="{bw:.1f}" height="{bh:.1f}"/></clipPath>{mk}'
+                   f'<g clip-path="url(#{cid})"{mk_attr} aria-hidden="true"><g transform="translate({ox - x0 * s:.2f} {y - y0 * s:.2f}) scale({s:.4f})">{bb}</g></g>')
         y += bh
         if n < len(specs) - 1:
             if arrows:
@@ -1066,7 +1078,11 @@ def hero_m(p):
     hw = 296
     src = MODES["hero"](p)
     title = re.search(r'aria-label="([^"]*)"', src).group(1).replace("&amp;", "&")
-    top = bands(src, title, [(36, 441, 4, 338), (441, 790, 4, 338), (790, 1092, 4, 338)], gap=16, pw=hw)
+    top = bands(src, title, [(6, 444, 4, 338), (421, 750, 4, 338)], gap=16, pw=hw)
+    h1 = int(re.search(r'viewBox="0 0 [\d.]+ (\d+)"', top).group(1))
+    t3 = bands(src, title, [(825, 1025, 4, 40), (770, 1100, 150, 352)], gap=8, pw=hw, tag="b")
+    h3 = int(re.search(r'viewBox="0 0 [\d.]+ (\d+)"', t3).group(1))
+    top = S.svg(hw, h1 + 16 + h3, title, [_inner(top), f'<g transform="translate(0 {h1 + 16})">{_inner(t3)}</g>'])
     y = int(re.search(r'viewBox="0 0 [\d.]+ (\d+)"', top).group(1)) + 20
     X = lambda yr: 14 + (yr - 1100) * (hw - 28) / 600.0
     b = [_inner(top)]
@@ -1096,11 +1112,11 @@ def jurisdicoes_m(p):
 
 
 def vinculos_m(p):
-    return _ph("vinculos", p, [(80, 568, 55, 372), (568, 1072, 55, 372)], gap=16)
+    return _ph("vinculos", p, [(80, 567, 55, 372), (567, 1072, 55, 372)], gap=16, fade=False)
 
 
 def crise_m(p):
-    return _ph("crise", p, [(28, 344, 66, 292), (390, 708, 98, 292), (744, 1088, 66, 292)], gap=26, arrows=True)
+    return _ph("crise", p, [(28, 344, 66, 292), (390, 708, 98, 292), (700, 1096, 66, 292)], gap=26, arrows=True)
 
 
 def depuracao_m(p):
@@ -1125,7 +1141,9 @@ def compilacoes_m(p):
     for yr, lab in ev:
         ty = max(Y(yr), prev + 52)
         prev = ty
-        b += [L(AX, Y(yr), AX + 22, ty, BLUE, 1.6), S.circle(AX, Y(yr), 4.6, fill=BLUE, stroke=BLUE), T(AX + 30, ty - 4, f"{yr}", 13, family=S.MONO, fill=BLUE)]
+        k = [e[0] for e in ev].index(yr)
+        xk = AX + 26 - 4 * k
+        b += [P(f"M{AX} {Y(yr):.1f} H{xk} V{ty:.1f} H{AX + 28}", BLUE, 1.6), S.circle(AX, Y(yr), 4.6, fill=BLUE, stroke=BLUE), T(AX + 30, ty - 4, f"{yr}", 13, family=S.MONO, fill=BLUE)]
         words, line, lines = lab.split(" "), "", []
         for wd in words:
             if len(line) + len(wd) + 1 > 30 and line:
@@ -1151,7 +1169,7 @@ def lin_humanismo_m(p):
         ("sistematizadores", [("Chansonette, Hegendorff, Derrer, Freigio e Donnello", None, None)]),
     ]
     rows = sum(len(g[1]) for g in groups)
-    height = 34 + len(groups) * 30 + rows * 34 + 16
+    height = 34 + len(groups) * 30 + rows * 46 + 40
     b = []
     for yr in range(1450, 1761, 50):
         b += [L(X(yr), 26, X(yr), height - 10, GRID, 1, stroke_dasharray="2 5"), T(X(yr), 18, str(yr), 12, fill=INK2, anchor="middle", family=S.MONO)]
@@ -1165,17 +1183,18 @@ def lin_humanismo_m(p):
             if a is None and z is None:
                 if len(nm) > 34:
                     cut = nm.rfind(" ", 0, 34)
-                    b += [T(8, yy + 8, nm[:cut], 15, fill=INK2), T(8, yy + 24, nm[cut + 1:], 15, fill=INK2)]
+                    b += [T(8, yy + 14, nm[:cut], 15, fill=INK2), T(8, yy + 30, nm[cut + 1:], 15, fill=INK2), T(PW - 8, yy + 30, "sem datas", 12, fill=INK2, anchor="end", font_style="italic")]
                     yy += 16
                 else:
-                    b.append(T(8, yy + 14, nm, 15.5, fill=INK2))
+                    b += [T(8, yy + 14, nm, 15.5, fill=INK2), T(PW - 8, yy + 14, "sem datas", 12, fill=INK2, anchor="end", font_style="italic")]
+                yy += 32
             else:
                 b.append(T(8, yy + 14, nm, 15.5))
                 if a is None:
-                    b += [P(f"M{X(z) - 26:.1f} {yy + 24} H{X(z):.1f}", INK, 3.4, stroke_dasharray="3 6"), _dot(X(z), yy + 24, True, 4.4)]
+                    b += [P(f"M{X(z) - 26:.1f} {yy + 26} H{X(z):.1f}", INK, 3.4, stroke_dasharray="3 6"), _dot(X(z), yy + 26, True, 4.4)]
                 else:
-                    b += [P(f"M{X(a):.1f} {yy + 24} H{X(z):.1f}", INK, 3.4), _dot(X(a), yy + 24, False, 4.4), _dot(X(z), yy + 24, False, 4.4)]
-            yy += 34
+                    b += [P(f"M{X(a):.1f} {yy + 26} H{X(z):.1f}", INK, 3.4), _dot(X(a), yy + 26, False, 4.4), _dot(X(z), yy + 26, False, 4.4)]
+                yy += 46
     return svg(PW, int(yy + 12), "O humanismo e o usus modernus em vidas datadas: os precursores, a escola culta, a geração posterior, os alemães do usus modernus e os primeiros sistematizadores", b)
 
 
