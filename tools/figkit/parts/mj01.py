@@ -4,7 +4,7 @@ Every drawing is an arrangement the words only name: rails that cross, a text th
 it, stacks whose order is the order of consultation, a balance that tips, a parcel two lines enclose without dividing.
 No label sits in a box; no label carries an idea the drawing lacks. Text is only the names the prose already uses.
 
-Params: mode (required) and, for stepped drawings, state (1-based).
+Params: mode (required) and, for stepped drawings, state (1-based); portrait (bool) swaps in the phone re-layout where one exists.
   hero      1100x470  planta: three rails of sources through the schools to the sixteenth century
   consulta  1100x300  three stacks of volumes in the order of consultation (Novara, Modena, Sicília)
   volumes   372x430   the five school volumes; the Volumen parvum opened into its quires
@@ -32,6 +32,8 @@ Colours are house tokens: blue = what governs / was decided, orange = the limit 
 from __future__ import annotations
 
 import math
+import re
+import zlib
 
 from . import svg as S
 
@@ -1018,6 +1020,243 @@ def lin_humanismo(p):
     return svg(1100, int(bot + 14), "O humanismo e o usus modernus em vidas datadas: os precursores, a escola culta, a geração posterior, os alemães do usus modernus e os primeiros sistematizadores", b)
 
 
+# ───────────────────────── phone variants (portrait, 336 wide): the same drawing re-laid, never re-worded
+PW = 336
+
+
+def _inner(s):
+    return s[s.index(">") + 1: s.rindex("</svg>")]
+
+
+def _plain(s):
+    return re.sub(r' (?:tabindex|data-thread|data-lk)="[^"]*"| role="button"', "", s)
+
+
+def bands(src, title, specs, gap=22, minfs=11.5, smax=1.0, arrows=False, pw=PW):
+    """Re-lay a wide drawing for a portrait phone: each (x0, x1, y0, y1) slice of the same drawing becomes one band,
+    the bands stack top to bottom, and rails that run across a cut continue at the edge of the next band."""
+    body = _plain(_inner(src))
+    out, y = [], 0.0
+    for n, (x0, x1, y0, y1) in enumerate(specs):
+        w, h = x1 - x0, y1 - y0
+        s = min(smax, pw / w)
+        bw, bh = w * s, h * s
+        bb = re.sub(r'font-size="([\d.]+)"', lambda m: 'font-size="%g"' % max(float(m.group(1)), minfs / s), body) if minfs else body
+        cid = "pb%08x" % zlib.crc32(f"{title}|{n}".encode())
+        ox = (pw - bw) / 2
+        out.append(f'<clipPath id="{cid}"><rect x="{ox:.1f}" y="{y:.1f}" width="{bw:.1f}" height="{bh:.1f}"/></clipPath>'
+                   f'<g clip-path="url(#{cid})" aria-hidden="true"><g transform="translate({ox - x0 * s:.2f} {y - y0 * s:.2f}) scale({s:.4f})">{bb}</g></g>')
+        y += bh
+        if n < len(specs) - 1:
+            if arrows:
+                out.append(P(f"M{pw / 2} {y + 4:.1f} V{y + gap - 4:.1f} M{pw / 2 - 6} {y + gap - 11:.1f} L{pw / 2} {y + gap - 4:.1f} L{pw / 2 + 6} {y + gap - 11:.1f}", INK2, 1.6))
+            y += gap
+    return S.svg(pw, int(math.ceil(y)), title, out)
+
+
+def _ph(mode, p, specs, **kw):
+    src = MODES[mode](p)
+    title = re.search(r'aria-label="([^"]*)"', src).group(1)
+    title = title.replace("&amp;", "&")
+    return bands(src, title, specs, **kw)
+
+
+def hero_m(p):
+    """The three rails in column slices cut where no label stands; the schools' lives re-drawn as a short dated list below."""
+    hw = 296
+    src = MODES["hero"](p)
+    title = re.search(r'aria-label="([^"]*)"', src).group(1).replace("&amp;", "&")
+    top = bands(src, title, [(36, 441, 4, 338), (441, 790, 4, 338), (790, 1092, 4, 338)], gap=16, pw=hw)
+    y = int(re.search(r'viewBox="0 0 [\d.]+ (\d+)"', top).group(1)) + 20
+    X = lambda yr: 14 + (yr - 1100) * (hw - 28) / 600.0
+    b = [_inner(top)]
+    lives = [("Irnério · 1ª metade do séc. XII", 1100, 1150, True), ("Acúrsio c. 1180–c. 1260", 1180, 1260, False),
+             ("Cino 1270–1336", 1270, 1336, False), ("Bártolo 1314–1357", 1314, 1357, False), ("Baldo 1327–1400", 1327, 1400, False),
+             ("Paulo de Castro † 1441", None, 1441, False), ("Jasão del Maino 1435–1519", 1435, 1519, False)]
+    for nm, a, z, dashed in lives:
+        b.append(T(14, y + 12, nm, 12.5))
+        if a is None:
+            b.append(_dot(X(z), y + 22, False, 4.4))
+        else:
+            b.append(S.rect(X(a), y + 18, X(z) - X(a), 8, fill=PAPER if dashed else INK, stroke=INK, stroke_width=1.2, stroke_dasharray="3 3" if dashed else None))
+        y += 34
+    y += 4
+    b.append(L(14, y, hw - 14, y, INK, 1.2))
+    for yr in range(1100, 1701, 100):
+        b += [L(X(yr), y, X(yr), y + 6, INK, 1.2), T(X(yr), y + 20, str(yr), 11.5, fill=INK2, anchor="middle", family=S.MONO)]
+    return S.svg(hw, y + 28, title, b)
+
+
+def consulta_m(p):
+    return _ph("consulta", p, [(6, 352, 150, 312), (360, 708, 150, 312), (712, 1088, 98, 312)], gap=14)
+
+
+def jurisdicoes_m(p):
+    return _ph("jurisdicoes", p, [(18, 440, 6, 492), (440, 650, 6, 492), (650, 1088, 6, 492)], gap=14)
+
+
+def vinculos_m(p):
+    return _ph("vinculos", p, [(80, 568, 55, 372), (568, 1072, 55, 372)], gap=16)
+
+
+def crise_m(p):
+    return _ph("crise", p, [(28, 344, 66, 292), (390, 708, 98, 292), (744, 1088, 66, 292)], gap=26, arrows=True)
+
+
+def depuracao_m(p):
+    return _ph("depuracao", p, [(52, 304, 58, 298), (360, 674, 26, 298), (778, 1058, 82, 298)], gap=26, arrows=True)
+
+
+def vigencia_m(p):
+    return _ph("vigencia", p, [(46, 360, 56, 394), (360, 742, 56, 394), (742, 1044, 56, 394)], gap=26, arrows=True)
+
+
+def compilacoes_m(p):
+    ev = [(1484, "Castela · Ordenanzas Reales"), (1518, "Baviera · reforma que reúne as fontes do direito bávaro"),
+          (1520, "Baviera · ordenação que unifica o processo"), (1531, "Holanda · recolha escrita do direito local, por Carlos V"),
+          (1567, "Castela · compilação da legislação régia"), (1611, "Bélgica · Édit Perpétuel, a recolha do direito local")]
+    AX, Y = 66, lambda yr: 30 + (yr - 1470) * 4.3
+    b = [L(AX, Y(1470), AX, Y(1620), INK, 1.8)]
+    for yr in range(1470, 1621, 10):
+        b.append(L(AX - (6 if yr % 20 == 0 else 3), Y(yr), AX + (6 if yr % 20 == 0 else 3), Y(yr), INK, 1.4))
+        if yr % 20 == 0 and 1480 <= yr <= 1620:
+            b.append(T(AX - 12, Y(yr) + 4, str(yr), 12, fill=INK2, anchor="end"))
+    prev = -99
+    for yr, lab in ev:
+        ty = max(Y(yr), prev + 52)
+        prev = ty
+        b += [L(AX, Y(yr), AX + 22, ty, BLUE, 1.6), S.circle(AX, Y(yr), 4.6, fill=BLUE, stroke=BLUE), T(AX + 30, ty - 4, f"{yr}", 13, family=S.MONO, fill=BLUE)]
+        words, line, lines = lab.split(" "), "", []
+        for wd in words:
+            if len(line) + len(wd) + 1 > 30 and line:
+                lines.append(line)
+                line = wd
+            else:
+                line = (line + " " + wd).strip()
+        lines.append(line)
+        for i, ln in enumerate(lines):
+            b.append(T(AX + 30, ty + 13 + i * 16, ln, 14.5))
+        prev = ty + 16 * (len(lines) - 1)
+    return svg(PW, int(Y(1620) + 20), "Compilações dos reinos entre 1484 e 1611: Castela, Baviera, Holanda e Bélgica passam o direito local para o escrito", b)
+
+
+def lin_humanismo_m(p):
+    yr0, yr1, x0, x1 = 1450, 1760, 22, 322
+    X = lambda y: x0 + (y - yr0) * (x1 - x0) / (yr1 - yr0)
+    groups = [
+        ("precursores", [("Policiano e Lourenço Valla", None, None), ("Zasius", 1461, 1535), ("Budé", 1467, 1540), ("Alciato", 1492, 1550), ("António de Gouveia", None, 1566)]),
+        ("escola culta", [("Cujas", 1532, 1590), ("Hotman", 1524, 1590), ("Doneau, Duarenus e Brissonius", None, None)]),
+        ("geração posterior", [("Grócio", 1583, 1645), ("Vinnius, Voet e Noodt", None, None)]),
+        ("usus modernus", [("Carpzov", 1595, 1666), ("Struve", 1619, 1692), ("Stryk", 1640, 1710), ("Böhmer", 1674, 1749), ("Leyser", 1683, 1752), ("Heineccius", None, None)]),
+        ("sistematizadores", [("Chansonette, Hegendorff, Derrer, Freigio e Donnello", None, None)]),
+    ]
+    rows = sum(len(g[1]) for g in groups)
+    height = 34 + len(groups) * 30 + rows * 34 + 16
+    b = []
+    for yr in range(1450, 1761, 50):
+        b += [L(X(yr), 26, X(yr), height - 10, GRID, 1, stroke_dasharray="2 5"), T(X(yr), 18, str(yr), 12, fill=INK2, anchor="middle", family=S.MONO)]
+    yy = 34
+    for gi, (g, rws) in enumerate(groups):
+        if gi:
+            b.append(L(4, yy - 2, PW - 4, yy - 2, GRID, 1))
+        b.append(T(8, yy + 18, g, 14.5, fill=INK2, font_style="italic"))
+        yy += 30
+        for (nm, a, z) in rws:
+            if a is None and z is None:
+                if len(nm) > 34:
+                    cut = nm.rfind(" ", 0, 34)
+                    b += [T(8, yy + 8, nm[:cut], 15, fill=INK2), T(8, yy + 24, nm[cut + 1:], 15, fill=INK2)]
+                    yy += 16
+                else:
+                    b.append(T(8, yy + 14, nm, 15.5, fill=INK2))
+            else:
+                b.append(T(8, yy + 14, nm, 15.5))
+                if a is None:
+                    b += [P(f"M{X(z) - 26:.1f} {yy + 24} H{X(z):.1f}", INK, 3.4, stroke_dasharray="3 6"), _dot(X(z), yy + 24, True, 4.4)]
+                else:
+                    b += [P(f"M{X(a):.1f} {yy + 24} H{X(z):.1f}", INK, 3.4), _dot(X(a), yy + 24, False, 4.4), _dot(X(z), yy + 24, False, 4.4)]
+            yy += 34
+    return svg(PW, int(yy + 12), "O humanismo e o usus modernus em vidas datadas: os precursores, a escola culta, a geração posterior, os alemães do usus modernus e os primeiros sistematizadores", b)
+
+
+def passo_m(p):
+    W, H, SK = 262, 62, 46
+    k = W / 560.0
+    x0, pitch, top0 = 10, 124, 8
+    cores, b = {}, []
+    names = [("O texto de Justiniano", "o passo, como saiu da compilação"), ("Irnério", "a glosa entre as linhas e à margem"),
+             ("Acúrsio", "a Magna Glosa envolve o texto"), ("Bártolo", "o parecer o reúne a outras fontes"), ("Um humanista", "o aparato retirado, o texto de volta")]
+    ys = {i: top0 + (4 - i) * pitch + 46 for i in range(5)}
+
+    def pt(y, u, v):
+        return _pt(x0, y, W, H, SK, u * k, v)
+
+    for i in range(5):
+        y = ys[i]
+        film = i > 0
+        b.append(_pg(_poly(x0, y, W, H, SK, [(0, 0), (W, 0), (W, H), (0, H)]), fill=PAPER if not film else "none", stroke=INK if not film else INK2, stroke_width=1.9 if not film else 1.5, stroke_linejoin="round"))
+        cu0, cu1, cv0, cv1 = 220, 340, 14, H - 14
+        cores[i] = [pt(y, cu0, cv0), pt(y, cu1, cv0), pt(y, cu1, cv1), pt(y, cu0, cv1)]
+        for q in range(4):
+            v = cv0 + 6 + q * 11
+            xa, ya = pt(y, cu0 + 8, v)
+            xb, yb = pt(y, cu1 - 8 - (14 if q == 3 else 0), v)
+            b.append(L(xa, ya, xb, yb, INK if i == 0 else (BLUE if i == 4 else GRID), 1.8 if i in (0, 4) else 1.1))
+        if i == 0:
+            b.append(_pg(cores[0], fill="none", stroke=INK, stroke_width=1.6))
+        if i == 1:
+            for q in range(3):
+                xa, ya = pt(y, cu0 + 12, cv0 + 11 + q * 11)
+                b.append(P(wave(xa, xa + (74 - q * 8) * k, ya, 2.0, 8), BLUE, 1.8))
+            for (u, v, ln) in ((46, 20, 94), (400, 38, 90)):
+                xa, ya = pt(y, u, v)
+                b.append(P(wave(xa, xa + ln * k, ya, 1.8, 8), BLUE, 1.3))
+        if i == 2:
+            for v in range(8, H - 6, 6):
+                for (ua, ub) in ((20, 200), (360, 540)):
+                    xa, ya = pt(y, ua, v)
+                    xb, yb = pt(y, ub, v)
+                    b.append(L(xa, ya, xb, yb, INK2, 1.2))
+            for v in (6, H - 6):
+                xa, ya = pt(y, 200, v)
+                xb, yb = pt(y, 360, v)
+                b.append(L(xa, ya, xb, yb, GRID, 1.1))
+        if i == 3:
+            for (ua, ub) in ((34, 150), (410, 526)):
+                q = [pt(y, ua, 12), pt(y, ub, 12), pt(y, ub, H - 12), pt(y, ua, H - 12)]
+                b.append(_pg(q, fill=PAPER, stroke=INK, stroke_width=1.5))
+                for r in range(3):
+                    xa, ya = pt(y, ua + 12, 26 + r * 9)
+                    xb, yb = pt(y, ub - 12, 26 + r * 9)
+                    b.append(L(xa, ya, xb, yb, GRID, 1.1))
+            for (ua, ub) in ((150, 220), (340, 410)):
+                xa, ya = pt(y, ua, H / 2)
+                xb, yb = pt(y, ub, H / 2)
+                b.append(L(xa, ya, xb, yb, BLUE, 2.0))
+        if i == 4:
+            for (ua, ub) in ((20, 200), (360, 540)):
+                q = [pt(y, ua, 8), pt(y, ub, 8), pt(y, ub, H - 8), pt(y, ua, H - 8)]
+                b.append(_pg(q, fill="none", stroke=INK2, stroke_width=1.1, stroke_dasharray="4 5"))
+                for v in (22, 40):
+                    xa, ya = pt(y, ua + 18, v + 8)
+                    xb, yb = pt(y, ub - 18, v - 12)
+                    b.append(L(xa, ya, xb, yb, ORANGE, 2.4))
+            b.append(_pg(cores[4], fill="none", stroke=BLUE, stroke_width=2.4))
+    for c in (0, 1):
+        for i in range(4):
+            a, d = cores[i][c], cores[i + 1][c]
+            b.append(L(a[0], a[1], d[0], d[1], BLUE, 1.2, stroke_dasharray="2 5"))
+    halo = dict(stroke=PAPER, stroke_width=4, paint_order="stroke", stroke_linejoin="round")
+    for i, (n1, n2) in enumerate(names):
+        y = ys[i]
+        b += [T(x0 + SK, y - 26, n1, 17, **halo), T(x0 + SK, y - 9, n2, 13, fill=INK2, **halo)]
+    return svg(PW, top0 + 5 * pitch, "O mesmo passo do Corpus sob quatro películas: a glosa de Irnério, a Magna Glosa de Acúrsio, o parecer de Bártolo e a leitura do humanista, cada mão acrescentando uma camada ao mesmo texto", b)
+
+
+PHONE = {"hero": hero_m, "consulta": consulta_m, "jurisdicoes": jurisdicoes_m, "vinculos": vinculos_m, "crise": crise_m,
+         "depuracao": depuracao_m, "vigencia": vigencia_m, "compilacoes": compilacoes_m, "lin_humanismo": lin_humanismo_m, "passo": passo_m}
+
+
 MODES = {"hero": hero, "consulta": consulta, "volumes": volumes, "glosa": glosa, "parecer": parecer, "terra": terra,
          "vinculos": vinculos, "apresentacao": apresentacao, "autoridade": autoridade, "crise": crise,
          "depuracao": depuracao, "vigencia": vigencia, "jurisdicoes": jurisdicoes,
@@ -1028,4 +1267,6 @@ def build(p: dict) -> tuple[str, list[dict]]:
     mode = p.get("mode")
     if mode not in MODES:
         raise ValueError(f"mj01: mode must be one of {', '.join(MODES)}")
+    if p.get("portrait") and mode in PHONE:
+        return PHONE[mode](p), []
     return MODES[mode](p), []
