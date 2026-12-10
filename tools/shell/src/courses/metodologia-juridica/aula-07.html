@@ -78,6 +78,31 @@ bar: Aula 07 · O costume no Direito “indiano”
   .mj07-scroll.scrolly { display: flex; flex-direction: column-reverse; align-items: stretch; }
   .mj07-scroll figure { position: sticky; top: 48px; background: var(--paper); z-index: 1; }
 }
+/* Beruti: mapa em quatro passos, fixo ao lado do texto; em coluna estreita vira sequência empilhada */
+.mj07-bmap.scrolly { grid-template-columns: minmax(0, 1fr) clamp(560px, 50%, 720px); align-items: start; }
+.mj07-bmap .reading { grid-column: 1; }
+.mj07-bmap > figure { grid-column: 2; position: sticky; top: 64px; align-self: start; }
+.mj07-bmap .step { margin: 0 0 28px; }
+.mj07-bmap .mj07-mphone { display: none; }
+.mj07-bmap .panel { transition: opacity .5s ease, visibility 0s linear .5s; opacity: 0; }
+.mj07-bmap .panel.on { opacity: 1; }
+.mj07-bmap figcaption { margin-top: 8px; }
+@media (width < 1024px) {
+  .mj07-bmap.scrolly { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .mj07-bmap .reading { display: contents; }
+  .mj07-bmap > figure { position: static; display: contents; }
+  .mj07-bmap .panel { grid-area: auto; opacity: 1; visibility: visible; transition: none; max-width: 640px; width: 100%; justify-self: center; }
+  .mj07-bmap .step { margin: 0 0 16px; }
+  .mj07-bmap .step:nth-child(1) { order: 2; } .mj07-bmap .panel:nth-child(1) { order: 1; }
+  .mj07-bmap .step:nth-child(2) { order: 4; } .mj07-bmap .panel:nth-child(2) { order: 3; }
+  .mj07-bmap .step:nth-child(3) { order: 6; } .mj07-bmap .panel:nth-child(3) { order: 5; }
+  .mj07-bmap .step:nth-child(4) { order: 8; } .mj07-bmap .panel:nth-child(4) { order: 7; }
+  .mj07-bmap figcaption { order: 9; }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .mj07-bmap .mj07-mdesk { display: none; }
+  .mj07-bmap .mj07-mphone { display: block; }
+}
 @media (prefers-reduced-motion: reduce) { .mj07-scroll .panel { transition: none; } }
 </style>
 <header class="hero" id="mj07-hero">
@@ -384,26 +409,37 @@ bar: Aula 07 · O costume no Direito “indiano”
     <!--quote {"src": "tau-anzoategui-fundamento-consuetudinario-2023/00-texto-integral.txt", "from": "O vice-rei sustenta que a observância", "to": "numa “declaração” do rei.", "who": "Víctor Tau Anzoátegui · O fundamento consuetudinário do direito indiano", "kind": ""}-->
 <aside class="fonte" data-spliced data-source="tau-anzoategui-fundamento-consuetudinario-2023/00-texto-integral.txt" data-locator="p. 336"><blockquote><p>O vice-rei sustenta que a observância dessas leis era difícil “pela diversa prática que se tem tanto nos Tribunais, como no Governo”, sendo, portanto, necessário “atentar a essas contradições para que sua Majestade as declare e as componha com lei nova nos pontos que parecer convir”. Buscava-se uma solução integrada de leis e práticas que desembocasse numa “declaração” do rei.</p></blockquote><footer><span>Víctor Tau Anzoátegui · O fundamento consuetudinário do direito indiano</span><span class="loc">p. 336</span></footer></aside>
 </div>
-<div id="beruti">
-  <figure class="instrument mj07-plate mj07-routes" data-genre="instrumento" data-does="seguir · o leitor seleciona um percurso → a carta acende a rota do uso mercantil ou a da decisão do Conselho" data-mobile="fits">
-    <!--part mj07_costume {"mode":"beruti"}-->
-    <figcaption aria-live="polite" data-base="Charcas já admitia a prática quando Buenos Aires aplicou a pena. A restituição dependia de uma decisão do Conselho." data-praca="Charcas já admitia a prática quando Buenos Aires aplicou a pena." data-conselho="A restituição dependia de uma decisão do Conselho.">Charcas já admitia a prática quando Buenos Aires aplicou a pena. A restituição dependia de uma decisão do Conselho.</figcaption>
-  </figure>
+<div id="beruti" class="scrolly mj07-scroll mj07-bmap">
   <div class="reading">
+    <div class="step" data-panel="mj07-ber-1">
     <p>Pablo Beruti cobrou uma dívida de Inocencio Agrelo e José Vidal. A escritura registrava um empréstimo de dinheiro, embora a soma viesse de venda de mercadorias. A lei indiana de 1609, compilada em 1680, previa a perda da quantia. A legislação castelhana também a proibia, com nova cédula em 1784.</p>
   <!--quote {"src": "tau-anzoategui-fundamento-consuetudinario-2023/00-texto-integral.txt", "who": "Víctor Tau Anzoátegui · O fundamento consuetudinário do direito indiano", "kind": "", "from": "As alternativas deste caso se desenvolvem principalmente em torno", "to": "proibição, sendo mais antigo nas Índias que em Castela."}-->
 <aside class="fonte" data-spliced data-source="tau-anzoategui-fundamento-consuetudinario-2023/00-texto-integral.txt" data-locator="p. 337"><blockquote><p>As alternativas deste caso se desenvolvem principalmente em torno de uma lei das Índias de 1609 (Recopilación de Leyes de los reinos de las Indias, 1680, IX, XLVI, 72) que proibia mercadores de fazer escrituras de empréstimo de dinheiro quando a operação fosse de venda de mercadorias, sob pena de perda da quantidade em questão. Também estavam em apoio disso uma lei castelhana (Nueva Recopilación de Leyes del reino de Castilla, 1567, V, XI, 4) e, sobretudo, uma última Cédula Real de 16 de setembro de 1784 (incorporada na Novísima Recopilación de Leyes de España, 1805, X, VIII, 3). O aparato legal era, portanto, uniforme e contundente quanto à proibição, sendo mais antigo nas Índias que em Castela.</p></blockquote><footer><span>Víctor Tau Anzoátegui · O fundamento consuetudinário do direito indiano</span><span class="loc">p. 337</span></footer></aside>
+    </div>
+    <div class="step" data-panel="mj07-ber-2">
     <p>A <i>Audiencia</i> de Buenos Aires mandou confiscar a quantia pela proibição compilada. Beruti alegou na súplica que o costume imemorial o livrava do confisco. Juntou documentos para mostrar que a <i>Audiencia</i> de Charcas autorizara tais escrituras e revalidara a prática nas cidades sob sua jurisdição. O recurso surpreendeu os <i>oidores</i> de Buenos Aires, recém-chegados de terras peninsulares. O Conselho de Castela poupava os contratos anteriores à cédula castelhana de 1784. Os juízes de Buenos Aires reconheceram que a observância da lei indiana estava suspensa na prática, ainda que por erro. Os <i>oidores</i> entenderam que a lei indiana não podia ser aplicada com todo o rigor naquele litígio, pois não houve malícia de direito. Para julgar injusta a conduta, os <i>oidores</i> exigiam mais que a contrariedade à lei. Consultaram o rei e defenderam a observância escrupulosa da lei indiana para os casos futuros.</p>
   <!--quote {"src": "tau-anzoategui-fundamento-consuetudinario-2023/00-texto-integral.txt", "who": "Víctor Tau Anzoátegui · O fundamento consuetudinário do direito indiano", "kind": "", "from": "O delicioso discorrer dos oidores não termina aí: “é", "to": "rei diante de qualquer dúvida na interpretação das leis."}-->
 <aside class="fonte" data-spliced data-source="tau-anzoategui-fundamento-consuetudinario-2023/00-texto-integral.txt" data-locator="p. 338"><blockquote><p>O delicioso discorrer dos oidores não termina aí: “é comumente recebido, sem embargo de várias decisões que parecem resisti-lo, que se possa introduzir costume contra a própria lei, pois as circunstâncias do tempo podem variar, fazendo o que hoje seria razoável, que amanhã não o seja; e refletindo sobre os modos de se introduzir o costume, inclinando-se esta Audiencia ao de proceder com sinceridade no trato com causas urgentes, que não existiam, ou não se tinham presentes no tempo da lei, consultamos à suprema Potestade para o remédio e resolução”, invocando para isso as antigas leis de Alcalá e Toro que previam recurso ao rei diante de qualquer dúvida na interpretação das leis.</p></blockquote><footer><span>Víctor Tau Anzoátegui · O fundamento consuetudinário do direito indiano</span><span class="loc">p. 338</span></footer></aside>
+    </div>
+    <div class="step" data-panel="mj07-ber-3">
     <p>Os documentos de Beruti tinham duas funções. Descreviam o modo de contratar e mostravam que um tribunal já o havia aceitado. Ao pedir que a prática afastasse a pena, Beruti ainda precisava vencer uma terceira controvérsia, sobre o efeito jurídico dessa prova. Para o fiscal do Conselho, faltavam os requisitos que permitiriam reconhecer o costume alegado. A segunda sala do Conselho devolveu a quantia em vista das circunstâncias do litígio. O pleno, ao pedir informações adicionais, mantinha em aberto o problema geral da observância da lei. <cite>Víctor Tau Anzoátegui, “O fundamento consuetudinário do Direito indiano”, pp. 337–340.</cite></p>
     <p>Os <i>oidores</i> crioulos e peninsulares enraizados em Charcas haviam convalidado o costume. Tau associa a decisão à consolidação de uma ordem crioula na qual os costumes locais ganhavam espaço.</p>
+    </div>
+    <div class="step" data-panel="mj07-ber-4">
     <p>A segunda sala do Conselho mandou restituir o dinheiro a quem coubesse. O pleno pediu informações sobre a falta de observância. Charcas não respondeu. Buenos Aires respondeu dez anos depois com a informação do Consulado. A prática vinha das praças comerciais, especialmente de Cádiz. O Conselho deixou a situação como estava.</p>
+    </div>
   </div>
+  <figure class="mj07-plate mj07-bfig" data-genre="passos" data-does="seguir · o leitor acompanha o caso Beruti de Buenos Aires a Charcas, ao Conselho das Índias e a Cádiz → vê que a prática era anterior à pena e que a restituição dependia do Conselho" data-mobile="redraw">
+    <div class="panel on" id="mj07-ber-1"><div class="mj07-mdesk"><!--part mj07_mapa {"state":1}--></div><div class="mj07-mphone"><!--part mj07_mapa {"state":1,"portrait":true}--></div></div>
+    <div class="panel" id="mj07-ber-2"><div class="mj07-mdesk"><!--part mj07_mapa {"state":2}--></div><div class="mj07-mphone"><!--part mj07_mapa {"state":2,"portrait":true}--></div></div>
+    <div class="panel" id="mj07-ber-3"><div class="mj07-mdesk"><!--part mj07_mapa {"state":3}--></div><div class="mj07-mphone"><!--part mj07_mapa {"state":3,"portrait":true}--></div></div>
+    <div class="panel" id="mj07-ber-4"><div class="mj07-mdesk"><!--part mj07_mapa {"state":4}--></div><div class="mj07-mphone"><!--part mj07_mapa {"state":4,"portrait":true}--></div></div>
+    <figcaption data-base="Charcas já admitia a prática quando Buenos Aires aplicou a pena. A restituição dependia de uma decisão do Conselho." data-praca="Charcas já admitia a prática quando Buenos Aires aplicou a pena." data-conselho="A restituição dependia de uma decisão do Conselho.">Charcas já admitia a prática quando Buenos Aires aplicou a pena. A restituição dependia de uma decisão do Conselho.</figcaption>
+  </figure>
+</div>
 <!--quote {"src": "tau-anzoategui-fundamento-consuetudinario-2023/00-texto-integral.txt", "who": "Víctor Tau Anzoátegui · O fundamento consuetudinário do direito indiano", "kind": "wide-source", "from": "Frente a esta se alegava um costume que se", "to": "ao menos os comerciantes de Buenos Aires teriam incorporado."}-->
 <aside class="fonte wide-source" data-spliced data-source="tau-anzoategui-fundamento-consuetudinario-2023/00-texto-integral.txt" data-locator="p. 340"><blockquote><p>Frente a esta se alegava um costume que se supunha americano, convalidado por uma Audiencia, que joga um papel decisivo na solução do caso, resolvido conforme o costume, e não de acordo com as leis. É muito sugestivo que, quanto à aplicação futura da lei a outros casos eventuais, o Conselho se mostre remisso em insistir no cumprimento das leis proibitivas, preferindo averiguar os motivos pelos quais não se observava tal lei nos distritos de Charcas e Buenos Aires, terminando por não modificar uma situação, em que o costume se mostra triunfante. Passaram-se muitos anos até que chegasse a resposta de Buenos Aires, e esta revelou que a origem do costume estava em Cádiz, de onde ao menos os comerciantes de Buenos Aires teriam incorporado.</p></blockquote><footer><span>Víctor Tau Anzoátegui · O fundamento consuetudinário do direito indiano</span><span class="loc">p. 340</span></footer></aside>
 
-</div>
 <div class="margin-run">
   <div class="reading">
     <p>O fiscal do Conselho das Índias aconselhava confirmar o auto de Buenos Aires e conservar o rigor da lei que os oficiais de Cádiz podiam contornar.</p>
