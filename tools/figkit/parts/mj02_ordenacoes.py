@@ -15,7 +15,7 @@ def path(d, tone=S.INK, weight=1, **kw):
     return S.path(d, fill="none", stroke=tone, stroke_width=weight, **kw)
 
 
-def label(x, y, value, *, kind="place", tone=S.INK, anchor=None, size=14.5):
+def label(x, y, value, *, kind="place", tone=S.INK, anchor=None, size=14.6):
     family = {"place": S.SANS, "gloss": S.SERIF, "date": S.MONO}[kind]
     return S.text(
         x, y, value, size=size, family=family, fill=tone, anchor=anchor,
@@ -48,20 +48,20 @@ def sonda(state):
         t_col = tone if active else (S.INK2 if past else S.MUTED)
         out.append(port(x_spine, y, t_col, radius=5.5 if active else 4, filled=active))
         out.append(label(72, y - 3, title, size=15, tone=t_col))
-        out.append(label(72, y + 17, sub, kind="gloss", size=14, tone=S.INK2 if active else S.MUTED))
+        out.append(label(72, y + 17, sub, kind="gloss", size=14.6, tone=S.INK2 if active else S.MUTED))
         if active:
             out.append(line(x_spine + 8, y, 68, y, tone, 1.6))
     # State-specific sounding mark on clear right space
     if state == 1:
-        out.append(label(402, 46, "omisso", kind="date", anchor="end", size=13.5, tone=S.CONC))
+        out.append(label(402, 46, "omisso", kind="date", anchor="end", size=14.6, tone=S.CONC))
     elif state == 2:
         out.append(path("M264,104 L294,88 M264,104 L294,120", S.CONC, 1.5))
-        out.append(label(304, 92, "pecado → Cân.", kind="gloss", anchor="start", size=13.5, tone=S.CONC))
+        out.append(label(304, 92, "pecado → Cân.", kind="gloss", anchor="start", size=14.6, tone=S.CONC))
     elif state == 3:
-        out.append(label(402, 162, "1446 / 1521", kind="date", anchor="end", size=13.5, tone=S.DIF))
+        out.append(label(402, 162, "1446 / 1521", kind="date", anchor="end", size=14.6, tone=S.DIF))
     elif state == 4:
-        out.append(label(402, 220, "integração", kind="gloss", anchor="end", size=13.5, tone=S.INK))
-    out.append(label(210, 260, f"profundidade {state} de 4", kind="date", anchor="middle", size=13.5, tone=S.MUTED))
+        out.append(label(402, 220, "integração", kind="gloss", anchor="end", size=14.6, tone=S.INK))
+    out.append(label(210, 260, f"profundidade {state} de 4", kind="date", anchor="middle", size=14.6, tone=S.MUTED))
     return S.svg(w, h, f"Sonda da ordem subsidiária — passo {state}", out)
 
 
@@ -72,9 +72,9 @@ def forquilha(regime):
     out = [
         port(24, 96, S.INK, 4.5),
         line(29, 96, 128, 96, S.INK, 2),
-        label(18, 76, "Sem lei pátria", size=14.5),
+        label(18, 76, "Sem lei pátria", size=14.6),
         port(132, 96, S.CONC, 5),
-        label(132, 58, "Critério do pecado", kind="gloss", anchor="middle", size=14.5, tone=S.CONC),
+        label(132, 58, "Critério do pecado", kind="gloss", anchor="middle", size=14.6, tone=S.CONC),
         line(132, 66, 132, 90, S.MUTED, 1),
     ]
     if regime == "afonsinas":
@@ -84,7 +84,7 @@ def forquilha(regime):
         top_tone, bot_tone = S.CONC, S.DIF
         doctrina = "Acúrsio → Bártolo vinculativo"
         d_tone = S.DIF
-        mark_top = "vale para o temporal e espiritual"
+        mark_top = "na falta de lei nacional"
     elif regime == "manuelinas":
         hdr = "Ordenações Manuelinas (1521 · Liv. II, tít. 5)"
         top_branch = "com pecado → Cânones"
@@ -103,22 +103,22 @@ def forquilha(regime):
         mark_top = "passa do Liv. II para o Liv. III (a lide)"
 
     out += [
-        label(18, 26, hdr, kind="date", size=13.5, tone=S.INK2),
+        label(18, 26, hdr, kind="date", size=14.6, tone=S.INK2),
         # Upper fork (canon)
         path("M137,94 Q174,62 212,62 H422", top_tone, 2),
         port(212, 62, top_tone, 4),
-        label(224, 54, top_branch, size=14, tone=top_tone),
+        label(224, 54, top_branch, size=14.6, tone=top_tone),
         # Lower fork (imperial)
         path("M137,98 Q174,130 212,130 H422", bot_tone, 2),
         port(212, 130, bot_tone, 4),
-        label(224, 122, bot_branch, size=14, tone=bot_tone),
+        label(224, 122, bot_branch, size=14.6, tone=bot_tone),
         # Scope note
-        label(220, 162, mark_top, kind="gloss", anchor="middle", size=14, tone=S.INK2),
+        label(220, 162, mark_top, kind="gloss", anchor="middle", size=14.6, tone=S.INK2),
         # Doctrinal fallback line below
         line(18, 188, 422, 188, S.MUTED, 1),
         port(36, 188, d_tone, 4),
         port(404, 188, d_tone, 4),
-        label(220, 218, doctrina, anchor="middle", size=14.5, tone=d_tone),
+        label(220, 218, doctrina, anchor="middle", size=14.6, tone=d_tone),
     ]
     return S.svg(w, h, hdr, out)
 
