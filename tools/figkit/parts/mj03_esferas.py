@@ -5,8 +5,14 @@ mode:
   arsenal -> medidas do arsenal público de Palafox: Saul vs David (p. 22)
   indias  -> experiência ocular vs ciência livresca (Robles 1570 · León Pinelo 1624, pp. 23–24)
 """
+import re
 from . import svg as S
 
+
+
+def _fit(svg, m=14.6):
+    """Phone floor: these figures are drawn on a 440 viewBox shown at ~0.78, so no label may be set below m."""
+    return re.sub(r'font-size="([\d.]+)"', lambda g: 'font-size="%g"' % max(float(g.group(1)), m), svg)
 
 def _moral():
     w, h = 440, 250
@@ -31,7 +37,7 @@ def _moral():
         S.line(36, 210, 404, 210, stroke=S.CONC, stroke_width=1.6, stroke_dasharray="4 3"),
         S.text(220, 232, "1767–1772 · declínio sob crítica racionalista", size=13.5, family=S.MONO, fill=S.CONC, anchor="middle"),
     ]
-    return S.svg(w, h, "Espectro probabilista entre dúvida e certeza", out)
+    return _fit(S.svg(w, h, "Espectro probabilista entre dúvida e certeza", out))
 
 
 def _arsenal():
@@ -54,7 +60,7 @@ def _arsenal():
         S.text(258, 162, "qualquer fato altera", size=13.5, family=S.SERIF, font_style="italic", fill=S.INK2),
         S.text(220, 228, "as armas só cabem se a matéria for a mesma", size=14, family=S.SERIF, font_style="italic", fill=S.INK, anchor="middle"),
     ]
-    return S.svg(w, h, "O arsenal público de Palafox: medida das máximas no caso", out)
+    return _fit(S.svg(w, h, "O arsenal público de Palafox: medida das máximas no caso", out))
 
 
 def _indias():
@@ -77,7 +83,7 @@ def _indias():
         S.text(320, 146, "saber dispor", size=14.5, family=S.SERIF, font_style="italic", fill=S.INK),
         S.text(220, 228, "experiência nutre decisão ajustada ao problema", size=14, family=S.SERIF, font_style="italic", fill=S.INK2, anchor="middle"),
     ]
-    return S.svg(w, h, "Experiência ocular e saber problemático nas Índias", out)
+    return _fit(S.svg(w, h, "Experiência ocular e saber problemático nas Índias", out))
 
 
 def build(params):
