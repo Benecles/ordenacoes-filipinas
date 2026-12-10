@@ -120,7 +120,7 @@ def chart(portrait, variant, lit=None, interactive=True):
     for key, title, arcs, pin, lab, tone in specs:
         out.extend(route(key, title, arcs, pin, lab, tone, lit, interactive))
     out.append(port(*madrid))
-    return S.svg(width, height, "Carta atlântica do Direito indiano", out).replace('role="img"', 'role="group"')
+    return S.svg(width, height, "Carta atlântica do Direito indiano", out).replace('role="img"', 'role="group"').replace('">', '"><desc>Madrid, ponto de partida das três rotas (Diversidade, Mutabilidade, Distância).</desc>', 1)
 
 
 def lock(state):

@@ -71,7 +71,7 @@ def build(params):
             S.line(58, 234, 342, 234, stroke=S.INK, stroke_width=1.4),
             S.line(cx, 226, cx, 238, stroke=S.INK2, stroke_width=1.0),
             S.text(cx, 84, "MANUAL · PRÁCTICA · ENCHIRIDION", size=13.2, family=S.SANS, fill=S.DIF, anchor="middle", weight="600"),
-            S.text(cx, 108, "Memorial · Arte · Norte · Cartillas", size=13, family=S.SERIF, font_style="italic", fill=S.INK, anchor="middle"),
+            S.text(cx, 108, "Memorial · Arte · Norte · Cartillas", size=13.2, family=S.SERIF, font_style="italic", fill=S.INK, anchor="middle"),
             S.line(110, 124, 290, 124, stroke=S.GRID, stroke_width=1.0),
             S.text(cx, 148, "breviter · summa brevedad", size=13.2, family=S.SERIF, font_style="italic", fill=S.DIF, anchor="middle"),
             S.text(cx, 168, "breve y llana · breves y claras", size=13.2, family=S.SERIF, font_style="italic", fill=S.INK2, anchor="middle"),

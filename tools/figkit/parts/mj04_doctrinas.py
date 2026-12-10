@@ -147,8 +147,10 @@ def build(params):
         out.append(T(mp[0] + (6 if not ph else 4), mp[1] - 18 if not ph else mp[1] - 20, "Instrucciones", size=fs, fam=S.SERIF, italic=True, fill=S.DIF, anchor="middle", class_="mj04-in mj04-d2"))
         out.append(T(mp[0] + (6 if not ph else 4), mp[1] + (2 if not ph else -4), "28/12/1568", size=fs, fam=S.SERIF, italic=True, fill=S.INK2, anchor="middle", class_="mj04-in mj04-d2"))
     if state == 3 and ph:
-        for i, (t_, c_) in enumerate((("Ovando · 1573 · censura", S.CONC), ("Conselho das Índias", S.CONC), ("Felipe II", S.INK2))):
-            out.append(T(cas[0] + 14, cas[1] - 52 + 17 * i, t_, size=fs2, fam=S.SERIF, italic=True, fill=c_, anchor="end", class_="mj04-in mj04-d3"))
+        # compact stack in the free sea west of the coast; full wording lives in <desc>
+        for i, (t_, c_) in enumerate((("Ovando · 1573", S.CONC), ("Conselho das", S.CONC), ("Índias", S.CONC), ("Felipe II", S.INK2))):
+            out.append(T(142, 74 + 16 * i, t_, size=fs2, fam=S.SERIF, italic=True, fill=c_, anchor="start", class_="mj04-in mj04-d3"))
+        out.append("<desc>Ovando · 1573 · censura; Conselho das Índias; Felipe II</desc>")
     elif state == 3:
         # the stack sits in the open Atlantic above the arc, tied to the Castela dot by a leader; label stays on the right
         rx = cas[0] - 60

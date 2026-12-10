@@ -79,11 +79,11 @@ def build(params):
         bx, by, bw, bh = 12, 36, 250, 112
     if state == 2:
         # the 1769 programme enters from the frame edge (Portugal) and stops short on the Brazilian side
-        a, b = M.xy(-12.2, 33.5), (M.xy(-27.5, 4) if not ph else M.xy(-35.6, -6.5))   # phone: lands on the NE coast, as in the hero
+        a, b = M.xy(-12.2, 33.5), (M.xy(-37.6, -10.6) if not ph else M.xy(-35.6, -6.5))   # phone: lands on the NE coast, as in the hero
         o += arc(a, b, .14, S.DIF, 2.6, heads=(0, 1), trim=(2, 2), cls="mj05-draw mj05-d1", hcls="mj05-in mj05-d3", hs=7)
         o.append(S.path(f"M{b[0]-9:.1f} {b[1]+5:.1f}L{b[0]+9:.1f} {b[1]-3:.1f}", fill="none", stroke=S.DIF, stroke_width=2.4,
                         stroke_linecap="round", class_="mj05-in mj05-d3"))
-        m = (b[0] - 18, b[1] + 22) if not ph else (b[0] + 36, b[1] - 40)
+        m = (b[0] + 34, b[1] - 56) if not ph else (b[0] + 36, b[1] - 40)
         o.append(T(m[0] + 8, m[1] + 2, "Programa de 1769", size=fs, weight="600", fill=S.DIF, anchor="start"))
         o.append(T(m[0] + 8, m[1] + 18, "alcance imediato limitado", size=fs2, fam=S.SERIF, italic=True, fill=S.DIF, anchor="start"))
         o.append(_box(bx, by, bw, bh, "CORPO DE JURISTAS", [

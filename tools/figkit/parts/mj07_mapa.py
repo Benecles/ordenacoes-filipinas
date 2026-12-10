@@ -121,4 +121,4 @@ def build(params):
         L.append("</g>")
     o += L
     body = "".join(o)
-    return S.svg(W, H, ARIA[st], body), []
+    return S.svg(W, H, ARIA[st], body).replace(">", "><desc>Madri, sede do Conselho das Índias.</desc>", 1), []
