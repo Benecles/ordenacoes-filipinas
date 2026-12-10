@@ -17,6 +17,7 @@ usage: metodologia_front.py   (rewrites drawing in tools/fronts/data/metodologia
 import json
 import re
 import sys
+import textwrap
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -59,10 +60,8 @@ LESSON_META = {
     3:  (1, 'Séc. XVI–XVII · Salamanca', 706, 32, (-5.66, 40.97), 'Salamanca · o caso', 'end'),
     4:  (1, '1582–1583 · Lima', 279, 421, (-77.04, -12.05), 'Lima', 'end'),
     5:  (1, 'Sécs. XVI–XVII · México', 144, 229, (-99.13, 19.43), 'México · livros', 'start'),
-    6:  (1, 'Séc. XVII · Lima → Madri', 432, 256, None, 'Solórzano', 'start'),
-    7:  (2, 'Sécs. XVI–XVIII · América colonial', 378, 434, None, 'o costume', 'start'),
-    8:  (2, 'Séc. XVIII · Atlântico', 456, 210, None, 'o peso do caso', 'end'),
-    9:  (2, 'Séc. XVIII · Madri', 624, 122, (-3.70, 40.42), 'Madri · ordem', 'end'),
+    6:  (1, 'Séc. XVII · Madri', 624, 122, (-3.70, 40.42), 'Solórzano · Madri', 'end'),
+    7:  (2, 'Séc. XVIII · Buenos Aires', 393, 559, (-58.38, -34.60), 'Buenos Aires · o costume', 'start'),
     10: (2, '1560–1815 · Sevilha e Cádiz', 624, 166, (-5.98, 37.39), 'Sevilha · Cádiz', 'end'),
     11: (3, 'Séc. XIX · Lisboa e Europa', 624, 210, (-9.14, 38.72), 'Lisboa · séc. XIX', 'end'),
     12: (3, '1769 / Séc. XIX · Rio de Janeiro', 487, 488, (-43.17, -22.91), 'Rio · Boa Razão', 'start'),
@@ -145,8 +144,8 @@ def build_desktop(rows):
     mer_e = xy(-20, 0)[0]
     o.append(f'<g class="grat" aria-hidden="true">'
              f'<path d="M56 {num(eq_y)}H920M56 {num(cap_y)}H920M{num(mer_w)} 34V545M{num(mer_e)} 34V545"/>'
-             + t(920, eq_y - 5, 'Equador', 9.5, MONO, 400, 'end', 'var(--ink-2)')
-             + t(920, cap_y - 5, 'Trópico de Capricórnio', 9.5, MONO, 400, 'end', 'var(--ink-2)')
+             + t(920, eq_y - 5, 'Equador', 13.4, MONO, 400, 'end', 'var(--ink-2)')
+             + t(920, cap_y - 5, 'Trópico de Capricórnio', 13.4, MONO, 400, 'end', 'var(--ink-2)')
              + '</g>')
 
     # 2. Classic engraved cartographic compass rose in open southwest ocean
@@ -167,7 +166,7 @@ def build_desktop(rows):
              f'M{cx} {cy}L{cx - 3.2} {cy + 3.2}L{cx} {cy + 17}Z'
              f'M{cx} {cy}L{cx - 3.2} {cy - 3.2}L{cx - 17} {cy}Z"/>'
              f'<circle class="rose-pin" cx="{cx}" cy="{cy}" r="1.8"/>'
-             + t(cx, cy - 22, 'N', 9.5, MONO, 600, 'middle', 'var(--ink)') + '</g>')
+             + t(cx, cy - 22, 'N', 13.4, MONO, 600, 'middle', 'var(--ink)') + '</g>')
 
     # 3. Real vector continents (unboxed, sharp 0.85-1.1px ink borders)
     o.append(build_land_svg())
@@ -191,6 +190,7 @@ def build_desktop(rows):
     p_oli = xy(-34.85, -8.01)
     p_poa = xy(-51.23, -30.03)
     p_hei = xy(8.69, 49.41)
+    p_ba = xy(-58.38, -34.60)
 
     # Era 1 routes: Bolonha -> Coimbra/Salamanca -> Mexico & Lima -> Madri (Solórzano)
     r1 = [
@@ -202,11 +202,9 @@ def build_desktop(rows):
     ]
     o.append('<g class="era-g" data-era="1">' + ''.join(f'<path class="route r1" d="{d}" marker-end="url(#met-arr-ink)"/>' for d in r1) + '</g>')
 
-    # Era 2 routes: O costume (378, 434) -> Peso do caso (456, 210) -> Madri & Sevilha/Cádiz
+    # Era 2 route: Buenos Aires (costume, aula 07) -> Sevilha/Cádiz (sistema, aula 10)
     r2 = [
-        f'M378 434C404 338 424 268 456 210',
-        f'M456 210Q576 118 {num(p_mad[0])} {num(p_mad[1])}',
-        f'M456 210Q588 150 {num(p_sev[0])} {num(p_sev[1])}',
+        f'M{num(p_ba[0])} {num(p_ba[1])}C430 420 540 250 {num(p_sev[0])} {num(p_sev[1])}',
     ]
     o.append('<g class="era-g" data-era="2">' + ''.join(f'<path class="route r2 flow" d="{d}" marker-end="url(#met-arr-dif)"/>' for d in r2) + '</g>')
 
@@ -220,7 +218,7 @@ def build_desktop(rows):
     o.append('<g class="era-g" data-era="3">' + ''.join(f'<path class="route r3 flow" d="{d}" marker-end="url(#met-arr-conc)"/>' for d in r3) + '</g>')
 
     # 5. Medallions 01-15 with exact city dots & crisp non-overlapping leaders
-    R = 10.5
+    R = 13
     for n, (era, _when, x, y, geo, label, anchor) in LESSON_META.items():
         row = rows[n]
         cls_tone = 'dif' if era == 2 else ('conc' if era == 3 else 'ink')
@@ -235,7 +233,7 @@ def build_desktop(rows):
         med.append(f'<g class="st era-g {cls_tone}" data-era="{era}" data-n="{n:02d}">'
                    + leader
                    + f'<circle class="stop mk" cx="{num(x)}" cy="{num(y)}" r="{R}"/>'
-                   + t(x, y + 3.8, f'{n:02d}', 10.5, MONO, 600, 'middle', f'var(--{cls_tone})' if cls_tone != 'ink' else 'var(--ink)', cls='sn')
+                   + t(x, y + 4.6, f'{n:02d}', 13.4, MONO, 600, 'middle', f'var(--{cls_tone})' if cls_tone != 'ink' else 'var(--ink)', cls='sn')
                    + lab(lx, ly, label, anchor, 'var(--ink)', 14.5)
                    + '</g>')
         w = len(label) * 7.4 + R + 12
@@ -254,7 +252,7 @@ def build_reading_panel(rows):
     rest = ['<div class="met-rd met-rd-all" data-rest="all">'
             '<p class="rd-k">Sécs. XII–XX · Atlas do curso</p>'
             '<p class="rd-q">Do direito comum nos glosadores ao retorno ao real no século XX.</p>'
-            '<p class="rd-s">Escolha uma época acima para seguir as rotas no mapa, ou passe o cursor em qualquer número para ler a aula.</p>'
+            '<p class="rd-s">Escolha uma época acima para seguir as rotas no mapa, ou passe o cursor em qualquer número para ler a aula. As aulas 08 e 09 não se prendem a um lugar: estão na lista de aulas, abaixo.</p>'
             '<p class="rd-exams"><span>P1 · aulas 01 a 06</span><span>P2 · aulas 07 a 15</span></p>'
             '<p class="rd-motto"><i>Non ex regula ius sumatur, sed ex iure quod est regula fiat</i> <span>D. 50.17.1</span></p>'
             '</div>']
@@ -265,7 +263,7 @@ def build_reading_panel(rows):
                     f'<p class="rd-s">{esc(summary)}</p>'
                     f'</div>')
     lessons = []
-    for n in range(1, 16):
+    for n in LESSON_META:
         r = rows[n]
         era, when, *_ = LESSON_META[n]
         tone = 'dif' if era == 2 else ('conc' if era == 3 else 'ink')
@@ -291,18 +289,21 @@ def build_phone(rows):
     for idx, (label, col, ns, cut_after) in enumerate(units):
         if idx:
             y += 38
-        o.append(t(X - 18, y, label, 11.5, SANS, 700, 'start', col, track=.1))
+        o.append(t(X - 18, y, label, 12.5, SANS, 700, 'start', col, track=.1))
         y += 14
         if y_start is None:
             y_start = y
         for n in ns:
+            lines = textwrap.wrap(rows[n]['title'], 36)[:2]  # two lines at most, so no title leaves the 360-wide sheet
             y += 34
             s.add(n, X, y, 'left')
-            o.append(t(X + 20, y + 5, rows[n]['title'], 14.5, SERIF, 400, 'start', 'var(--ink)', italic=True))
+            for k, line in enumerate(lines):
+                o.append(t(X + 20, y + 5 + 17 * k, line, 14.5, SERIF, 400, 'start', 'var(--ink)', italic=True))
+            y += 17 * (len(lines) - 1)
         if cut_after:
             y += 24
             o.append(f'<path class="stopbar" d="M{X - 14} {y}H{X + 14}"/>'
-                     + t(W - 8, y + 4, 'P1 | P2', 11.5, MONO, 600, 'end', 'var(--conc)'))
+                     + t(W - 8, y + 4, 'P1 | P2', 12.5, MONO, 600, 'end', 'var(--conc)'))
     o.append(f'<path class="road" d="M{X} {y_start + 10}V{y}"/>')
     H = y + 36
     return (f'<svg class="vias-svg" viewBox="0 0 {W} {H}" role="group" aria-label="Programa de Metodologia Jurídica em três unidades; cada aula é um número.">'

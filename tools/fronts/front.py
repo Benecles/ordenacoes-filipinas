@@ -599,6 +599,24 @@ def _minutes(slug: str, href: str) -> int | None:
     return reading_minutes(page.read_text(encoding="utf-8")) if page.is_file() else None
 
 
+def _topics(slug: str, href: str) -> list[str]:
+    """The lesson's own section headings (h2), minus the exam-question block: where each topic lives."""
+    page = R / "courses" / slug / href
+    if not page.is_file():
+        return []
+    out = []
+    for raw in re.findall(r"<h2\b[^>]*>(.*?)</h2>", page.read_text(encoding="utf-8"), re.S):
+        text = re.sub(r"^\s*\d+\.\s*", "", html.unescape(re.sub(r"<[^>]+>", "", raw))).strip()
+        if text and not re.match(r"Quest(ão|ões) de (prova|revisão|simulado)", text, re.I):
+            out.append(text)
+    return out
+
+
+def _hm(minutes: int) -> str:
+    h, m = divmod(minutes, 60)
+    return f"{h} h {m:02d} min" if h else f"{m} min"
+
+
 def _clock(minutes: int) -> str:
     """A clock sector that winds to the reading time (60 min = full face)."""
     fill = f"{min(minutes, 60) / 60 * 100:.4f}".rstrip("0").rstrip(".")
@@ -610,7 +628,7 @@ def _clock(minutes: int) -> str:
 
 def _units_for_register(data: dict[str, Any]) -> list[dict[str, Any]]:
     if data.get("units"):
-        return [{"title": u.get("title") or "", "lessons": u.get("lessons", [])} for u in data["units"]]
+        return [{"title": u.get("title") or "", "desc": u.get("desc") or "", "lessons": u.get("lessons", [])} for u in data["units"]]
     by_href = {l["href"]: l for l in data.get("lessons", [])}
     reg_units = (data.get("reg") or {}).get("units")
     if reg_units:
@@ -640,9 +658,12 @@ def _register(data: dict[str, Any], slug: str) -> str:
         return (f'<li class="reg-fold" data-tone="{EXAM_TONES[i % 3]}" aria-label="Fim da matéria de {_esc(e["label"])}">'
                 f'<span class="reg-fold-tag">{_esc(e["label"])}{when}</span></li>')
 
+    rich = bool((data.get("reg") or {}).get("rich"))
     out = []
+    total_all = 0
     for ui, unit in enumerate(units, 1):
         rows = []
+        unit_min = 0
         for l in unit["lessons"]:
             h = l["href"]; lab = l.get("label", "")
             num = re.search(r"\d+", lab)
@@ -657,6 +678,12 @@ def _register(data: dict[str, Any], slug: str) -> str:
             does_html = f'<span class="reg-does">{_esc(does)}</span>' if does else ""
             status_html = '<span class="reg-does">Em breve</span>'
             mins = l.get("_minutes") or _minutes(slug, h)  # _minutes: specimen only
+            unit_min += (mins or 0) if not l.get("complementary") else 0
+            if rich and _lesson_page_exists(slug, h):
+                tops = _topics(slug, h)
+                if tops:
+                    does_html += ('<span class="reg-topics" aria-label="Temas da aula">'
+                                  + "".join(f"<span>{_esc(x)}</span>" for x in tops) + "</span>")
             time = (f'<span class="reg-time">{_clock(mins)}<span>{mins}′</span></span>'
                     if mins else '<span class="reg-time"></span>')
             ex = exam_of.get(h)
@@ -671,11 +698,22 @@ def _register(data: dict[str, Any], slug: str) -> str:
                         f'{does_html}{status_html if not live else ""}</span>{time}{close}</li>')
             if h in fold_after:
                 rows.append(fold(fold_after[h]))
+        total_all += unit_min
         head = (f'<div class="reg-unit-head"><span class="reg-unit-n">{ui:02d}</span><h3>{_esc(unit["title"])}</h3></div>'
-                if unit["title"] and len(unit["lessons"]) > 1 else "")  # a one-lesson unit's head would repeat its row
+                if unit["title"] and len(unit["lessons"]) > 1 else "")
+        if rich and head:
+            n_l = len([x for x in unit["lessons"] if not x.get("complementary")])
+            head = (f'<div class="reg-unit-head"><span class="reg-unit-n">Parte {ui:02d}</span><h3>{_esc(unit["title"])}</h3>'
+                    f'<span class="reg-unit-time">{n_l} aulas · {_hm(unit_min)}</span></div>'
+                    + (f'<p class="reg-unit-desc">{_esc(unit.get("desc"))}</p>' if unit.get("desc") else ""))  # a one-lesson unit's head would repeat its row
         out.append(f'<li class="reg-unit{"" if head else " is-solo"}">{head}<ol class="reg-rows">{"".join(rows)}</ol></li>')
-    return ('<section class="front-lessons register" id="aulas" aria-labelledby="front-lessons-title">'
-            '<h2 id="front-lessons-title" class="reg-title">Aulas</h2>'
+    lede = ""
+    if rich:
+        n_all = len([x for u in units for x in u["lessons"] if not x.get("complementary")])
+        lede = (f'<p class="reg-lede">{n_all} aulas · {_hm(total_all)} de leitura no total. '
+                'Cada aula lista os temas que trata; a linha tracejada marca onde termina a matéria de cada prova.</p>')
+    return ('<section class="front-lessons register' + (' is-rich' if rich else '') + '" id="aulas" aria-labelledby="front-lessons-title">'
+            f'<h2 id="front-lessons-title" class="reg-title">Aulas</h2>{lede}'
             f'<ol class="reg">{"".join(out)}</ol></section>')
 
 
