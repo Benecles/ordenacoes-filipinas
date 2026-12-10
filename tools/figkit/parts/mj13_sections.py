@@ -21,11 +21,11 @@ def timetable(state):
             [("Bacharelado", "obrigatório"), ("Licenciatura", "facultativo"),
              ("Doutorado", "obrigatório")], 2
         ):
-            x = 22 + year * 85
+            x = 170 + (year - 2) * 92
             out.extend([
                 dot(x, 96), label(x, 75, f"{year}º ano", size=15, anchor="middle"),
-                label(x, 125, degree, size=15, anchor="middle"),
-                label(x, 159, requirement, size=15, anchor="middle", italic=True),
+                label(x, 125, degree, size=14, anchor="middle"),
+                label(x, 159, requirement, size=14, anchor="middle", italic=True),
             ])
         out.append(label(22, 159, "Direito Romano", size=15))
     elif state == "austria":
@@ -107,8 +107,8 @@ def composition(compatible):
 def organic():
     """A tally can settle separate votes; a code's provisions constrain one another."""
     out = [
-        label(22, 34, "Apuração", size=16, italic=True),
-        label(238, 34, "Composição", size=16, italic=True),
+        label(22, 34, "Apuração", size=19, italic=True),
+        label(238, 34, "Composição", size=19, italic=True),
         rule(22, 144, 70),
         rule(238, 398, 70),
     ]

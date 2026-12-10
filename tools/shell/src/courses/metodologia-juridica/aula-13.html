@@ -7,11 +7,15 @@ bar: Aula 13 · Polêmica da codificação na Alemanha
 -->
 <style>
 .savigny-map { max-width: 1083px; margin-inline: auto; }
-.savigny-map svg { display: block; width: 100%; max-height: 400px; }
+.savigny-map svg { display: block; width: 100%; max-height: 560px; }
 .savigny-map .mj-mobile { display: none; }
 .savigny-map .rhumb { transition: stroke-width .18s; }
 .savigny-map a:hover .rhumb, .savigny-map a:focus-visible .rhumb { stroke-width: 3.5; }
 .savigny-map a:hover text, .savigny-map a:focus-visible text { text-decoration: underline; }
+.savigny-travel .mj-mobile, .savigny-panel-map .mj-mobile { display: none; }
+@media (max-width:760px) and (orientation:portrait) { .savigny-travel .mj-desktop { display: none; } .savigny-travel .mj-mobile { display: block; } }
+.savigny-lesson .panel svg + svg { margin-top: 14px; }
+.savigny-travel svg { display: block; width: 100%; height: auto; }
 .savigny-caption { width: auto; max-width: 42ch; }
 .savigny-lesson .margin-run > .gloss { position: static; }
 .savigny-lesson .panel svg { display: block; width: 100%; height: auto; }
@@ -28,8 +32,8 @@ bar: Aula 13 · Polêmica da codificação na Alemanha
   <div class="kicker"><span>Metodologia Jurídica · DIR03044</span><span>UFRGS · 2026/2 · Alfredo de J. Flores</span><span>Unidade III</span><span class="hero-pos">Aula 13 de 15</span></div>
   <h1>Polêmica da codificação na Alemanha</h1>
   <figure class="planta savigny-map" data-genre="mapa" data-mobile="redraw" data-does="traçar · o leitor segue as rotas do código e da ciência → cada proposta tem um alcance diferente">
-    <div class="mj-desktop"><!--part mj13_hero {}--></div>
-    <div class="mj-mobile"><!--part mj13_chart {"portrait":true}--></div>
+    <div class="mj-desktop"><!--part mj13_mapa {"form":"hero"}--></div>
+    <div class="mj-mobile"><!--part mj13_mapa {"form":"hero","portrait":true}--></div>
     </figure>
   <p class="deck">Thibaut propôs um código civil geral para unir a Alemanha. Savigny procurou a mesma unidade no estudo das fontes do direito, que as universidades podiam ensinar em todos os territórios.</p>
 </header>
@@ -117,9 +121,9 @@ bar: Aula 13 · Polêmica da codificação na Alemanha
       <p class="step" data-panel="sav-horas-3">Na Prússia, <span class="held">a universidade dava a base científica</span>. A primeira prova media o domínio do direito comum. Depois vinha o aprendizado prático, e nas duas provas seguintes o candidato era examinado também em direito territorial.</p>
     </div>
     <figure class="panels instrument" data-genre="passos" data-mobile="fits" data-does="comparar · o leitor acompanha os três percursos → a formação comum ocupa lugares distintos em cada regime">
-      <div class="panel on" id="sav-horas-1"><!--part mj13_sections {"form":"horarios","state":"paris"}--></div>
-      <div class="panel" id="sav-horas-2"><!--part mj13_sections {"form":"horarios","state":"austria"}--></div>
-      <div class="panel" id="sav-horas-3"><!--part mj13_sections {"form":"horarios","state":"prussia"}--></div>
+      <div class="panel on" id="sav-horas-1"><!--part mj13_mapa {"form":"loc","state":"paris"}--><!--part mj13_sections {"form":"horarios","state":"paris"}--></div>
+      <div class="panel" id="sav-horas-2"><!--part mj13_mapa {"form":"loc","state":"austria"}--><!--part mj13_sections {"form":"horarios","state":"austria"}--></div>
+      <div class="panel" id="sav-horas-3"><!--part mj13_mapa {"form":"loc","state":"prussia"}--><!--part mj13_sections {"form":"horarios","state":"prussia"}--></div>
       <figcaption class="savigny-caption">Em Paris, repetir uma cadeira podia contar para um novo grau. Na Prússia, mudar de prova significava acrescentar outra matéria à formação.</figcaption>
     </figure>
   </div>
@@ -283,7 +287,15 @@ bar: Aula 13 · Polêmica da codificação na Alemanha
   <div class="reading">
 <p>O viajante pode descrever o estado de um povo com acerto e perder o dado que interessa ao direito civil. O historiador nativo corre o mesmo risco se desconhece a constituição e as relações jurídicas que descreve. Estar perto dos fatos favorece a observação. Para distinguir o fato instrutivo, também se precisa reconhecer a instituição a que ele pertence. A dificuldade afeta a escolha do que entra numa história comparada antes mesmo que o jurista formule uma regra geral.</p>
       <p>Um direito originariamente estranho pode passar a integrar a nação depois de muitos séculos de vigência. Na Alemanha, isso vale para o Direito Romano e o Direito Canônico. O parentesco torna próximos os direitos germânicos de outros povos. Os estudos germânicos compreendem outros povos da mesma origem. Os direitos europeus de povos cristãos de outra origem também interessam mais ao autor do que os direitos orientais. Savigny distingue os graus de interesse histórico como distingue a contribuição da arte grega e da chinesa para formar o senso artístico.</p>
-      <p> Savigny pede cursos sobre os direitos europeus próximos que as universidades negligenciavam. O professor precisaria de estudo de fontes e permanência na Inglaterra, na Dinamarca, na Suécia ou em outro país pertinente. Os governos poderiam preparar esses estudiosos. O estudo de vários direitos também ampliaria o horizonte dos homens encarregados da legislação.</p>
+      </div>
+  <div class="spread savigny-travel"><div class="reading"><p> Savigny pede cursos sobre os direitos europeus próximos que as universidades negligenciavam. O professor precisaria de estudo de fontes e permanência na Inglaterra, na Dinamarca, na Suécia ou em outro país pertinente. Os governos poderiam preparar esses estudiosos. O estudo de vários direitos também ampliaria o horizonte dos homens encarregados da legislação.</p></div>
+    <figure class="planta" data-genre="mapa" data-mobile="redraw" data-does="traçar · o leitor segue o professor até os países de direito próximo → o estudo das fontes pede residência fora da Alemanha">
+      <div class="mj-desktop"><!--part mj13_mapa {"form":"viagem"}--></div>
+      <div class="mj-mobile"><!--part mj13_mapa {"form":"viagem","portrait":true}--></div>
+      <figcaption class="savigny-caption">Savigny pede professores que estudem as fontes e residam no país cujo direito ensinam.</figcaption>
+    </figure>
+  </div>
+  <div class="reading">
   </div>
 <!--quote {"src": "savigny-vocacao-2026/00-texto-integral.txt", "from": "Do meu ponto de vista, deve-se atribuir", "to": "os direitos dos povos orientais.", "who": "Savigny · Sobre a vocação do nosso tempo", "kind": "wide-source", "printed": "247"}-->
 <aside class="fonte wide-source" data-spliced data-source="savigny-vocacao-2026/00-texto-integral.txt" data-locator="p. 28"><blockquote><p>Do meu ponto de vista, deve-se atribuir à História do Direito de diversos povos uma importância muito desigual. O mais importante, com efeito, é e permanece sendo a história dos direitos que nos dizem respeito, isto é, dos direitos germânicos, do Direito Romano e do Direito Canônico, devendo-se, contudo, considerar que o Direito Germánico, do ponto de vista científico, de modo algum se restringe ao que vigora na Alemanha, mas antes abrange todas as estirpes germânicas. Os direitos de nações inteiramente estranhas, ao contrário, têm para nós um interesse novamente muito desigual, conforme a condição desses povos tenha, em maior ou menor grau, parentesco com a nossa; de modo que, por essa razão, o direito de todas as nações cristãs europeias de tronco não germânico, não obstante essa ascendência estranha, nos diz muito mais de perto do que os direitos dos povos orientais.</p></blockquote><footer><span>Savigny · Sobre a vocação do nosso tempo</span><span class="loc">p. 28</span></footer></aside>
