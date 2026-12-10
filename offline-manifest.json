@@ -1,6 +1,6 @@
 {
-"version":"0f21ca4c2e93",
-"bytes":78867536,
+"version":"908adc197ad9",
+"bytes":78867366,
 "reader":292,
 "files":[
 "assets/backstage-egg.js",
@@ -1658,8 +1658,8 @@
 "courses/metodologia-juridica/exames-bibliografia.html":"8ba073dfc6",
 "courses/metodologia-juridica/exames-palestras.html":"932978a20d",
 "courses/metodologia-juridica/exames.html":"64059ee6c7",
-"courses/metodologia-juridica/index.html":"fb6fbf0849",
-"courses/metodologia-juridica/":"fb6fbf0849",
+"courses/metodologia-juridica/index.html":"161fcea267",
+"courses/metodologia-juridica/":"161fcea267",
 "courses/processo-civil-i/artigos.html":"53cb8e3ea0",
 "courses/processo-civil-i/assets/aula-03.css":"3f18961bea",
 "courses/processo-civil-i/assets/aula-03.js":"0ab07d52b0",
