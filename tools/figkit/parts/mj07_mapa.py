@@ -37,7 +37,7 @@ def build(params):
     o.append(S.path(land, fill="none", stroke=S.GRID, stroke_width=7, stroke_linejoin="round", opacity=.7))
     o.append(S.path(land, fill=S.PAPER2, stroke=S.INK2, stroke_width=.6, stroke_linejoin="round"))
     o.append(T(12, 20, TITLE[st], size=fs2, fam=S.MONO, fill=S.INK2, ls="0.06em"))
-    at = M.xy(-30, 8) if not ph else M.xy(-33, 10)
+    at = (282, 66) if not ph else (176, 92)   # open North Atlantic, clear of the arcs of every step
     o.append(T(at[0], at[1], "ATLÂNTICO", size=fs2, fam=S.SERIF, fill=S.MUTED, anchor="middle", italic=True, ls="0.3em"))
 
     def tone(n, c):

@@ -97,12 +97,12 @@ def chart(portrait, variant, lit=None, interactive=True):
     out.extend(compass(*rose))
     if portrait:
         bows = (50, 92, 26)
-        out.append(label(madrid[0] - 8, madrid[1] - 14, "Castela", anchor="end"))
+        out.append(label(madrid[0] - 8, madrid[1] - 24, "Castela", anchor="end"))
         out.append(label(4, 26, "Nova Espanha", tone=S.CONC))
         out.append(label(4, 44, "1524 · 1535", kind="date", size=15, tone=S.CONC))
-        out.append(label(domingo[0] - 12, domingo[1] + 5, "Santo Domingo", anchor="end"))
+        out.append(label(domingo[0] + 14, domingo[1] + 30, "Santo Domingo"))
         out.append(label(lima[0] + 12, lima[1] + 4, "Lima"))
-        labs = ((.5, 0, -9, "middle"), (.45, 0, -9, "middle"), (.62, 6, 24, "middle"))
+        labs = ((.5, 0, -9, "middle"), (.58, 0, -9, "middle"), (.62, 6, 24, "middle"))
     else:
         bows = (46, 88, 22)
         out.append(label(640, 28, "Castela", anchor="end"))

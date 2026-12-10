@@ -85,12 +85,12 @@ def build(params):
     if not ph:
         codes += [cap(pru[0] + 10, pru[1] + 4, "Prússia", fs2), cap(aus[0] + 10, aus[1] + 4, "Áustria", fs2),
                   cap(fra[0] - 10, fra[1] - 8, "França", fs2, anchor="end"), cap(sar[0] + 10, sar[1] + 4, "Sardenha", fs2)]
-        codes += [cap(500, 462, "Códigos europeus", fs), it(500, 480, "Prússia · França · Code Napoléon", fs2)]
-        doutrina += [cap(ale[0], ale[1] - 52, "Alemanha", fs2, anchor="middle"),
-                     cap(ale[0], ale[1] - 34, "Direito natural", fs, anchor="middle"), it(ale[0], ale[1] - 18, "Heinécio · uso moderno", fs2, anchor="middle")]
+        codes += [cap(440, 440, "Códigos europeus", fs), it(440, 458, "Prússia · França · Code Napoléon", fs2)]
+        doutrina += [cap(ale[0], ale[1] - 47, "Alemanha", fs2, anchor="middle"),
+                     cap(ale[0], ale[1] - 29, "Direito natural", fs, anchor="middle"), it(ale[0], ale[1] - 12, "Heinécio · uso moderno", fs2, anchor="middle")]
     else:
         codes += [cap(pru[0], pru[1] - 10, "Prússia", fs2, anchor="middle"), cap(aus[0], aus[1] - 10, "Áustria", fs2, anchor="middle"),
-                  cap(fra[0] - 8, fra[1] + 16, "França", fs2, anchor="end"), cap(sar[0] + 8, sar[1] + 4, "Sardenha", fs2)]
+                  cap(fra[0] - 8, fra[1] - 6, "França", fs2, anchor="end"), cap(sar[0] + 8, sar[1] + 4, "Sardenha", fs2)]
         doutrina += [cap(ale[0] - 8, ale[1] - 8, "Alemanha", fs2, anchor="end")]
     o.append(thread("codigos", "Códigos europeus · Prússia, França, Áustria, Sardenha", codes))
     o.append(thread("doutrina", "Direito natural · Heinécio", doutrina))
@@ -137,7 +137,7 @@ def build(params):
                S.path(f"M184 {cs[1]:.1f}L{cs[0] - 10:.1f} {cs[1]:.1f}", fill="none", stroke=S.INK2, stroke_width=.8),
                T(16, 66, "18·08·1769", size=fs2, fam=S.MONO, fill=S.INK2), it(16, 84, "Lei da Boa Razão", fs2, fill=S.INK)]
     else:
-        iv += [T(coi[0] - 10, coi[1] - 8, "Coimbra · Estatutos de 1772", size=fs2, weight="600", anchor="end"), cap(lis[0] + 12, lis[1] + 26, "Lisboa", fs),
+        iv += [T(coi[0] - 10, coi[1] - 8, "Coimbra · Estatutos de 1772", size=fs2, weight="600", anchor="end"), cap(lis[0] + 16, lis[1] + 32, "Lisboa", fs),
                cap(cs[0] + 6, cs[1] + 34, "Caso sem lei pátria", fs2, anchor="middle"),
                T(16, 36, "18·08·1769", size=fs2, fam=S.MONO, fill=S.INK2), it(16, 54, "Lei da Boa Razão", fs2, fill=S.INK)]
     if not ph:

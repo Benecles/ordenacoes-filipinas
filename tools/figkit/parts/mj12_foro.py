@@ -45,7 +45,7 @@ def build(params):
          S.path(land, fill=S.PAPER2, stroke=S.INK2, stroke_width=.6, stroke_linejoin="round"),
          S.path(M.land(only=("BRA",), tol=.4, amin=4), fill="none", stroke=S.INK2, stroke_width=1.1, stroke_linejoin="round")]
     if state == 1 or state == 2:
-        g.append(S.path(M.land(only=("PRT",), tol=.2, amin=1), fill="var(--dif-wash)", stroke=S.DIF, stroke_width=1))
+        g.append(S.path(M.land(only=("PRT",), tol=.2, amin=30), fill="var(--dif-wash)", stroke=S.DIF, stroke_width=1))
     o.append(f'<svg x="0" y="0" width="{W}" height="{mh}" viewBox="0 0 {W} {mh}">' + "".join(g) + "</svg>")
     o.append(T(12, 22, TITLE[state], size=fs2, fam=S.MONO, fill=S.INK2, ls="0.06em"))
     atl = M.xy(-30, 28) if not ph else M.xy(-30, 24)
@@ -79,11 +79,11 @@ def build(params):
         bx, by, bw, bh = 12, 36, 250, 112
     if state == 2:
         # the 1769 programme enters from the frame edge (Portugal) and stops short on the Brazilian side
-        a, b = M.xy(-12.2, 33.5), M.xy(-27.5, 4)
+        a, b = M.xy(-12.2, 33.5), (M.xy(-27.5, 4) if not ph else M.xy(-35.6, -6.5))   # phone: lands on the NE coast, as in the hero
         o += arc(a, b, .14, S.DIF, 2.6, heads=(0, 1), trim=(2, 2), cls="mj05-draw mj05-d1", hcls="mj05-in mj05-d3", hs=7)
         o.append(S.path(f"M{b[0]-9:.1f} {b[1]+5:.1f}L{b[0]+9:.1f} {b[1]-3:.1f}", fill="none", stroke=S.DIF, stroke_width=2.4,
                         stroke_linecap="round", class_="mj05-in mj05-d3"))
-        m = (b[0] - 18, b[1] + 22) if not ph else (b[0] - 6, b[1] + 22)
+        m = (b[0] - 18, b[1] + 22) if not ph else (b[0] + 36, b[1] - 40)
         o.append(T(m[0] + 8, m[1] + 2, "Programa de 1769", size=fs, weight="600", fill=S.DIF, anchor="start"))
         o.append(T(m[0] + 8, m[1] + 18, "alcance imediato limitado", size=fs2, fam=S.SERIF, italic=True, fill=S.DIF, anchor="start"))
         o.append(_box(bx, by, bw, bh, "CORPO DE JURISTAS", [

@@ -75,36 +75,36 @@ def build(params):
     ]
     for idx, sx, sy, anc, l1, l2 in stations:
         active = idx == state
-        out.append(S.text(sx, sy, l1, size=12.5, family=S.SANS, fill=S.DIF if active else S.INK, anchor=anc, weight="600" if active else None))
-        out.append(S.text(sx, sy + 16, l2, size=12, family=S.SERIF, font_style="italic", fill=S.INK2 if active else S.MUTED, anchor=anc))
+        out.append(S.text(sx, sy, l1, size=13.2, family=S.SANS, fill=S.DIF if active else S.INK, anchor=anc, weight="600" if active else None))
+        out.append(S.text(sx, sy + 16, l2, size=13.2, family=S.SERIF, font_style="italic", fill=S.INK2 if active else S.MUTED, anchor=anc))
 
     # State-specific annotations strictly below the wheel (y >= 248) in open paper
     if state == 1:
         out += [
-            S.text(cx, 28, "1ª TRADUÇÃO · MEIO E AUTORIDADE", size=12, family=S.SANS, fill=S.DIF, anchor="middle", weight="600"),
-            S.text(cx, 252, "Zumárraga (1543) · seleção explícita", size=12, family=S.MONO, fill=S.DIF, anchor="middle"),
-            S.text(cx, 274, "Recopilación (1680) · efeito gargalo", size=12, family=S.SERIF, font_style="italic", fill=S.CONC, anchor="middle"),
+            S.text(cx, 28, "1ª TRADUÇÃO · MEIO E AUTORIDADE", size=13.2, family=S.SANS, fill=S.DIF, anchor="middle", weight="600"),
+            S.text(cx, 252, "Zumárraga (1543) · seleção explícita", size=13.2, family=S.MONO, fill=S.DIF, anchor="middle"),
+            S.text(cx, 274, "Recopilación (1680) · efeito gargalo", size=13.2, family=S.SERIF, font_style="italic", fill=S.CONC, anchor="middle"),
         ]
     elif state == 2:
         out += [
-            S.text(cx, 28, "2ª TRADUÇÃO · ARS INVENIENDI", size=12, family=S.SANS, fill=S.DIF, anchor="middle", weight="600"),
-            S.text(cx, 248, "Dig. 50.17.1 · ex iure quod regula fiat", size=12, family=S.MONO, fill=S.DIF, anchor="middle"),
+            S.text(cx, 28, "2ª TRADUÇÃO · ARS INVENIENDI", size=13.2, family=S.SANS, fill=S.DIF, anchor="middle", weight="600"),
+            S.text(cx, 248, "Dig. 50.17.1 · ex iure quod regula fiat", size=13.2, family=S.MONO, fill=S.DIF, anchor="middle"),
             S.line(136, 264, 264, 264, stroke=S.CONC, stroke_width=2.0),
             S.line(264, 257, 264, 271, stroke=S.CONC, stroke_width=1.8),
-            S.text(cx, 284, "subsunção silogística recusada", size=12, family=S.SERIF, font_style="italic", fill=S.CONC, anchor="middle"),
+            S.text(cx, 284, "subsunção silogística recusada", size=13.2, family=S.SERIF, font_style="italic", fill=S.CONC, anchor="middle"),
         ]
     elif state == 3:
         out += [
-            S.text(cx, 28, "TEORIA DA PRÁTICA + PRAXIOLOGIA", size=12, family=S.SANS, fill=S.DIF, anchor="middle", weight="600"),
-            S.text(cx, 252, "topica · dialectica · habitus", size=12, family=S.SERIF, font_style="italic", fill=S.DIF, anchor="middle"),
-            S.text(cx, 274, "confessor, juiz ou conselheiro decide o caso", size=12, family=S.SERIF, fill=S.INK, anchor="middle"),
+            S.text(cx, 28, "TEORIA DA PRÁTICA + PRAXIOLOGIA", size=13.2, family=S.SANS, fill=S.DIF, anchor="middle", weight="600"),
+            S.text(cx, 252, "topica · dialectica · habitus", size=13.2, family=S.SERIF, font_style="italic", fill=S.DIF, anchor="middle"),
+            S.text(cx, 274, "confessor, juiz ou conselheiro decide o caso", size=13.2, family=S.SERIF, fill=S.INK, anchor="middle"),
         ]
     else:
         out += [
-            S.text(cx, 28, "RETORNO RECURSIVO E DESLOCALIZAÇÃO", size=12, family=S.SANS, fill=S.DIF, anchor="middle", weight="600"),
-            S.text(cx, 252, "cultura jurisdicional (Garriga Acosta)", size=12, family=S.SERIF, font_style="italic", fill=S.DIF, anchor="middle"),
-            S.text(cx, 274, "normas locais entram em coleções e mudam o sistema", size=12, family=S.SERIF, fill=S.INK, anchor="middle"),
+            S.text(cx, 28, "RETORNO RECURSIVO E DESLOCALIZAÇÃO", size=13.2, family=S.SANS, fill=S.DIF, anchor="middle", weight="600"),
+            S.text(cx, 252, "cultura jurisdicional (Garriga Acosta)", size=13.2, family=S.SERIF, font_style="italic", fill=S.DIF, anchor="middle"),
+            S.text(cx, 274, "normas locais entram em coleções e mudam o sistema", size=13.2, family=S.SERIF, fill=S.INK, anchor="middle"),
         ]
 
-    out.append(S.text(cx, 306, f"etapa {state} de 4", size=12.5, family=S.MONO, fill=S.MUTED, anchor="middle"))
+    out.append(S.text(cx, 306, f"etapa {state} de 4", size=13.2, family=S.MONO, fill=S.MUTED, anchor="middle"))
     return S.svg(w, h, f"Roda da tradução normativa — etapa {state}", out), []

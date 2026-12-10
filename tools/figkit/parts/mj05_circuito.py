@@ -294,7 +294,7 @@ def build(params):
         for tgt in (lim, mex):
             out += arc(P["rom"], tgt, .17, S.CONC, 1.6, dash="5 4", heads=(0, 1), trim=(5, 9), cls="mj05-in mj05-d2")
         mp = _mid(P["rom"], mex, .17, .5)
-        lx, ly = (M.xy(-36, 52) if not ph else (mp[0], mp[1] - 26))
+        lx, ly = (M.xy(-36, 52) if not ph else (mp[0] - 26, mp[1] - 26))
         out.append(T(lx, ly, "aprovação curial", size=fs2, fam=S.SERIF, fill=S.CONC, italic=True, anchor="middle"))
         out.append(T(lx, ly + 14, "dos decretos sinodais", size=fs2, fam=S.SERIF, fill=S.CONC, italic=True, anchor="middle"))
         out.append(pin(*lim, S.CONC, r=r + .6))

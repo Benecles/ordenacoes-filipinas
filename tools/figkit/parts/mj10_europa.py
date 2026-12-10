@@ -87,6 +87,7 @@ def build(params):
         eu_tip = (W - 36, 62)
         top1, top2, ty = (W, 195), (W, 232), 56
     op_old = .3
+    dom = (300, 0) if not ph else (190, 0)   # Domat enters from the north frame edge, over France
     L = lambda x, y, t, **k: out.append(T(x, y, t, size=k.pop("size", fs2), fam=S.SERIF, italic=True, **k))
     # Indias (a named region, drawn as a ghost pin) and Espanha
     if state in (1, 4):
@@ -114,9 +115,9 @@ def build(params):
         out.append(T(cax, ce[1] - 30, "Europa Central", size=fs, weight="600", anchor=can))
     if state == 2:
         out += arc(ce, sp, -.2, S.INK, 2.6, trim=(8, 8), cls=D(1), hcls=I(3))
-        out += arc(top2, sp, -.24, S.INK, 2.6, trim=(0, 8), cls=D(2), hcls=I(3))
+        out += arc(dom, sp, .2, S.INK, 2.6, trim=(0, 8), cls=D(2), hcls=I(3))
         L(cax, ce[1] - 15, "Pufendorf · Leibniz", fill=S.INK2, anchor=can)
-        out.append(T(W - 10, top2[1] + 58, "Domat", size=fs, weight="600", anchor="end"))
+        out.append(T(dom[0] + 12, dom[1] + 40, "Domat", size=fs, weight="600"))
         n = (W - 12, H - 40)
         L(n[0], n[1], "século XVIII", fill=S.INK2, anchor="end")
         L(n[0], n[1] + 16, "escassez de obras hispânicas", fill=S.INK2, anchor="end")
@@ -125,22 +126,22 @@ def build(params):
         stop = (sp[0] + (50 if not ph else 42), sp[1] - (46 if not ph else 56))
         out += arc(ce, stop, -.1, S.CONC, 2.4, trim=(8, 4), cls=D(1), hcls=I(3), bar=True)
         L(cax, ce[1] - 15, "Leibniz 1667 · Wolff 1748", fill=S.CONC, anchor=can)
-        L(stop[0] - 8, stop[1] + 10, "abstração e", fill=S.CONC, anchor="end")
-        L(stop[0] - 8, stop[1] + 25, "heterodoxia", fill=S.CONC, anchor="end")
-        out += arc(top1, sp, -.12 if not ph else .1, S.INK, 2.6, trim=(0, 8), cls=D(2), hcls=I(3))
-        out += arc(top2, sp if not ph else (sp[0] + 3, sp[1] + 10), -.24, S.INK, 2.6, trim=(0, 8), cls=D(3), hcls=I(4))
+        L(stop[0] + 10, stop[1] + 8, "abstração e", fill=S.CONC)   # east of the bar: Domat's arc comes down the west side
+        L(stop[0] + 10, stop[1] + 23, "heterodoxia", fill=S.CONC)
+        out += arc(top1, sp, -.12 if not ph else -.12, S.INK, 2.6, trim=(0, 8), cls=D(2), hcls=I(3))
+        out += arc(dom, sp, .2, S.INK, 2.6, trim=(0, 8), cls=D(3), hcls=I(4))
         out.append(T(W - 10, top1[1] - (44 if not ph else 70), "Pufendorf", size=fs, weight="600", anchor="end"))
         L(W - 10, top1[1] - (29 if not ph else 55), "versão francesa", fill=S.INK2, anchor="end")
         L(W - 10, top1[1] - (14 if not ph else 40), "de Barbeyrac", fill=S.INK2, anchor="end")
-        out.append(T(W - 10, top2[1] + 58, "Domat", size=fs, weight="600", anchor="end"))
-        L(W - 10, top2[1] + 73, "plano imitável", fill=S.INK2, anchor="end")
+        out.append(T(dom[0] + 12, dom[1] + 40, "Domat", size=fs, weight="600"))
+        L(dom[0] + 12, dom[1] + 55, "plano imitável", fill=S.INK2)
     if state == 4:
         stop = (sp[0] + (50 if not ph else 42), sp[1] - (46 if not ph else 56))
         out += arc(ce, stop, -.1, S.CONC, 1.4, trim=(8, 4), opacity=op_old, bar=True)
-        out += arc(top2, sp, -.24, S.INK, 2.6, trim=(0, 8))
+        out += arc(dom, sp, .2, S.INK, 2.6, trim=(0, 8))
         out += arc(sp, ind, .16, S.DIF, 2.8, heads=(0, 1), trim=(8, 2), cls=D(1), hcls=I(3))
-        out.append(T(W - 10, top2[1] + 58, "Domat", size=fs, weight="600", anchor="end"))
-        L(W - 10, top2[1] + 73, "em francês", fill=S.INK2, anchor="end")
+        out.append(T(dom[0] + 12, dom[1] + 40, "Domat", size=fs, weight="600"))
+        L(dom[0] + 12, dom[1] + 55, "em francês", fill=S.INK2)
         mw = (130, ind[1] + 44) if not ph else (115, ind[1] + 44)
         L(mw[0], mw[1], "traduções castelhanas", fill=S.DIF, anchor="middle")
         L(mw[0], mw[1] + 15, "segunda metade do século XVIII", fill=S.DIF, anchor="middle")

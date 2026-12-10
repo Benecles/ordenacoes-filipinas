@@ -194,8 +194,10 @@ def loc(state):
     for k, nm, dx, dy, an in (("par", "Paris", 9, 20, None), ("aut", "Áustria", 0, 24, "middle"), ("ber", "Berlim", 24, -16, None)):
         on = (state == "paris" and k == "par") or (state == "austria" and k == "aut") or (state == "prussia" and k == "ber")
         o.append(pin(*X[k], S.DIF if on else S.INK2, r=5 if on else 3.6))
-        if on or k == "ber" and state == "prussia":
+        if on:
             o.append(T(X[k][0] + dx, X[k][1] + dy, nm, size=fs, weight="600", anchor=an))
+        else:   # the other two places stay named, quieter
+            o.append(T(X[k][0] + dx, X[k][1] + dy, nm, size=14, fill=S.INK2, anchor=an))
     if state == "prussia":
         o.append(ring(X["ber"], 17, S.DIF, "none", 2))
         o.append(T(X["ber"][0] + 24, X["ber"][1] + 14, "Prússia", size=fs, fam=S.SERIF, italic=True, fill=S.INK2))
@@ -222,8 +224,8 @@ def viagem(ph):
         o.append(T(X["eng"][0] - 40, X["eng"][1] - 22, "Inglaterra", size=fs, weight="600"))
         o.append(T(X["din"][0] + 14, X["din"][1] - 8, "Dinamarca", size=fs, weight="600"))
         o.append(T(X["sue"][0] + 14, X["sue"][1] + 4, "Suécia", size=fs, weight="600"))
-        o.append(T(org[0] - 14, org[1] + 30, "universidades alemãs", size=fs, weight="600", anchor="end"))
-        o.append(sub(org[0] - 14, org[1] + 46, "estudo das fontes e permanência no país", fs2, "end"))
+        o.append(T(org[0] - 14, org[1] + 30, "universidades alemãs", size=fs, weight="600", anchor="end").replace('stroke-width="3.6"', 'stroke-width="6"'))
+        o.append(sub(org[0] - 14, org[1] + 46, "estudo das fontes e permanência no país", fs2, "end").replace('stroke-width="3.6"', 'stroke-width="6"'))
         o.append(inset(W - 152, H - 116, 140, 104, (-6.5, 24, 49, 61), fs2))
     else:
         o.append(T(X["eng"][0] + 10, X["eng"][1] - 14, "Inglaterra", size=fs, weight="600"))

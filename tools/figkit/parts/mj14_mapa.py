@@ -55,7 +55,7 @@ def carta(portrait=False):
     lx, ly, lw, lh, lon0, lon1, lat0, lat1 = V["lens"]
     # Europa na carta e ligação ao detalhe
     if not portrait:
-        (ax, ay), (bx, by) = M.xy(lon0 + 3, lat0 - .2), M.xy(lon1 - 1, lat1 + 9)
+        (ax, ay), (bx, by) = M.xy(lon0, lat0), M.xy(lon1, lat1)   # the lens' true extent: Iberia to Italy
         out.append(S.rect(ax, ay, bx - ax, by - ay, fill="none", stroke=S.INK, stroke_width=1.2))
         out.append(S.path(f"M{ax:.1f} {by:.1f}L{lx} {ly}M{bx:.1f} {by:.1f}L{lx + lw} {ly}", fill="none", stroke=S.INK2,
                           stroke_width=.9, stroke_dasharray="2 3"))
@@ -146,8 +146,8 @@ def sedes(state):
            S.path(land, fill=S.PAPER2, stroke=S.INK2, stroke_width=.6, stroke_linejoin="round")]
     out.append(T(14, 26, title, size=17, weight="600"))
     P = {"Olinda": M.xy(*PLACES["oli"]), "Rio de Janeiro": M.xy(*PLACES["rio"]), "São Paulo": M.xy(*PLACES["sao"])}
-    lab = {"Olinda": ((13, -4), (13, 14), "start"), "Rio de Janeiro": ((62, -4), (62, 14), "start"),
-           "São Paulo": ((22, 46), (22, 64), "start")}
+    lab = {"Olinda": ((13, -4), (13, 14), "start"), "Rio de Janeiro": ((58, 12), (58, 30), "start"),
+           "São Paulo": ((18, 36), (18, 54), "start")}
     for name, note in zip(NAMES, notes):
         x, y = P[name]
         (dx, dy), (nx, ny), anchor = lab[name]
@@ -155,7 +155,7 @@ def sedes(state):
         accent = S.CONC if name == "Rio de Janeiro" else S.DIF
         if note and state == 3:
             ink = accent
-        if note and name != "Olinda":
+        if name != "Olinda":   # every displaced label stays tied to its dot
             out.append(paper_path(f"M{x + 5:.1f} {y + 3:.1f}L{x + dx - 4:.1f} {y + dy - 5:.1f}", color=S.MUTED, weight=.9))
         if state == 3 and note and name == "Rio de Janeiro":
             out.append(S.circle(x, y, 5.5, fill=S.PAPER, stroke=ink, stroke_width=2, stroke_dasharray="3 2"))

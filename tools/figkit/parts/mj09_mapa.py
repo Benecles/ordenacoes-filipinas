@@ -92,8 +92,8 @@ def build(params):
             out.append(T(ix, iy + 16, "problemas e ritmos próprios", size=fs2, fam=S.SERIF, italic=True, fill=S.INK2, anchor="middle"))
         else:
             out.append(T(cas[0] - 10, cas[1] - 6, "Castela", size=fs, weight="600", anchor="end"))
-            ix, iy = M.xy(-72, 0)
-            out.append(T(ix - 8, iy, "Índias", size=fs, weight="600", anchor="middle"))
+            ix, iy = M.xy(-46, 17)   # open Atlantic, off the blue shading
+            out.append(T(ix, iy, "Índias", size=fs, weight="600", anchor="middle"))
             notes = [(S.INK, "Castela", ["as Partidas, compilação do século XIII, atribuída a", "Afonso X; teologia renovada e moral das circunstâncias"]),
                      (S.DIF, "Índias", ["o direito indiano, hispano-colonial,", "acrescentava problemas e ritmos próprios"])]
     elif state == 2:

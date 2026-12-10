@@ -44,7 +44,7 @@ def build(params):
         blab = M.xy(-62, -10)
         atl = M.xy(-52, 31)
         lisl = (lis[0] - 14, lis[1] + 5, "end")
-        offs = dict(a=(10, 4), b=(10, 4))
+        offs = dict(a=(20, 0), b=(10, 4))
         anch = "start"
     # Iberia window tied to the lens
     lx, ly, lw, lh = lens_box

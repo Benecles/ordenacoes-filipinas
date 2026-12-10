@@ -16,13 +16,13 @@ DESK = dict(
     W=640, H=400, mapH=400, fs=13, fs2=12.5, ph=3.4, r=4.8,
     lonk=[(-110, -90), (-62, 22), (-30, 150), (-10, 300), (30, 616), (70, 760)], latk=[(-70, 520), (-30, 400), (30, 150), (58, 0), (85, -60)],
     # label anchors: key -> (dx, dy, anchor)
-    lab=dict(rom=(11, 30, "start"), deu=(11, -2, "start"), prt=(-16, 4, "end"), bra=(0, 0, "middle"), sp=(11, 5, "start")),
+    lab=dict(rom=(11, 30, "start"), deu=(28, -2, "start"), prt=(-27, 4, "end"), bra=(0, 0, "middle"), sp=(11, 5, "start")),
     brapos=(-45.5, -9.0), note=(318, 0, 308, 0), notefs=12.5,
 )
 PHONE = dict(
     W=343, H=526, mapH=446, fs=12.5, fs2=12, ph=1.9, r=4.2,
     lonk=[(-110, -90), (-62, 8), (-30, 112), (-10, 186), (30, 333), (70, 480)], latk=[(-70, 520), (-30, 440), (30, 170), (58, 0), (85, -60)],
-    lab=dict(rom=(0, 26, "middle"), deu=(-22, 4, "end"), prt=(-10, 20, "end"), bra=(0, 0, "start"), sp=(10, 5, "start")),
+    lab=dict(rom=(0, 26, "middle"), deu=(-28, 4, "end"), prt=(-16, 20, "end"), bra=(0, 0, "start"), sp=(10, 5, "start")),
     brapos=(-60.5, -9.0), note=(8, 456, 327, 88), notefs=12,
 )
 

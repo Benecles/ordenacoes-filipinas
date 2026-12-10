@@ -122,7 +122,7 @@ def build(params):
                + S.path(land, fill="none", stroke=S.GRID, stroke_width=7, stroke_linejoin="round", opacity=.7)
                + S.path(land, fill=S.PAPER2, stroke=S.INK2, stroke_width=.6, stroke_linejoin="round") + "</svg>")
     at = M.xy(-42, 47) if not ph else M.xy(-20, 4)
-    out.append(T(at[0] + (0 if ph else 20), at[1], "ATLÂNTICO", size=fs2, fam=S.SERIF, fill=S.MUTED, anchor="middle", italic=True, ls="0.3em" if not ph else "0.15em"))
+    out.append(T(at[0] + (0 if ph else (-24 if state == 3 else 20)), at[1] + (24 if state == 3 and not ph else 0), "ATLÂNTICO", size=fs2, fam=S.SERIF, fill=S.MUTED, anchor="middle", italic=True, ls="0.3em" if not ph else "0.15em"))
     tone = S.DIF
     # --- routes of the state
     if state == 1:
@@ -139,22 +139,22 @@ def build(params):
     # Castela
     cx = cas[0] + (12 if not ph else -12)
     anc = None if not ph else "end"
-    if not (state == 3 and not ph):
+    if True:
         out.append(T(cx, cas[1] + 4, "Castela", size=fs, weight="600", anchor=anc))
     if state == 1:
         out.append(T(cx, cas[1] + 21, "Rei · Junta", size=fs2, fam=S.SERIF, italic=True, fill=S.INK2, anchor=anc))
         mp = _mid(cas, lim, .10, .5)
         out.append(T(mp[0] + (6 if not ph else 4), mp[1] - 18 if not ph else mp[1] - 20, "Instrucciones", size=fs, fam=S.SERIF, italic=True, fill=S.DIF, anchor="middle", class_="mj04-in mj04-d2"))
-        out.append(T(mp[0] + (6 if not ph else 4), mp[1] + (2 if not ph else -4), "28/12/1568", size=fs, fam=S.SERIF, italic=True, fill=S.DIF, anchor="middle", class_="mj04-in mj04-d2"))
+        out.append(T(mp[0] + (6 if not ph else 4), mp[1] + (2 if not ph else -4), "28/12/1568", size=fs, fam=S.SERIF, italic=True, fill=S.INK2, anchor="middle", class_="mj04-in mj04-d2"))
     if state == 3 and ph:
         for i, (t_, c_) in enumerate((("Ovando · 1573 · censura", S.CONC), ("Conselho das Índias", S.CONC), ("Felipe II", S.INK2))):
             out.append(T(cas[0] + 14, cas[1] - 52 + 17 * i, t_, size=fs2, fam=S.SERIF, italic=True, fill=c_, anchor="end", class_="mj04-in mj04-d3"))
     elif state == 3:
-        rx = cas[0] - 30
+        # the stack sits in the open Atlantic above the arc, tied to the Castela dot by a leader; label stays on the right
+        rx = cas[0] - 60
         for i, (t_, c_) in enumerate((("Ovando · 1573 · censura", S.CONC), ("Conselho das Índias", S.CONC), ("Felipe II", S.INK2))):
-            out.append(T(rx, cas[1] - 40 + 15 * i, t_, size=fs2, fam=S.SERIF, italic=True, fill=c_, anchor="end", class_="mj04-in mj04-d3"))
-        out.append(T(rx, cas[1] + 6, "Castela", size=fs, weight="600", anchor="end"))
-        out.append(S.line(rx + 5, cas[1] + 2, cas[0] - 7, cas[1], stroke=S.INK2, stroke_width=1))
+            out.append(T(rx, cas[1] - 43 + 16 * i, t_, size=fs2 + 1, fam=S.SERIF, italic=True, fill=c_, anchor="end", class_="mj04-in mj04-d3"))
+        out.append(S.line(rx + 4, cas[1] - 15, cas[0] - 8, cas[1] - 6, stroke=S.INK2, stroke_width=1))
         mp = _mid(lim, cas, -.10, .5)
         out.append(T(mp[0] + 4, mp[1] + (28 if not ph else 30), "Toledo relata", size=fs, fam=S.SERIF, italic=True, fill=S.DIF, anchor="middle", class_="mj04-in mj04-d2"))
     # Lima
