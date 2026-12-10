@@ -96,6 +96,78 @@ svg:has(.men12-g:is(:hover, :focus-visible)) .men12-g:not(:is(:hover, :focus-vis
   .rec12-g, .men12-g { transition: none; }
   .rota12 svg a { transition: none; }
 }
+
+.lesson-body .boa12-ledger {
+  width: min(100%, 1080px);
+  margin: clamp(28px, 6vw, 75px) auto;
+  border-block: 1px solid var(--ink);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+}
+.boa12-ledger > header {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 12px 32px;
+  align-items: end;
+  padding: clamp(15px, 3vw, 32px);
+}
+.boa12-ledger h3 {
+  margin: 0;
+  font: 750 clamp(24px, 3.8vw, 44px)/1.03 var(--sans);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.boa12-ledger .boa12-kicker {
+  margin: 0 0 8px;
+  color: var(--ink-2);
+  font: 500 12px/1.4 var(--mono);
+  letter-spacing: .065em;
+  text-transform: uppercase;
+}
+.boa12-ledger :is(p, dd) { max-width: 60ch; font-size: clamp(16px, 1.8vw, 20px); line-height: 1.55; }
+.boa12-ledger header p, .boa12-ledger dd { margin: 0; }
+.boa12-evidence, .boa12-dispute {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--rule);
+}
+.boa12-evidence > div, .boa12-dispute > div {
+  min-width: 0;
+  padding: clamp(15px, 3vw, 32px);
+}
+.boa12-evidence > div + div, .boa12-dispute > div + div { border-left: 1px solid var(--rule); }
+.boa12-evidence h4, .boa12-dispute h4 {
+  display: block;
+  margin: 0 0 8px;
+  font: 700 clamp(18px, 2.15vw, 25px)/1.22 var(--sans);
+}
+.boa12-evidence p { margin: 0; }
+.boa12-evidence .boa12-question { margin-top: 12px; color: var(--ink-2); }
+.boa12-dispute blockquote {
+  margin: 17px 0;
+  padding: 0 0 0 14px;
+  border-left: 2px solid var(--ink-2);
+  font: italic 500 clamp(18px, 2.2vw, 25px)/1.42 var(--serif);
+}
+.boa12-dispute cite { display: block; margin-top: 9px; font: 500 12px/1.45 var(--mono); }
+.boa12-ledger .boa12-inference {
+  margin: 0;
+  padding: 13px clamp(15px, 3vw, 32px);
+  max-width: none;
+  border-top: 1px solid var(--rule);
+  font-size: .91em;
+}
+.boa12-ledger a { text-decoration: underline; text-underline-offset: .18em; }
+.lesson-body .spread.boa12-workbench { align-items: start; }
+.lesson-body .spread.boa12-workbench .boa12-fig { align-self: start; }
+.lesson-body .boa12-evidence-source { margin-block: clamp(16px, 4vw, 42px); }
+@media (max-width: 760px) and (orientation: portrait) {
+  .boa12-ledger > header, .boa12-evidence, .boa12-dispute { grid-template-columns: minmax(0, 1fr); }
+  .boa12-evidence > div + div, .boa12-dispute > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .lesson-body .spread.boa12-workbench .boa12-fig { grid-row: auto; }
+}
 </style>
 <header class="hero">
   <div class="kicker"><span>Metodologia Jurídica · DIR03044</span><span>Unidade III · Sistema</span><span class="hero-pos">Aula 12 de 15</span></div>
@@ -118,13 +190,44 @@ svg:has(.men12-g:is(:hover, :focus-visible)) .men12-g:not(:is(:hover, :focus-vis
     </div>
     <aside class="gloss"><span class="runin">A circulação dos manuais</span> Hayden White põe a ideologia no centro da história intelectual porque ela investiga como os significados são produzidos, distribuídos e recebidos em épocas distintas. José Murilo de Carvalho situa o cânone da história do pensamento no Brasil. As categorias de Hespanha recortam os usos de um termo que os participantes de um contexto de comunicação reconhecem como correntes e aceitos.</aside>
   </div>
-  <div class="reading">
+
+  <div class="boa12-ledger">
+    <header>
+      <div>
+        <p class="boa12-kicker">O problema dos historiadores</p>
+        <h3>Uma lei pode vigorar e cumprir outra função</h3>
+      </div>
+      <p>Flores e Sliwka confrontam o que a Coroa quis mudar com o trabalho que a lei realizou nos livros de juristas brasileiros.</p>
+    </header>
+    <div class="boa12-evidence">
+      <div>
+        <p class="boa12-kicker">Lisboa · 1769</p>
+        <h4>O que a Coroa pode exigir do juiz?</h4>
+        <p>O legislador muda a autoridade de cada fonte. Restringe o costume, as opiniões dos doutores e o uso do direito romano. Reserva à Casa da Suplicação a fixação dos estilos com autoridade geral.</p>
+        <p class="boa12-question"><a href="#boa12-fontes">Leia as condições de uso de cada fonte ↓</a></p>
+      </div>
+      <div>
+        <p class="boa12-kicker">Brasil · Meados do século XIX</p>
+        <h4>Para que os juristas citam a lei?</h4>
+        <p>Abra um manual na passagem em que a lei aparece. Uma citação pode orientar o juiz na escolha de fontes, ensinar ao advogado como alegar um costume ou sustentar uma posição sobre sua força.</p>
+        <p class="boa12-question"><a href="#c4">Compare o trabalho da lei nos manuais ↓</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="spread boa12-evidence-source">
+    <div class="reading">
+    <p>Essa escolha de método impede que uma ideia atribuída a um autor seja tomada, sozinha, como retrato do foro. Os textos do século XIX são fontes primárias porque registram como juristas formados e atuantes articulavam a lei, os costumes e outras autoridades. Os estudos posteriores ajudam a situar esses registros, mas não substituem a leitura dos manuais. A amostra não mede cada decisão judicial nem presume que um livro descreva toda prática local; ela permite observar como um conjunto de obras de circulação relevante ensinava a trabalhar com as fontes.</p>
+    <p data-src="Flores e Sliwka, pp. 17–18, 23–24">Um manual permite acompanhar melhor essa operação quando a citação aparece junto da questão que o jurista precisava resolver. Uma remissão em capítulo sobre o costume sustenta condições de prova ou de admissão. No capítulo sobre a atuação do advogado, a lei disciplina o conteúdo da alegação. Os dois contextos podem remeter ao mesmo diploma e atribuir-lhe tarefas diferentes. É por isso que os autores examinam o assunto tratado em cada passagem dos manuais do século XIX. A classificação das citações permite saber se o diploma oferecia aos profissionais uma razão para decidir ou argumentar, além de documentar quais livros chegavam às suas mãos.</p>
+    </div>
+    <div>
     <!--quote {"src": "flores-sliwka-boa-razao-2020/00-texto-integral.txt", "from": "particularmente nos períodos colonial e imperial,", "to": "do ideário pombalino insculpido na Lei da Boa Razão", "who": "Flores e Sliwka · A recepção da Lei da Boa Razão", "kind": ""}-->
 <aside class="fonte" data-spliced data-source="flores-sliwka-boa-razao-2020/00-texto-integral.txt" data-locator="p. 16"><blockquote><p>particularmente nos períodos colonial e imperial, tendo como fundamento duas hipóteses de trabalho que António Manuel Hespanha enuncia em suas obras (especificamente: Cultura jurídica europeia e Razões de decidir na doutrina portuguesa e brasileira do século XIX). Quanto a estas hipóteses: (a) uma é sobre a diferença no tratamento das fontes entre juristas brasileiros e portugueses; (b) outra seria quanto a uma possível recusa (anunciada assim por Hespanha), no pensamento jurídico brasileiro, do ideário pombalino insculpido na Lei da Boa Razão</p></blockquote><footer><span>Flores e Sliwka · A recepção da Lei da Boa Razão</span><span class="loc">541</span></footer></aside>
     <!--quote {"src":"flores-sliwka-boa-razao-2020/00-texto-integral.txt","from":"Como o objeto desta investigação","to":"complementará a análise das fontes primárias.","who":"Flores e Sliwka · A recepção da Lei da Boa Razão","kind":"wide-source"}-->
-<aside class="fonte wide-source" data-spliced data-source="flores-sliwka-boa-razao-2020/00-texto-integral.txt" data-locator="p. 17"><blockquote><p>Como o objeto desta investigação são os usos da Lei da Boa Razão no país, para fins de contextualização histórica do período trabalhado (fins do séc. XVIII até a segunda metade do séc. XIX), consideramos as obras jurídicas publicadas nesta época como fontes primárias. A ordenação de tais fontes primárias se dará basicamente mediante amostragem de manuais de prática jurídica publicados na metade do século XIX, que consideramos representativa de uma forma de circulação do conhecimento jurídico própria daquele contexto. A bibliografia de comentários a essa temática, publicada nos séculos XX e XXI, complementará a análise das fontes primárias.</p></blockquote><footer><span>Flores e Sliwka · A recepção da Lei da Boa Razão</span><span class="loc">542</span></footer></aside>
-    <p>Essa escolha de método impede que uma ideia atribuída a um autor seja tomada, sozinha, como retrato do foro. Os textos do século XIX são fontes primárias porque registram como juristas formados e atuantes articulavam a lei, os costumes e outras autoridades. Os estudos posteriores ajudam a situar esses registros, mas não substituem a leitura dos manuais. A amostra não mede cada decisão judicial nem presume que um livro descreva toda prática local; ela permite observar como um conjunto de obras de circulação relevante ensinava a trabalhar com as fontes.</p>
-    <p data-src="Flores e Sliwka, pp. 17–18, 23–24">Um manual permite acompanhar melhor essa operação quando a citação aparece junto da questão que o jurista precisava resolver. Uma remissão em capítulo sobre o costume sustenta condições de prova ou de admissão. No capítulo sobre a atuação do advogado, a lei disciplina o conteúdo da alegação. Os dois contextos podem remeter ao mesmo diploma e atribuir-lhe tarefas diferentes. É por isso que os autores examinam o assunto tratado em cada passagem dos manuais do século XIX. A classificação das citações permite saber se o diploma oferecia aos profissionais uma razão para decidir ou argumentar, além de documentar quais livros chegavam às suas mãos.</p>
+<aside class="fonte" data-spliced data-source="flores-sliwka-boa-razao-2020/00-texto-integral.txt" data-locator="p. 17"><blockquote><p>Como o objeto desta investigação são os usos da Lei da Boa Razão no país, para fins de contextualização histórica do período trabalhado (fins do séc. XVIII até a segunda metade do séc. XIX), consideramos as obras jurídicas publicadas nesta época como fontes primárias. A ordenação de tais fontes primárias se dará basicamente mediante amostragem de manuais de prática jurídica publicados na metade do século XIX, que consideramos representativa de uma forma de circulação do conhecimento jurídico própria daquele contexto. A bibliografia de comentários a essa temática, publicada nos séculos XX e XXI, complementará a análise das fontes primárias.</p></blockquote><footer><span>Flores e Sliwka · A recepção da Lei da Boa Razão</span><span class="loc">542</span></footer></aside>
+    </div>
+  </div>
+  <div class="reading">
+    <h3>O que a Coroa quis retirar das mãos dos doutores</h3>
       <p data-claim="4">O ideário iluminista atacou duas autoridades do direito comum, tradição jurídica que ligava o direito romano às Ordenações e à opinião comum dos doutores (<i>opinio communis</i>). A lição anterior acompanha a <a href="aula-02.html#ordem-subsidiaria">ordem subsidiária das fontes</a> que esse programa procurou reorganizar. Para Hespanha, novas exigências sociais e econômicas também impulsionaram a reforma. Luís António Verney defendia um ensino jurídico fundado na razão e na história. A valorização do direito pátrio (o direito próprio do reino) e do <i>usus modernus pandectarum</i> fazia parte desse horizonte: juristas alemães adaptavam o direito romano às condições de seu tempo, em vez de tratar o texto antigo como resposta pronta a qualquer questão.</p>
       <p>A mudança era uma disputa sobre quem podia dar autoridade a uma resposta jurídica. A opinião comum de doutores e o direito romano forneciam materiais à interpretação dos juristas; a Coroa pretendia que a vontade régia, a lei do reino e uma razão definida por critérios políticos e naturais controlassem essa escolha. A reforma, portanto, não se resume a trocar um livro por outro. Ela mexe na ordem que autorizava o jurista a usar cada material e tenta uniformizar decisões que antes podiam apoiar-se em autoridades divergentes.</p>
     <!--quote {"src": "flores-sliwka-boa-razao-2020/00-texto-integral.txt", "from": "O marco temporal dessa mudança de rumos", "to": "autoridade do Direito Romano.", "who": "Flores e Sliwka · A recepção da Lei da Boa Razão", "kind": ""}-->
@@ -133,7 +236,7 @@ svg:has(.men12-g:is(:hover, :focus-visible)) .men12-g:not(:is(:hover, :focus-vis
     <p data-claim="5">Nuno Espinosa Gomes da Silva encontra no Alvará de 28 de Junho de 1759 e na Lei de 25 de Junho de 1760 sinais da resistência régia à autoridade das opiniões doutrinárias. Em 1768, o recurso de revista só cabia por violação do direito pátrio. D. José promulgou a lei em 18 de agosto de 1769. Corrêa Telles deu ao diploma o nome pelo qual ficou conhecido, pela exclusão das leis romanas sem fundamento na boa razão.</p>
 
   </div>
-  <div class="scrolly gloss-run spread boa12-passo">
+  <div class="scrolly gloss-run spread boa12-passo" id="boa12-fontes">
     <div class="reading">
       <p class="step" data-panel="fontes-1" data-claim="6">A lei de 1769 subordinou a ordem das fontes à vontade do rei e à boa razão. Os estilos da corte eram práticas reiteradas dos tribunais. A Casa da Suplicação devia fixar interpretação autorizada e unificar a jurisprudência por <span class="term" tabindex="0" data-def="Pronunciamento judicial que fixa uma interpretação com força geral.">assentos</span>, condição para reconhecer aos estilos autoridade geral.</p>
       <p class="step" data-panel="fontes-2" data-claim="7">A lei admitia o costume com mais de cem anos de uso, desde que condizente com a boa razão e compatível com a lei. Baptista discutiria a exigência de cem anos ao aplicar a lei no Brasil.</p>
@@ -281,7 +384,8 @@ svg:has(.men12-g:is(:hover, :focus-visible)) .men12-g:not(:is(:hover, :focus-vis
 
 <section class="chapter" id="c4">
   <div class="chapter-head"><h2>O trabalho da lei nos manuais</h2></div>
-  <div class="reading">
+  <div class="spread boa12-workbench">
+    <div class="reading">
     <p class="lede" data-claim="23">O <i>Commentario critico</i> de José Homem Corrêa Telles teve larga circulação no Brasil e serviu de referência para a interpretação da Lei da Boa Razão. Os manuais de prática jurídica mostram a força da lei positiva em escritos de meados do século XIX.</p>
     <p>O exemplo desloca a pergunta: em vez de medir a recepção pela semelhança entre os projetos português e brasileiro, os autores acompanham onde e para que os juristas brasileiros citavam a norma. As citações tratam de fontes, interpretação, deveres do juiz e trabalho dos advogados. Elas permitem reconhecer a lei em funcionamento sem atribuir a cada uso a intenção centralizadora que motivou Pombal.</p>
     <!--quote {"src": "flores-sliwka-boa-razao-2020/00-texto-integral.txt", "from": "Se por um lado propusemos", "to": "do programa que a gestou em Portugal.", "who": "Flores e Sliwka · A recepção da Lei da Boa Razão", "kind": "wide-source"}-->
@@ -290,9 +394,43 @@ svg:has(.men12-g:is(:hover, :focus-visible)) .men12-g:not(:is(:hover, :focus-vis
 <aside class="fonte" data-spliced data-source="flores-sliwka-boa-razao-2020/00-texto-integral.txt" data-locator="p. 23"><blockquote><p>Antes de começar, no entanto, é importante ressaltar um dado: que a obra já citada, o Commentario critico, do português José Homem Corrêa Telles, pode ser considerada como a maior referência na literatura jurídica interpretativa e de comentários acerca da Lei da Boa Razão, inclusive com bastante circulação no Brasil. Tendo isso em conta, vamos propor num primeiro momento, a análise de três manuais de grande circulação, de autores reconhecidos no período no país: Francisco de Paula Baptista, Alberto Antonio de Moraes Carvalho e Antonio Joaquim Ribas.</p></blockquote><footer><span>Flores e Sliwka · A recepção da Lei da Boa Razão</span><span class="loc">548</span></footer></aside>
     <p>A seleção põe em diálogo gêneros e tarefas diferentes. Baptista escreve sobre teoria e prática do processo e dedica a parte citada à hermenêutica. Moraes Carvalho organiza um diretório para o foro, em que alegar costumes e orientar advogados são problemas cotidianos. Ribas examina fontes dentro de um curso de direito civil. A presença da mesma lei nesses ambientes permite comparar não apenas quantas vezes ela aparece, mas que trabalho se espera que faça: orientar interpretação, disciplinar alegação ou classificar fontes.</p>
   </div>
+
+    <figure class="instrument boa12-fig" data-genre="instrumento" data-mobile="fits" data-src="Flores e Sliwka, p. 549" data-does="contar · o leitor compara as remissões dos dois manuais → o costume concentra a maioria em ambos">
+      <!--part mj12_mencoes {}-->
+      <figcaption>Ribas trata de mais fontes, mas a maioria das suas remissões à lei também passa pelo costume.</figcaption>
+    </figure>
+  </div>
+  <div class="boa12-ledger">
+    <header>
+      <div>
+        <p class="boa12-kicker">Paula Baptista e Antonio Joaquim Ribas</p>
+        <h3>Um uso pode vencer a lei escrita?</h3>
+      </div>
+      <p>A divergência aparece dentro da doutrina brasileira. Cada jurista precisa explicar o que torna um costume digno de autoridade.</p>
+    </header>
+    <div class="boa12-dispute">
+      <div>
+        <h4>Ribas considera a força própria do uso</h4>
+        <p>Na formulação que Baptista atribui a Ribas, os usos respondem às necessidades da sociedade e podem chegar a revogar leis escritas. No <i>Curso</i>, Ribas examina o desuso e a observância de costumes contrários à lei, especialmente no Brasil.</p>
+        <blockquote>“com a força inhérente e propria de revogar as leis escriptas”
+          <cite>Paula Baptista expondo a tese de Ribas, citado por Flores e Sliwka, p. 549, nota 76.</cite>
+        </blockquote>
+        <a href="#boa12-ribas">Leia a análise das remissões de Ribas ↓</a>
+      </div>
+      <div>
+        <h4>Baptista pergunta quais usos merecem força</h4>
+        <p>Ele contesta a exigência de cem anos para comprovar o costume, mas invoca a lei de 1769 contra a possibilidade de qualquer uso prevalecer. Um costume antigo ainda pode ameaçar a estabilidade ou os bons costumes.</p>
+        <blockquote>“forão usos desta ordem, que derão occasião à promulgação da citada Lei de 18 de Agosto”
+          <cite>Paula Baptista, <i>Compendio</i>, pp. 448–449, citado por Flores e Sliwka, p. 549, nota 76.</cite>
+        </blockquote>
+        <a href="#boa12-baptista">Leia a análise da hermenêutica de Baptista ↓</a>
+      </div>
+    </div>
+    <p class="boa12-inference">É possível defender um modo menos rígido de provar o costume e, ao mesmo tempo, sustentar limites ao seu poder sobre a lei. Prova e autoridade são problemas distintos.</p>
+  </div>
   <div class="margin-run">
     <div class="reading">
-      <h3>Paula Baptista e o poder dos usos</h3>
+      <h3 id="boa12-baptista">Paula Baptista e o poder dos usos</h3>
       <p data-claim="24">No <i>Compendio</i>, todas as referências à lei aparecem na Hermenêutica Jurídica, a parte dedicada à interpretação. A controvérsia incide sobre a prova do costume. Baptista discorda do prazo legal de cem anos para admitir o costume e responde à teoria de Ribas. Nessa teoria, o direito nasce na consciência do povo e os usos continuam a elaborá-lo conforme mudam as necessidades sociais; podem, por isso, revogar leis escritas. Baptista não nega que costumes existam ou sejam úteis. Ele contesta sua força ilimitada: usos podem ser insensatos, prejudicar a estabilidade ou contrariar bons costumes, e a experiência de práticas nocivas teria motivado a repressão da lei de 1769. É uma defesa da lei escrita contra o risco de transformar qualquer uso em autoridade para revogá-la.</p>
       <p data-claim="25">O restante da hermenêutica mostra como Baptista organizava a decisão. A interpretação literal ou lógica parte do texto e do espírito da lei, com atenção às circunstâncias de sua criação; esse cuidado, diz o autor, evita conjecturas arriscadas. Se o texto não resolve o caso, a analogia com outra lei é a etapa seguinte. Só então o art. 16 do Código de Seabra abre caminho aos princípios de direito natural. A interpretação científica considera ainda moral, direito público, história das leis e matéria regulada, além das conexões entre normas e instituições. O Código estrangeiro entra como referência possível, mas a ordem dos passos delimita quando recorrer a cada fundamento.</p>
     </div>
@@ -303,7 +441,7 @@ svg:has(.men12-g:is(:hover, :focus-visible)) .men12-g:not(:is(:hover, :focus-vis
 <aside class="fonte" data-spliced data-source="flores-sliwka-boa-razao-2020/00-texto-integral.txt" data-locator="p. 24"><blockquote><p>se podessemos varrer do pensamento para sempre, como cousa impossível, a idéa de usos desarrezoados, ou de effeitos nocivos á estabilidade das cousas, aos bons costumes, etc, não haveria que receiar dessa omnipotencia dos usos sobre as leis escriptas; mas isto é uma chimera; porquanto a experiência mostra, que tem existido, e podem existir usos máos e insensatos, e tanto assim que, forão usos desta ordem, que derão occasião à promulgação da citada Lei de 18 de Agosto, para serem devidamente reprimidos;</p></blockquote><footer><span>Paula Baptista · Compendio, em Flores e Sliwka</span><span class="loc">549</span></footer></aside>
     <p>A passagem de Baptista oferece a razão para sua divergência com Ribas: a força normativa do costume pode acompanhar necessidades sociais, mas também perpetuar efeitos que prejudicam a estabilidade e os bons costumes. Ele toma a existência desses usos danosos como motivo histórico para o próprio diploma que impõe requisitos. A lei serve, então, como uma resposta positiva a um risco que não desaparece apenas porque a prática é antiga ou aceita por uma comunidade. A discussão do prazo de cem anos se torna parte de uma controvérsia mais ampla sobre quem controla a mudança das leis escritas.</p>
     <p data-src="Flores e Sliwka, p. 24">Em Moraes Carvalho, a proibição dirigida ao advogado também faz parte da recepção. A lei pune a alegação contra o que a regra determina e a interpretação capciosa que procura produzir esse efeito por meio de sofismas. Uma alegação de costume põe o problema sob outro ângulo. O advogado precisa demonstrar que o uso pode funcionar como fonte e apresentar uma alegação que permita ao juiz examiná-lo. A lei serve para fundamentar a pretensão e para conter o modo de argumentar. As quatro remissões do diretório registram essas duas tarefas do foro.</p>
-    <h3>Moraes Carvalho e Antonio Joaquim Ribas</h3>
+    <h3 id="boa12-ribas">Moraes Carvalho e Antonio Joaquim Ribas</h3>
     <p data-claim="26">Na <i>Praxe Forense</i>, de Moraes Carvalho, três das quatro referências tratam dos requisitos para reconhecer ou alegar o costume: uma diz respeito à sua admissão como fonte e duas ao modo de alegá-lo no processo. A quarta referência desloca o foco do juiz para o advogado. A lei também ampara a punição de quem requer contra as leis ou lhes atribui interpretações frívolas e sofísticas. Assim, ela atua tanto na identificação de uma fonte quanto na disciplina do argumento apresentado ao tribunal.</p>
     <!--quote {"src":"flores-sliwka-boa-razao-2020/00-texto-integral.txt","from":"No Praxe Forense, de Moraes Carvalho","to":"novamente com destaque para os costumes.","who":"Flores e Sliwka · A recepção da Lei da Boa Razão","kind":"wide-source"}-->
 <aside class="fonte wide-source" data-spliced data-source="flores-sliwka-boa-razao-2020/00-texto-integral.txt" data-locator="p. 24"><blockquote><p>No Praxe Forense, de Moraes Carvalho, também de grande circulação, são quatro as referências à Lei de 18 de Agosto. Uma sobre os requisitos para a autorização dos usos enquanto fonte do direito; duas também sobre os requisitos para alegar costume enquanto fonte; e uma sobre a proibição aos advogados de requerer contra as leis ou lhes dar “interpretações frivolas e sophisticas”, sob pena de punição. Neste, percebe-se o foco na questão das fontes, novamente com destaque para os costumes.</p></blockquote><footer><span>Flores e Sliwka · A recepção da Lei da Boa Razão</span><span class="loc">549</span></footer></aside>
@@ -358,19 +496,13 @@ svg:has(.men12-g:is(:hover, :focus-visible)) .men12-g:not(:is(:hover, :focus-vis
   </div>
   <!--quote {"src":"flores-sliwka-boa-razao-2020/00-texto-integral.txt","from":"Por fim, propusemos observar as referências","to":"proposta para à continuidade dos trabalhos.","who":"Flores e Sliwka · A recepção da Lei da Boa Razão","kind":"wide-source"}-->
 <aside class="fonte wide-source" data-spliced data-source="flores-sliwka-boa-razao-2020/00-texto-integral.txt" data-locator="p. 26"><blockquote><p>Por fim, propusemos observar as referências à Lei da Boa Razão sob a perspectiva objetiva, considerando as referências diretas ao seu conteúdo na literatura jurídica produzida em meados do século XIX. Aqui, salta aos olhos, de um lado, seu uso como justificação para um elenco de fontes já formado, mas de outro, a tentativa de adequar fontes usuais necessárias na prática brasileira do período, como os costumes, aos rigores de suas disposições. Observou-se, também, a aproximação dos resultados da análise às hipóteses de Hespanha. Uma das formas de prosseguir este estudo é justamente trabalhar com a comparação entre o significado dado à Lei da Boa Razão pela literatura jurídica portuguesa contemporânea à promulgação, com seus desdobramentos, e aquele já observado na brasileira — considerando sobretudo o aspecto prático aqui abordado, levando em conta ainda a circulação legislativa e o conhecimento jurídico. Fica então registrada a proposta para a continuidade dos trabalhos.</p></blockquote><footer><span>Flores e Sliwka · A recepção da Lei da Boa Razão</span><span class="loc">551</span></footer></aside>
-  <div class="spread">
-    <div class="reading">
+  <div class="reading">
       <p data-claim="33">Nos manuais examinados, a lei justifica uma ordem de fontes já praticada e sujeita o costume a requisitos legais. O legalismo está no tratamento das fontes, que a prática ajusta às exigências da lei. A legislação estrangeira e o afastamento do direito romano aparecem com menos relevo. Uma comparação futura com a literatura portuguesa da época da promulgação permitiria apurar a diferença de usos entre os dois foros.</p>
       <p data-claim="34">Baptista invoca a lei de 1769 para reprimir usos nocivos que poderiam revogar as leis escritas. Ribas considera a possibilidade de aplicar costumes contrários à lei, em especial no Brasil.</p>
       <p>A menor presença do direito estrangeiro e do afastamento do direito romano é uma conclusão comparativa sobre esta amostra, não uma afirmação de que esses temas nunca aparecem na prática brasileira. Os autores descrevem diferenças de frequência e de ênfase. Para medir o alcance da reforma com maior precisão, seria preciso comparar esses usos com a literatura portuguesa contemporânea à promulgação — o passo que a conclusão propõe. Os manuais brasileiros já permitem uma conclusão mais delimitada: a lei continuou sendo citada, sobretudo para qualificar fontes que o foro empregava.</p>
       <p>“Legalismo”, aqui, descreve a importância atribuída à lei positiva dentro da relação entre fontes; não significa adesão a uma filosofia política ou a uma teoria abstrata de que só existe direito legislado. A própria amostra contém uma disputa sobre costume, um debate sobre a autoridade da opinião comum, uma discussão de fontes estrangeiras e uma via de decisão por equidade. O traço comum é que os autores citam a lei de 1769 para justificar ou limitar essas operações. A norma funciona como fundamento disponível, mesmo quando o uso que dela se faz não retoma o impulso modernizador português.</p>
       <p>A comparação que falta para encerrar a questão já está indicada: colocar ao lado dessa amostra brasileira os comentários portugueses próximos da promulgação e seus desdobramentos. Só então seria possível medir com mais precisão se o mesmo dispositivo servia para romper com fontes tradicionais em Portugal e para justificar uma ordem já praticada no Brasil. Enquanto essa comparação não for feita, o estudo sustenta uma diferença de usos apoiada nos manuais, não uma afirmação total sobre todas as decisões judiciais de cada país.</p>
       <p>A conclusão preserva, portanto, dois resultados que poderiam parecer contraditórios. A implantação do programa pombalino no Brasil encontrou obstáculos porque as instituições, a circulação dos textos e a composição dos operadores eram diferentes; ainda assim, a lei teve força positiva e apareceu em pontos importantes da prática. Sua incidência mais visível nos manuais recai sobre o costume, uma fonte necessária no contexto brasileiro, enquanto os temas de comparação estrangeira e afastamento do direito romano ficam em segundo plano. A conclusão não reduz a lei a um símbolo: identifica a função concreta que os textos consultados lhe atribuíram.</p>
-    </div>
-    <figure class="instrument boa12-fig" data-genre="instrumento" data-mobile="fits" data-src="Flores e Sliwka, p. 549" data-does="contar · o leitor compara as remissões dos dois manuais → o costume concentra a maioria em ambos">
-      <!--part mj12_mencoes {}-->
-      <figcaption>Ribas trata de mais fontes, mas a maioria das suas remissões à lei também passa pelo costume.</figcaption>
-    </figure>
   </div>
 </section>
 

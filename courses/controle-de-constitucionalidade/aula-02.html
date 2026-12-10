@@ -8,6 +8,133 @@
   <title>Pressupostos do controle · Controle de Constitucionalidade</title>
   <meta name="description" content="Aula 2 · Supremacia, rigidez constitucional e órgão competente: as três condições para que o controle possa acontecer.">
   <link rel="stylesheet" href="assets/controle.css?v=65abbf042f">
+
+  <style>
+    .press-hero h1 { max-width: 15ch; font-size: clamp(2.65rem, 7vw, 6.15rem); }
+    .press-hero .deck { max-width: 47ch; }
+    .press-chapter + .wide > .prosa { text-wrap: pretty; }
+    @media (min-width: 1100px) {
+      body .press-chapter:has(+ .wide > .prosa) > *,
+      body .press-chapter + .wide > .prosa {
+        width: min(100%, 76ch);
+        margin-inline: auto;
+      }
+    }
+    .press-docket {
+      margin: 2rem 0 0;
+      border-block: 1px solid var(--ink);
+      background: var(--paper);
+    }
+    .press-docket figcaption {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .35rem 1rem;
+      padding: .65rem 1rem;
+      border-bottom: 1px solid var(--rule);
+      font: 500 .72rem/1.5 var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .press-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 1.3rem;
+      min-inline-size: 0;
+      margin: 0;
+      padding: .2rem 1rem;
+      border: 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .press-options legend {
+      float: left;
+      margin: 0 .2rem 0 0;
+      padding: .84rem 0;
+      color: var(--ink-2);
+    }
+    .press-options label {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      min-height: 44px;
+      cursor: pointer;
+      font: 600 .9rem/1.35 var(--sans);
+    }
+    .press-options input { margin: 0; accent-color: var(--dif); }
+    .press-options label:has(:checked) { color: var(--dif); }
+    .press-spread { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+    .press-chamber {
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      min-height: 19rem;
+      margin: 0;
+      padding: 1rem;
+      border-right: 1px solid var(--rule);
+      background-color: var(--paper-2);
+      background-image: radial-gradient(var(--grid-major) .8px, transparent .8px);
+      background-size: 14px 14px;
+    }
+    .press-chamber svg { width: min(100%, 400px); height: auto; }
+    .press-chamber text {
+      fill: var(--ink-2);
+      font: 11px var(--mono);
+      letter-spacing: .055em;
+    }
+    .press-seats circle { fill: var(--dif); stroke: var(--dif); stroke-width: 2; }
+    .press-seats .contested { fill: var(--paper); stroke-dasharray: 2 3; }
+    .press-docket:has(#press-demand:checked) .contested { fill: transparent; opacity: .45; }
+    .press-docket:has(#press-decision:checked) .contested { fill: var(--dif); stroke-dasharray: none; }
+    .press-inspection { padding: clamp(1.2rem, 3vw, 2.3rem); align-self: center; }
+    .press-inspection h2 {
+      margin: .45rem 0 .65rem;
+      font: 750 clamp(1.55rem, 3vw, 2.45rem)/1.05 var(--sans);
+      letter-spacing: -.03em;
+      text-wrap: balance;
+    }
+    .press-inspection p { margin: .5rem 0; font-size: 1.04rem; line-height: 1.55; }
+    .press-inspection .press-count { color: var(--dif); }
+    @supports selector(:has(*)) {
+      .press-inspection > section { display: none; }
+      .press-docket:has(#press-object:checked) #press-local,
+      .press-docket:has(#press-demand:checked) #press-claim,
+      .press-docket:has(#press-decision:checked) #press-order { display: block; }
+    }
+    .press-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem 1.4rem;
+      margin: 1rem 0 0;
+      font: 600 .9rem/1.7 var(--sans);
+    }
+    .press-votes { margin: 1.6rem 0 0; padding: 0; border-block: 1px solid var(--ink); }
+    .press-votes figcaption { padding: .65rem 0; }
+    .press-votes table { border-collapse: collapse; width: 100%; font-size: 1rem; background: var(--paper); }
+    .press-votes th, .press-votes td { padding: .65rem .8rem; border-top: 1px solid var(--rule); text-align: left; }
+    .press-votes thead th { font: 650 .86rem/1.4 var(--sans); }
+    .press-votes tbody th { font-weight: 600; }
+    .press-votes .press-denominator {
+      display: block;
+      height: .55rem;
+      width: min(100%, 16rem);
+      margin: .45rem 0 .15rem;
+      background: var(--paper-2);
+      border: 1px solid var(--dif);
+    }
+    .press-denominator::before { content: ''; display: block; width: 60%; height: 100%; background: var(--dif); }
+    .press-reading { max-width: 72ch; padding: 1rem 0 0; }
+    .press-reading dt { font: 700 1.04rem/1.5 var(--sans); margin-top: 1.1rem; }
+    .press-reading dd { margin: .12rem 0 0; }
+    .press-source-list { padding-left: 1.2rem; }
+    @media (max-width: 670px) and (orientation:portrait) {
+      .press-spread { grid-template-columns: minmax(0, 1fr); }
+      .press-chamber { min-height: auto; border-right: 0; border-bottom: 1px solid var(--rule); }
+      .press-chamber svg { width: min(100%, 310px); }
+      .press-options { column-gap: .8rem; }
+      .press-options legend { float: none; width: 100%; padding: .4rem 0 0; }
+      .press-votes th, .press-votes td { padding: .55rem .4rem; }
+    }
+  </style>
 </head>
 <body>
   <nav class="topbar">
@@ -16,39 +143,84 @@
     <button class="theme-toggle" type="button" aria-pressed="false" title="Alternar modo noite"><span class="tt-track" aria-hidden="true"><span class="tt-knob"></span></span><span class="tt-label">Modo noite</span></button>
   </nav>
 
-  <header class="hero">
+  <header class="hero press-hero">
     <div class="kicker label">
       <span>Programa · I.2 · Pressupostos do controle</span>
       <span>Prof. Marcelo Schenk Duque</span>
       <span>UFRGS · DIR03027 · 2026/2</span>
     </div>
     <h1><span class="split">Três condições para controlar</span></h1>
-    <p class="deck">O controle depende de uma Constituição superior às normas que disciplina, de um rito próprio para alterá-la e de um órgão competente para examinar a questão.</p>
-    <div class="titleblock label" role="list">
-      <div role="listitem">Leitura<b>≈ 10 min</b></div>
-      <div role="listitem">Antes<b>Conceito</b></div>
-      <div role="listitem">Depois<b>Natureza do Tribunal Constitucional</b></div>
-    </div>
+    <p class="deck">Uma cidade elegeu onze vereadores. O Ministério Público pediu nove. Para entender por que o Supremo pôde decidir a disputa, comece pelas três condições do controle.</p>
+
+    <figure class="press-docket">
+      <figcaption>
+        <span>Mira Estrela, São Paulo</span>
+        <a href="https://portal.stf.jus.br/jurisprudencia/obterInteiroTeor.asp?classe=RE&amp;numero=197917">STF · RE 197.917 · Inteiro teor ↗</a>
+      </figcaption>
+      <fieldset class="press-options">
+        <legend class="label">Leia o processo</legend>
+        <label><input type="radio" name="press-case" id="press-object" checked> Lei municipal</label>
+        <label><input type="radio" name="press-case" id="press-demand"> Pedido do MP</label>
+        <label><input type="radio" name="press-case" id="press-decision"> Decisão do STF</label>
+      </fieldset>
+      <div class="press-spread">
+        <div class="press-chamber" aria-hidden="true">
+          <svg viewBox="0 0 360 174" focusable="false">
+            <g fill="none" stroke="var(--grid-major)">
+              <path d="M17 143a163 117 0 0 1 326 0M70 143a110 77 0 0 1 220 0"/>
+              <path d="M19 146h322M180 21v122" stroke-dasharray="2 4"/>
+              <path d="M151 143v-21h58v21"/>
+            </g>
+            <g class="press-seats">
+              <circle class="contested" cx="37" cy="110" r="11"/>
+              <circle cx="62" cy="73" r="11"/>
+              <circle cx="111" cy="45" r="11"/>
+              <circle cx="180" cy="35" r="11"/>
+              <circle cx="249" cy="45" r="11"/>
+              <circle cx="298" cy="73" r="11"/>
+              <circle class="contested" cx="323" cy="110" r="11"/>
+              <circle cx="93" cy="118" r="11"/>
+              <circle cx="143" cy="87" r="11"/>
+              <circle cx="217" cy="87" r="11"/>
+              <circle cx="267" cy="118" r="11"/>
+            </g>
+            <text x="180" y="166" text-anchor="middle">CÂMARA MUNICIPAL · CADA PONTO É UMA CADEIRA</text>
+          </svg>
+        </div>
+        <div class="press-inspection" aria-live="polite">
+          <section id="press-local">
+            <span class="label press-count">11 cadeiras na Lei Orgânica</span>
+            <h2>A norma sob exame</h2>
+            <p>O Município fixou a composição da Câmara no art. 6º, parágrafo único, da Lei Orgânica nº 226/1990. A disposição local é o <strong>objeto</strong> do controle.</p>
+          </section>
+          <section id="press-claim">
+            <span class="label press-count">9 cadeiras na composição pedida</span>
+            <h2>O parâmetro da contestação</h2>
+            <p>O Ministério Público invocou a proporcionalidade exigida pelo art. 29, IV, da Constituição então vigente. Pediu em ação civil pública a redução de 11 para 9 cadeiras.</p>
+          </section>
+          <section id="press-order">
+            <span class="label press-count">9 na nova composição · mandatos em curso preservados</span>
+            <h2>Validade e efeitos têm respostas próprias</h2>
+            <p>O Plenário do STF declarou a disposição inconstitucional no recurso extraordinário. Determinou a adequação depois do trânsito em julgado e preservou os mandatos em curso.</p>
+          </section>
+        </div>
+      </div>
+    </figure>
+    <nav class="press-nav" aria-label="Nesta aula">
+      <a href="#c1">Supremacia</a>
+      <a href="#c2">Rigidez</a>
+      <a href="#c3">Competência</a>
+      <a href="#c4">Leia o julgamento</a>
+      <a href="#recap">Retome o raciocínio</a>
+    </nav>
   </header>
 
-  <section class="chapter" aria-labelledby="c0">
-    <span class="num" aria-hidden="true">00</span>
-    <h2 id="c0">Três condições para o controle</h2>
-    <p class="lede">A Constituição precisa ocupar posição superior, ter um rito próprio de alteração e ser protegida por órgãos com competência para examiná-la.</p>
-  </section>
-  <div class="wide"><div class="prosa">
-    <p>A <a href="aula-01.html">Aula 01</a> separou o objeto, cuja validade se discute, do parâmetro constitucional usado para medi-lo. O vínculo mostra em que ponto os dois se encontram. Este passo pergunta o que precisa existir para que essa comparação produza uma decisão de controle.</p>
-    <p>O RE 197.917/SP, sobre a composição da Câmara de Mira Estrela, põe uma lei municipal diante de uma regra da Constituição. O caso permite acompanhar a relação entre supremacia, rigidez e competência judicial sem criar um país ou uma norma fictícia.</p>
-    <p>O Ministério Público questionou a composição de uma Câmara com 11 vereadores para um município de 2.651 habitantes. A demanda se apoiava na regra de proporcionalidade do art. 29, IV, em sua redação original. Antes de avaliar a pretensão, é preciso saber por que a Constituição pode servir de parâmetro, como sua posição se distingue da lei municipal e qual órgão tem competência para examinar o conflito.</p>
-  </div></div>
-
-  <section class="chapter" aria-labelledby="c1">
-    <span class="num" aria-hidden="true">01</span>
-    <h2 id="c1">Supremacia: a Constituição como parâmetro</h2>
+  <section class="chapter press-chapter" aria-labelledby="c1">
+    <h2 id="c1">Qual norma serve de medida?</h2>
     <p class="lede">A supremacia dá à Constituição posição superior e força vinculante para os poderes públicos.</p>
   </section>
   <div class="wide"><div class="prosa">
-    <p>A supremacia constitucional organiza as normas em níveis. A Constituição estabelece a estrutura do Estado e os limites para a produção dos demais atos normativos. Uma lei só conserva validade se for compatível com o parâmetro constitucional que lhe dá fundamento.</p>
+    <p>A <strong>supremacia constitucional</strong> organiza as normas em níveis. Na <a href="aula-01.html">aula sobre o conceito de controle</a>, separamos a norma em exame da norma que serve de medida. A supremacia explica por que a segunda pode condicionar a validade da primeira. A Constituição estabelece a estrutura do Estado e os limites para a produção dos demais atos normativos. Uma lei só conserva validade se for compatível com o parâmetro constitucional que lhe dá fundamento.</p>
     <p>Mira Estrela oferece um exemplo brasileiro dessa comparação. A Lei Orgânica municipal nº 226, de 1990, fixou em 11 o número de vereadores. A redação original do art. 29, IV, da Constituição vinculava a composição das câmaras municipais à população. A controvérsia confrontava uma regra local com esse parâmetro federal.</p>
     <p>O objeto era o parágrafo único do art. 6º da Lei Orgânica; o parâmetro, o art. 29, IV, na redação aplicável à época. O parâmetro não era a Constituição inteira em abstrato, mas a regra então relacionada à composição das câmaras municipais. Separar esses dois pontos evita chamar de inconstitucional qualquer desacordo entre textos: a análise depende de uma norma inferior comparada com uma regra constitucional pertinente.</p>
     <p>Uma lei municipal pode disciplinar assuntos locais, mas continua subordinada à Constituição Federal. A autonomia municipal opera dentro da ordem constitucional, que distribui poderes entre União, Estados, Distrito Federal e Municípios. No caso de Mira Estrela, a regra federal sobre o número de vereadores oferecia uma medida pertinente para examinar a disposição da Lei Orgânica.</p>
@@ -57,65 +229,68 @@
     <p>Supremacia responde qual norma condiciona as demais. Ela ainda não descreve como o próprio texto constitucional pode mudar nem quem recebeu poder para resolver a controvérsia. A posição hierárquica define a direção da comparação; o procedimento e a competência completam a estrutura do controle.</p>
   </div></div>
 
-  <section class="chapter" aria-labelledby="c2">
-    <span class="num" aria-hidden="true">02</span>
-    <h2 id="c2">Rigidez: o procedimento de reforma</h2>
+  <section class="chapter press-chapter" aria-labelledby="c2">
+    <h2 id="c2">Como se altera a norma superior?</h2>
     <p class="lede">A rigidez distingue a reforma constitucional do processo legislativo usado para produzir normas inferiores.</p>
   </section>
   <div class="wide"><div class="prosa">
-    <p>Uma Constituição rígida pode ser alterada, mas a reforma segue um procedimento mais exigente que o processo legislativo ordinário. Essa diferença formal conserva a Constituição como medida de validade das leis. Se a norma superior pudesse ser alterada pelo mesmo procedimento da lei comum, a separação entre o parâmetro e o ato examinado perderia estabilidade.</p>
+    <p>A <strong>rigidez constitucional</strong> reserva a reforma a um procedimento mais exigente que o processo legislativo ordinário. Essa diferença formal conserva a Constituição como medida de validade das leis. Se a norma superior pudesse ser alterada pelo mesmo procedimento da lei comum, a separação entre o parâmetro e o ato examinado perderia estabilidade.</p>
     <p>Supremacia e rigidez respondem a perguntas diferentes. A primeira situa a Constituição acima das normas que dela retiram validade; a segunda reserva sua reforma a um caminho formal distinto. Se ambos os textos pudessem ser produzidos pelo mesmo procedimento, uma incompatibilidade poderia ser tratada apenas como revogação da regra anterior pela posterior. A distinção formal permite examinar a lei diante do parâmetro constitucional, em vez de resolver o conflito só pela ordem de edição.</p>
     <p>O art. 60, § 2º, da Constituição exige que uma proposta de emenda seja discutida e votada em cada Casa do Congresso, em dois turnos. A aprovação depende de três quintos dos votos dos respectivos membros em ambos os turnos. São quatro votações qualificadas ao todo: duas na Câmara e duas no Senado. O quórum incide em cada uma delas, não apenas no resultado final da tramitação.</p>
-    <p>“Em cada Casa” importa para a contagem. As votações da Câmara e do Senado não se somam para formar um quórum conjunto; cada uma das quatro deliberações precisa alcançar a fração constitucional. O texto permite verificar as etapas sem reduzir o procedimento a uma referência genérica a “maioria qualificada”.</p>
-    <p>O art. 65, caput, descreve a revisão, pela outra Casa, de um projeto de lei aprovado. Essa etapa ocorre em um turno. O caput trata dessa fase de revisão; a comparação não é uma descrição completa de todas as etapas de aprovação de uma lei ordinária.</p>
+    <p>“Em cada Casa” importa para a contagem. Cada uma das quatro deliberações precisa alcançar três quintos do total de membros da respectiva Casa. Com a composição de 513 deputados e 81 senadores, isso exige pelo menos 308 e 49 votos, respectivamente. A contagem é feita sobre os membros de cada Casa, mesmo quando há ausências. O texto permite verificar as etapas sem reduzir o procedimento a uma referência genérica a “maioria qualificada”.</p>
+    <p>O art. 65, caput, descreve a revisão, pela outra Casa, de um projeto de lei aprovado. Essa etapa ocorre em um turno. Se a revisora aprovar o texto, o projeto segue para sanção ou promulgação, conforme o caso. Se emendar o texto, ele volta à Casa iniciadora. Já a emenda aprovada é promulgada pelas Mesas da Câmara e do Senado, nos termos do art. 60, § 3º. Por isso a emenda segue um percurso próprio até o fim, inclusive depois das votações.</p>
     <p>O art. 60 também limita o poder de reforma pelo conteúdo. O § 4º impede deliberação de proposta tendente a abolir a forma federativa, o voto direto, secreto, universal e periódico, a separação dos Poderes ou os direitos e garantias individuais. A maioria qualificada satisfaz uma exigência de votação; não remove esses limites materiais. Assim, o controle pode examinar tanto o respeito ao rito de emenda quanto a compatibilidade da proposta com as barreiras que a Constituição estabeleceu.</p>
     <p>A expressão “tendente a abolir” delimita essa proteção: não é qualquer alteração de uma regra sobre esses temas que o § 4º proíbe. O exame recai sobre o efeito da proposta em relação aos núcleos que o dispositivo enumera. O quórum e os turnos respondem se o rito foi observado; a análise do conteúdo pergunta se o poder de reforma ultrapassou os limites que recebeu.</p>
     <p>Rigidez não significa imutabilidade. A Constituição admite reformas feitas pelo procedimento próprio, mas o poder derivado permanece condicionado pelos requisitos formais e materiais do art. 60. A rigidez preserva a diferença entre reforma constitucional e legislação comum sem congelar todo o texto.</p>
   </div></div>
-  <div class="scrolly">
-    <div class="stage" aria-hidden="true"><figure data-mobile="redraw"><div class="d-only">
-      <svg id="p-art-compare" class="panel fig figkit on" viewBox="0 0 560 438" role="img" aria-label="Trechos da Constituição Federal: art. 60, parágrafo 2º, e art. 65"><text x="16" y="27" style="font-family:var(--mono);font-size:16px;font-weight:700;letter-spacing:.08em;fill:var(--ink-2)">COMPARE OS TURNOS E O QUÓRUM</text><path d="M16 44H526L544 62V226H16Z" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"/><path d="M526 44V62H544" style="fill:var(--paper-2);stroke:var(--ink);stroke-width:1"/><text x="280" y="74" text-anchor="middle" style="font-family:var(--mono);font-size:16px;font-weight:700;letter-spacing:.12em;fill:var(--ink)">CF/88 · ART. 60, § 2º</text><text x="32" y="100" style="font-family:var(--serif,serif);font-size:17px;fill:var(--ink)">A proposta será discutida e votada em cada Casa do</text><text x="32" y="128" style="font-family:var(--serif,serif);font-size:17px;fill:var(--ink)">Congresso Nacional, em dois turnos, considerando-se</text><text x="32" y="156" style="font-family:var(--serif,serif);font-size:17px;fill:var(--ink)">aprovada se obtiver, em ambos, três quintos dos votos</text><text x="32" y="184" style="font-family:var(--serif,serif);font-size:17px;fill:var(--ink)">dos respectivos membros.</text><path d="M16 240H526L544 258V422H16Z" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"/><path d="M526 240V258H544" style="fill:var(--paper-2);stroke:var(--ink);stroke-width:1"/><text x="280" y="270" text-anchor="middle" style="font-family:var(--mono);font-size:16px;font-weight:700;letter-spacing:.12em;fill:var(--ink)">CF/88 · ART. 65, CAPUT</text><text x="32" y="296" style="font-family:var(--serif,serif);font-size:17px;fill:var(--ink)">O projeto de lei aprovado por uma Casa será revisto pela</text><text x="32" y="324" style="font-family:var(--serif,serif);font-size:17px;fill:var(--ink)">outra, em um só turno de discussão e votação, e enviado</text><text x="32" y="352" style="font-family:var(--serif,serif);font-size:17px;fill:var(--ink)">à sanção ou promulgação, se a Casa revisora o aprovar,</text><text x="32" y="380" style="font-family:var(--serif,serif);font-size:17px;fill:var(--ink)">ou arquivado, se o rejeitar.</text></svg>
-      </div><div class="m-only"><svg viewBox="0 0 350 434" role="img" aria-label="COMPARE OS TURNOS E O QUÓRUM"><path d="M20,56 V392" fill="none" stroke="var(--dif)" stroke-width="1.8"/><text x="12" y="22" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink-2)" letter-spacing="0.06em">COMPARE OS TURNOS E O QUÓRUM</text><path d="M12,36 H338" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="40" y="60" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">CF/88 · ART. 60, § 2º</text><text x="40" y="80" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">A proposta será discutida e</text><text x="40" y="100" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">votada em cada Casa do ·</text><text x="40" y="120" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">Congresso Nacional, em dois</text><text x="40" y="140" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">turnos, considerando-se</text><path d="M40,158 H338" fill="none" stroke="var(--grid-major)" stroke-width="0.9"/><text x="40" y="172" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">APROVADA SE OBTIVER, EM</text><text x="40" y="192" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">AMBOS, TRÊS QUINTOS DOS VOTOS</text><text x="40" y="212" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">dos respectivos membros. ·</text><text x="40" y="232" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">CF/88 · ART. 65, CAPUT</text><path d="M40,250 H338" fill="none" stroke="var(--grid-major)" stroke-width="0.9"/><text x="40" y="264" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">O PROJETO DE LEI APROVADO POR</text><text x="40" y="284" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">UMA CASA SERÁ REVISTO PELA</text><text x="40" y="304" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">outra, em um só turno de</text><text x="40" y="324" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">discussão e votação, e enviado</text><text x="40" y="344" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">· à sanção ou promulgação, se a</text><text x="40" y="364" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">Casa revisora o aprovar,</text><path d="M40,382 H338" fill="none" stroke="var(--grid-major)" stroke-width="0.9"/><text x="40" y="396" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">OU ARQUIVADO, SE O REJEITAR.</text><circle cx="20" cy="56" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/><circle cx="20" cy="168" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/><circle cx="20" cy="260" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/><circle cx="20" cy="392" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/></svg></div><figcaption><span>Fig. 1 · Dois procedimentos constitucionais</span></figcaption>
-    </figure></div>
-    <div class="steps"><div class="step" data-panel="p-art-compare" data-slides="Slides 4–7">
-      <div class="card">
-        <span class="label">Ritos em comparação</span>
-        <h3>A Constituição pode mudar por um procedimento próprio</h3>
-        <p>A emenda tem procedimento mais exigente que a revisão de um projeto de lei: o art. 60, § 2º, exige dois turnos e três quintos em cada Casa; o art. 65, caput, prevê um turno para a revisão.</p>
-      </div>
-    </div></div>
+
+  <div class="wide">
+    <figure class="press-votes">
+      <figcaption class="label">Quatro deliberações independentes · Art. 60, § 2º</figcaption>
+      <table>
+        <thead><tr><td></td><th scope="col">Primeiro turno</th><th scope="col">Segundo turno</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Câmara</th><td>308 de 513<span class="press-denominator" aria-hidden="true"></span></td><td>308 de 513<span class="press-denominator" aria-hidden="true"></span></td></tr>
+          <tr><th scope="row">Senado</th><td>49 de 81<span class="press-denominator" aria-hidden="true"></span></td><td>49 de 81<span class="press-denominator" aria-hidden="true"></span></td></tr>
+        </tbody>
+      </table>
+    </figure>
   </div>
 
-  <section class="chapter" aria-labelledby="c3">
-    <span class="num" aria-hidden="true">03</span>
-    <h2 id="c3">Competência: quem examina o conflito?</h2>
+  <section class="chapter press-chapter" aria-labelledby="c3">
+    <h2 id="c3">Quem pode decidir o conflito?</h2>
     <p class="lede">A Constituição precisa atribuir a algum órgão o poder de examinar a compatibilidade de uma norma inferior com o parâmetro constitucional.</p>
   </section>
   <div class="wide"><div class="prosa">
-    <p>O órgão competente depende do sistema de controle. Há controle político, exercido por autoridades que não integram o Judiciário, e controle jurisdicional, feito por órgãos judiciais ou por uma Corte Constitucional. O veto presidencial por inconstitucionalidade, previsto no art. 66, § 1º, é um exemplo de controle político preventivo: o Presidente examina um projeto antes da promulgação e pode vetá-lo por entender que contraria a Constituição. A revisão ocorre no Executivo durante a formação da lei; o caso de Mira Estrela, por sua vez, chegou ao Judiciário depois que a regra municipal já era aplicada.</p>
+    <p>A <strong>competência</strong> identifica quem recebeu poder jurídico para examinar a questão. O órgão competente depende do sistema de controle. Há controle político, exercido por autoridades que não integram o Judiciário, e controle jurisdicional, feito por órgãos judiciais ou por uma Corte Constitucional. O veto presidencial por inconstitucionalidade, previsto no art. 66, § 1º, é um exemplo de controle político preventivo: o Presidente examina um projeto antes da promulgação e pode vetá-lo por entender que contraria a Constituição. A revisão ocorre no Executivo durante a formação da lei; o caso de Mira Estrela, por sua vez, chegou ao Judiciário depois que a regra municipal já era aplicada.</p>
     <p>Essas duas formas não devem ser confundidas com as categorias difuso e concentrado. “Político” e “jurisdicional” identificam a natureza do órgão que examina a questão. “Difuso” e “concentrado” indicam como a competência judicial se distribui: no modelo difuso, vários órgãos judiciais podem examinar a norma nos processos que conduzem; no concentrado, determinadas ações constitucionais são reservadas a uma Corte. O Brasil combina os dois desenhos jurisdicionais.</p>
     <p>Também há uma distinção entre a posição da questão no processo e a forma como a competência se distribui. A questão é incidental quando a validade da norma aparece como etapa necessária para resolver outra pretensão, como numa ação civil pública. É principal quando a ação tem por objeto discutir a própria compatibilidade da norma com a Constituição. Assim, “incidental” não quer dizer “difuso” por definição, embora o caso concreto seja uma via típica de controle difuso.</p>
+    <p>No controle difuso, o juiz de primeiro grau pode examinar a questão no caso que julga. Quando a declaração cabe a um tribunal, o art. 97 reserva a declaração de inconstitucionalidade à maioria absoluta de seus membros ou dos membros do órgão especial. A <a href="https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26&amp;sumula=1216">Súmula Vinculante 10</a> alcança também a decisão do órgão fracionário que afasta a incidência da norma por fundamento constitucional sem declarar a inconstitucionalidade expressamente. O art. 949, parágrafo único, do CPC dispensa a remessa ao plenário ou ao órgão especial quando esses órgãos do próprio tribunal ou o Plenário do STF já se pronunciaram sobre a questão. A regra sobre quem julga e a regra sobre como o tribunal delibera operam juntas.</p>
+    <p>O art. 102 atribui precipuamente ao STF a guarda da Constituição. O mesmo Tribunal pode examinar a validade de uma norma como questão surgida em recurso extraordinário e julgar, em processo de sua competência originária, uma ação direta. Para entender a decisão, observe como a controvérsia chegou ao órgão e qual providência foi pedida. A <a href="aula-03.html">aula seguinte</a> aprofunda o que significa conferir a guarda da Constituição a um tribunal.</p>
     <p>O pressuposto trata da atribuição jurídica de poder, não do prestígio ou da posição política do órgão. Um sistema pode confiar questões constitucionais a juízes comuns, a uma Corte especializada ou a ambos. O importante é que a ordem jurídica indique quem pode examinar o conflito e por qual via a questão chega a esse órgão.</p>
     <p>Jurisdição constitucional nomeia a atuação judicial em questões constitucionais; controle de constitucionalidade é uma operação mais específica, que confronta uma norma inferior com o parâmetro constitucional e decide sobre sua validade. Um juiz pode aplicar diretamente um direito constitucional sem afastar outra norma. Nesse caso, resolve questão constitucional, mas não realiza necessariamente controle de validade.</p>
   </div></div>
 
-  <section class="chapter" aria-labelledby="c4">
-    <span class="num" aria-hidden="true">04</span>
-    <h2 id="c4">Mira Estrela: a questão dentro do processo</h2>
+  <section class="chapter press-chapter" aria-labelledby="c4">
+    <h2 id="c4">O que o Supremo precisou decidir</h2>
     <p class="lede">O caso mostra como uma norma municipal chega ao exame judicial de compatibilidade com a Constituição.</p>
   </section>
   <div class="wide"><div class="prosa">
-    <p class="caso"><span class="label">RE 197.917/SP · Mira Estrela</span>O Município tinha 2.651 habitantes e sua Lei Orgânica previa 11 vereadores. O Ministério Público de São Paulo ajuizou uma ação civil pública para reduzir a composição a nove, com base na regra de proporcionalidade do art. 29, IV, da Constituição em sua redação original.</p>
-    <p><strong>Questão.</strong> O pedido de redução a nove vereadores se apoiava na relação proporcional entre população e composição da Câmara prevista pelo art. 29, IV. A ação também pedia a devolução de subsídios e requeria a declaração incidental de inconstitucionalidade da regra local. A validade da Lei Orgânica aparecia como questão necessária para resolver a pretensão concreta, não como objeto isolado de uma ação direta.</p>
-    <p><strong>Parâmetro e aplicação.</strong> O STF examinou o parágrafo único do art. 6º da Lei Orgânica municipal à luz do art. 29, IV. A regra federal da época vinculava o número de vereadores à população; a lei municipal fixava a composição em 11 para Mira Estrela. O Tribunal acolheu parcialmente o recurso e declarou a norma local inconstitucional incidenter tantum. A controvérsia, portanto, não era apenas sobre a conveniência de ter mais ou menos representantes, mas sobre a compatibilidade do número definido localmente com o critério constitucional aplicável.</p>
-    <p><strong>Resultado.</strong> O número nove era a medida pedida pelo Ministério Público. O STF acolheu parcialmente o recurso e determinou que a Câmara ajustasse sua composição aos parâmetros do julgamento depois do trânsito em julgado, respeitando os mandatos então em curso. O resultado distingue a pretensão inicial do comando judicial e mostra como uma questão incidental pode ser examinada dentro de uma ação concreta.</p>
-    <p>No caso, supremacia forneceu o parâmetro federal, rigidez distinguiu a Constituição da Lei Orgânica municipal e a jurisdição indicou o órgão capaz de examinar o conflito. Esses pressupostos abriram a via de controle; a conclusão sobre a lei veio do juízo de compatibilidade feito no processo. Os efeitos temporais do julgamento voltam na <a href="aula-08.html">Aula 08</a>.</p>
+    <p>Na redação original do art. 29, IV, a Constituição exigia proporcionalidade à população e indicava faixas com números mínimos e máximos de vereadores. Mira Estrela tinha 2.651 habitantes, segundo o voto do relator. Onze cadeiras cabiam na faixa numérica em que o Município se encontrava. A divergência era sobre o efeito jurídico da exigência de proporcionalidade dentro dessa faixa.</p>
+    <dl class="press-reading">
+      <dt>Primeiro, identifique o que o Ministério Público pediu.</dt>
+      <dd>Na ação civil pública, o Ministério Público de São Paulo buscou a redução da Câmara de onze para nove vereadores e formulou também pedido de restituição de subsídios. A aplicação da regra local determinava a composição da Câmara. Examinar sua validade era um passo necessário para apreciar essas pretensões.</dd>
+      <dt>Em seguida, separe as duas leituras do art. 29, IV.</dt>
+      <dd>O juízo de primeiro grau acolheu em parte o pedido. O Tribunal de Justiça de São Paulo reformou a sentença. No Supremo, a controvérsia foi se a autonomia local permitia escolher o número dentro da faixa ou se a proporcionalidade era um comando exigível mesmo dentro daqueles limites. A maioria deu força própria à proporcionalidade e concluiu que, para aquela população, cabiam nove cadeiras.</dd>
+      <dt>Por fim, leia o dispositivo e observe quando a decisão produz efeito.</dt>
+      <dd>O Plenário deu provimento parcial ao recurso extraordinário e declarou a inconstitucionalidade incidental do dispositivo municipal. O acórdão determinou a adequação após o trânsito em julgado e preservou os mandatos em exercício. Portanto, a conclusão sobre validade e o destino dos mandatos exigiram decisões distintas. A <a href="aula-08.html">aula sobre os efeitos</a> retoma essa diferença.</dd>
+    </dl>
+    <p>Os três pressupostos permitem formular e decidir a controvérsia. A supremacia dá força à regra federal, a rigidez impede que a Lei Orgânica altere o parâmetro e a jurisdição permite decidir o recurso. A conclusão de que onze cadeiras feriam a Constituição exigiu ainda interpretar o art. 29 e aplicá-lo à população do Município. O texto desse artigo mudou depois do julgamento. Para acompanhar o acórdão, use a redação histórica.</p>
   </div></div>
 
-  <section class="chapter" aria-labelledby="recap">
-    <span class="num" aria-hidden="true">↺</span>
-    <h2 id="recap">Recapitulação</h2>
-    <p class="lede">A análise começa identificando a norma comparada, o parâmetro, o procedimento de reforma e o órgão competente.</p>
+  <section class="chapter press-chapter" aria-labelledby="recap">
+    <h2 id="recap">Retome o raciocínio</h2>
+    <p class="lede">Reconstrua o caminho da norma discutida até a decisão. Em Mira Estrela, explicar por que a Constituição podia servir de medida era apenas o primeiro passo.</p>
   </section>
   <div class="wide">
     <div class="chave"><span class="label">Roteiro</span>Qual norma está em exame? Qual texto constitucional serve de parâmetro? Qual é o procedimento próprio de reforma? Que órgão pode decidir a questão?</div>
@@ -127,6 +302,14 @@
     </div>
   </div>
 
+  <div class="wide"><div class="prosa">
+    <h2>Fontes para voltar ao texto</h2>
+    <ul class="press-source-list">
+      <li>Marcelo Schenk Duque, <em>Controle de Constitucionalidade (Pressupostos)</em>, slides 2–8, e plano de ensino de DIR03027, unidade I.2.</li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm">Constituição Federal</a>, arts. 29, 60, 65, 66, 97 e 102. A redação do art. 29 usada na aula consta do acórdão.</li>
+      <li><a href="https://portal.stf.jus.br/jurisprudencia/obterInteiroTeor.asp?classe=RE&amp;numero=197917">STF, RE 197.917/SP</a>, rel. Min. Maurício Corrêa, Plenário, j. 24 mar. 2004. Compare a ementa e o dispositivo com o relatório e o voto do relator.</li>
+    </ul>
+  </div></div>
   <nav class="endnav" aria-label="Aulas vizinhas">
     <a href="aula-01.html"><span>← Aula anterior</span>Conceito</a>
     <a href="aula-03.html" style="text-align:right"><span>Aula seguinte →</span>Natureza do Tribunal Constitucional</a>

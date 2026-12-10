@@ -5,6 +5,7 @@ Indexes:
   - Courses (title, slug, href)
   - Lessons (title, course, reading time, deck snippet, href)
   - Chapters (h2 heading, parent lesson, #anchor)
+  - Lesson paragraphs and their anchors (lazy-loaded search-prose.json)
   - Legal glossary terms (<span class="term" data-def="...">, deduplicated with lesson link)
   - Statute articles & Súmulas cited in lesson headers/chapters (e.g., art. 421, CDC 26, Súmula 413)
 
@@ -13,10 +14,12 @@ Usage: python3 tools/build_search.py
 from __future__ import annotations
 import html, json, re, unicodedata
 from pathlib import Path
+from html.parser import HTMLParser
 
 ROOT = Path(__file__).resolve().parents[1]
 COURSES_DIR = ROOT / 'courses'
 OUT = ROOT / 'assets' / 'search-index.json'
+PROSE_OUT = ROOT / 'assets' / 'search-prose.json'
 
 COURSE_NAMES = {
     'teoria-geral-dos-contratos': 'Teoria Geral dos Contratos',
@@ -38,8 +41,52 @@ def fold(s: str) -> str:
     return ''.join(c for c in unicodedata.normalize('NFKD', s.lower()) if not unicodedata.combining(c))
 
 
-def build() -> dict:
+class ProseParser(HTMLParser):
+    """Collect unique main-body paragraphs and the section they belong to."""
+    SKIP = {'script', 'style', 'svg', 'noscript', 'template'}
+
+    def __init__(self, has_main=True):
+        super().__init__(convert_charrefs=True)
+        self.main_depth = 0 if has_main else 1
+        self.skip_depth = 0
+        self.sections = []
+        self.current = None
+        self.paragraphs = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == 'main':
+            self.main_depth += 1
+        if not self.main_depth:
+            return
+        if tag in self.SKIP:
+            self.skip_depth += 1
+        if tag == 'section':
+            self.sections.append(attrs.get('id', ''))
+        if tag == 'p' and not self.skip_depth:
+            self.current = {'parts': [], 'anchor': next((x for x in reversed(self.sections) if x), '')}
+
+    def handle_endtag(self, tag):
+        if self.main_depth and tag == 'p' and self.current is not None:
+            text = re.sub(r'\s+', ' ', ''.join(self.current['parts'])).strip()
+            if len(text) >= 35:
+                self.paragraphs.append((text, self.current['anchor']))
+            self.current = None
+        if self.main_depth and tag == 'section' and self.sections:
+            self.sections.pop()
+        if self.main_depth and tag in self.SKIP and self.skip_depth:
+            self.skip_depth -= 1
+        if tag == 'main' and self.main_depth:
+            self.main_depth -= 1
+
+    def handle_data(self, data):
+        if self.current is not None and not self.skip_depth:
+            self.current['parts'].append(data)
+
+
+def build(quiet=False) -> dict:
     items = []
+    prose = []
     seen_terms = set()
     courses_meta = []
 
@@ -86,6 +133,19 @@ def build() -> dict:
                 'd': deck,
                 'u': rel,
             })
+
+            # Body prose lives in main.lesson-body on current lessons. Older
+            # pages without <main> are handled as body content by the parser.
+            parser = ProseParser(bool(re.search(r'<main\b', raw, re.I)))
+            parser.feed(raw)
+            seen_paragraphs = set()
+            for paragraph, anchor in parser.paragraphs:
+                key = fold(paragraph)
+                if key in seen_paragraphs:
+                    continue  # responsive copies and repeated source blocks
+                seen_paragraphs.add(key)
+                prose.append({'c': slug, 't': label, 'x': paragraph,
+                              'u': f'{rel}#{anchor}' if anchor else rel})
 
             # Chapters & h3 subheadings
             seen_ch = set()
@@ -164,8 +224,10 @@ def build() -> dict:
 
     data = {'courses': courses_meta, 'items': items}
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    PROSE_OUT.write_text(json.dumps(prose, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     counts = {k: sum(1 for x in items if x['k'] == k) for k in ('c', 'l', 'h', 't', 'a')}
-    print(f'search-index: {len(items)} items ({counts}), {OUT.stat().st_size / 1024:.1f} KB -> {OUT.relative_to(ROOT)}')
+    if not quiet:
+        print(f'search-index: {len(items)} items ({counts}), {OUT.stat().st_size / 1024:.1f} KB; prose: {len(prose)} paragraphs, {PROSE_OUT.stat().st_size / 1024:.1f} KB')
     return data
 
 
