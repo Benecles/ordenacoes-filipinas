@@ -141,15 +141,11 @@ class ContractTests(unittest.TestCase):
         for css in ['@media (max-width:760px) and (orientation:portrait){p{color:blue}}', '@media(min-width:800px){p{color:blue}}', '/* @media(max-width:100px){} */']:
             self.assertFalse(lc.media_parity('<style>' + css + '</style>'))
 
-    def test_shell_uses_same_word_counter(self):
-        with patch.object(lc, 'word_report', return_value={'totals': {'own_prose': 7000}}) as counter:
+    def test_shell_has_no_word_cap_or_floor(self):
+        with patch.object(lc, 'word_report', return_value={'totals': {'own_prose': 70000}}):
             findings = shell.lints('<p>One word</p>', 'lesson')
-        counter.assert_called_once()
-        self.assertTrue(any('7000 own-prose words' in f for f in findings))
-
-    def test_shell_has_no_word_floor_only_cap(self):
-        findings = shell.lints('<p>Texto breve</p>', 'lesson')
-        self.assertFalse(any('C53:' in f for f in findings))
+        self.assertFalse(any('words' in f for f in findings))
+        self.assertFalse(any('words' in f for f in shell.lints('<p>Texto breve</p>', 'lesson')))
 
     def test_shell_calls_lesson_checker_and_checks_all_page_contracts(self):
         with tempfile.TemporaryDirectory() as tmp:

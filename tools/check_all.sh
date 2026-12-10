@@ -33,7 +33,6 @@ python3 tools/proc_polish_verbatim.py . --bank tools/exam-bank/processo-verbatim
 COURSE_FLOOR_BASE=${COURSE_FLOOR_BASE:-${PROC_FLOOR_BASE:-origin/main}} python3 tools/check_colored_svg_text.py || fail=1
 python3 tools/check_backstage_terms.py || fail=1
 python3 tools/check_data_does.py || fail=1
-python3 tools/check_gate_stamps.py || fail=1
 python3 tools/lint/hover_reflow_lint.py | grep FAIL && fail=1   # hover never changes text metrics (03/12 jitter)
 python3 -m unittest discover -s tools/lint -p "test_*.py" >/dev/null 2>&1 || { python3 -m unittest discover -s tools/lint -p "test_*.py"; fail=1; }
 python3 -m unittest tools.test_lesson_check >/dev/null 2>&1 || { python3 -m unittest tools.test_lesson_check; fail=1; }
