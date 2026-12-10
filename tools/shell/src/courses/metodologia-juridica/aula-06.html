@@ -23,6 +23,12 @@ bar: Aula 06 · O jurista hispano-colonial
 .mj06-step-fig { max-width: 400px; width: 100%; margin-inline: auto !important; }
 .lesson-body .scrolly.gloss-run.spread { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 40px; align-items: center; }
 .lesson-body .scrolly.gloss-run > figure.mj06-step-fig { position: static; top: auto; align-self: center; margin-top: 0 !important; }
+.lesson-body .scrolly.gloss-run.mj06-pin { align-items: start; }
+@media (min-width: 761px) {
+  .lesson-body .scrolly.gloss-run.mj06-pin > figure.mj06-step-fig { position: sticky !important; top: 140px !important; align-self: start; margin-top: 0 !important; }
+  .mj06-pin .panels > .panel { transition: opacity .4s ease .15s; }
+  .mj06-pin .panels > .panel.on { transition: opacity .4s ease 0s; }
+}
 .lesson-body .wide-source { padding: 24px clamp(20px, 3vw, 38px) !important; }
 .lesson-body .exam-section > .exam-lede { max-width: 650px; margin-inline: auto; }
 .lesson-body .exam-section > .xq-set { margin-inline: auto; }
@@ -80,7 +86,7 @@ bar: Aula 06 · O jurista hispano-colonial
   <div class="kicker"><span>Metodologia Jurídica · Caso</span><span>Unidade I · Aula 06</span></div>
   <h1>O jurista hispano-colonial</h1>
   <figure class="planta mj06-chart" data-genre="mapa" data-does="traçar · o leitor escolhe uma rota entre Salamanca, Lima, Madri e a sonda do justo título → a carta destaca o trajeto e o capítulo" data-mobile="redraw">
-    <div class="mj06-desk"><!--part mj06_carta {"variant":"meridiano"}--></div>
+    <div class="mj06-desk"><!--part mj06_carta {}--></div>
     <div class="mj06-phone"><!--part mj06_carta {"portrait":true}--></div>
     <figcaption aria-live="polite">Da cátedra em Salamanca à magistratura em Lima e ao Conselho das Índias em Madri: Juan de Solórzano Pereira defendeu o domínio espanhol com autoridades, razão prática e atenção ao caso.</figcaption>
   </figure>
@@ -142,7 +148,7 @@ bar: Aula 06 · O jurista hispano-colonial
   <div class="reading">
     <p class="lede" data-mj06-rumo="metodo">A formação de Solórzano Pereira vincula-se à Escola de Salamanca, conhecida por catedráticos como Francisco de Vitória e Domingo de Soto. Historiadores do direito como Thomas Duve mostram que essa escola atuava como comunidade epistêmica e de práticas espalhada até o Novo Mundo. Embora tenha exercido o magistério em Salamanca por cerca de dez anos, Solórzano agiu como um <span class="held">prático por excelência</span>, resolvendo na <em>Política Indiana</em> questões enfrentadas em seu dia a dia.</p>
   </div>
-  <div class="scrolly gloss-run spread">
+  <div class="scrolly gloss-run spread mj06-pin">
     <div class="reading">
       <p class="step" data-panel="mj06-metodo-1">A <em>Política Indiana</em> mostra o modelo heurístico dos juristas e filósofos do período. Os textos consultados e seus autores recebiam <span class="term" tabindex="0" data-def="Força persuasiva reconhecida a textos antigos, teólogos e juristas anteriores, usada para fundamentar decisões sem pretender originalidade isolada.">auctoritas</span> para justificar soluções jurídicas aos casos concretos, e selecionar essas fontes ante uma questão (<em>quæstio</em>) mostrava o apoio nos antecessores antes da busca de originalidade. As obras literárias greco-latinas serviam também como importantes autoridades para convencer o leitor. Como levantam Luís Miguel Pino Campos para os autores latinos e Carmen Sánchez Maíllo para os contemporâneos, Solórzano acumulou esse caudal erudito desde sua obra sobre o parricídio até o tratado dedicado aos emblemas.</p>
       <p class="step" data-panel="mj06-metodo-2">Para construir seus argumentos, Solórzano articulou quatro fontes normativas principais, combinando o <a href="aula-01.html#comum"><em>Ius Commune</em></a>, o direito romano, o direito canônico e as Cédulas e <em>Ordenanzas</em> dos Reinos de Espanha. Formado nas faculdades de <em>Leyes</em> e de <em>Cánones</em>, conhecia o provérbio lembrado por Tau Anzoátegui segundo o qual as leis sem os cânones valem pouco, e os <span class="limit">cânones sem as leis</span> nada valem, sendo ambos como um par de luvas.</p>
