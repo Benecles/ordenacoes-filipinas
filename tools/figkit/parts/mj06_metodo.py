@@ -22,7 +22,7 @@ def build(params):
         3: "3 · RATIO HUMANÍSTICA E RAMILLETE",
         4: "4 · LIVRO PRAGMÁTICO EM AÇÃO",
     }
-    out.append(S.text(cx, 28, titles[state], size=13, family=S.SANS, fill=S.DIF, anchor="middle", weight="600"))
+    out.append(S.text(cx, 28, titles[state], size=14, family=S.SANS, fill=S.DIF, anchor="middle", weight="600"))
 
     # Desk shelf line (y=208)
     out.append(S.line(30, 208, 370, 208, stroke=S.GRID, stroke_width=1.0))
@@ -99,5 +99,5 @@ def build(params):
             S.text(cx, 270, "erudição humanística ao serviço dos práticos", size=13.5, family=S.SERIF, font_style="italic", fill=S.INK2, anchor="middle"),
         ]
 
-    out.append(S.text(cx, 304, f"etapa {state} de 4", size=13, family=S.MONO, fill=S.MUTED, anchor="middle"))
+    out.append(S.text(cx, 304, f"etapa {state} de 4", size=14, family=S.MONO, fill=S.MUTED, anchor="middle"))
     return S.svg(w, h, f"Método jurídico de Solórzano Pereira — etapa {state}", out), []

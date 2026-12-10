@@ -1,205 +1,118 @@
-"""Carta portulana da Aula 06: trajetória de Solórzano e sonda do justo título (Flores & Risso 2022).
+"""Carta da Aula 06: trajetória de Solórzano e sonda do justo título (Flores & Risso 2022), sobre geografia real.
 
-Object: a portolan close-up linking Salamanca, Lima and Madrid, with separate rhumbs for Solórzano's
-career, the Castilian revision and Grotius's challenge. A sounding line distinguishes the four
-arguments in Book I. The orange marks identify the challenge and the limit of providential proof.
-Under the reader's hand: hover/focus/click one of the four routes (carreira, metodo, titulo, critica)
-to highlight its rhumb line or sounding line and trace the corresponding chapter.
+Object: a map in the house atlas manner (Natural Earth 1:50m via tools/figkit/geo, as in mj05_circuito) with a
+piecewise-linear warp (Europe enlarged, Pacific compressed) so that Salamanca and Madrid can be told apart while Lima
+stays on the same sheet. Separate routes: Solórzano's career (Salamanca -> Lima -> Madrid), the Política Indiana
+revision (Lima -> Madrid), and Grotius's challenge (1609). A sounding line off the Peruvian coast gives the four
+arguments of Book I. Under the reader's hand: hover/focus/click one of the four threads (carreira, metodo, titulo,
+critica) to highlight it and trace the matching chapter (page JS, data-thread).
 """
-import math
 from . import svg as S
-from .mj02_portulano import line, path, label, port
+from .mj05_circuito import Map, T, pin, arc
 
-COAST_EUR_DESK = (
-    "M774,26 L750,42 730,60 714,82 712,102 726,118 752,126 784,122 812,104 "
-    "M828,104 L854,92 878,104 888,122 "
-    "M774,26 L792,18 812,20 826,30"
-)
-COAST_AMER_DESK = (
-    "M244,46 L268,66 290,90 314,106 338,106 "
-    "M290,90 L282,132 294,172 282,214 296,254 320,290 348,324 "
-    "M294,172 L338,178 386,204 420,242 412,288 392,322"
-)
+PLACES = dict(sal=(-5.66, 40.97), mad=(-3.70, 40.42), lim=(-77.04, -12.05), nor=(4.4, 52.3))
 
-COAST_EUR_PORT = "M214,24 L188,42 174,64 168,90 180,108 210,112 238,98 270,100 294,114"
-COAST_AMER_PORT = (
-    "M72,188 L100,208 122,232 132,262 126,296 146,326 "
-    "M122,232 L162,246 210,270 250,304 254,342 244,386"
-)
+DESK = dict(W=900, H=380, mapH=380, fs=12, fs2=12,
+            lonk=[(-110, 20), (-84, 190), (-70, 300), (-25, 500), (-12, 585), (8, 880)],
+            latk=[(56, 0), (36, 150), (-12, 300), (-40, 372)])
+PHONE = dict(W=343, H=520, mapH=330, fs=12, fs2=12,
+             lonk=[(-100, 6), (-80, 36), (-25, 150), (-12, 188), (8, 330)],
+             latk=[(58, 0), (36, 104), (-12, 262), (-40, 326)])
+
+STOPS = [("1º Tempo e posse civil", S.DIF), ("2º Providência (dúbia)", S.CONC),
+         ("3º Ocupação e guerra justa", S.DIF), ("4º Intenção pública", S.DIF)]
 
 
-def _rhumb_web(hubs, reach=390, n=12):
-    out = []
-    for hx, hy in hubs:
-        for i in range(n):
-            a = math.radians(i * 360 / n + 14)
-            out.append(line(hx, hy, hx + reach * math.cos(a), hy + reach * math.sin(a), S.GRID, 0.55))
-    return out
+def _group(key, title, items):
+    return [f'<g data-thread="{key}" data-fio="{key}" data-lk="{key}" tabindex="0" role="button" '
+            f'aria-pressed="false" aria-label="{S.esc(title)}">', *items, "</g>"]
 
 
-def _thread_group(key, title, items):
-    return [
-        f'<g data-thread="{key}" data-fio="{key}" data-lk="{key}" tabindex="0" '
-        f'role="button" aria-pressed="false" aria-label="{S.esc(title)}">',
-        *items,
-        "</g>",
-    ]
+def _hit(a, b, bend):
+    return arc(a, b, bend, "transparent", 22, heads=(0, 0), trim=(0, 0))
 
 
-def _compass_west(x, y, r=18, label_size=12.5):
-    return [
-        line(x - r, y, x + r, y, S.MUTED, 0.9),
-        line(x, y - r * 0.72, x, y + r * 0.72, S.MUTED, 0.9),
-        line(x - r * 0.58, y - r * 0.58, x + r * 0.58, y + r * 0.58, S.GRID, 0.7),
-        line(x - r * 0.58, y + r * 0.58, x + r * 0.58, y - r * 0.58, S.GRID, 0.7),
-        S.circle(x, y, r * 0.34, fill=S.PAPER, stroke=S.INK2, stroke_width=0.9),
-        S.path(f"M{x - r - 6},{y} L{x - 3},{y - 4.2} L{x - 3},{y + 4.2} Z", fill=S.INK),
-        label(x - r - 10, y + 4, "Caso", kind="gloss", anchor="end", size=label_size),
-        label(x + r + 8, y + 4, "Sistema", kind="gloss", size=label_size),
-    ]
-
-
-def _hero_desktop(variant="atlantica"):
-    w, h = 920, 335
-    holanda = (798, 28)
-    salamanca = (726, 78)
-    madrid = (756, 92)
-    lima = (292, 224)
-
-    out = _rhumb_web([(530, 174)], 390, 8) + [
-        path(COAST_EUR_DESK, S.INK2, 1.15),
-        path(COAST_AMER_DESK, S.INK2, 1.15),
-        port(*holanda, S.CONC, 4.0),
-        port(*salamanca, S.INK, 4.6),
-        port(*madrid, S.INK, 4.4),
-        port(*lima, S.INK, 5.0),
-        line(holanda[0], holanda[1], 774, 18, S.MUTED, 0.8),
-        line(salamanca[0], salamanca[1], 696, 56, S.MUTED, 0.8),
-        line(madrid[0], madrid[1], 774, 146, S.MUTED, 0.8),
-        line(lima[0], lima[1], 266, 246, S.MUTED, 0.8),
-        label(768, 18, "Grotius · 1609", anchor="end", size=11.4, tone=S.CONC),
-        label(690, 56, "Salamanca · 1599–1608", anchor="end", size=11.4),
-        label(836, 160, "Madri · Política Indiana (1647)", anchor="end", size=11.4),
-        label(262, 250, "Lima · 1610–1626", anchor="end", size=11.4),
-        *_compass_west(598, 304, 18, label_size=11.4),
-    ]
-
-    sx = 200
-    if variant == "sonda":
-        c_car = f"M{salamanca[0]},{salamanca[1]} L{lima[0]},{lima[1]} L{madrid[0]},{madrid[1]}"
-        c_met = f"M{lima[0]},{lima[1]} L{madrid[0]},{madrid[1]}"
-        c_crt = f"M{holanda[0]},{holanda[1]} L{lima[0]},{lima[1]}"
-    elif variant == "meridiano":
-        c_car = f"M{salamanca[0]},{salamanca[1]} C540,18 400,94 {lima[0]},{lima[1]} C440,206 600,174 {madrid[0]},{madrid[1]}"
-        c_met = f"M{lima[0]},{lima[1]} C460,282 620,256 {madrid[0]},{madrid[1]}"
-        c_crt = f"M{holanda[0]},{holanda[1]} C610,62 476,134 {lima[0]},{lima[1]}"
-    else:  # atlantica (default winner)
-        c_car = f"M{salamanca[0]},{salamanca[1]} Q448,4 {lima[0]},{lima[1]} Q538,192 {madrid[0]},{madrid[1]}"
-        c_met = f"M{lima[0]},{lima[1]} Q548,274 {madrid[0]},{madrid[1]}"
-        c_crt = f"M{holanda[0]},{holanda[1]} Q578,176 {lima[0]},{lima[1]}"
-
-    # 1. Carreira de ambos os mundos (blue upper arc: Salamanca -> Lima -> Madri)
-    out += _thread_group("carreira", "Carreira de Solórzano: Salamanca, Lima e Conselho das Índias", [
-        path(c_car, S.DIF, 2.2, class_="mj06-rhumb"),
-        path(c_car, "transparent", 22),
-        port(*salamanca, S.DIF, 4.6),
-        port(*lima, S.DIF, 5.0),
-    ])
-
-    # 2. Método e Política Indiana (blue lower dashed arc: Lima -> Madri 1647)
-    out += _thread_group("metodo", "Método heurístico e Política Indiana (1647)", [
-        path(c_met, S.DIF, 2.1, stroke_dasharray="6 4", class_="mj06-rhumb"),
-        path(c_met, "transparent", 22),
-        port(*madrid, S.DIF, 4.6),
-    ])
-
-    # 3. Sonda vertical do justo título off Lima (left sea)
-    stops = [
-        (60, "1º Tempo e posse civil", S.DIF),
-        (100, "2º Providência (dúbia)", S.CONC),
-        (140, "3º Ocupação e guerra justa", S.DIF),
-        (180, "4º Intenção pública", S.DIF),
-    ]
-    r_tit = [
-        line(lima[0], lima[1], sx, 180, S.MUTED, 1.0, stroke_dasharray="3 3"),
-        line(sx, 60, sx, 180, S.DIF, 2.2, class_="mj06-rhumb"),
-        line(sx, 60, sx, 180, "transparent", 24),
-    ]
-    for sy, txt, tone in stops:
-        r_tit.append(port(sx, sy, tone, 4.0))
-        r_tit.append(label(sx - 10, sy + 4, txt, kind="gloss", anchor="end", size=11.4, tone=tone))
-    out += _thread_group("titulo", "Sonda do justo título no Livro I", r_tit)
-
-    # 4. Contestação do domínio (Grotius, 1609)
-    out += _thread_group("critica", "Contestação do domínio por Hugo Grotius (1609)", [
-        path(c_crt, S.CONC, 2.0, class_="mj06-rhumb"),
-        path(c_crt, "transparent", 22),
-        port(*holanda, S.CONC, 4.2),
-    ])
-
-    return S.svg(w, h, "Carta portulana de Juan de Solórzano Pereira e da Política Indiana", out).replace('role="img"', 'role="group"')
-
-
-def _hero_portrait():
-    w, h = 350, 500
-    holanda = (252, 24)
-    salamanca = (186, 70)
-    madrid = (218, 86)
-    lima = (128, 286)
-
-    out = _rhumb_web([(175, 215)], 240, 8) + [
-        path(COAST_EUR_PORT, S.INK2, 1.15),
-        path(COAST_AMER_PORT, S.INK2, 1.15),
-        port(*holanda, S.CONC, 3.8),
-        port(*salamanca, S.INK, 4.2),
-        port(*madrid, S.INK, 4.2),
-        port(*lima, S.INK, 4.6),
-        label(236, 22, "Grotius 1609", anchor="end", size=12.5, tone=S.CONC),
-        label(172, 56, "Salamanca", anchor="end", size=12.5),
-        label(224, 68, "Madri 1647", anchor="middle", size=12.5),
-        label(144, 294, "Lima 1610", size=12.5),
-        *_compass_west(175, 472, 17, label_size=12.5),
-    ]
-
-    out += _thread_group("carreira", "Carreira: Salamanca, Lima e Madri", [
-        path(f"M{salamanca[0]},{salamanca[1]} Q116,154 {lima[0]},{lima[1]}", S.DIF, 2.2, class_="mj06-rhumb"),
-        path(f"M{salamanca[0]},{salamanca[1]} Q116,154 {lima[0]},{lima[1]}", "transparent", 22),
-        label(108, 146, "Oidor em Lima", kind="gloss", anchor="end", size=12.5, tone=S.DIF),
-    ])
-
-    out += _thread_group("metodo", "Política Indiana e 4 fontes", [
-        path(f"M{lima[0]},{lima[1]} Q106,162 {madrid[0]},{madrid[1]}", S.DIF, 2.0, stroke_dasharray="6 4", class_="mj06-rhumb"),
-        path(f"M{lima[0]},{lima[1]} Q106,162 {madrid[0]},{madrid[1]}", "transparent", 22),
-        label(188, 204, "Política Indiana", kind="gloss", anchor="middle", size=12.5, tone=S.DIF),
-    ])
-
-    out += _thread_group("critica", "Críticas e censura", [
-        path(f"M{holanda[0]},{holanda[1]} Q324,228 {lima[0]},{lima[1]}", S.CONC, 1.9, class_="mj06-rhumb"),
-        path(f"M{holanda[0]},{holanda[1]} Q324,228 {lima[0]},{lima[1]}", "transparent", 22),
-        label(334, 256, "Crítica externa", kind="gloss", anchor="end", size=12.5, tone=S.CONC),
-    ])
-
-    sx = 38
-    stops = [
-        (344, "1º Tempo e posse", S.DIF),
-        (372, "2º Providência (dúbia)", S.CONC),
-        (400, "3º Ocupação / guerra", S.DIF),
-        (428, "4º Intenção pública", S.DIF),
-    ]
-    r_tit = [
-        line(lima[0], lima[1], sx, 344, S.MUTED, 1.0, stroke_dasharray="3 3"),
-        line(sx, 344, sx, 428, S.DIF, 2.2, class_="mj06-rhumb"),
-        line(sx, 344, sx, 428, "transparent", 24),
-    ]
-    for sy, txt, tone in stops:
-        r_tit.append(port(sx, sy, tone, 3.8))
-        r_tit.append(label(sx + 10, sy + 4, txt, size=12.5, tone=tone))
-    out += _thread_group("titulo", "Sonda do justo título", r_tit)
-
-    return S.svg(w, h, "Carta portulana de Juan de Solórzano Pereira (telefone)", out).replace('role="img"', 'role="group"')
+def _compass(x, y, fs):
+    r = 18
+    return [S.line(x - r, y, x + r, y, stroke=S.MUTED, stroke_width=.9),
+            S.line(x, y - r * .72, x, y + r * .72, stroke=S.MUTED, stroke_width=.9),
+            S.circle(x, y, r * .34, fill=S.PAPER, stroke=S.INK2, stroke_width=.9),
+            S.path(f"M{x - r - 6},{y} L{x - 3},{y - 4.2} L{x - 3},{y + 4.2} Z", fill=S.INK),
+            T(x - r - 10, y + 4, "Caso", size=fs, fam=S.SERIF, italic=True, fill=S.INK2, anchor="end"),
+            T(x + r + 8, y + 4, "Sistema", size=fs, fam=S.SERIF, italic=True, fill=S.INK2)]
 
 
 def build(params):
-    if params.get("portrait", False):
-        return _hero_portrait(), []
-    return _hero_desktop(params.get("variant", "atlantica")), []
+    ph = bool(params.get("portrait"))
+    V = PHONE if ph else DESK
+    W, H, fs = V["W"], V["H"], V["fs"]
+    M = Map(W, V["mapH"], V["lonk"], V["latk"], 1)
+    P = {k: M.xy(*v) for k, v in PLACES.items()}
+    sal, mad, lim, nor = P["sal"], P["mad"], P["lim"], P["nor"]
+    o = [S.rect(0, 0, W, H, fill=S.PAPER)]
+    land = M.land(tol=.6, amin=10)
+    g = [S.rect(0, 0, W, V["mapH"], fill=S.PAPER),
+         S.path(land, fill="none", stroke=S.GRID, stroke_width=7, stroke_linejoin="round", opacity=.7),
+         S.path(land, fill=S.PAPER2, stroke=S.INK2, stroke_width=.6, stroke_linejoin="round")]
+    o.append(f'<svg x="0" y="0" width="{W}" height="{V["mapH"]}" viewBox="0 0 {W} {V["mapH"]}">' + "".join(g) + "</svg>")
+    at = M.xy(-45, 30) if not ph else M.xy(-45, 24)
+    o.append(T(at[0], at[1], "ATLÂNTICO", size=fs, fam=S.SERIF, fill=S.MUTED, anchor="middle", italic=True, ls="0.3em"))
+    pc = M.xy(-104, -26) if not ph else M.xy(-92, -22)
+    if not ph:
+        o.append(T(pc[0], pc[1] - 30, "PACÍFICO", size=fs, fam=S.SERIF, fill=S.MUTED, anchor="middle", italic=True, ls="0.3em"))
+
+    # 1. carreira: Salamanca -> Lima -> Madri
+    bend = (.2, .12) if not ph else (.18, .12)
+    car = (arc(sal, lim, bend[0], S.DIF, 2.4, heads=(0, 1), trim=(6, 8), cls="mj06-rhumb", hs=5.5)
+           + arc(lim, mad, bend[1], S.DIF, 2.4, heads=(0, 1), trim=(8, 6), cls="mj06-rhumb", hs=5.5)
+           + _hit(sal, lim, bend[0]) + _hit(lim, mad, bend[1]))
+    o += _group("carreira", "Carreira de Solórzano: Salamanca, Lima e Conselho das Índias em Madri", car)
+    # 2. método e Política Indiana (1647): Lima -> Madri, dashed, below
+    mb = .3 if not ph else .26
+    met = (arc(lim, mad, mb, S.DIF, 2.1, dash="6 4", heads=(0, 1), trim=(8, 7), cls="mj06-rhumb", hs=5)
+           + _hit(lim, mad, mb))
+    o += _group("metodo", "Método heurístico e Política Indiana (1647)", met)
+    # 4. crítica externa (Grotius, 1609)
+    cb = .3 if not ph else .34
+    ent = (nor[0], 1.4)  # entra pela borda do quadro: a lição não situa Grotius em lugar algum
+    crt = (arc(ent, lim, cb, S.CONC, 2.0, heads=(0, 1), trim=(0, 8), cls="mj06-rhumb", hs=5.5) + _hit(ent, lim, cb))
+    o += _group("critica", "Contestação do domínio por Hugo Grotius (1609)", crt)
+
+    # 3. sonda do justo título (Livro I)
+    if not ph:
+        bx, by, bw, bh = 16, 214, 214, 148
+        sx, sy0, dy = bx + 22, by + 46, 30
+    else:
+        bx, by, bw, bh = 8, 346, 327, 150
+        sx, sy0, dy = bx + 22, by + 40, 28
+    ts = [S.rect(bx, by, bw, bh, fill=S.PAPER, stroke=S.INK2, stroke_width=.9),
+          T(bx + 12, by + 20, "SONDA · JUSTO TÍTULO", size=11, fam=S.MONO, fill=S.INK2, ls="0.04em"),
+          S.path(f"M{sx} {sy0}V{sy0 + 3 * dy}", fill="none", stroke=S.DIF, stroke_width=2.2, class_="mj06-rhumb"),
+          S.path(f"M{sx} {sy0}V{sy0 + 3 * dy}", fill="none", stroke="transparent", stroke_width=24)]
+    for i, (txt, tone) in enumerate(STOPS):
+        yy = sy0 + i * dy
+        ts.append(pin(sx, yy, tone, r=4.2))
+        ts.append(T(sx + 14, yy + 4, txt if ph else txt.replace(" e guerra", " / guerra"), size=fs, fill=tone))
+    o += _group("titulo", "Sonda do justo título no Livro I", ts)
+
+    # places (static labels, drawn over the threads)
+    if not ph:
+        o += [pin(*sal, S.INK, r=4.6), pin(*mad, S.INK, r=4.4), pin(*lim, S.INK, r=5)]
+        o.append(S.line(*sal, sal[0] - 30, sal[1] - 28, stroke=S.MUTED, stroke_width=.8))
+        o.append(T(sal[0] - 34, sal[1] - 28, "Salamanca · 1599–1608", size=fs, anchor="end"))
+        o.append(S.line(*mad, mad[0] + 18, mad[1] + 34, stroke=S.MUTED, stroke_width=.8))
+        o.append(T(mad[0] + 22, mad[1] + 38, "Madri · Política Indiana (1647)", size=fs, anchor="start"))
+        o.append(S.line(*lim, lim[0] + 22, lim[1] + 40, stroke=S.MUTED, stroke_width=.8))
+        o.append(T(lim[0] + 26, lim[1] + 44, "Lima · 1610–1626", size=fs, anchor="start"))
+        o.append(T(nor[0] - 8, 30, "Crítica externa · Grotius · 1609", size=fs, fill=S.CONC, anchor="end"))
+        o += _compass(W - 110, H - 24, fs)
+    else:
+        o += [pin(*sal, S.INK, r=4), pin(*mad, S.INK, r=4), pin(*lim, S.INK, r=4.4)]
+        o.append(T(sal[0] - 8, sal[1] - 10, "Salamanca", size=fs, anchor="end"))
+        o.append(T(mad[0] + 8, mad[1] + 22, "Madri 1647", size=fs, anchor="start"))
+        o.append(T(lim[0] + 9, lim[1] + 14, "Lima 1610", size=fs))
+        o.append(T(nor[0] - 8, 28, "Grotius 1609", size=fs, fill=S.CONC, anchor="end"))
+        o += _compass(W / 2 + 20, H - 12, fs)
+    o.append(S.rect(0.7, 0.7, W - 1.4, H - 1.4, fill="none", stroke=S.INK, stroke_width=1.4))
+    return S.svg(W, H, "Mapa: a carreira de Solórzano entre Salamanca, Lima e Madri, a Política Indiana, a crítica de Grotius e a sonda do justo título",
+                 o).replace('role="img"', 'role="group"'), []
