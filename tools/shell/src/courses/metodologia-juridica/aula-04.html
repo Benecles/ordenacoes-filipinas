@@ -29,6 +29,29 @@ bar: Aula 04 · A prática jurídica na América colonial
 .lesson-body .exam-section > .xq-set { margin-inline: auto; }
 .switcher-art { min-width: 0; }
 .lesson-body .margin-run > aside.gloss { position: static; }
+.lesson-body .scrolly.gloss-run.mj04-pin > figure.mj04-step-fig { position: sticky !important; top: 140px !important; margin-top: 0 !important; }
+.mj04-cdesk { display: none; }
+.mj04-pin .mj04-step-fig { max-width: 400px; }
+@keyframes mj04-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes mj04-in { from { opacity: 0; } to { opacity: 1; } }
+.mj04-pin .panel:not(.on) .mj04-draw { stroke-dashoffset: 1; }
+.mj04-pin .panel.on .mj04-draw { animation: mj04-draw 1.4s ease-out both; }
+.mj04-pin .panel.on .mj04-in { animation: mj04-in .6s ease both; }
+.mj04-pin .panel.on .mj04-d1 { animation-delay: .25s; }
+.mj04-pin .panel.on .mj04-d2 { animation-delay: .6s; }
+.mj04-pin .panel.on .mj04-d3 { animation-delay: 1.1s; }
+.mj04-pin .panel.on .mj04-d4 { animation-delay: 1.5s; }
+.mj04-pin .panels > .panel { transition: opacity .4s ease .15s; }
+.mj04-pin .panels > .panel.on { transition: opacity .4s ease 0s; }
+@media (min-width: 1024px) {
+  .lesson-body .scrolly.gloss-run.spread.mj04-pin { grid-template-columns: minmax(0, 1fr) clamp(560px, 50%, 700px); }
+  .mj04-pin .mj04-step-fig { max-width: 700px; }
+  .mj04-pin .mj04-cdesk { display: block; }
+  .mj04-pin .mj04-cphone { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mj04-pin .panel .mj04-draw, .mj04-pin .panel .mj04-in { animation: none !important; stroke-dashoffset: 0; opacity: 1; }
+}
 @media (max-height: 700px) and (min-width: 761px) {
   .lesson-body .scrolly.gloss-run > figure.mj04-step-fig {
     position: sticky;
@@ -50,6 +73,11 @@ bar: Aula 04 · A prática jurídica na América colonial
   }
 }
 @media (max-width:760px) and (orientation:portrait) {
+  .mj04-pin .mj04-cdesk { display: none; }
+  .mj04-pin .mj04-cphone { display: block; }
+  .lesson-body .scrolly.gloss-run.mj04-pin > figure.mj04-step-fig { position: static !important; max-width: none; display: contents; }
+  .mj04-pin .panels > .panel { transition: none; }
+  .mj04-pin .panel .mj04-draw, .mj04-pin .panel .mj04-in { animation: none !important; stroke-dashoffset: 0; opacity: 1; }
   .mj04-desk { display: none; }
   .mj04-phone { display: block; }
   .mj04-chart figcaption, .mj04-ba figcaption { min-height: 4.5em; }
@@ -124,7 +152,7 @@ bar: Aula 04 · A prática jurídica na América colonial
 
 <section class="chapter" id="metodo-republica-padroado">
   <div class="chapter-head"><h2>Da utopia platônica à república de índios e ao Padroado</h2></div>
-  <div class="scrolly gloss-run spread">
+  <div class="scrolly gloss-run spread mj04-pin">
     <div class="reading">
       <p class="step lede" data-panel="mj04-rep-1">Em 1793, no exílio de Faenza, Josep Manuel Peramàs publicou um comentário comparando o governo guarani à <em>República</em> de Platão. No prólogo dessa edição, Bartomeu Melià corrige a releitura utópica ao mostrar que as reduções formaram uma história pragmática cotidiana guiada por princípios evangélicos e decisões de inculturação.</p>
       <p class="step" data-panel="mj04-rep-2">Os vocábulos governamentais e eclesiásticos nas Índias pediam leitura de <span class="held">forma flexível</span>, ligados entre si. Segundo Abelardo Levaggi (2001), nos séculos XVI e XVII o termo <span class="term" tabindex="0" data-def="Na acepção clássica aplicada às Índias, designa o Estado ou sociedade política dotada de ordem própria, atribuída tanto às comunidades indígenas quanto às espanholas.">república</span> indicava a sociedade política em acepção clássica, alcançando comunidades indígenas integradas ao regime municipal hispânico.</p>
@@ -132,10 +160,10 @@ bar: Aula 04 · A prática jurídica na América colonial
       <p class="step" data-panel="mj04-rep-4">A administração exigia adaptação às <span class="held">circunstâncias locais</span>, embora o par índio-espanhol falhasse diante da mestiçagem. Em Charcas, o <span class="term" tabindex="0" data-def="Magistrado togado integrante de uma Real Audiência hispano-americana com competência judicial e governativa.">oidor</span> Juan de Matienzo restringiu a entrada de mestiços nos povoados indígenas nos anos 1561, enquanto Juan de Garay povoava Santa Fe em 1573 com <em>mancebos</em> paraguaios.</p>
     </div>
     <figure class="panels mj04-step-fig" data-genre="passos" data-does="percorrer · o leitor acompanha as quatro etapas da leitura histórica → vê como república de índios se forma e se limita na mestiçagem" data-mobile="fits">
-      <div class="panel on" id="mj04-rep-1"><!--part mj04_republica {"state":1}--></div>
-      <div class="panel" id="mj04-rep-2"><!--part mj04_republica {"state":2}--></div>
-      <div class="panel" id="mj04-rep-3"><!--part mj04_republica {"state":3}--></div>
-      <div class="panel" id="mj04-rep-4"><!--part mj04_republica {"state":4}--></div>
+      <div class="panel on" id="mj04-rep-1"><div class="mj04-cdesk"><!--part mj04_republica {"state":1}--></div><div class="mj04-cphone"><!--part mj04_republica {"state":1,"portrait":true}--></div></div>
+      <div class="panel" id="mj04-rep-2"><div class="mj04-cdesk"><!--part mj04_republica {"state":2}--></div><div class="mj04-cphone"><!--part mj04_republica {"state":2,"portrait":true}--></div></div>
+      <div class="panel" id="mj04-rep-3"><div class="mj04-cdesk"><!--part mj04_republica {"state":3}--></div><div class="mj04-cphone"><!--part mj04_republica {"state":3,"portrait":true}--></div></div>
+      <div class="panel" id="mj04-rep-4"><div class="mj04-cdesk"><!--part mj04_republica {"state":4}--></div><div class="mj04-cphone"><!--part mj04_republica {"state":4,"portrait":true}--></div></div>
       <figcaption>Evolução semântica de república nos Reinos das Índias e limite do binômio índio-espanhol (Flores 2017, pp. 9–13).</figcaption>
     </figure>
   </div>
@@ -268,7 +296,7 @@ bar: Aula 04 · A prática jurídica na América colonial
   </div>
   <!--quote {"src": "flores-mogrovejo-2017/00-texto-integral.txt", "from": "Outro ponto comum conforme a tal preocupação", "to": "legislação da Coroa.", "who": "Alfredo de J. Flores · Toribio de Mogrovejo (2017)", "kind": "", "skip": [["po àha e se", "171"], ["infelizmente não poderemos", "contemporaneidade"]]}-->
 <aside class="fonte" data-spliced data-source="flores-mogrovejo-2017/00-texto-integral.txt" data-locator="pp. 22–24"><blockquote><p>Outro ponto comum conforme a tal preocupação sobre o espaço do indígena nessa sociedade colonial seria aquele que diz respeito à tradução38 do texto do catecismo católico às línguas gerais presentes nas Índias. No caso peruano, na Segunda seção do texto do Terceiro Concílio se percebe que, a partir dessa visão do prelado limenho, na verdade uma opinião compartilhada pela hierarquia eclesiástica “indiana” da época, desenvolve-se no território da Coroa de Castela, e o mesmo nos territórios portugueses, a edição de vários livros de autores, normalmente missionários, em que se apresentam a cultura, o vocabulário e as regras gramaticais de muitas línguas aborígenes, tanto na América como até no Japão, sempre com a finalidade de favorecer a presença do Evangelho cristão em ditas culturas, como também para estabelecer um contato entre tais mundos que pertenciam agora (e mais ainda durante a unidade das Coroas desde 1580 até 1640) a Castela. Mas não é somente isso. Mais além da linguagem de ciência e filosofia política, os vocábulos foram surgindo nos debates e logo se adaptam às circunstâncias com vistas a significar esse espaço do indígena. Assim, até a ideia de “missão” sofre uma mudança39 em terras peruanas, quando supera a visão rural anterior, do modelo jesuítico da época inaciana. Entretanto, ainda que o Magistério conciliar provincial tenha decidido instruir os indígenas em seu próprio idioma40 e reforçar a continuação dos “pueblos de indios”, a linguagem dos Concílios muitas vezes não faz menção41 aos repertórios legais da época; mas isso talvez se dê também porque tal Magistério se entenda como um instrumento de construção social, além do reconhecido protagonismo da legislação da Coroa.</p></blockquote><footer><span>Alfredo de J. Flores · Toribio de Mogrovejo (2017)</span><span class="loc">pp. 22–24</span></footer></aside>
-  <div class="scrolly gloss-run spread">
+  <div class="scrolly gloss-run spread mj04-pin">
     <div class="reading">
       <p class="step" data-panel="mj04-jes-1">Três meses antes de viajar ao Peru (1569–1581), o vice-rei Francisco de Toledo recebeu as <em>Instrucciones</em> de 28 de dezembro de 1568 sobre doutrina e governo eclesiástico, segundo Primitivo Tineo (1990). Essas determinações da Junta entregues pelo Rei vinculavam a ocupação política às metas pastorais.</p>
       <p class="step" data-panel="mj04-jes-2">Toledo ofereceu aos jesuítas a manutenção de <em>doctrinas</em> para manter a Companhia no Peru. O encargo chocava-se com as <span class="held">Constituições</span> inacianas, que vedavam o ofício estável de pároco. Ante pedido expresso de Felipe II a Francisco de Borja, os jesuítas aceitaram oito <em>doctrinas</em> em Huarochirí e Santiago del Cercado sob quatro condições.</p>
@@ -276,10 +304,10 @@ bar: Aula 04 · A prática jurídica na América colonial
       <p class="step" data-panel="mj04-jes-4">Sobretudo após o III Concílio de Lima, a Companhia de Jesus abraçou a causa das <em>doctrinas</em> peruanas, lançando a base para o trabalho posterior das reduções do Paraguai. A julgar pelo estilo de escrita, Francesco Lisi aponta a influência de José de Acosta na formulação de muitos decretos conciliares limenses.</p>
     </div>
     <figure class="panels mj04-step-fig" data-genre="passos" data-does="acompanhar · o leitor percorre a cronologia de 1545 a 1583 → entende como a crise jesuítica gerou as reduções" data-mobile="fits">
-      <div class="panel on" id="mj04-jes-1"><!--part mj04_jesuitas {"state":1}--></div>
-      <div class="panel" id="mj04-jes-2"><!--part mj04_jesuitas {"state":2}--></div>
-      <div class="panel" id="mj04-jes-3"><!--part mj04_jesuitas {"state":3}--></div>
-      <div class="panel" id="mj04-jes-4"><!--part mj04_jesuitas {"state":4}--></div>
+      <div class="panel on" id="mj04-jes-1"><div class="mj04-cdesk"><!--part mj04_doctrinas {"state":1}--></div><div class="mj04-cphone"><!--part mj04_doctrinas {"state":1,"portrait":true}--></div></div>
+      <div class="panel" id="mj04-jes-2"><div class="mj04-cdesk"><!--part mj04_doctrinas {"state":2}--></div><div class="mj04-cphone"><!--part mj04_doctrinas {"state":2,"portrait":true}--></div></div>
+      <div class="panel" id="mj04-jes-3"><div class="mj04-cdesk"><!--part mj04_doctrinas {"state":3}--></div><div class="mj04-cphone"><!--part mj04_doctrinas {"state":3,"portrait":true}--></div></div>
+      <div class="panel" id="mj04-jes-4"><div class="mj04-cdesk"><!--part mj04_doctrinas {"state":4}--></div><div class="mj04-cphone"><!--part mj04_doctrinas {"state":4,"portrait":true}--></div></div>
       <figcaption>Do legado de Loayza (1545) às Instrucciones de Toledo (1568), às quatro condições de Borja e à virada de Acosta (1576).</figcaption>
     </figure>
   </div>

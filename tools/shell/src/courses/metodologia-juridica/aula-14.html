@@ -16,6 +16,13 @@ bar: Aula 14 · A educação jurídica no Brasil (s. XIX)
 .lesson-body aside.wide-source { padding-right: 27px; }
 .lesson-body .mj14-scroll .step { display: block; min-height: 0; }
 .lesson-body .mj14-scroll > .panels { position: static; order: 1; }
+.lesson-body .scrolly.mj14-pin > figure.panels { position: sticky !important; top: 10vh !important; align-self: start; margin-top: 0 !important; max-width: 460px; }
+@media (min-width:1024px) {
+  .lesson-body .mj14-pin .step { min-height: 70vh; margin-block: 0; }
+  .lesson-body .mj14-pin .step:last-child { min-height: 36vh; }
+}
+.lesson-body .mj14-pin .panel.on svg { animation: mj14-in .5s ease both; }
+@keyframes mj14-in { from { opacity: .35; } to { opacity: 1; } }
 .lesson-body .mj14-inline { display: none; }
 .lesson-body .mj14-scroll .panel svg { width: 100%; height: auto; display: block; }
 .lesson-body figure.mj14-programa { max-width: 560px; margin-inline: auto; }
@@ -23,6 +30,7 @@ bar: Aula 14 · A educação jurídica no Brasil (s. XIX)
   .mj14-carta .mj14-desktop { display: none; }
   .mj14-carta .mj14-phone { display: block; }
   .lesson-body .mj14-scroll > figure { grid-row: auto; }
+  .lesson-body .scrolly.mj14-pin > figure.panels { position: static !important; max-width: none; }
   .lesson-body .mj14-scroll:not(.mj14-ready) .panel { display: none; }
   .lesson-body .mj14-scroll:not(.mj14-ready) .panel.on { display: block; }
   .lesson-body .mj14-scroll.mj14-ready .panels { display: none; }
@@ -37,8 +45,8 @@ bar: Aula 14 · A educação jurídica no Brasil (s. XIX)
 <div class="kicker"><span>Metodologia Jurídica · DIR03044</span><span>Unidade III</span><span>Aula 14 de 15</span></div>
 <h1>A educação jurídica no Brasil (s. XIX)</h1>
 <figure class="planta mj14-carta" data-genre="mapa" data-does="Traçar · o leitor seleciona uma rota → o destino da formação ou do projeto ganha destaque" data-mobile="redraw" data-src="Pimenta e Flores, pp. 14–16, 19–21, 25–26">
-<div class="mj14-desktop"><!--part mj14_finish {"mode": "carta", "variant": "v2"}--></div>
-<div class="mj14-phone"><!--part mj14_finish {"mode": "carta", "portrait": true}--></div>
+<div class="mj14-desktop"><!--part mj14_mapa {"mode": "carta"}--></div>
+<div class="mj14-phone"><!--part mj14_mapa {"mode": "carta", "portrait": true}--></div>
 <figcaption class="route-status" aria-live="polite">A tradição universitária cruza o Atlântico. O curso projetado para o Rio deixa um estatuto usado por São Paulo e Olinda.</figcaption></figure>
 <p class="deck">Em 1825, o Império decretou um curso no Rio de Janeiro para suprir a falta de magistrados. O curso ficou no papel. Seus estatutos orientaram o funcionamento das academias que a Lei de 1827 criou em São Paulo e Olinda.</p></header><main class="lesson-body">
 <section class="chapter" id="c1"><div class="chapter-head"><h2>A formação antes e depois da Independência</h2></div>
@@ -148,7 +156,7 @@ bar: Aula 14 · A educação jurídica no Brasil (s. XIX)
 <div class="reading">
 <p>Segundo Bistra Apostolova, a Constituinte conservou a redação da cláusula de adoção provisória dos Estatutos. Os mestres continuavam autorizados a ajustar o regime às circunstâncias do curso paulista.</p>
 </div>
-<div class="scrolly gloss-run spread mj14-scroll"><figure class="panels" data-genre="passos" data-does="Localizar · o leitor acompanha a mudança das sedes em debate → distingue proposta, decreto e cursos criados" data-mobile="fits" data-src="Pimenta e Flores, pp. 19–21, 25–26"><div class="panel on" id="sedes-1"><!--part mj14_finish {"mode": "sedes", "state": 1}--></div><div class="panel" id="sedes-2"><!--part mj14_finish {"mode": "sedes", "state": 2}--></div><div class="panel" id="sedes-3"><!--part mj14_finish {"mode": "sedes", "state": 3}--></div><figcaption>O Rio ocupa dois lugares no debate: sede universitária proposta por Cairu e sede de um curso criado provisoriamente por decreto.</figcaption></figure><div class="reading"><p class="step" data-panel="sedes-1">O projeto de 1823 previa universidades em São Paulo e Olinda. São Paulo receberia também um curso jurídico imediato, regido provisoriamente pelas regras de Coimbra.</p><p class="step" data-panel="sedes-2">Em 6 de setembro de 1823, o Visconde do Cairu, José da Silva Lisboa, propôs uma universidade de ciências, belas-letras e artes na Corte, à custa do Tesouro. O ano letivo começaria após a Páscoa de 1824. Nas demais províncias, os povos e governos locais teriam de pedir a criação da universidade e assegurar fundos próprios para a manter, à parte da renda pública já estabelecida.</p><p class="step" data-panel="sedes-3">O decreto de 1825 criou provisoriamente um curso jurídico no Rio de Janeiro. O curso nunca abriu. A Lei de 1827 criou cursos de ciências jurídicas e sociais em São Paulo e Olinda, as duas sedes da primeira proposta.</p></div></div>
+<div class="scrolly gloss-run spread mj14-scroll mj14-pin"><figure class="panels" data-genre="passos" data-does="Localizar · o leitor acompanha a mudança das sedes em debate → distingue proposta, decreto e cursos criados" data-mobile="fits" data-src="Pimenta e Flores, pp. 19–21, 25–26"><div class="panel on" id="sedes-1"><!--part mj14_mapa {"mode": "sedes", "state": 1}--></div><div class="panel" id="sedes-2"><!--part mj14_mapa {"mode": "sedes", "state": 2}--></div><div class="panel" id="sedes-3"><!--part mj14_mapa {"mode": "sedes", "state": 3}--></div><figcaption>O Rio ocupa dois lugares no debate: sede universitária proposta por Cairu e sede de um curso criado provisoriamente por decreto.</figcaption></figure><div class="reading"><p class="step" data-panel="sedes-1">O projeto de 1823 previa universidades em São Paulo e Olinda. São Paulo receberia também um curso jurídico imediato, regido provisoriamente pelas regras de Coimbra.</p><p class="step" data-panel="sedes-2">Em 6 de setembro de 1823, o Visconde do Cairu, José da Silva Lisboa, propôs uma universidade de ciências, belas-letras e artes na Corte, à custa do Tesouro. O ano letivo começaria após a Páscoa de 1824. Nas demais províncias, os povos e governos locais teriam de pedir a criação da universidade e assegurar fundos próprios para a manter, à parte da renda pública já estabelecida.</p><p class="step" data-panel="sedes-3">O decreto de 1825 criou provisoriamente um curso jurídico no Rio de Janeiro. O curso nunca abriu. A Lei de 1827 criou cursos de ciências jurídicas e sociais em São Paulo e Olinda, as duas sedes da primeira proposta.</p></div></div>
 <!--quote {"src": "pimenta-flores-cachoeira-2025/00-texto-integral.txt", "from": "Art. 1.º Crear-se-ha por ora já", "to": "sua estabelecida renda publica", "who": "Visconde do Cairu · Projeto de 6 de setembro de 1823", "kind": ""}-->
 <aside class="fonte" data-spliced data-source="pimenta-flores-cachoeira-2025/00-texto-integral.txt" data-locator="p. 10"><blockquote><p>Art. 1.º Crear-se-ha por ora já uma universidade nesta côrte, à custa do thesouro, a qual se intitulará - universidade das sciencias, bellas letras e artes. Art. 2.º Começará o anno lectivo em 1824 depois das ferias da Paschoa da Ressurreição. Art. 3.º Fundar-se-hão universidades semelhantes nas capitanias das outras provincias do Imperio do Brazil, quando forem requeridas pelos respectivos povos, e governos locaes, que designarem e segurarem os fundos, e reditos de cada uma, necessarios ao estabelecimento, e independentes da sua estabelecida renda publica</p></blockquote><footer><span>Visconde do Cairu · Projeto de 6 de setembro de 1823</span><span class="loc">página 20</span></footer></aside>
 <!--quote {"src": "pimenta-flores-cachoeira-2025/00-texto-integral.txt", "from": "O teor deste texto, que", "to": "que se sucederam na Assembleia Constituinte.", "who": "Letícia Pereira Pimenta e Alfredo de J. Flores · Os Estatutos do Visconde da Cachoeira e o modelo de Coimbra", "kind": ""}-->

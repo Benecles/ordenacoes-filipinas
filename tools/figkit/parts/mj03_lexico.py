@@ -6,8 +6,14 @@ Object: a ruled historical spine from 1500 to 1911 tracking the four terms in or
   state=3: Casuísta (Terreros y Pando 1786 -> Pascal -> Segovia 1911)
   state=4: Casuísmo (séc. XIX, termo anacrônico ausente do séc. XVI–XVIII)
 """
+import re
 from . import svg as S
 
+
+
+def _fit(svg, m=14.6):
+    """Phone floor: these figures are drawn on a 440 viewBox shown at ~0.78, so no label may be set below m."""
+    return re.sub(r'font-size="([\d.]+)"', lambda g: 'font-size="%g"' % max(float(g.group(1)), m), svg)
 
 def _x(year):
     return round(36 + (year - 1500) * 368 / 420, 1)
@@ -50,7 +56,7 @@ def build(params):
             S.circle(xo, 116, 4.5, fill=S.DIF, stroke=S.DIF, stroke_width=1.5),
             S.line(xf, y_axis, xf, 112, stroke=S.MUTED, stroke_width=1, stroke_dasharray="3 3"),
             S.line(xo, y_axis, xo, 112, stroke=S.MUTED, stroke_width=1, stroke_dasharray="3 3"),
-            S.text(36, 96, "FATO · Horozco", size=14.5, family=S.SANS, fill=S.DIF),
+            S.text(xf - 8, 96, "FATO · Horozco", size=14.5, family=S.SANS, fill=S.DIF, anchor="end"),
             S.text(xf - 10, 144, "Setanti · 1614", size=13.5, family=S.MONO, fill=S.INK2, anchor="end"),
             S.text(xo + 10, 144, "Castro · 1723", size=13.5, family=S.MONO, fill=S.INK2, anchor="start"),
             S.text(36, 186, "do fato nasce o direito · fato e direito", size=14.5, family=S.SERIF, font_style="italic", fill=S.INK),
@@ -85,4 +91,4 @@ def build(params):
         ]
 
     out.append(S.text(220, 260, f"vocábulo {state} de 4", size=13.5, family=S.MONO, fill=S.MUTED, anchor="middle"))
-    return S.svg(w, h, f"Espinha temporal do léxico casuísta — passo {state}", out), []
+    return _fit(S.svg(w, h, f"Espinha temporal do léxico casuísta — passo {state}", out)), []

@@ -6,8 +6,14 @@ Object: a two-part geometric plate built strictly from Tau 2024 pp. 13–16:
   Bottom: Frei Luis de León's Good Shepherd / lei viva curving through each singular need vs
   the rigid written law ("homem cabeçudo, sem admitir argumentos, poderoso").
 """
+import re
 from . import svg as S
 
+
+
+def _fit(svg, m=14.6):
+    """Phone floor: these figures are drawn on a 440 viewBox shown at ~0.78, so no label may be set below m."""
+    return re.sub(r'font-size="([\d.]+)"', lambda g: 'font-size="%g"' % max(float(g.group(1)), m), svg)
 
 def build(params):
     w, h = 440, 290
@@ -42,4 +48,4 @@ def build(params):
         S.text(24, 256, "lei viva · o Bom Pastor conhece cada ovelha", size=14, family=S.SERIF, font_style="italic", fill=S.DIF),
         S.text(414, 276, "lei escrita · fixa e cabeçuda", size=14, family=S.SERIF, font_style="italic", fill=S.CONC, anchor="end"),
     ]
-    return S.svg(w, h, "Constelações de Simón Abril e lei viva de Frei Luis de León", out), []
+    return _fit(S.svg(w, h, "Constelações de Simón Abril e lei viva de Frei Luis de León", out)), []

@@ -40,6 +40,59 @@ bar: Aula 10 · Casuísmo e sistema IV
   .mj10-body .landscape figure { order: -1; }
   .mj10-body .margin-run > .gloss { border-width: 0 0 0 1px; background: none; font-style: italic; }
 }
+.mj10-step-fig { width: 100%; margin-inline: auto !important; }
+.mj10-step-fig svg { display: block; width: 100%; height: auto; }
+.lesson-body .scrolly.gloss-run.mj10-pin { align-items: start; }
+.lesson-body .scrolly.gloss-run.mj10-pin > figure.mj10-step-fig { position: sticky !important; top: 140px !important; margin-top: 0 !important; max-width: 400px; align-self: start; }
+.mj10-cdesk { display: none; }
+@keyframes mj10-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes mj10-in { from { opacity: 0; } to { opacity: 1; } }
+.mj10-pin .panel:not(.on) .mj10-draw { stroke-dashoffset: 1; }
+.mj10-pin .panel.on .mj10-draw { animation: mj10-draw 1.4s ease-out both; }
+.mj10-pin .panel.on .mj10-in { animation: mj10-in .6s ease both; }
+.mj10-pin .panel.on .mj10-d1 { animation-delay: .25s; }
+.mj10-pin .panel.on .mj10-d2 { animation-delay: .6s; }
+.mj10-pin .panel.on .mj10-d3 { animation-delay: 1.1s; }
+.mj10-pin .panel.on .mj10-d4 { animation-delay: 1.5s; }
+.mj10-pin .panels > .panel { transition: opacity .4s ease .15s; }
+.mj10-pin .panels > .panel.on { transition: opacity .4s ease 0s; }
+.mj10-pin .step { padding: 0 0 24px; }
+@media (min-width: 1024px) {
+  .lesson-body .scrolly.gloss-run.spread.mj10-pin { grid-template-columns: minmax(0, 1fr) clamp(560px, 50%, 760px); gap: 44px; }
+  .lesson-body .scrolly.gloss-run.mj10-pin > figure.mj10-step-fig { max-width: 760px; }
+  .mj10-pin .mj10-cdesk { display: block; }
+  .mj10-pin .mj10-cphone { display: none; }
+}
+@media (max-width:760px) and (orientation:portrait) {
+  .lesson-body .scrolly.gloss-run.mj10-pin { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .lesson-body .scrolly.gloss-run.mj10-pin > figure.mj10-step-fig { position: static !important; top: auto !important; max-width: none; display: contents; }
+  .lesson-body .scrolly.gloss-run.mj10-pin > .reading { display: contents; }
+  .mj10-pin .mj10-cdesk { display: none; }
+  .mj10-pin .mj10-cphone { display: block; }
+  .mj10-pin .panels > .panel { opacity: 1; visibility: visible; transition: none; grid-area: auto; }
+  .mj10-pin .panel .mj10-draw, .mj10-pin .panel .mj10-in { animation: none !important; stroke-dashoffset: 0 !important; opacity: 1 !important; }
+  .lesson-body .scrolly.gloss-run.mj10-pin .panels > figcaption { order: 999; }
+  .mj10-eur-read > :nth-child(1) { order: 10; }
+  .mj10-eur-read > :nth-child(2) { order: 20; }
+  .mj10-eur-read > :nth-child(3) { order: 30; }
+  .mj10-eur-read > :nth-child(4) { order: 40; }
+  .mj10-eur-read > :nth-child(5) { order: 50; }
+  .mj10-eur-read > :nth-child(6) { order: 60; }
+  .mj10-eur-read > :nth-child(7) { order: 70; }
+  .mj10-eur-read > :nth-child(8) { order: 80; }
+  .mj10-eur-read > :nth-child(9) { order: 90; }
+  .mj10-eur-read > :nth-child(10) { order: 100; }
+  .mj10-eur-read > :nth-child(11) { order: 110; }
+  .mj10-eur-read > :nth-child(12) { order: 120; }
+  .mj10-eur-read > :nth-child(13) { order: 130; }
+  .lesson-body .scrolly.gloss-run.mj10-pin #mj10-eur-1 { order: 5; }
+  .lesson-body .scrolly.gloss-run.mj10-pin #mj10-eur-2 { order: 85; }
+  .lesson-body .scrolly.gloss-run.mj10-pin #mj10-eur-3 { order: 95; }
+  .lesson-body .scrolly.gloss-run.mj10-pin #mj10-eur-4 { order: 115; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mj10-pin .panel .mj10-draw, .mj10-pin .panel .mj10-in { animation: none !important; stroke-dashoffset: 0 !important; opacity: 1 !important; }
+}
 @media (prefers-reduced-motion:reduce) {
   .mj10-map .mj10-road { transition: none; }
 }
@@ -95,7 +148,10 @@ bar: Aula 10 · Casuísmo e sistema IV
 <!--quote {"src": "tau-desenvolvimento-sistema-sociedade-2026/00-texto-integral.txt", "from": "Em contraste, nesse terreno", "to": "menos pronunciada durante o período em análise.", "who": "Víctor Tau Anzoátegui · O desenvolvimento da ideia de sistema na sociedade", "kind": ""}-->
 <aside class="fonte" data-spliced data-source="tau-desenvolvimento-sistema-sociedade-2026/00-texto-integral.txt" data-locator="p. 8"><blockquote><p>Em contraste, nesse terreno, foi muito mais decisiva, em razão de suas consequências nos séculos XVIII e XIX, a versão do Direito natural que se consolida na Europa Central, baseada no chamado “estado de natureza”, onde homens originalmente livres e iguais se uniam por meio de um pacto ou contrato para seu governo e proteção9. Essa teoria ganhou terreno, apesar de suas contradições e detratores, mediante o apoio de fatores já atuantes na realidade. Sua influência no mundo hispânico não pode ser negada, embora ainda fosse menos pronunciada durante o período em análise.</p></blockquote><footer><span>Víctor Tau Anzoátegui · O desenvolvimento da ideia de sistema na sociedade</span><span class="loc">p. 8</span></footer></aside>
 <h3>O lugar das Partidas e a recepção hispânica</h3>
-<p>Jean-Marc Pelorson localiza a influência difusa do Humanismo na Espanha de Filipe III. A circulação posterior também dependeu do trabalho hispânico. A ciência jurídica da Espanha e das Índias dos séculos XVI e XVII ainda era pouco estudada. A revisão da história das ideias do Setecentos punha em questão o retrato de espanhóis e americanos como simples leitores das obras produzidas em outros países europeus.</p>
+</div>
+<div class="scrolly gloss-run spread mj10-pin">
+<div class="reading mj10-eur-read">
+<p class="step" data-panel="mj10-eur-1">Jean-Marc Pelorson localiza a influência difusa do Humanismo na Espanha de Filipe III. A circulação posterior também dependeu do trabalho hispânico. A ciência jurídica da Espanha e das Índias dos séculos XVI e XVII ainda era pouco estudada. A revisão da história das ideias do Setecentos punha em questão o retrato de espanhóis e americanos como simples leitores das obras produzidas em outros países europeus.</p>
 <!--quote {"src": "tau-desenvolvimento-sistema-sociedade-2026/00-texto-integral.txt", "from": "Assim como na Espanha dos séculos XVI e XVII", "to": "compreensão completa da Espanha do século XVIII.", "who": "Víctor Tau Anzoátegui · O desenvolvimento da ideia de sistema na sociedade", "kind": ""}-->
 <aside class="fonte wide-source" data-spliced data-source="tau-desenvolvimento-sistema-sociedade-2026/00-texto-integral.txt" data-locator="p. 9"><blockquote><p>Assim como na Espanha dos séculos XVI e XVII houve um notável florescimento da ciência jurídica em várias vertentes13, que se irradiou para o resto da Europa, a perda desse espírito – visível no século XVIII – levou a uma reversão moderada da situação, com o estímulo intelectual externo tornando-se mais proeminente. Mas, em todo caso, tratava-se de uma aceitação seletiva e matizada desse pensamento europeu, sem descartar a existência de algumas correntes vernáculas. Nesse sentido, continuidades e ressurgências, como disse François López, são importantes para uma compreensão completa da Espanha do século XVIII.</p></blockquote><footer><span>Víctor Tau Anzoátegui · O desenvolvimento da ideia de sistema na sociedade</span><span class="loc">p. 9</span></footer></aside>
 
@@ -109,14 +165,24 @@ bar: Aula 10 · Casuísmo e sistema IV
 <p>Em 1779, Vallarta y Palma ainda considerava a teologia necessária à jurisprudência e ao direito natural. A teologia moral e o direito canônico continuavam voltados à diversidade dos casos, em particular na América.</p>
 <!--quote {"src": "tau-desenvolvimento-sistema-sociedade-2026/00-texto-integral.txt", "from": "Por sua vez, um ramo da Teologia", "to": "outros autores europeus haveriam de desenvolver.", "who": "Víctor Tau Anzoátegui · O desenvolvimento da ideia de sistema na sociedade", "kind": ""}-->
 <aside class="fonte" data-spliced data-source="tau-desenvolvimento-sistema-sociedade-2026/00-texto-integral.txt" data-locator="p. 13"><blockquote><p>Por sua vez, um ramo da Teologia, a Teologia moral – à qual vinculamos o auge do casuísmo – também experimentou um desenvolvimento e uma expansão no mundo hispânico que eram desconhecidos em outros lugares. Isso ocorre por estímulo de idiossincrasias espanholas, como a concepção do catolicismo e a pluralidade de situações morais que emergiram nos tempos modernos, de modo particular nas terras americanas. A tudo isso, deve-se acrescentar a importância que o Direito canônico, de natureza marcadamente casuística, manteve na prática, em contraste com o mundo protestante. Essas peculiaridades hispânicas – e algumas outras que veremos adiante – mostram que seu terreno não era então fértil para o surgimento de filósofos ao estilo de Pufendorf ou Leibniz, ou juristas da estatura teórica de Domat, muito embora alguns tenham avançado em questões que desde logo outros autores europeus haveriam de desenvolver.</p></blockquote><footer><span>Víctor Tau Anzoátegui · O desenvolvimento da ideia de sistema na sociedade</span><span class="loc">p. 13</span></footer></aside>
-<p>O direito natural elaborado na teologia forneceu princípios gerais que permitiam ordenar e avaliar as leis. A escassez de obras hispânicas com um plano sistemático comparável aos de Pufendorf, Leibniz ou Domat voltou a atenção dos juristas setecentistas para esses modelos europeus.</p>
-<p>Pufendorf circulou por meio da versão francesa de Barbeyrac. Leibniz, na <i>Nova methodus</i> de 1667, pretendia ordenar o direito romano até obter princípios simples e deles extrair regras sem exceção. Wolff difundiu esse projeto e prefaciou a edição de 1748. A abstração dos modelos germânicos e a heterodoxia religiosa de seus autores dificultaram sua recepção. Domat ofereceu um plano que os juristas podiam imitar porque ordenava material romano já conhecido. Em <i>Les loix civiles dans leur ordre naturel</i>, Domat extraiu do direito romano as leis naturais. O amor a Deus e ao próximo estava na base de seu sistema.</p>
+<p class="step" data-panel="mj10-eur-2">O direito natural elaborado na teologia forneceu princípios gerais que permitiam ordenar e avaliar as leis. A escassez de obras hispânicas com um plano sistemático comparável aos de Pufendorf, Leibniz ou Domat voltou a atenção dos juristas setecentistas para esses modelos europeus.</p>
+<p class="step" data-panel="mj10-eur-3">Pufendorf circulou por meio da versão francesa de Barbeyrac. Leibniz, na <i>Nova methodus</i> de 1667, pretendia ordenar o direito romano até obter princípios simples e deles extrair regras sem exceção. Wolff difundiu esse projeto e prefaciou a edição de 1748. A abstração dos modelos germânicos e a heterodoxia religiosa de seus autores dificultaram sua recepção. Domat ofereceu um plano que os juristas podiam imitar porque ordenava material romano já conhecido. Em <i>Les loix civiles dans leur ordre naturel</i>, Domat extraiu do direito romano as leis naturais. O amor a Deus e ao próximo estava na base de seu sistema.</p>
 <!--quote {"src": "tau-desenvolvimento-sistema-sociedade-2026/00-texto-integral.txt", "from": "De fato, Jean Domat estabeleceu um", "to": "discernir a justiça e a equidade”.", "who": "Víctor Tau Anzoátegui · O desenvolvimento da ideia de sistema na sociedade", "kind": "wide-source"}-->
 <aside class="fonte wide-source" data-spliced data-source="tau-desenvolvimento-sistema-sociedade-2026/00-texto-integral.txt" data-locator="p. 14"><blockquote><p>De fato, Jean Domat estabeleceu um sistema baseado em duas leis fundamentais: os homens devem buscar e amar a Deus; e eles devem se unir e amar uns aos outros. A partir disso, em forma dedutiva, desdobrou-se um plano simples e pragmático para a sociedade, distinguindo entre leis naturais imutáveis e leis arbitrárias ou mutáveis. Segundo Domat, as leis naturais, em sua maioria, encontravam-se no Corpus Iuris Civilis, enquanto a maioria das leis arbitrárias encontrava-se no Direito canônico e em outras ordenanças dos reinos 23. Assim, sua ideia se concretizava em ordenamentos tangíveis que eram utilizados por juristas, sem recorrer a princípios especulativos. A aparente rigidez do sistema foi atenuada pelo reconhecimento, por Domat, da existência de princípios que não poderiam ser reduzidos a regras fixas, bem como de eventuais casos que não fossem contemplados pelas leis, onde entrava em jogo “a arte de discernir a justiça e a equidade”.</p></blockquote><footer><span>Víctor Tau Anzoátegui · O desenvolvimento da ideia de sistema na sociedade</span><span class="loc">p. 14</span></footer></aside>
-<p>Para Strömholm, Domat representa uma linha paralela à germânica. As traduções castelhanas e a circulação em francês fizeram da obra um modelo no mundo hispânico na segunda metade do século XVIII. O comentário de Portocarrero, em 1700, sobre a estima dispensada até a uma fita estrangeira registra um clima favorável a essa recepção.</p>
+<p class="step" data-panel="mj10-eur-4">Para Strömholm, Domat representa uma linha paralela à germânica. As traduções castelhanas e a circulação em francês fizeram da obra um modelo no mundo hispânico na segunda metade do século XVIII. O comentário de Portocarrero, em 1700, sobre a estima dispensada até a uma fita estrangeira registra um clima favorável a essa recepção.</p>
 
 <!--quote {"src": "tau-desenvolvimento-sistema-sociedade-2026/00-texto-integral.txt", "from": "Foi, sem dúvida, um dos modelos sistemáticos", "to": "alcança estima universal” 26.", "who": "Víctor Tau Anzoátegui · O desenvolvimento da ideia de sistema na sociedade", "kind": ""}-->
 <aside class="fonte" data-spliced data-source="tau-desenvolvimento-sistema-sociedade-2026/00-texto-integral.txt" data-locator="p. 15"><blockquote><p>Foi, sem dúvida, um dos modelos sistemáticos no mundo hispânico da segunda metade do século XVIII. Essa linha de pensamento corre paralela à germânica, segundo Strömholm25. Como se verá mais adiante, houve outros autores e livros europeus influentes, promovidos não só pela sua qualidade intrínseca e pelo já mencionado vazio peninsular, mas também por um clima favorável, difundido por toda a sociedade, que levou à aceitação de “tudo o que a curiosidade de fora propõe”, como disse um escritor em 1700, que acrescentou sarcasticamente que “uma fita, a menos que seja fabricada em Espanha, alcança estima universal” 26.</p></blockquote><footer><span>Víctor Tau Anzoátegui · O desenvolvimento da ideia de sistema na sociedade</span><span class="loc">p. 15</span></footer></aside>
+</div>
+<figure class="panels mj10-step-fig" data-genre="passos" data-does="percorrer · o leitor acompanha a irradiação da ciência jurídica hispânica, a inversão do século XVIII e a chegada de Pufendorf, Leibniz e Domat → vê que modelos foram recebidos e quais foram barrados" data-mobile="fits">
+    <div class="panel on" id="mj10-eur-1"><div class="mj10-cdesk"><!--part mj10_europa {"state":1}--></div><div class="mj10-cphone"><!--part mj10_europa {"state":1,"portrait":true}--></div></div>
+    <div class="panel" id="mj10-eur-2"><div class="mj10-cdesk"><!--part mj10_europa {"state":2}--></div><div class="mj10-cphone"><!--part mj10_europa {"state":2,"portrait":true}--></div></div>
+    <div class="panel" id="mj10-eur-3"><div class="mj10-cdesk"><!--part mj10_europa {"state":3}--></div><div class="mj10-cphone"><!--part mj10_europa {"state":3,"portrait":true}--></div></div>
+    <div class="panel" id="mj10-eur-4"><div class="mj10-cdesk"><!--part mj10_europa {"state":4}--></div><div class="mj10-cphone"><!--part mj10_europa {"state":4,"portrait":true}--></div></div>
+    <figcaption>Da irradiação da ciência jurídica hispânica, nos séculos XVI e XVII, à chegada dos modelos europeus no século XVIII: os germânicos, de Leibniz e Wolff, esbarram na abstração; Domat, em francês, circula pela Espanha e pelas Índias (Tau Anzoátegui 2026, pp. 9–15).</figcaption>
+</figure>
+</div>
+<div class="reading">
 <h3>Razão, autoridade e método</h3>
 </div>
 <div class="margin-run">

@@ -36,9 +36,20 @@ bar: Aula 15 · Dogmática e tradição jurídica
 .lesson-body .via { cursor: pointer; outline: none; }
 .lesson-body .via:is(:hover, :focus) .trilho { stroke: var(--dif); stroke-width: 2.2; }
 .lesson-body figure.org svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+.mj15-cphone { display: none; }
+@keyframes mj15-in { from { opacity: 0; } to { opacity: 1; } }
+.mj15-pin .panel.on .mj15-in { animation: mj15-in .7s ease both; }
+.mj15-pin .panels > .panel { transition: opacity .4s ease .15s; }
+.mj15-pin .panels > .panel.on { transition: opacity .4s ease 0s; }
+.mj15-step-fig { max-width: 640px; width: 100%; margin-inline: auto; }
+.lesson-body .scrolly.gloss-run.mj15-pin > figure.mj15-step-fig { position: sticky !important; top: max(48px, calc((100vh - 470px) / 2)) !important; align-self: start; margin-top: 0 !important; }
+@media (min-width: 1024px) {
+  .lesson-body .scrolly.gloss-run.spread.mj15-pin { grid-template-columns: minmax(0, 1fr) clamp(520px, 50%, 680px); gap: 44px; align-items: start; }
+}
 @media (prefers-reduced-motion: reduce) {
   .lesson-body .scrolly .panel { opacity: 0; transition: none; }
   .lesson-body .scrolly .panel:last-of-type { opacity: 1; }
+  .mj15-pin .panel .mj15-in { animation: none !important; opacity: 1; }
 }
 @media (max-width:760px) and (orientation:portrait) {
   .hero .carta-d { display: none; }
@@ -47,6 +58,40 @@ bar: Aula 15 · Dogmática e tradição jurídica
   .lesson-body .spread > figure { grid-row: 1; }
   .lesson-body .scrolly .panel { opacity: 0; }
   .lesson-body .scrolly .panel:last-of-type { opacity: 1; }
+  .lesson-body .scrolly.gloss-run:not(.mj15-pin) { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .lesson-body .scrolly.gloss-run:not(.mj15-pin) > .reading { display: contents; }
+  .lesson-body .scrolly.gloss-run:not(.mj15-pin) > figure.panels { display: contents; }
+  .lesson-body .scrolly.gloss-run:not(.mj15-pin) .panels > .panel { opacity: 1 !important; visibility: visible; transition: none; grid-area: auto; pointer-events: auto; }
+  .lesson-body .scrolly.gloss-run:not(.mj15-pin) > .reading > :nth-child(1) { order: 20; }
+  .lesson-body .scrolly.gloss-run:not(.mj15-pin) > .reading > :nth-child(2) { order: 40; }
+  .lesson-body .scrolly.gloss-run:not(.mj15-pin) > .reading > :nth-child(3) { order: 60; }
+  .lesson-body .scrolly.gloss-run:not(.mj15-pin) .panel:nth-child(1) { order: 10; }
+  .lesson-body .scrolly.gloss-run:not(.mj15-pin) .panel:nth-child(2) { order: 30; }
+  .lesson-body .scrolly.gloss-run:not(.mj15-pin) .panel:nth-child(3) { order: 50; }
+  .lesson-body .scrolly.gloss-run:not(.mj15-pin) .panels > figcaption { order: 100; grid-area: auto; }
+  .mj15-pin .mj15-cdesk { display: none; }
+  .mj15-pin .mj15-cphone { display: block; }
+  .lesson-body .scrolly.gloss-run.mj15-pin { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .lesson-body .scrolly.gloss-run.mj15-pin > .reading { display: contents; }
+  .lesson-body .scrolly.gloss-run.mj15-pin > figure.mj15-step-fig { display: contents; position: static !important; }
+  .lesson-body .scrolly.gloss-run.mj15-pin .panels > .panel { opacity: 1 !important; visibility: visible; transition: none; grid-area: auto; pointer-events: auto; }
+  .mj15-pin .panel .mj15-in { animation: none !important; opacity: 1; }
+  .lesson-body .scrolly.gloss-run.mj15-pin > .reading > :nth-child(1) { order: 10; }
+  .lesson-body .scrolly.gloss-run.mj15-pin > .reading > :nth-child(2) { order: 20; }
+  .lesson-body .scrolly.gloss-run.mj15-pin > .reading > :nth-child(3) { order: 30; }
+  .lesson-body .scrolly.gloss-run.mj15-pin > .reading > :nth-child(4) { order: 40; }
+  .lesson-body .scrolly.gloss-run.mj15-pin > .reading > :nth-child(5) { order: 50; }
+  .lesson-body .scrolly.gloss-run.mj15-pin > .reading > :nth-child(6) { order: 60; }
+  .lesson-body .scrolly.gloss-run.mj15-pin > .reading > :nth-child(7) { order: 70; }
+  .lesson-body .scrolly.gloss-run.mj15-pin > .reading > :nth-child(8) { order: 80; }
+  .lesson-body .scrolly.gloss-run.mj15-pin > .reading > :nth-child(9) { order: 90; }
+  .lesson-body .scrolly.gloss-run.mj15-pin .panel:nth-child(1) { order: 15; }
+  .lesson-body .scrolly.gloss-run.mj15-pin .panel:nth-child(2) { order: 35; }
+  .lesson-body .scrolly.gloss-run.mj15-pin .panel:nth-child(3) { order: 55; }
+  .lesson-body .scrolly.gloss-run.mj15-pin .panel:nth-child(4) { order: 65; }
+  .lesson-body .scrolly.gloss-run.mj15-pin .panels > figcaption { order: 100; grid-area: auto; }
+  .lesson-body figure.org { margin-inline: 0; width: auto; max-width: none; }
+  .lesson-body figure.org svg { width: 100%; max-width: none; }
   .lesson-body .reading .lede { font-size: 21px; }
   .lesson-body .reading p, .lesson-body .spread p { font-size: 18px; line-height: 1.55; }
 }
@@ -370,16 +415,25 @@ bar: Aula 15 · Dogmática e tradição jurídica
   </div>
   <figcaption>O testemunho da Junta e o decreto demonstram fatos jurídicos diferentes.</figcaption>
 </figure>
+<div class="scrolly gloss-run spread mj15-pin">
 <div class="reading">
 <h3>A força formal e a força material</h3>
-<p>A distinção começa na experiência romana. Cirne Lima reúne sob o nome de costume práticas de origem e de alcance diferentes. O <i>ius gentium</i> oferecia regras comuns além de uma única comunidade. Os povos incorporados a Roma conservavam direitos provinciais próprios. Grupos locais formavam usos no âmbito do <i>ius civile</i>. Os <i>mores maiorum</i>, costumes dos antepassados, atravessavam o direito romano como tradição da própria comunidade. Uma lei escrita pode alterar a eficácia jurídica de uma prática sem apagar o conteúdo social que ainda se transmite. A essa persistência, capaz de voltar a influir na solução, corresponde o plano material da discussão.</p>
+<p class="step" data-panel="costume-1">A distinção começa na experiência romana. Cirne Lima reúne sob o nome de costume práticas de origem e de alcance diferentes. O <i>ius gentium</i> oferecia regras comuns além de uma única comunidade. Os povos incorporados a Roma conservavam direitos provinciais próprios. Grupos locais formavam usos no âmbito do <i>ius civile</i>. Os <i>mores maiorum</i>, costumes dos antepassados, atravessavam o direito romano como tradição da própria comunidade. Uma lei escrita pode alterar a eficácia jurídica de uma prática sem apagar o conteúdo social que ainda se transmite. A essa persistência, capaz de voltar a influir na solução, corresponde o plano material da discussão.</p>
 <p>Os textos romanos deixaram em aberto até onde ia o efeito formal. A passagem de Juliano conservada no <i>Digesto</i> (D. 1.3.32) serviu aos que sustentavam que o desuso podia revogar a lei. A constituição de Constantino, recolhida no <i>Código</i> (C. 8.52.2), limitava a autoridade do costume diante da razão e da lei. Entre os glosadores, Rogério apresentou uma solução intermediária. O costume pode afastar a aplicação da disposição, enquanto o texto conserva a sua posição formal. A questão passa a ser qual efeito se atribui ao costume em cada ordem jurídica.</p>
-<p>Na comparação de Cirne Lima, a Escola Histórica alemã admite a força revogatória do costume. A tradição canônica oferece outra figura, a ab-rogação indireta, na qual a prática afasta a aplicação da disposição. Jorge de Cabedo reconhece a autoridade formal da lei do reino e, ao mesmo tempo, dá lugar ao efeito material do costume. Quando as fontes do reino oferecem solução, cessa o recurso ao direito romano ou canônico. A discussão sobre os efeitos do costume ocorre, portanto, dentro de uma ordem que já tem regras próprias de precedência.</p>
+<p class="step" data-panel="costume-2">Na comparação de Cirne Lima, a Escola Histórica alemã admite a força revogatória do costume. A tradição canônica oferece outra figura, a ab-rogação indireta, na qual a prática afasta a aplicação da disposição. Jorge de Cabedo reconhece a autoridade formal da lei do reino e, ao mesmo tempo, dá lugar ao efeito material do costume. Quando as fontes do reino oferecem solução, cessa o recurso ao direito romano ou canônico. A discussão sobre os efeitos do costume ocorre, portanto, dentro de uma ordem que já tem regras próprias de precedência.</p>
 <h3>Quando o legislador reconhece o uso</h3>
-<p>A <a href="aula-12.html#c1">Lei da Boa Razão</a>, de 1769, exigia que o costume fosse conforme à boa razão, tivesse mais de cem anos e fosse compatível com a lei. A exigência de compatibilidade atingia a aplicação do costume <i>contra legem</i>, isto é, do uso contrário à disposição escrita. Ainda assim, Cirne Lima acompanha Ribas ao identificar casos em que o próprio legislador português ou brasileiro reconheceu práticas que haviam se formado em sentido diverso da lei anterior.</p>
-<p>Um exemplo é o alvará de 30 de outubro de 1793. Ele reconheceu, dentro dos seus limites, o valor dos escritos particulares e da prova testemunhal de contratos no Brasil. O acesso a um tabelião e o valor do negócio afetavam a solução. Em 1926, a intervenção seguiu outro caminho. A revogação expressa do art. 74 do Código Comercial removeu a disposição com que o uso já colidia. Os exemplos mostram duas possibilidades: a lei pode incorporar uma prática ao regime aplicável ou retirar a disposição que se opunha a ela. Em ambos os casos a prática é anterior ao ato que lhe dá reconhecimento legislativo.</p>
+<p class="step" data-panel="costume-3">A <a href="aula-12.html#c1">Lei da Boa Razão</a>, de 1769, exigia que o costume fosse conforme à boa razão, tivesse mais de cem anos e fosse compatível com a lei. A exigência de compatibilidade atingia a aplicação do costume <i>contra legem</i>, isto é, do uso contrário à disposição escrita. Ainda assim, Cirne Lima acompanha Ribas ao identificar casos em que o próprio legislador português ou brasileiro reconheceu práticas que haviam se formado em sentido diverso da lei anterior.</p>
+<p class="step" data-panel="costume-4">Um exemplo é o alvará de 30 de outubro de 1793. Ele reconheceu, dentro dos seus limites, o valor dos escritos particulares e da prova testemunhal de contratos no Brasil. O acesso a um tabelião e o valor do negócio afetavam a solução. Em 1926, a intervenção seguiu outro caminho. A revogação expressa do art. 74 do Código Comercial removeu a disposição com que o uso já colidia. Os exemplos mostram duas possibilidades: a lei pode incorporar uma prática ao regime aplicável ou retirar a disposição que se opunha a ela. Em ambos os casos a prática é anterior ao ato que lhe dá reconhecimento legislativo.</p>
 <p>A passagem de <a href="aula-07.html#lei-e-costume">Tau sobre lei e costume</a> acompanha os usos no trabalho dos agentes e tribunais. Cirne Lima pergunta por sua força jurídica e pelo que a torna demonstrável. Ele observa que o reconhecimento legislativo ou judicial dá um testemunho particularmente firme da prática. A força que o costume recebe da vida em comum também explica a sua dependência do tempo: uma regra costumeira subsiste enquanto a prática que a sustenta continua a responder à vida da comunidade.</p>
 <p><cite>Ruy Cirne Lima, “Lei e costume”, em <i>Preparação à dogmática jurídica</i>, Porto Alegre, Sulina, 1958, §§ 1–3.</cite> <a href="https://pt.scribd.com/document/879796784/Ruy-Cirne-Lima-Preparacao-a-dogmatica-juridica-1958-p-43-96">Digitalização da edição de 1958</a>.</p>
+</div>
+<figure class="panels mj15-step-fig" data-genre="passos" data-mobile="fits" data-language="mapa" data-src="Lei e costume, §§ 1–3" data-does="acompanhar · o leitor segue os lugares que o capítulo nomeia, de Roma a São Paulo → situa cada tradição e cada ato onde o texto o coloca">
+<div class="panel on" id="costume-1"><div class="mj15-cdesk"><!--part mj15_costume {"state": 1}--></div><div class="mj15-cphone"><!--part mj15_costume {"state": 1, "portrait": true}--></div></div>
+<div class="panel" id="costume-2"><div class="mj15-cdesk"><!--part mj15_costume {"state": 2}--></div><div class="mj15-cphone"><!--part mj15_costume {"state": 2, "portrait": true}--></div></div>
+<div class="panel" id="costume-3"><div class="mj15-cdesk"><!--part mj15_costume {"state": 3}--></div><div class="mj15-cphone"><!--part mj15_costume {"state": 3, "portrait": true}--></div></div>
+<div class="panel" id="costume-4"><div class="mj15-cdesk"><!--part mj15_costume {"state": 4}--></div><div class="mj15-cphone"><!--part mj15_costume {"state": 4, "portrait": true}--></div></div>
+<figcaption>Os lugares que o capítulo nomeia, na ordem em que a leitura os alcança: Roma, Alemanha, Portugal e Brasil, São Paulo.</figcaption>
+</figure>
 </div>
 </section>
 </main>

@@ -7,7 +7,7 @@ bar: Aula 02 · A recepção do direito comum em Portugal e o Humanismo
 -->
 <style>
 .mj02-chart { max-width: 1083px; margin-inline: auto !important; }
-.mj02-desk svg, .mj02-plate svg, .switcher-art svg { display: block; width: 100%; height: auto; }
+.mj02-desk svg, .mj02-phone svg, .mj02-plate svg, .switcher-art svg { display: block; width: 100%; height: auto; }
 .mj02-phone { display: none; }
 .mj02-chart [data-thread] { cursor: pointer; }
 .mj02-chart [data-thread]:focus-visible { outline: 1px solid var(--dif); outline-offset: 3px; }
@@ -24,15 +24,28 @@ bar: Aula 02 · A recepção do direito comum em Portugal e o Humanismo
 .mj02-travoes[data-active] [data-hrow]:not([aria-pressed="true"]) { opacity: .3; }
 .mj02-travoes [data-hrow] { transition: opacity .2s ease; }
 .mj02-travoes figcaption { min-height: 2.8em; }
-.mj02-fases { max-width: 410px; width: 100%; margin-inline: auto !important; }
-.mj02-sonda-fig, .mj02-crise-fig { max-width: 450px; width: 100%; margin-inline: auto !important; }
+.mj02-sonda-fig, .mj02-crise-fig, .mj02-fases { max-width: 450px; width: 100%; margin-inline: auto !important; }
+.mj02-pin .mj02-fases { max-width: 760px; }
+@keyframes mj02-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.mj02-pin .panel:not(.on) .mj02-draw { stroke-dashoffset: 1; }
+.mj02-pin .panel.on .mj02-draw { animation: mj02-draw 1.4s ease-out both; }
+.mj02-pin .panel.on .mj02-d1 { animation-delay: .3s; }
+.mj02-pin .panel.on .mj02-d2 { animation-delay: .7s; }
+.mj02-pin .panels > .panel { transition: opacity .4s ease .15s; }
+.mj02-pin .panels > .panel.on { transition: opacity .4s ease 0s; }
+.lesson-body .scrolly.gloss-run.mj02-pin > figure.mj02-fases { position: sticky !important; top: 140px !important; align-self: start; margin-top: 0 !important; }
+@media (min-width: 1024px) {
+  .lesson-body .scrolly.gloss-run.spread.mj02-pin { grid-template-columns: minmax(0, 1fr) clamp(560px, 50%, 760px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mj02-pin .panel .mj02-draw { animation: none !important; stroke-dashoffset: 0; }
+}
 @media (768px <= width <= 1100px) {
   #humanismo-portugal > div.comparison:nth-of-type(4) { grid-template-columns: minmax(0, .89fr) minmax(0, 1.11fr); }
 }
 @media (min-height: 701px) and (min-width: 761px) {
   .lesson-body .scrolly.gloss-run > figure.mj02-crise-fig { max-width: 390px; translate: 0 -76px; }
 }
-.lesson-body .spread.wide-right > figure.mj02-fases { align-self: stretch; display: flex; flex-direction: column; justify-content: center; position: static !important; top: auto !important; }
 .lesson-body .exam-section > .exam-lede { max-width: 650px; margin-inline: auto; }
 .lesson-body .exam-section > .xq-set { margin-inline: auto; }
 @media (max-height: 700px) and (min-width: 761px) {
@@ -61,7 +74,16 @@ bar: Aula 02 · A recepção do direito comum em Portugal e o Humanismo
   .mj02-desk { display: none; }
   .mj02-phone { display: block; }
   .mj02-chart figcaption { min-height: 4.5em; }
-  .scrolly.gloss-run:has(.mj02-sonda-fig), .scrolly.gloss-run:has(.mj02-crise-fig) { gap: 12px; }
+  .scrolly.gloss-run:has(.mj02-sonda-fig), .scrolly.gloss-run:has(.mj02-crise-fig), .scrolly.gloss-run.mj02-pin { gap: 12px; }
+  .scrolly.gloss-run.mj02-pin > :is(.reading, .panels) { display: contents; }
+  .lesson-body .scrolly.gloss-run.mj02-pin > figure.mj02-fases { position: static !important; top: auto !important; max-width: none; display: contents; }
+  .mj02-pin .panels > .panel { opacity: 1; visibility: visible; transition: none; grid-area: auto; }
+  .mj02-pin .panel .mj02-draw { animation: none !important; stroke-dashoffset: 0; }
+  .mj02-pin .step:nth-child(1) { order: 1; } .mj02-pin .panel:nth-child(1) { order: 2; }
+  .mj02-pin .step:nth-child(2) { order: 3; } .mj02-pin .panel:nth-child(2) { order: 4; }
+  .mj02-pin .step:nth-child(3) { order: 5; } .mj02-pin .panel:nth-child(3) { order: 6; }
+  .mj02-pin .reading > p:not(.step) { order: 7; }
+  .mj02-pin .panels > figcaption { order: 8; }
   .scrolly.gloss-run:has(.mj02-sonda-fig) > :is(.reading, .panels),
   .scrolly.gloss-run:has(.mj02-crise-fig) > :is(.reading, .panels) { display: contents; }
   .mj02-sonda-fig.panels > .panel, .mj02-crise-fig.panels > .panel { grid-area: auto; opacity: 1; visibility: visible; }
@@ -88,8 +110,8 @@ bar: Aula 02 · A recepção do direito comum em Portugal e o Humanismo
   <div class="kicker"><span>Metodologia Jurídica · Tradição</span><span>Unidade I · Aula 02</span></div>
   <h1>A recepção do direito comum em Portugal e o Humanismo</h1>
   <figure class="planta mj02-chart" data-genre="mapa" data-does="traçar · o leitor escolhe um canal ou a sonda das Ordenações → a carta acende a rota e marca o trecho correspondente" data-mobile="redraw">
-    <div class="mj02-desk"><!--part mj02_carta {"variant":"carta"}--></div>
-    <div class="mj02-phone"><!--part mj02_carta {"portrait":true}--></div>
+    <div class="mj02-desk"><!--part mj02_mapa {"mode":"hero"}--></div>
+    <div class="mj02-phone"><!--part mj02_mapa {"mode":"hero","portrait":true}--></div>
     <figcaption aria-live="polite">Três canais trazem o direito comum até Coimbra e Lisboa; na falta de lei do reino, a sonda das Ordenações fixa a ordem das fontes.</figcaption>
   </figure>
   <p class="deck">Mesmo recusando obediência ao Imperador, os reis portugueses admitiram o direito romano e o direito canônico como regras subsidiárias atrás do direito do reino. Quando o Humanismo chegou no século XVI, abalou a autoridade das opiniões medievais sem implantar um método próprio, levando o foro a buscar certeza nos tribunais.</p>
@@ -115,15 +137,17 @@ bar: Aula 02 · A recepção do direito comum em Portugal e o Humanismo
   </div>
   <!--quote {"src": "hespanha-historia-instituicoes-1982-p489/00-texto-integral.txt", "from": "O principal estrangulamento era constituído", "to": "pelos juízes régios", "who": "António Manuel Hespanha · História das instituições (1982)", "kind": "wide-source", "skip": [["canónico (in", "\"R.F.D.L.\". 25( 1974)."]]}-->
 <aside class="fonte wide-source" data-spliced data-source="hespanha-historia-instituicoes-1982-p489/00-texto-integral.txt" data-locator="pp. 3–4"><blockquote><p>O principal estrangulamento era constituído pela inexistência e difícil constituição de um corpo de juristas letrados, capazes de assegurar a aplicação do direito erudito, não só na côrte, mas também nos tribunais locais. Esta circunstância - a que já antes nos referimos - explicava que o novo direito comum dominasse rapidamente a prática jurídica do tribunal e dos órgãos administrativos da corte, mas penetrasse com dificuldade na vida jurídica local que, durante muito tempo, continuou a processar-se</p><p>[...]</p><p>segundo o direito costumeiro ou as reminiscências romanísticas do Liber iudicum e da Lex romana visigothorum. Não era, no entanto, este estrangulamento o único facto responsável pela dificuldade de implantação do direito comum a nível local. O seu antagonismo em relação aos direitos locais, aos foros e privilégios das populações nobres ou vilãs, constituía outro obstáculo, de que algumas fontes da época nos dão testemunho. Neste sentido, a recepção do direito comum ultrapassava a natureza de um fenómeno estritamente jurídico, e ganhava a dimensão de uma questão política, na qual aparecia também englobado a questão da substituição dos juízes locais pelos juízes régios</p></blockquote><footer><span>António Manuel Hespanha · História das instituições (1982)</span><span class="loc">pp. 3–4</span></footer></aside>
-  <div class="spread wide-right">
+  <div class="scrolly gloss-run spread mj02-pin">
     <div class="reading">
-      <p data-mj02-rumo="castela">Numa primeira fase hispanizada, antes de consultarem os originais italianos ou franceses, os juristas portugueses receberam soluções romanistas pela literatura castelhana traduzida. Vieram por essa via os manuais processuais de <span class="term" tabindex="0" data-def="Mestre Jacob das Leis, jurista castelhano autor de tratados processuais traduzidos em Portugal.">Jácome Ruiz</span> (<em>Flores de derecho</em> e <em>Nueve tiempos del juicio</em> nos <em>Foros da Guarda</em>, além do <em>Doctrinal de los pleytos</em>), o <em>Fuero Real</em> de Afonso X (c. 1252) e sobretudo as <span class="term" tabindex="0" data-def="Compilação doutrinal castelhana de cerca de 1300, convertida em direito subsidiário em 1348."><em>Siete Partidas</em></span>.</p>
-      <p data-mj02-rumo="universidade">Elaboradas por volta de 1300 para o ensino jurídico e oficializadas como direito subsidiário nas Cortes de Alcalá de Henares (1348), as <em>Partidas</em> justificavam suas soluções pela dogmática romanística, pela filosofia antiga (Aristóteles, Séneca e Boécio) e pela teologia de São Tomás de Aquino. Essa difusão pela literatura castelhana pesou sobre o direito nacional ao influenciar as reformas judiciárias e processuais dionisíacas e afonsinas de modelo romano-canônico e ao vigorar como direito subsidiário nas matérias não reguladas pelo direito pátrio. Embora H. da Gama Barros e José Viríssimo Álvares da Silva tenham assinalado essa penetração, permanece por identificar a influência concreta do direito comum nos estatutos municipais tardios e na legislação trecentista e quatrocentista, além de faltarem edições críticas das <em>Partidas</em> e das Ordenações Afonsinas.</p>
-      <p>Na segunda metade do século XIV abre-se uma segunda fase marcada pela influência direta dos próprios textos romano-canônicos ensinados na Universidade. Em 1361 coincidem dois sinais dessa virada, quando D. Pedro censura o conservador de Coimbra por admitir apenas as <em>Partidas</em> contra os livros alegados pelos estudantes, e nas <span class="held">Cortes de Elvas</span> o clero protesta contra os juízes reais que trocavam o direito canônico pela compilação castelhana.</p>
+      <p class="step" data-panel="mj02-fa-1" data-mj02-rumo="castela">Numa primeira fase hispanizada, antes de consultarem os originais italianos ou franceses, os juristas portugueses receberam soluções romanistas pela literatura castelhana traduzida. Vieram por essa via os manuais processuais de <span class="term" tabindex="0" data-def="Mestre Jacob das Leis, jurista castelhano autor de tratados processuais traduzidos em Portugal.">Jácome Ruiz</span> (<em>Flores de derecho</em> e <em>Nueve tiempos del juicio</em> nos <em>Foros da Guarda</em>, além do <em>Doctrinal de los pleytos</em>), o <em>Fuero Real</em> de Afonso X (c. 1252) e sobretudo as <span class="term" tabindex="0" data-def="Compilação doutrinal castelhana de cerca de 1300, convertida em direito subsidiário em 1348."><em>Siete Partidas</em></span>.</p>
+      <p class="step" data-panel="mj02-fa-2" data-mj02-rumo="universidade">Elaboradas por volta de 1300 para o ensino jurídico e oficializadas como direito subsidiário nas Cortes de Alcalá de Henares (1348), as <em>Partidas</em> justificavam suas soluções pela dogmática romanística, pela filosofia antiga (Aristóteles, Séneca e Boécio) e pela teologia de São Tomás de Aquino. Essa difusão pela literatura castelhana pesou sobre o direito nacional ao influenciar as reformas judiciárias e processuais dionisíacas e afonsinas de modelo romano-canônico e ao vigorar como direito subsidiário nas matérias não reguladas pelo direito pátrio. Embora H. da Gama Barros e José Viríssimo Álvares da Silva tenham assinalado essa penetração, permanece por identificar a influência concreta do direito comum nos estatutos municipais tardios e na legislação trecentista e quatrocentista, além de faltarem edições críticas das <em>Partidas</em> e das Ordenações Afonsinas.</p>
+      <p class="step" data-panel="mj02-fa-3">Na segunda metade do século XIV abre-se uma segunda fase marcada pela influência direta dos próprios textos romano-canônicos ensinados na Universidade. Em 1361 coincidem dois sinais dessa virada, quando D. Pedro censura o conservador de Coimbra por admitir apenas as <em>Partidas</em> contra os livros alegados pelos estudantes, e nas <span class="held">Cortes de Elvas</span> o clero protesta contra os juízes reais que trocavam o direito canônico pela compilação castelhana.</p>
     <p id="fill-p1-02-010">Hespanha trata a via castelhana como a primeira fase da recepção do direito comum em Portugal, numa versão “hispanizada”. As soluções romano-canônicas chegam em língua castelhana e já confrontadas e compatibilizadas com as soluções tradicionais dos direitos hispânicos, o que explica sua vulgarização. Essa mediação convive com outros canais: a prática da corte e dos órgãos administrativos absorvia depressa o direito erudito, enquanto a vida jurídica local seguia o direito costumeiro e as reminiscências do <em>Liber iudicum</em> e da <em>Lex romana visigothorum</em>. A circulação anterior ao humanismo foi, portanto, desigual e passou por traduções, por textos de uso processual e pela posterior leitura direta dos originais.</p>
     </div>
-    <figure class="mj02-fases" data-genre="medida" data-does="comparar · o leitor contrapõe a fase hispanizada e a fase direta em torno de 1361 → distingue os dois modos de recepção e a fronteira entre corte e concelhos" data-mobile="fits">
-      <!--part mj02_portulano {"mode":"fases"}-->
+    <figure class="panels mj02-fases" data-genre="passos" data-does="acompanhar · o leitor percorre a 1ª fase hispanizada, a oficialização das Partidas em 1348 e o choque de 1361 → vê por onde o direito comum chegou e onde a via castelhana foi contestada" data-mobile="stack">
+      <div class="panel on" id="mj02-fa-1"><div class="mj02-desk"><!--part mj02_mapa {"mode":"fases","state":1}--></div><div class="mj02-phone"><!--part mj02_mapa {"mode":"fases","state":1,"portrait":true}--></div></div>
+      <div class="panel" id="mj02-fa-2"><div class="mj02-desk"><!--part mj02_mapa {"mode":"fases","state":2}--></div><div class="mj02-phone"><!--part mj02_mapa {"mode":"fases","state":2,"portrait":true}--></div></div>
+      <div class="panel" id="mj02-fa-3"><div class="mj02-desk"><!--part mj02_mapa {"mode":"fases","state":3}--></div><div class="mj02-phone"><!--part mj02_mapa {"mode":"fases","state":3,"portrait":true}--></div></div>
       <figcaption>Hespanha 1982, pp. 492–495 [pp. 4–7]: da mediação castelhana ao choque de 1361 com o texto universitário direto.</figcaption>
     </figure>
   </div>
@@ -222,6 +246,11 @@ bar: Aula 02 · A recepção do direito comum em Portugal e o Humanismo
     </div>
     <aside class="gloss"><span class="runin">Cujácio e o gosto letrado</span> Hespanha reproduz o rosto e o retrato de uma edição setecentista das obras de Cujácio (pp. 498–499 [pp. 10–11]) para ilustrar o prestígio livresco da escola culta europeia entre os letrados formados fora do reino.</aside>
   </div>
+  <figure class="planta mj02-gouveia" data-genre="objeto" data-does="inspecionar · o leitor acompanha o percurso de Gouveia de Paris, onde estudou, às cátedras de Bordéus, Toulouse, Avignon e Lyon → vê a rota da corrente culta portuguesa" data-mobile="redraw">
+    <div class="mj02-desk"><!--part mj02_mapa {"mode":"gouveia"}--></div>
+    <div class="mj02-phone"><!--part mj02_mapa {"mode":"gouveia","portrait":true}--></div>
+    <figcaption>António de Gouveia (Goveanus, †1566), português que estudou em Paris e lecionou em Bordéus, Toulouse, Avignon e Lyon.</figcaption>
+  </figure>
   <figure class="instrument mj02-plate mj02-travoes" data-genre="instrumento" data-does="examinar · o leitor aponta uma proposta humanista → a prancha acende seu travão local e o compromisso a que ela chega" data-mobile="redraw">
     <div class="mj02-desk"><!--part mj02_humanismo {"mode":"travoes"}--></div>
     <div class="mj02-phone"><!--part mj02_humanismo {"mode":"travoes","portrait":true}--></div>

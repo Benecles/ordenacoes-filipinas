@@ -6,8 +6,14 @@ Object: a Baroque instrument/harp sequence across four steps:
   state=3: Ocasião e Circunstâncias (Gracián · Ladrón de Guevara 1706)
   state=4: Hierarquia e Cordas Desiguais (harpa de Saavedra Fajardo / Valdecebro 1659)
 """
+import re
 from . import svg as S
 
+
+
+def _fit(svg, m=14.6):
+    """Phone floor: these figures are drawn on a 440 viewBox shown at ~0.78, so no label may be set below m."""
+    return re.sub(r'font-size="([\d.]+)"', lambda g: 'font-size="%g"' % max(float(g.group(1)), m), svg)
 
 def build(params):
     state = int(params["state"])
@@ -69,8 +75,9 @@ def build(params):
             S.text(64, 54, "baixo · médio · alto = harmonia", size=14, family=S.SERIF, font_style="italic", fill=S.DIF),
             S.text(296, 138, "igualar =", size=14, family=S.SERIF, font_style="italic", fill=S.CONC),
             S.text(296, 158, "dissonância", size=14, family=S.SERIF, font_style="italic", fill=S.CONC),
-            S.text(220, 230, "séc. XVI (abertura) → séc. XVII (hierarquia e foros)", size=13.5, family=S.MONO, fill=S.INK2, anchor="middle"),
+            S.text(220, 218, "séc. XVI (abertura) →", size=13.5, family=S.MONO, fill=S.INK2, anchor="middle"),
+            S.text(220, 238, "séc. XVII (hierarquia e foros)", size=13.5, family=S.MONO, fill=S.INK2, anchor="middle"),
         ]
 
     out.append(S.text(220, 260, f"noção barroca {state} de 4", size=13.5, family=S.MONO, fill=S.MUTED, anchor="middle"))
-    return S.svg(w, h, f"Noções barrocas em apoio do casuísmo — passo {state}", out), []
+    return _fit(S.svg(w, h, f"Noções barrocas em apoio do casuísmo — passo {state}", out)), []
