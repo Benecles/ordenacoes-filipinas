@@ -24,10 +24,7 @@
 .lesson-body .margin-run > aside.gloss { position: static; }
 .mj11-plate { max-width: 640px; margin-inline: auto !important; }
 .mj11-regime { margin: 2rem auto; max-width: 650px; }
-.mj11-proof { align-items: center; }
 .lesson-body .panels svg { width: 100%; height: auto; display: block; }
-.mj11-proof > figure { position: static; }
-.mj11-typography text { font-family: var(--serif); }
 .lesson-body aside.fonte.wide-source { padding-inline-end: 22px; }
 @media (min-width:1100px) {
   .lesson-body .margin-run {
@@ -43,7 +40,6 @@
 @media (max-width:760px) and (orientation:portrait) {
   .mj11-chart .d-only { display: none; }
   .mj11-chart .m-only { display: block; }
-  .mj11-proof > figure { grid-row: 1; }
   .lesson-body .scrolly.gloss-run { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .lesson-body .scrolly.gloss-run > .reading, .lesson-body .scrolly.gloss-run > figure { display: contents; }
   .lesson-body .scrolly.gloss-run .step, .lesson-body .panels > .panel,
@@ -57,6 +53,83 @@
   .lesson-body .panels > .panel:nth-child(2) { grid-row: 3; }
   .lesson-body .panels > .panel:nth-child(3) { grid-row: 5; }
   .lesson-body .panels > figcaption { grid-row: 7; }
+}
+
+.lesson-body .mj11-inquiry {
+  max-width: 1080px;
+  margin: clamp(32px, 6vw, 70px) auto;
+  border-block: 1px solid var(--ink);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+}
+.mj11-inquiry > header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 12px clamp(16px, 4vw, 42px);
+  padding: clamp(16px, 3.5vw, 34px);
+}
+.mj11-inquiry h3 {
+  margin: 0;
+  font: 750 clamp(25px, 3.3vw, 40px)/1.07 var(--sans);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.mj11-inquiry h4 {
+  margin: 0 0 9px;
+  font: 700 clamp(18px, 2.3vw, 23px)/1.2 var(--sans);
+}
+.mj11-inquiry p { margin: 0; max-width: 64ch; font-size: clamp(17px, 1.9vw, 20px); }
+.mj11-inquiry p + p { margin-top: 10px; }
+.mj11-inquiry .mj11-index {
+  margin: 0 0 6px;
+  color: var(--ink-2);
+  font: 500 12px/1.45 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.mj11-dossier {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--rule);
+}
+.mj11-dossier > div {
+  min-width: 0;
+  padding: clamp(16px, 3.5vw, 34px);
+}
+.mj11-dossier > div + div { border-left: 1px solid var(--rule); }
+.mj11-dossier .mj11-regime {
+  width: 100%;
+  margin: 0;
+}
+.mj11-dossier .mj11-regime .reading { width: auto; }
+.mj11-dossier .mj11-plate { margin-block: 0 !important; }
+.mj11-dossier a { text-decoration: underline; text-underline-offset: .18em; }
+.mj11-dossier .mj11-sample {
+  margin: .7em 0 .6em;
+  font: 500 clamp(24px, 4vw, 42px)/1.14 var(--serif);
+  overflow-wrap: anywhere;
+}
+.mj11-dossier .mj11-stroke { text-decoration: underline; text-decoration-color: var(--conc); text-underline-offset: .15em; }
+.mj11-inquiry .mj11-note {
+  max-width: none;
+  padding: 12px clamp(16px, 3.5vw, 34px);
+  border-top: 1px solid var(--rule);
+  color: var(--ink-2);
+  font: 500 13px/1.45 var(--mono);
+}
+.lesson-body .mj11-archive-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px clamp(16px, 4vw, 45px);
+  max-width: 1080px;
+  margin: 1.8rem auto 2.4rem;
+}
+.mj11-archive-pair > div { min-width: 0; }
+.lesson-body .mj11-archive-pair > div > aside.fonte { width: 100%; margin: 0; }
+.mj11-archive-pair .mj11-margin-title { margin: 0 0 12px; font: 650 17px/1.3 var(--sans); }
+@media (max-width:760px) and (orientation:portrait) {
+  .mj11-inquiry > header, .mj11-dossier, .lesson-body .mj11-archive-pair { grid-template-columns: minmax(0, 1fr); }
+  .mj11-dossier > div + div { border-left: 0; border-top: 1px solid var(--rule); }
 }
 </style>
 <header class="hero">
@@ -79,9 +152,38 @@
   </div>
   <aside class="gloss"><span class="runin">Juízes eleitos</span> A presença de juízes eleitos entre os leitores interessa porque eles formam uma categoria com preparação especializada distinta. O público previsto pelo escritor é uma hipótese sobre quem terá de usar o livro.</aside>
 </div>
+
+<div class="mj11-inquiry" id="mj11-ferreira">
+  <header>
+    <div><p class="mj11-index">Ferreira Borges · Direito mercantil</p><h3>Quando o jurista pode abrir um código estrangeiro?</h3></div>
+    <p>O jurista começa por verificar se há lei portuguesa que resolva a matéria. Dessa primeira leitura depende a autoridade do que ele pode consultar depois.</p>
+  </header>
+  <div class="mj11-dossier">
+    <div>
+      <div class="switcher mj11-regime" aria-label="A fonte consultada por Ferreira Borges">
+ <div class="switcher-tabs" role="group" aria-label="Disponibilidade de lei nacional">
+  <button type="button" class="on" data-pick="sem-lei" aria-pressed="true">Sem lei pátria expressa</button>
+  <button type="button" data-pick="com-lei" aria-pressed="false">Com lei pátria expressa</button>
+ </div>
+ <div class="reading" data-view="sem-lei"><p>Quando faltava lei nacional expressa sobre matéria mercantil, Ferreira Borges preferia o <em>Code Napoléon</em>. José da Silva Lisboa recorria ao direito estrangeiro pela mesma escassez de legislação pátria. A arbitragem já resolvia parte das controvérsias do comércio.</p>
+</div>
+ <div class="reading" data-view="com-lei"><p>Se uma lei nacional expressa disciplina a matéria mercantil, a questão se resolve pelo direito pátrio. A consulta à legislação estrangeira era subsidiária à lei portuguesa.</p>
+</div>
+</div>
+    </div>
+    <div>
+      <p class="mj11-index">A matéria também decide a consulta</p>
+      <h4>Uma lacuna comercial dá acesso à lei moderna de outra nação</h4>
+      <p>Nas matérias políticas, econômicas, mercantis e marítimas, o legislador permitia procurar diretamente leis modernas de outras nações na falta de lei pátria. Em outras matérias, um preceito romano invocado subsidiariamente tinha de ser aferido pela boa razão.</p>
+      <p>Uma dúvida sobre o sentido de uma lei existente abre outra discussão, sobre <a href="#mj11-interpretacao">quem pode fixar sua interpretação</a>.</p>
+    </div>
+  </div>
+  <p class="mj11-note">Hespanha, <i>A história do Direito na história social</i>, pp. 76–82 e 132–135.</p>
+</div>
 <div class="reading" data-src="Hespanha, pp. 71–76">
 <!--quote {"src": "hespanha-historia-direito-social-1978/00-texto-integral.txt", "from": "Quem escreve um livro ou quem", "to": "contribui para dar à obra de um autor ou de uma época um certo «tom.", "who": "António Manuel Hespanha · A história do Direito na história social", "kind": ""}-->
 <aside class="fonte" data-spliced data-source="hespanha-historia-direito-social-1978/00-texto-integral.txt" data-locator="p. 2"><blockquote><p>Quem escreve um livro ou quem pensa sobre um determinado ramo do saber está diversamente limitado: vive, em primeiro lugar, um certo contexto social, onde pulsam certos anseios e ecoam certos temas ideológicos. Insere-se num certo meio profissional, definido por um determinado estatuto social e dominado por um sistema de leges artis, foi educado numa escola com específicas tradições intelectuais e pedagógicas, tem em vista um objecto (neste caso, o direito) com uma determinada conformação histórica, e dirige-se a um certo público com características culturais e científicas próprias. Tudo isto contribui para dar à obra de um autor ou de uma época um certo «tom».</p></blockquote><footer><span>António Manuel Hespanha · A história do Direito na história social</span><span class="loc" aria-label="Páginas 70">70</span></footer></aside>
+<h3>As condições em que o jurista escreve</h3>
 <p>Quando o direito fixado é escasso, a liberdade integradora do jurista favorece a pesquisa do justo ou a adoção de precedentes.</p>
 <p>H. L. A. Hart chama de <span class="term" data-def="Regra, escrita ou não, que permite identificar as fontes reconhecidas de um ordenamento.">norma de reconhecimento</span> a regra que determina o quadro das fontes do direito. Os juristas elaboram o direito efetivo no próprio trabalho de interpretação e integração.</p>
 </div>
@@ -99,7 +201,7 @@
 </div>
 <div class="margin-run" data-src="Hespanha, pp. 76–81, 132–134">
 <div class="reading">
-<h3>Interpretação e lacunas</h3>
+<h3 id="mj11-interpretacao">Quem fixa o sentido de uma lei obscura?</h3>
 <p>Os assentos eram decisões interpretativas com força obrigatória. Cabia à Mesa Grande, o plenário da Casa da Suplicação, resolver dúvidas sobre a lei pátria. Se a solução importasse ampliar ou restringir a lei em caso extraordinário, o regedor podia ter de consultar o rei. A reserva de interpretação, que Pombal já afirmara por alvará naquele ano, não dava ao tribunal e ao soberano tempo para responder a todas as dúvidas do reino. Ao procurar dar força obrigatória a uma interpretação, a reforma deslocava a autoridade que a opinião comum dos doutores e a praxística dos séculos XVI e XVII exerciam sobre a leitura da lei.</p>
 <p data-src="Hespanha, p. 133">A obscuridade insanável do § 11 ficava entre interpretação e integração. O parágrafo tratava de interpretação, mas um caso extraordinário podia exigir que se criasse uma solução. A classificação definia a via disponível. Na via interpretativa, a questão chegava ao legislador. Na integração, o jurista procurava a resposta no direito subsidiário.</p>
 <p>Na interpretação doutrinal, a analogia e o espírito da lei ainda contavam. A lei limitava este último pelo sentido corrente das palavras e remetia aos princípios do direito natural e do direito das gentes, as regras reconhecidas entre as nações. Para Coelho da Rocha, Pombal retirara dos textos romanos a autoridade externa que tinham como direito positivo. A autoridade que lhes restava dependia da razoabilidade de seu conteúdo. A remissão a princípios de direito natural que o legislador deixara imprecisos sujeitava a decisão dos negócios civis ao arbítrio dos juízes. O direito natural que orientava a leitura da lei e o preenchimento das lacunas vinha do individualismo das Luzes.</p>
@@ -122,30 +224,31 @@
 <p>Os juristas alemães distinguiam o direito romano recebido pela história da prática dos tribunais. Correia Teles procurou verificar o direito romano praticado em Portugal pelo testemunho dos praxistas sobre decisões anteriores. Pombal mandava aferir a boa razão pelos princípios do direito natural e divino, pelo direito das gentes e pelas leis das nações tidas como civilizadas. Na Alemanha, esse exame revelava uma recepção seletiva do direito romano. Se o legislador português tivesse feito da prática anterior o critério de vigência, a própria tradição forense do bartolismo tardio teria determinado o direito romano aplicável.</p>
 <p>Nas <span class="held">matérias políticas, econômicas, mercantis e marítimas</span>, a falta de lei pátria dava acesso direto à legislação moderna de outras nações. Para as demais lacunas em que se invocasse direito romano, o preceito tinha de passar pelo exame da boa razão. Os Estatutos de 1772 indicaram como meio mais simples averiguar o uso moderno do preceito na Europa. Era difícil identificar, de modo uniforme, os princípios do direito natural e das gentes aplicáveis a cada preceito. A via dos Estatutos remetia à elaboração moderna do direito romano por Stryk, Boehmer e Heinécio. O uso moderno europeu oferecia o critério prático. A praxe portuguesa anterior continuava sendo o critério que Correia Teles propunha recuperar.</p>
 </div>
-<div class="switcher mj11-regime" aria-label="A fonte consultada por Ferreira Borges">
- <div class="switcher-tabs" role="group" aria-label="Disponibilidade de lei nacional">
-  <button type="button" class="on" data-pick="sem-lei" aria-pressed="true">Sem lei pátria expressa</button>
-  <button type="button" data-pick="com-lei" aria-pressed="false">Com lei pátria expressa</button>
- </div>
- <div class="reading" data-view="sem-lei"><p>Quando faltava lei nacional expressa sobre matéria mercantil, Ferreira Borges preferia o <em>Code Napoléon</em>. José da Silva Lisboa recorria ao direito estrangeiro pela mesma escassez de legislação pátria. A arbitragem já resolvia parte das controvérsias do comércio.</p>
-</div>
- <div class="reading" data-view="com-lei"><p>Se uma lei nacional expressa disciplina a matéria mercantil, a questão se resolve pelo direito pátrio. A consulta à legislação estrangeira era subsidiária à lei portuguesa.</p>
-</div>
-</div>
 <div class="reading" data-src="Hespanha, pp. 81–88">
 <!--quote {"src": "hespanha-historia-direito-social-1978/00-texto-integral.txt", "from": "Nos domínios político (ou do direito constitucional)", "skip": [["(fracassado que foi o intento", "do século XVII),"]], "to": "vigente em Portugal fosse completamente subvertido.", "who": "António Manuel Hespanha · A história do Direito na história social", "kind": ""}-->
 <aside class="fonte" data-spliced data-source="hespanha-historia-direito-social-1978/00-texto-integral.txt" data-locator="p. 8"><blockquote><p>Nos domínios político (ou do direito constitucional), económico (ou do direito administrativo), mercantil e marítimo (ou do direito comercial e marítimo) ia-se ainda mais longe: as leis em vigor nas nações civilizadas substituíam-se ao próprio direito romano no quadro do direito subsidiário. A elas se devia recorrer directamente na falta do direito nacional. E foi assim — quase sem reformas legislativas de fundo, sem uma nova codificação global do direito nacional [...], apenas com a modificação de umas discretas regras de construção do corpo de direito relativas à sua interpretação e integração — que se deram os passos necessários para que o sistema de direito vigente em Portugal fosse completamente subvertido.</p></blockquote><footer><span>António Manuel Hespanha · A história do Direito na história social</span><span class="loc" aria-label="Páginas 82">82</span></footer></aside>
 <p>O direito estrangeiro entrou primeiro pela doutrina de Vinnius, Heinécio e Domat. A recepção dos códigos da Prússia, da França, da Áustria e da Sardenha alterou as soluções do direito subsidiário sem um novo código nacional.</p>
 <p data-src="Hespanha, pp. 82–83">As operações que os juristas já empregavam para interpretar e suprir leis passaram a trabalhar com doutrina estrangeira e difundiram seus princípios no direito aplicado. A escassez de legislação portuguesa renovada levou o recurso aos códigos estrangeiros ao ponto mais alto nas matérias civis e comerciais. No comércio, os conflitos que a arbitragem deixava por resolver acabavam decididos, em geral, pelo direito estrangeiro. Silva Lisboa recorria a ele porque a legislação pátria cobria poucas das questões mercantis.</p>
-<p>Coelho da Rocha justificava a invocação dos códigos pelo assentimento de uma nação à legislação. Braga da Cruz distingue três estratos coexistentes. No fundo escolástico estão as Ordenações, as leis antigas e os praxistas. Sobre ele, as reformas setecentistas deixaram o estrato jusnaturalista. A legislação nova e a recepção dos códigos estrangeiros compõem o estrato liberal.</p>
+</div>
+<div class="mj11-inquiry">
+  <header>
+    <div><p class="mj11-index">Biblioteca do foro</p><h3>Como conviviam as Ordenações e os códigos europeus?</h3></div>
+    <p>Braga da Cruz identifica três materiais sobrepostos no direito em uso. O fundo mais antigo continuava disponível quando os juristas já trabalhavam com a legislação europeia moderna.</p>
+  </header>
+  <div class="mj11-dossier">
+    <div><p>Coelho da Rocha justificava a invocação dos códigos pelo assentimento de uma nação à legislação. Braga da Cruz distingue três estratos coexistentes. No fundo escolástico estão as Ordenações, as leis antigas e os praxistas. Sobre ele, as reformas setecentistas deixaram o estrato jusnaturalista. A legislação nova e a recepção dos códigos estrangeiros compõem o estrato liberal.</p>
 <p data-src="Hespanha, pp. 83–84">A abstração e o individualismo do direito das Luzes deram forma jurídica, nos códigos europeus, à ordem liberal ligada ao capitalismo. Em Portugal, o regime liberal assentou em textos constitucionais depois das lutas civis. A casuística antiga foi caindo em desuso à medida que perdia suas referências doutrinais e que as fontes modernas ganhavam espaço.</p>
 </div>
-<!--quote {"src": "hespanha-historia-direito-social-1978/00-texto-integral.txt", "from": "Embora a norma juridica que estabelecia oc quadro das", "to": "seu abono o assenso de uma nação civilisada» (19).", "who": "António Manuel Hespanha · A história do Direito na história social", "kind": "wide-source", "notes": false}-->
-<aside class="fonte wide-source" data-spliced data-source="hespanha-historia-direito-social-1978/00-texto-integral.txt" data-locator="p. 9"><blockquote><p>Embora a norma jurídica que estabelecia o quadro das fontes de direito (Lei da Boa Razão) não tenha sido alterada, os juristas vão comandar uma significativa modificação do seu entendimento. Agora que as doutrinas dos juristas iluministas anteriores ao «estabelecimento» da ordem política liberal pareceriam decerto desactualizadas, os juristas vão preferir-lhes o direito consequente a esse «estabelecimento», direito contido na novíssima legislação europeia. Esse direito, provado pela prática, oferecia, na realidade, garantias muito maiores de «sensatez», de «viabilidade», de «prudência». Era a legislação «possível», mais desejável do que as propostas talvez generosas, mas «impossíveis» (utópicas, ousadas, teóricas), dos juristas do Iluminismo pré-revolucionário.</p><p>Utilizada largamente desde os fins do primeiro quartel do século XIX (!5), a invocação dos códigos europeus é legitimada, nestes termos, por Coelho da Rocha: «alem da autoridade dos seus autores, tem em seu abono o assenso de uma nação civilisada» (19).</p></blockquote><footer><span>António Manuel Hespanha · A história do Direito na história social</span><span class="loc" aria-label="Páginas 84–85">84–85</span></footer></aside>
-<figure class="instrument mj11-plate" data-genre="objeto" data-mobile="fits" data-src="Hespanha, pp. 84–85" data-does="distinguir · o leitor acompanha as camadas conviventes → localizar uma fonte também exige identificar de onde veio">
+    <div><figure class="instrument mj11-plate" data-genre="objeto" data-mobile="fits" data-src="Hespanha, pp. 84–85" data-does="distinguir · o leitor acompanha as camadas conviventes → localizar uma fonte também exige identificar de onde veio">
 <svg viewBox="0 0 430 288" role="img" aria-label="Estratos conviventes no direito em uso"><path d="M17 131 Q102 113 207 125 T412 110 L412 151 Q312 166 207 157 T17 178 Z" fill="none" stroke="var(--ink-2)" stroke-width="1.2"/><line x1="71" y1="45" x2="71" y2="126" stroke="var(--muted)" stroke-width="0.7"/><text x="71" y="26" font-size="18" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink)">Estrato liberal</text><text x="71" y="44" font-size="15" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)">Leis novas e códigos europeus</text><path d="M17 178 Q102 151 207 157 T412 151 L412 193 Q309 215 207 205 T17 223 Z" fill="none" stroke="var(--ink-2)" stroke-width="1.2"/><line x1="120" y1="94" x2="120" y2="175" stroke="var(--muted)" stroke-width="0.7"/><text x="120" y="75" font-size="18" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink)">Estrato jusnaturalista</text><text x="120" y="93" font-size="15" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)">Reformas e doutrina setecentista</text><path d="M17 223 Q103 201 207 205 T412 193 L412 248 Q311 267 207 253 T17 275 Z" fill="none" stroke="var(--ink-2)" stroke-width="1.2"/><line x1="169" y1="143" x2="169" y2="222" stroke="var(--muted)" stroke-width="0.7"/><text x="169" y="124" font-size="18" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink)">Fundo escolástico</text><text x="169" y="142" font-size="15" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)">Ordenações, leis e praxistas</text><line x1="24" y1="236" x2="37" y2="226" stroke="var(--grid-major)" stroke-width="0.6"/><line x1="39" y1="236" x2="52" y2="226" stroke="var(--grid-major)" stroke-width="0.6"/><line x1="54" y1="236" x2="67" y2="226" stroke="var(--grid-major)" stroke-width="0.6"/><line x1="69" y1="236" x2="82" y2="226" stroke="var(--grid-major)" stroke-width="0.6"/><line x1="84" y1="236" x2="97" y2="226" stroke="var(--grid-major)" stroke-width="0.6"/><line x1="99" y1="236" x2="112" y2="226" stroke="var(--grid-major)" stroke-width="0.6"/><line x1="114" y1="236" x2="127" y2="226" stroke="var(--grid-major)" stroke-width="0.6"/><line x1="129" y1="236" x2="142" y2="226" stroke="var(--grid-major)" stroke-width="0.6"/><line x1="144" y1="236" x2="157" y2="226" stroke="var(--grid-major)" stroke-width="0.6"/><line x1="159" y1="236" x2="172" y2="226" stroke="var(--grid-major)" stroke-width="0.6"/><line x1="174" y1="236" x2="187" y2="226" stroke="var(--grid-major)" stroke-width="0.6"/><line x1="189" y1="236" x2="202" y2="226" stroke="var(--grid-major)" stroke-width="0.6"/><line x1="204" y1="236" x2="217" y2="226" stroke="var(--grid-major)" stroke-width="0.6"/><line x1="219" y1="236" x2="232" y2="226" stroke="var(--grid-major)" stroke-width="0.6"/><line x1="234" y1="236" x2="247" y2="226" stroke="var(--grid-major)" stroke-width="0.6"/><line x1="249" y1="236" x2="262" y2="226" stroke="var(--grid-major)" stroke-width="0.6"/><line x1="264" y1="236" x2="277" y2="226" stroke="var(--grid-major)" stroke-width="0.6"/><line x1="279" y1="236" x2="292" y2="226" stroke="var(--grid-major)" stroke-width="0.6"/><line x1="294" y1="236" x2="307" y2="226" stroke="var(--grid-major)" stroke-width="0.6"/><line x1="309" y1="236" x2="322" y2="226" stroke="var(--grid-major)" stroke-width="0.6"/><line x1="324" y1="236" x2="337" y2="226" stroke="var(--grid-major)" stroke-width="0.6"/><line x1="339" y1="236" x2="352" y2="226" stroke="var(--grid-major)" stroke-width="0.6"/><line x1="354" y1="236" x2="367" y2="226" stroke="var(--grid-major)" stroke-width="0.6"/><line x1="369" y1="236" x2="382" y2="226" stroke="var(--grid-major)" stroke-width="0.6"/></svg>
 <figcaption>A composição do direito em uso na primeira metade do século XIX reunia materiais de épocas diferentes.</figcaption>
 </figure>
+</div>
+  </div>
+</div>
+
+<!--quote {"src": "hespanha-historia-direito-social-1978/00-texto-integral.txt", "from": "Embora a norma juridica que estabelecia oc quadro das", "to": "seu abono o assenso de uma nação civilisada» (19).", "who": "António Manuel Hespanha · A história do Direito na história social", "kind": "wide-source", "notes": false}-->
+<aside class="fonte wide-source" data-spliced data-source="hespanha-historia-direito-social-1978/00-texto-integral.txt" data-locator="p. 9"><blockquote><p>Embora a norma jurídica que estabelecia o quadro das fontes de direito (Lei da Boa Razão) não tenha sido alterada, os juristas vão comandar uma significativa modificação do seu entendimento. Agora que as doutrinas dos juristas iluministas anteriores ao «estabelecimento» da ordem política liberal pareceriam decerto desactualizadas, os juristas vão preferir-lhes o direito consequente a esse «estabelecimento», direito contido na novíssima legislação europeia. Esse direito, provado pela prática, oferecia, na realidade, garantias muito maiores de «sensatez», de «viabilidade», de «prudência». Era a legislação «possível», mais desejável do que as propostas talvez generosas, mas «impossíveis» (utópicas, ousadas, teóricas), dos juristas do Iluminismo pré-revolucionário.</p><p>Utilizada largamente desde os fins do primeiro quartel do século XIX (!5), a invocação dos códigos europeus é legitimada, nestes termos, por Coelho da Rocha: «alem da autoridade dos seus autores, tem em seu abono o assenso de uma nação civilisada» (19).</p></blockquote><footer><span>António Manuel Hespanha · A história do Direito na história social</span><span class="loc" aria-label="Páginas 84–85">84–85</span></footer></aside>
 <div class="reading" data-src="Hespanha, pp. 85–88">
 <p>Fora das matérias com acesso direto à legislação estrangeira, os códigos serviam de testemunho dos princípios subsidiários. O valor autônomo dos códigos estrangeiros obrigava os juristas a escolher entre disposições contraditórias.</p>
 <p data-src="Hespanha, pp. 84, 95–97">Na França, Napoleão e as correntes conservadoras opuseram as realizações do regime às propostas dos ideólogos. A preferência portuguesa pela legislação europeia já experimentada alterou o corpo de direito e a maneira de argumentar. Mudou também o lugar institucional em que se produzia o saber jurídico, cuja elaboração didática passou a ter na Universidade seu principal centro.</p>
@@ -265,13 +368,36 @@
 <aside class="fonte wide-source" data-spliced data-source="hespanha-historia-direito-social-1978/00-texto-integral.txt" data-locator="p. 37"><blockquote><p>Os Estatutos, com a preocupação de regular até aos últimos pormenores, dão exemplos concretos do que se desejava que fosse feito neste domínio: seriam apresentados aos alunos casos hipotéticos ou reais, pedindo-se-lhes que procedessem à sua discussão e simulassem a sua tramitação em juízo, redigindo «acusações» e «petições iniciais», erigindo um deles em escrivão, outro em juiz, outros em advogados, E até o recurso e a marcha do processo na segunda instância estavam previstos,</p></blockquote><footer><span>António Manuel Hespanha · A história do Direito na história social</span><span class="loc" aria-label="Páginas 140–141">140–141</span></footer></aside>
 <!--quote {"src": "hespanha-historia-direito-social-1978/00-texto-integral.txt", "from": "Deverão pois os Professores ensinar", "to": "que Eles podem tirar das Escolas Jurídicas.", "who": "António Manuel Hespanha · A história do Direito na história social", "kind": "wide-source", "notes": true}-->
 <aside class="fonte wide-source" data-spliced data-source="hespanha-historia-direito-social-1978/00-texto-integral.txt" data-locator="p. 38"><blockquote><p>Deverão pois os Professores ensinar tão sómente a Jurisprudencia por Compendios breves, claros, e bem ordenados. Os quaes por se comporem unicamente do succo, e da substancia das Doutrinas; por trazerem precisamente as Regras, e excepções principaes, e do maior uso no Direito; por se ocuparem quase todos na Jurisprudencia Didactica, e trazerem ínuito pouco da Polemica: por não misturarem o Direito certo com o incerto; por darem os princípios mais unidos, e com huma connexão mais perceptível... são unicamente os próprios, e accomodados para o uso das Lições das Escolas; e os que mais aproveitam aos ouvintes, para nais facilmente aprenderem os Principios de Direito; e formarem o bom Systema de toda a Jurisprudencia, em que consiste o maior aproveitamento, que Eles podem tirar das Escolas Jurídicas.</p></blockquote><footer><span>António Manuel Hespanha · A história do Direito na história social</span><span class="loc" aria-label="Páginas 142–143">142–143</span></footer></aside>
-<div class="reading">
 
-<!--quote {"src": "hespanha-historia-direito-social-1978/00-texto-integral.txt", "from": "Quanto à história do direito, também", "to": "princípios jurídicos inúteis ou prejudiciais do ponto de vista dos novos ideais.", "who": "António Manuel Hespanha · A história do Direito na história social", "kind": ""}-->
-<aside class="fonte" data-spliced data-source="hespanha-historia-direito-social-1978/00-texto-integral.txt" data-locator="p. 21"><blockquote><p>Quanto à história do direito, também ela compartilhava da categoria de disciplina-vedeta do plano de estudos do direito. E nisso, como aliás (embora em menor grau) em relação ao direito natural ('*), a reforma fazia figura de pioneira, pois o ensino da história do direito não era ainda professado em quase nenhum dos países da Europa (7).</p><p>Também a história do direito podia, de uma forma a que poderíamos chamar «negativa», auxiliar a formação ideológica dos estudantes-juristas. Na verdade, a leitura dos programas das cadeiras de história inseridas no novo plano de estudos mostra amiúde como a sua intenção principal era a de amarrar as soluções jurídicas tradicionais às condições passadas que as tinham gerado. A história (nem sempre imparcialmente contada...) servia, então, de camartelo sob o qual tombavam os princípios jurídicos inúteis ou prejudiciais do ponto de vista dos novos ideais.</p></blockquote><footer><span>António Manuel Hespanha · A história do Direito na história social</span><span class="loc" aria-label="Páginas 109">109</span></footer></aside>
-<p>Os estudos histórico-jurídicos ligavam as leis às circunstâncias de sua formação. O ensino histórico permitia filiar preceitos romanos numa situação ultrapassada e justificar sua exclusão do direito aplicável. O direito natural fornecia o modelo com que se avaliava a regra antiga, enquanto a história revelava as condições particulares que tinham levado a adotá-la.</p>
+<div class="mj11-inquiry" id="mj11-historia">
+  <header>
+    <div><p class="mj11-index">Coimbra · 1772</p><h3>O que a história permite fazer com uma regra antiga?</h3></div>
+    <p>O programa pede duas operações. Elas explicam como estudar o direito romano podia servir à escolha das regras que ainda se usariam no foro.</p>
+  </header>
+  <div class="mj11-dossier">
+    <div>
+      <h4>Reconstruir por que se legislou</h4>
+      <p>O estudante investiga o problema que o legislador enfrentava: quais instituições existiam, em que costumes se apoiavam e a que interesses a regra respondia. Uma solução romana pode depender de uma prática que Portugal já não conhece.</p>
+    </div>
+    <div>
+      <h4>Verificar por que a regra ainda valeria</h4>
+      <p>O direito natural fornece critérios de avaliação. A história mostra se a regra se explica apenas pelas condições particulares de sua origem. O estudante ganha razões para afastá-la, adaptá-la ou reconhecê-la como pertinente.</p>
+    </div>
+  </div>
 </div>
-<div class="reading" data-src="Hespanha, pp. 142–143"><p>Lugar, tempo e forma de governo explicavam por que o legislador se afastava dos ditames da razão natural. Os Estatutos mandavam considerar a influência da religião sobre a legislação positiva e os costumes. O professor também devia investigar se determinada disposição nascera do clima do país ou de algum acontecimento histórico.</p>
+<div class="mj11-archive-pair">
+  <div>
+    <h4 class="mj11-margin-title">O argumento de Hespanha</h4>
+    <!--quote {"src": "hespanha-historia-direito-social-1978/00-texto-integral.txt", "from": "Quanto à história do direito, também", "to": "princípios jurídicos inúteis ou prejudiciais do ponto de vista dos novos ideais.", "who": "António Manuel Hespanha · A história do Direito na história social", "kind": ""}-->
+<aside class="fonte" data-spliced data-source="hespanha-historia-direito-social-1978/00-texto-integral.txt" data-locator="p. 21"><blockquote><p>Quanto à história do direito, também ela compartilhava da categoria de disciplina-vedeta do plano de estudos do direito. E nisso, como aliás (embora em menor grau) em relação ao direito natural ('*), a reforma fazia figura de pioneira, pois o ensino da história do direito não era ainda professado em quase nenhum dos países da Europa (7).</p><p>Também a história do direito podia, de uma forma a que poderíamos chamar «negativa», auxiliar a formação ideológica dos estudantes-juristas. Na verdade, a leitura dos programas das cadeiras de história inseridas no novo plano de estudos mostra amiúde como a sua intenção principal era a de amarrar as soluções jurídicas tradicionais às condições passadas que as tinham gerado. A história (nem sempre imparcialmente contada...) servia, então, de camartelo sob o qual tombavam os princípios jurídicos inúteis ou prejudiciais do ponto de vista dos novos ideais.</p></blockquote><footer><span>António Manuel Hespanha · A história do Direito na história social</span><span class="loc" aria-label="Páginas 109">109</span></footer></aside>
+
+  </div>
+  <div>
+    <h4 class="mj11-margin-title">O que isso muda na leitura da lei</h4>
+    <div class="reading"><p>Os estudos histórico-jurídicos ligavam as leis às circunstâncias de sua formação. O ensino histórico permitia filiar preceitos romanos numa situação ultrapassada e justificar sua exclusão do direito aplicável. O direito natural fornecia o modelo com que se avaliava a regra antiga, enquanto a história revelava as condições particulares que tinham levado a adotá-la.</p>
+<p>Lugar, tempo e forma de governo explicavam por que o legislador se afastava dos ditames da razão natural. Os Estatutos mandavam considerar a influência da religião sobre a legislação positiva e os costumes. O professor também devia investigar se determinada disposição nascera do clima do país ou de algum acontecimento histórico.</p>
+</div>
+  </div>
 </div>
 <div class="reading">
 
@@ -402,6 +528,26 @@
 </div>
 <aside class="gloss"><span class="runin">Da amostra à hipótese</span> Uma inicial grande depois do ponto explica-se pela posição na frase. A repetição da inicial grande nos nomes de disciplinas, em diferentes posições, dá outro tipo de evidência.</aside>
 </div>
+
+<div class="mj11-inquiry" id="mj11-letra">
+  <header>
+    <div><p class="mj11-index">Prova de leitura · Estatutos de 1772</p><h3>O que continua a merecer letra grande?</h3></div>
+    <p>Leia os exemplos recolhidos por Hespanha duas vezes. A grafia permite ver o prestígio da escola e da obra. A qualificação mostra o que os reformadores reprovam.</p>
+  </header>
+  <div class="mj11-dossier">
+    <div>
+      <p class="mj11-index">Escolha tipográfica</p>
+      <p class="mj11-sample">Escolas<br>Commentarios</p>
+      <p>As iniciais grandes também aparecem em nomes de disciplinas e em termos como <i>Professor</i> e <i>Lições</i>. Hespanha verifica se a marca se repete fora da posição inicial da frase, onde poderia resultar apenas da pontuação.</p>
+    </div>
+    <div>
+      <p class="mj11-index">Juízo sobre a prática</p>
+      <p class="mj11-sample"><span class="mj11-stroke">antigas e barbaras</span><br>opiniões</p>
+      <p>A censura recai sobre o modo de trabalhar da antiga jurisprudência. Os resultados desse trabalho, como os Comentários, ainda recebem o tratamento visual de uma obra prestigiosa. Juntas, as marcas mostram uma reforma que discute a autoridade de uma tradição que herdou.</p>
+    </div>
+  </div>
+  <p class="mj11-note">Exemplos transcritos nos grupos de palavras analisados por Hespanha, pp. 155–161. As palavras aparecem aqui isoladas para comparação.</p>
+</div>
 <!--quote {"src": "hespanha-historia-direito-social-1978/00-texto-integral.txt", "from": "Esta erupção do «discurso» convida a uma sua leitura", "to": "algo que está para além delas — o sentido.", "who": "António Manuel Hespanha · A história do Direito na história social", "kind": "wide-source", "notes": true}-->
 <aside class="fonte wide-source" data-spliced data-source="hespanha-historia-direito-social-1978/00-texto-integral.txt" data-locator="p. 42"><blockquote><p>Esta erupção do «discurso» convida a uma sua leitura diferentemente enfocada: as palavras cujo peso e opacidade chocam não podem ser lidas como etéreas e transparentes; têm de ser objecto de uma segunda leitura que as interrogue na sua própria espessura de enunciados linguísticos e não como meros suportes de algo que está para além delas — o sentido.</p></blockquote><footer><span>António Manuel Hespanha · A história do Direito na história social</span><span class="loc" aria-label="Páginas 150–151">150–151</span></footer></aside>
 <!--quote {"src": "hespanha-historia-direito-social-1978/00-texto-integral.txt", "from": "Uma análise rigorosa deste tipo importaria o levantamento de", "to": "certas características da prática discursiva que o sus tenta.", "who": "António Manuel Hespanha · A história do Direito na história social", "kind": "wide-source", "notes": true}-->
@@ -414,15 +560,9 @@
 <aside class="fonte wide-source" data-spliced data-source="hespanha-historia-direito-social-1978/00-texto-integral.txt" data-locator="p. 44"><blockquote><p>Não cra esta, no entanto, a situação do português clássico e, principalmente, barroco, nos quais a pletora das maiúsculas dava um importante contributo para o tom afectivo, comprometido, da linguagem. Então esta assumia plenamente a sua função valorativa: adjectivava sem hipocrisia, malusculava sem pejo. As palavras e o modo como elas se grafavam depunham nas coisas todo o seu peso expressivo; a língua não se tinha por opalina e aceitava o poder modificador dos signos -— um pouco como a antiga magia acreditava no poder encantatório das fórmulas. O discurso clássico era, neste sentido, um discurso instrumental; desde a grafia à retórica, toda a estratégia discursiva consistia na ordenação da forma à transmissão do conteúdo. A forma adapta-se, carreia, insulta, incensa, convence. As palavras não se calam para deixar falar a ideia, mas auxiliam a ideia numa polifonia apaixonada.</p></blockquote><footer><span>António Manuel Hespanha · A história do Direito na história social</span><span class="loc" aria-label="Páginas 154–155">154–155</span></footer></aside>
 <!--quote {"src": "hespanha-historia-direito-social-1978/00-texto-integral.txt", "from": "Ao lêlos, apanha-se", "to": "faz o efeito de duche escocês.", "who": "António Manuel Hespanha · A história do Direito na história social", "kind": "wide-source", "notes": true}-->
 <aside class="fonte wide-source" data-spliced data-source="hespanha-historia-direito-social-1978/00-texto-integral.txt" data-locator="p. 42"><blockquote><p>Ao lê-los, apanha-se um «banho de estilo» (ou um «banho de palavras»), que, para nós — habituados ao «silêncio» da prosa anódina e transparente dos nossos dias (em que as palavras se procuram refugiar num «grau zero» e deixar pairar, dominadora e livremente, o que está por detrás delas)—, faz o efeito de duche escocês.</p></blockquote><footer><span>António Manuel Hespanha · A história do Direito na história social</span><span class="loc" aria-label="Páginas 150–151">150–151</span></footer></aside>
-<div class="spread mj11-proof" data-src="Hespanha, pp. 156–161">
 <div class="reading">
 <p>A letra grande prestigia os saberes teóricos e a escola que os cultiva. Nas escolas criticadas, as operações do trabalho aparecem em minúscula. Os resultados que a tradição conserva, como <em>Textos</em> e <em>Commentarios</em>, recebem letra grande.</p>
 <p>A maiúscula de <em>Mim</em> e <em>Mando</em> assinala a vontade do soberano. Em <em>Seculo</em>, pode designar o tempo humanizado pela ação histórica. Hespanha lê <em>tempo</em> e <em>idades</em> como duração cronológica. A inicial grande também distingue <em>Leis</em>, <em>Estados</em> e até os <em>Estatutos</em> jesuítas revogados. O próprio sentido mundano de <em>século</em>, em oposição a <em>espírito</em>, aproxima a palavra da vida humana.</p>
-</div>
-<figure class="instrument mj11-typography" data-genre="objeto" data-mobile="fits" data-src="Hespanha, pp. 155–161" data-does="distinguir · o leitor coteja iniciais e qualificações → a censura do trabalho convive com o prestígio da tradição">
-<svg viewBox="0 0 430 208" role="img" aria-label="A adjetivação condena, a maiúscula prestigia"><path d="M25 47 H409 M25 194 H409" fill="none" stroke="var(--grid-major)" stroke-width="0.7"/><text x="25" y="30" font-size="17" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink)">Estatutos · 1772</text><text x="28" y="96" font-size="24" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--conc)" data-color-role="limit">antigas e barbaras</text><text x="228" y="96" font-size="34" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink)">Escolas</text><text x="28" y="145" font-size="24" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)">opiniões</text><text x="228" y="145" font-size="26" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink)">Commentarios</text><line x1="28" y1="108" x2="208" y2="108" stroke="var(--conc)" stroke-width="1.2"/><line x1="228" y1="108" x2="255" y2="108" stroke="var(--ink)" stroke-width="1.5"/><line x1="228" y1="155" x2="255" y2="155" stroke="var(--ink)" stroke-width="1.5"/><text x="28" y="182" font-size="16" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink)">Trabalho e qualificação</text><text x="228" y="182" font-size="16" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink)">Instituição e obra</text></svg>
-<figcaption>As mesmas escolas que o texto censura conservam um sinal formal de autoridade.</figcaption>
-</figure>
 </div>
 <!--quote {"src": "hespanha-historia-direito-social-1978/00-texto-integral.txt", "from": "Um aspecto, complementar do que acabamos de focar, potencia", "to": "ao nível do conteúdo, não mereçam senão insultos (1).", "who": "António Manuel Hespanha · A história do Direito na história social", "kind": "wide-source", "notes": true}-->
 <aside class="fonte wide-source" data-spliced data-source="hespanha-historia-direito-social-1978/00-texto-integral.txt" data-locator="p. 46"><blockquote><p>Um aspecto, complementar do que acabamos de focar, potencia ainda o efeito que pretendemos tirar: trata-se da disparidade entre o tratamento gráfico das palavras designadoras do trabalho em si das escolas tradicionais e o daquelas que exprimem as materializações desse trabalho, legadas pela tradição, e que constituíam o «corpo» da ciência jurídica da época. Quanto às primeiras são invariavelmente grafadas com minúscula (opiniões, intelligencias, conciliações, digressões, questões): elas designam um trabalho historicamente situado, que não está senão na «pré-história» daquilo que ficou e que interessa. O que ficou e que interessa, que recebeu os louros da tradição — e que se conserva, apesar de tudo, como imponente — são os resultados materiais (e materializados em textos quase sagrados) dessa actividade; e, portanto, esses resultados hão-de merecer, ao nível da forma, os ouropêis da letra grande, embora, ao nível do conteúdo, não mereçam senão insultos (1).</p></blockquote><footer><span>António Manuel Hespanha · A história do Direito na história social</span><span class="loc" aria-label="Páginas 158–159">158–159</span></footer></aside>
