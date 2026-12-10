@@ -24,6 +24,8 @@ perlego; 3 do causas, connoto, et obiicio.
 """
 from __future__ import annotations
 
+import re
+
 from . import svg as S
 
 
@@ -145,6 +147,15 @@ def _oficina(p):
           _head(LE + 5, TY + 5, "left", S.CONC, 1.8)]
     return S.svg(1100, 336, p.get("title") or
                  "Um estatuto no centro do fólio: quatro modos de perguntar por ele escrevem à margem e voltam à mesma linha; uma extensão entre as linhas leva a uma solução provável, e uma objeção a atravessa e retorna à linha de partida", b), []
+
+
+def _oficina_m(p):
+    """Phone re-layout of the oficina: the four glosses, the folio, then the reading and the objection, as three
+    stacked bands of the same drawing; the threads run off one band's edge and into the next."""
+    from . import mj01
+    src, _ = _oficina(p)
+    title = re.search(r'aria-label="([^"]*)"', src).group(1)
+    return mj01.bands(src, title, [(8, 352, 0, 300), (352, 698, 0, 336), (698, 1030, 90, 300)], gap=14, smax=1.0)
 
 
 # ── arvore ─────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -387,4 +398,6 @@ def build(p: dict) -> tuple[str, list[dict]]:
     mode = p.get("mode")
     if mode not in MODES:
         raise ValueError(f"topica_cia: mode must be one of {', '.join(MODES)}")
+    if p.get("portrait") and mode == "oficina":
+        return _oficina_m(p), []
     return MODES[mode](p)
