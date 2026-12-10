@@ -1,6 +1,6 @@
 {
-"version":"645accee917c",
-"bytes":78877396,
+"version":"0f21ca4c2e93",
+"bytes":78867536,
 "reader":292,
 "files":[
 "assets/backstage-egg.js",
@@ -1519,8 +1519,8 @@
 "assets/motion.js":"81dbcb664c",
 "assets/offline.js":"d0c763a9eb",
 "assets/plate.css":"b064b71b4f",
-"assets/search-index.json":"66c099ed36",
-"assets/search-prose.json":"ea44b27b09",
+"assets/search-index.json":"febcf8be63",
+"assets/search-prose.json":"fd6d3069f3",
 "assets/study-deck.js":"880f4ec2bf",
 "assets/theme-toggle.js":"4a98d3aa29",
 "assets/turn.js":"7819d1d228",
@@ -1636,7 +1636,7 @@
 "courses/metodologia-juridica/assets/curso.js":"b62ab91231",
 "courses/metodologia-juridica/assets/exames.css":"556fab59a7",
 "courses/metodologia-juridica/assets/exames.js":"f0f1721aa0",
-"courses/metodologia-juridica/aula-01.html":"fcdbae4276",
+"courses/metodologia-juridica/aula-01.html":"60274b427d",
 "courses/metodologia-juridica/aula-02.html":"edd2f4522d",
 "courses/metodologia-juridica/aula-03.html":"c9d7ab868a",
 "courses/metodologia-juridica/aula-04.html":"9de9ead10e",
