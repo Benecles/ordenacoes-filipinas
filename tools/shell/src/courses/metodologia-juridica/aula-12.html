@@ -7,7 +7,6 @@ bar: Aula 12 · A Lei da Boa Razão e sua recepção no Brasil
 -->
 <style id="mj12-style">
 .rota12 .m-only { display: none; }
-.rota12 svg svg path { fill: none; }
 .rota12 svg a { cursor: pointer; transition: opacity .2s; }
 .rota12 svg a:focus-visible .rota12-rumo,
 .rota12 svg a:hover .rota12-rumo { stroke-width: 3.5; }
@@ -42,6 +41,40 @@ bar: Aula 12 · A Lei da Boa Razão e sua recepção no Brasil
     top: max(54px, calc(50svh - min(14vw, 138px)));
   }
 }
+.mj12-cphone { display: none; }
+@media (min-width: 761px) {
+  .lesson-body .scrolly.boa12-seq > figure.panels { position: sticky !important; top: 10vh !important; align-self: start !important; margin-top: 0 !important; }
+}
+.lesson-body .boa12-fig.boa12-map { width: min(100%, 600px); }
+.lesson-body .boa12-fig.boa12-tempo { width: 100%; }
+.boa12-seq .panels svg { display: block; width: 100%; height: auto; }
+@keyframes mj05-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes mj05-in { from { opacity: 0; } to { opacity: 1; } }
+.boa12-seq .panel:not(.on) .mj05-draw { stroke-dashoffset: 1; }
+.boa12-seq .panel.on .mj05-draw { animation: mj05-draw 1.4s ease-out both; }
+.boa12-seq .panel.on .mj05-in { animation: mj05-in .6s ease both; }
+.boa12-seq .panel.on .mj05-d1 { animation-delay: .25s; }
+.boa12-seq .panel.on .mj05-d2 { animation-delay: .6s; }
+.boa12-seq .panel.on .mj05-d3 { animation-delay: 1.1s; }
+.boa12-seq .panels > .panel { transition: opacity .4s ease .15s; }
+.boa12-seq .panels > .panel.on { transition: opacity .4s ease 0s; }
+@media (max-width:760px) and (orientation:portrait) {
+  .mj12-cdesk { display: none; }
+  .mj12-cphone { display: block; }
+  .lesson-body .boa12-seq.scrolly.gloss-run.spread { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .boa12-seq > :is(.reading, .panels) { display: contents; }
+  .lesson-body .boa12-seq .panels { width: 100%; max-width: none; }
+  .lesson-body .boa12-seq .panels > .panel { grid-area: auto !important; grid-row: auto !important; opacity: 1; visibility: visible; transition: none; }
+  .lesson-body .boa12-seq .panel .mj05-draw, .lesson-body .boa12-seq .panel .mj05-in { animation: none !important; stroke-dashoffset: 0 !important; opacity: 1 !important; }
+  .boa12-seq .step:nth-child(1) { order: 1; } .boa12-seq .panel:nth-child(1) { order: 2; }
+  .boa12-seq .step:nth-child(2) { order: 3; } .boa12-seq .panel:nth-child(2) { order: 4; }
+  .boa12-seq .step:nth-child(3) { order: 5; } .boa12-seq .panel:nth-child(3) { order: 6; }
+  .boa12-seq .reading > :nth-child(n+4) { order: 7; }
+  .boa12-seq .panels > figcaption { order: 8; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boa12-seq .panel .mj05-draw, .boa12-seq .panel .mj05-in { animation: none !important; stroke-dashoffset: 0; opacity: 1; }
+}
 .rota12 { margin-block: 10px !important; }
 .hero .deck { margin-top: 9px; }
 @media (max-width:760px) and (orientation:portrait) {
@@ -49,8 +82,8 @@ bar: Aula 12 · A Lei da Boa Razão e sua recepção no Brasil
   .rota12 .m-only { display: block; }
   .lesson-body .boa12-fig { grid-row: 1; }
   .lesson-body .boa12-passo .panels { grid-row: 1; }
-  .boa12-passo .panels > .panel:not(:last-child) { display: none; }
-  .boa12-passo .panels > .panel:last-child { opacity: 1; }
+  .boa12-passo:not(.boa12-seq) .panels > .panel:not(:last-child) { display: none; }
+  .boa12-passo:not(.boa12-seq) .panels > .panel:last-child { opacity: 1; }
   .hero .deck { font-size: 18px; }
 }
 .rec12-g, .men12-g { cursor: pointer; outline: none; transition: opacity .2s; }
@@ -153,15 +186,21 @@ svg:has(.men12-g:is(:hover, :focus-visible)) .men12-g:not(:is(:hover, :focus-vis
     <!--quote {"src":"flores-sliwka-boa-razao-2020/00-texto-integral.txt","from":"Estava-se diante de um direito","to":"extremos das comarcas”.","who":"Flores e Sliwka · A recepção da Lei da Boa Razão","kind":""}-->
 <aside class="fonte" data-spliced data-source="flores-sliwka-boa-razao-2020/00-texto-integral.txt" data-locator="p. 20"><blockquote><p>Estava-se diante de um direito ao estilo ius commune em que conviviam diversas ordens jurídicas (sejam elas de fonte formal ou não) sem uma hierarquia propriamente definida — o caso do pluralismo jurídico, marco do ordenamento jurídico europeu no Antigo Regime. Segundo, considerando o que se tinha de estrutura jurídica no Brasil: as Relações da Bahia e do Rio de Janeiro abraçaram praticamente todos os recursos no país por um período, trazendo óbvias dificuldades logísticas — o que dispensa comentários acerca das dificuldades dos jurisdicionados alcançarem órgãos ainda mais distantes, como a Casa de Suplicação portuguesa. E, por último, considerando a composição do corpo de juristas no Brasil naquele período, que embora contasse com letrados, tinha significativa participação de atores como solicitadores ou rábulas, sem falar no papel expressivo dos escrivães, também sem formação — e isso tanto nos grandes centros do império como nos extremos das comarcas.</p></blockquote><footer><span>Flores e Sliwka · A recepção da Lei da Boa Razão</span><span class="loc">545</span></footer></aside>
   </div>
-  <div class="spread">
+  <div class="scrolly gloss-run spread boa12-passo boa12-seq boa12-foro">
     <div class="reading">
-      <p data-claim="13">As Relações da Bahia e do Rio de Janeiro concentraram por um período quase todos os recursos na colônia. A distância já dificultava aos jurisdicionados alcançar essas Relações. Para os jurisdicionados alcançarem a Casa da Suplicação portuguesa, era preciso ainda atravessar o Atlântico.</p>
-      <p data-claim="14">O corpo de juristas contava com letrados e com solicitadores, que encaminhavam negócios judiciais. Rábulas atuavam sem formação letrada. Os escrivães também, inclusive nos grandes centros. A autoridade dos estilos da corte como fonte de direito e o pensamento romanístico dos juristas portugueses eram dois alvos da reforma. O programa tinha alcance imediato limitado num território com poucos juristas letrados. A distância entre os tribunais e a formação desigual dos operadores condicionavam a circulação da legislação e do saber jurídico. A reforma portuguesa encontrava, assim, um foro onde as normas da Coroa e o direito das comunidades conviviam sem uma hierarquia uniforme.</p>
-      <p>O pluralismo descreve a coexistência de normas régias, instâncias recursais e ordens locais sem a hierarquia única pressuposta pelo projeto português. A Lei de 1769 queria reduzir o espaço da opinião dos juristas e submeter estilos a um tribunal central. O alcance da recepção dependia, assim, de como essas regras se conectavam às práticas comunitárias e aos caminhos de recurso disponíveis no território colonial.</p>
+      <p class="step" data-panel="foro-1" data-claim="13">As Relações da Bahia e do Rio de Janeiro concentraram por um período quase todos os recursos na colônia. A distância já dificultava aos jurisdicionados alcançar essas Relações. Para os jurisdicionados alcançarem a Casa da Suplicação portuguesa, era preciso ainda atravessar o Atlântico.</p>
+      <p class="step" data-panel="foro-2" data-claim="14">O corpo de juristas contava com letrados e com solicitadores, que encaminhavam negócios judiciais. Rábulas atuavam sem formação letrada. Os escrivães também, inclusive nos grandes centros. A autoridade dos estilos da corte como fonte de direito e o pensamento romanístico dos juristas portugueses eram dois alvos da reforma. O programa tinha alcance imediato limitado num território com poucos juristas letrados. A distância entre os tribunais e a formação desigual dos operadores condicionavam a circulação da legislação e do saber jurídico. A reforma portuguesa encontrava, assim, um foro onde as normas da Coroa e o direito das comunidades conviviam sem uma hierarquia uniforme.</p>
+      <p class="step" data-panel="foro-3">O pluralismo descreve a coexistência de normas régias, instâncias recursais e ordens locais sem a hierarquia única pressuposta pelo projeto português. A Lei de 1769 queria reduzir o espaço da opinião dos juristas e submeter estilos a um tribunal central. O alcance da recepção dependia, assim, de como essas regras se conectavam às práticas comunitárias e aos caminhos de recurso disponíveis no território colonial.</p>
       <p>A circulação da lei e sua implantação uniforme são etapas distintas. Uma norma podia ser conhecida e formalmente aplicável sem mudar de imediato como atores locais organizavam suas razões. Os autores apoiam a hipótese de inadequação em limites estruturais à recepção direta; adiante, observam os usos que os juristas registraram nos manuais. A evidência institucional e a interpretação da cultura jurídica ficam, desse modo, em planos separados.</p>
     <p id="fill-p2-03-002">As Ordenações eram a fonte formalmente legal comum ao reino e ao Brasil; segundo Hespanha, citado pelos autores, pesam mais na doutrina brasileira.</p>
     <p id="fill-p2-03-006">Esse corpo de juristas formou-se antes do ensino jurídico brasileiro, fundado só em 1827.</p>
     </div>
+    <figure class="panels boa12-fig boa12-map" data-genre="passos" data-mobile="redraw" data-src="Flores e Sliwka, pp. 545–546" data-does="situar · o leitor percorre as instâncias → a remessa à Casa da Suplicação acrescenta a travessia">
+      <div class="panel on" id="foro-1"><div class="mj12-cdesk"><!--part mj12_foro {"state":1}--></div><div class="mj12-cphone"><!--part mj12_foro {"state":1,"portrait":true}--></div></div>
+      <div class="panel" id="foro-2"><div class="mj12-cdesk"><!--part mj12_foro {"state":2}--></div><div class="mj12-cphone"><!--part mj12_foro {"state":2,"portrait":true}--></div></div>
+      <div class="panel" id="foro-3"><div class="mj12-cdesk"><!--part mj12_foro {"state":3}--></div><div class="mj12-cphone"><!--part mj12_foro {"state":3,"portrait":true}--></div></div>
+      <figcaption>A concentração dos recursos nas Relações fazia da própria apelação um problema de acesso.</figcaption>
+    </figure>
   </div>
   <div class="margin-run">
     <div class="reading">
@@ -171,12 +210,6 @@ svg:has(.men12-g:is(:hover, :focus-visible)) .men12-g:not(:is(:hover, :focus-vis
       <p id="fill-p2-03-013">Os Estatutos de Coimbra de 1772 levaram ao ensino o direito romano só modernizado e subsidiário. Moldaram a fundação de 1827, meio século depois da lei; as cadeiras ficam na <a href="aula-14.html#c5">aula 14</a>.</p>
     </div>
     <aside class="gloss"><span class="runin">Lei de polícia</span> As leis de polícia já se difundiam na Europa antes de Pombal e se consolidaram em Portugal durante seu governo. A Coroa passou a dirigir por lei a conduta de pessoas e instituições em nome da prosperidade do reino. Uma lei assim procura produzir uma realidade futura. Seu texto informa o que a Coroa buscava, e a prática local informa o que ela conseguiu.</aside>
-  </div>
-  <div class="spread">
-    <figure class="instrument boa12-fig" data-genre="instrumento" data-mobile="fits" data-src="Flores e Sliwka, pp. 545–546" data-does="situar · o leitor percorre as instâncias → a remessa à Casa da Suplicação acrescenta a travessia">
-      <!--part mj12_recursos {}-->
-      <figcaption>A concentração dos recursos nas Relações fazia da própria apelação um problema de acesso.</figcaption>
-    </figure>
   </div>
   <div class="reading">
     <!--quote {"src": "flores-sliwka-boa-razao-2020/00-texto-integral.txt", "from": "Papel de relevo coube aqui à legislação real,", "to": "até então muito atuante.", "who": "Airton Seelaender · A polícia e o rei-legislador, em Flores e Sliwka", "kind":"wide-source", "notes": true}-->
@@ -195,6 +228,12 @@ svg:has(.men12-g:is(:hover, :focus-visible)) .men12-g:not(:is(:hover, :focus-vis
 <aside class="fonte" data-spliced data-source="flores-sliwka-boa-razao-2020/00-texto-integral.txt" data-locator="p. 8"><blockquote><p>Porque, apesar de sua independência política, o Brasil Império optou por aplicar em seus tribunais e administrações as leis portuguesas em vigor no dia 25 de abril de 1821 — e pelas quais o Brasil se governava até aquela data</p></blockquote><footer><span>Gustavo Cerqueira e Claudia Lima Marques · Apresentação</span><span class="loc">p. 8</span></footer></aside>
     <p>A permanência da lei é explicada por uma regra de continuidade do próprio Império. A independência política não revogou de uma vez o direito português: as normas em vigor na data de corte seguiram aplicáveis até que um código novo ou uma alteração específica as substituísse. A Lei da Boa Razão estava entre elas. Essa via formal de continuidade explica por que a lei aparece em manuais brasileiros décadas depois, mesmo quando os autores atribuem aos seus dispositivos um papel diferente daquele que tiveram na reforma portuguesa.</p>
     <p>Esse contraste temporal torna visível a diferença entre duração e recepção. A lei sobreviveu como direito vigente por décadas, mas a interpretação que os juristas brasileiros fizeram dela ocorreu em outro quadro de instituições e debates. Sua longevidade não significa que o programa português tenha permanecido intacto; tampouco a mudança de contexto apagou sua força jurídica. É essa coexistência — validade prolongada e sentido alterado — que torna a prática brasileira uma questão histórica própria, não um apêndice da reforma de 1769.</p>
+    </div>
+  <figure class="boa12-fig boa12-tempo" data-genre="medida" data-mobile="redraw" data-src="Flores e Sliwka, p. 8; Lei da Boa Razão" data-does="comparar · o leitor percorre as duas trilhas → a mesma lei vigora até 1867 em Portugal e até 1916 no Brasil">
+    <div class="mj12-cdesk"><!--part mj12_tempo {}--></div><div class="mj12-cphone"><!--part mj12_tempo {"portrait":true}--></div>
+    <figcaption>Validade prolongada e sentido alterado: a mesma lei, duas trilhas de vigência.</figcaption>
+  </figure>
+  <div class="reading">
     <p data-claim="18">A cultura jurídica reúne as referências intelectuais e os modos de trabalhar dos juristas. No Segundo Império, o entendimento de que o direito pertencia a um mundo de valores se exprimia na oratória quase literária. Em correntes próximas do romantismo alemão, levava à procura do direito na tradição letrada romano-lusitana, que em Portugal incluía autores como José Veríssimo A. da Silva e Pascoal de Melo Freire. O vocabulário de uma cultura compartilhada, portanto, não implica uniformidade: o mesmo repertório podia aparecer numa fala pública emotiva ou numa metodologia que procurava autoridade nas obras jurídicas tradicionais.</p>
     <p>Esse retrato ajuda a evitar uma leitura teleológica em que a Independência faria as referências portuguesas desaparecerem de uma vez. A nova estrutura estatal e as faculdades abriram espaço para uma cultura nacional, mas juristas ainda trabalhavam com normas e textos recebidos do período anterior. A questão dos autores é como essa continuidade foi interpretada, não se a influência portuguesa existiu ou deixou de existir.</p>
 
