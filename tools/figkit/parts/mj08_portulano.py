@@ -30,65 +30,95 @@ PORTRAIT = (
 )
 
 
-def rhumb(key, title, segments, points, legend, tone):
-    x, y = legend
-    out = [
-        f'<g data-thread="{key}" data-fio="{key}" data-lk="{key}" tabindex="0" '
-        f'role="button" aria-pressed="false" aria-label="{title}">',
-    ]
-    for segment in segments:
-        out.extend([path(segment, tone, 2, class_="mj08-rhumb"), path(segment, "transparent", 21)])
-    out.extend(port(px, py, tone) for px, py in points)
-    out.extend([label(x, y, title, kind="gloss"), S.rect(x-4, y-20, 114, 26, fill="transparent"), "</g>"])
+def _q(p0, p1, bow):
+    """Arco quadrático de p0 a p1 abaulado para norte (bow em pixels); devolve (d, controlo, tangente final)."""
+    cx, cy = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2 - bow
+    d = f"M{p0[0]:.1f},{p0[1]:.1f} Q{cx:.1f},{cy:.1f} {p1[0]:.1f},{p1[1]:.1f}"
+    return d, (cx, cy)
+
+
+def _at(p0, c, p1, t):
+    u = 1 - t
+    return (u*u*p0[0] + 2*u*t*c[0] + t*t*p1[0], u*u*p0[1] + 2*u*t*c[1] + t*t*p1[1])
+
+
+def _head(c, p1, tone, size=10):
+    import math
+    ang = math.atan2(p1[1] - c[1], p1[0] - c[0])
+    p1 = (p1[0] - 5*math.cos(ang), p1[1] - 5*math.sin(ang))
+    pts = [(p1[0] - size*math.cos(ang + s*.5), p1[1] - size*math.sin(ang + s*.5)) for s in (-1, 1)]
+    return path(f"M{pts[0][0]:.1f},{pts[0][1]:.1f} L{p1[0]:.1f},{p1[1]:.1f} L{pts[1][0]:.1f},{pts[1][1]:.1f}", tone, 2)
+
+
+def route(key, title, arcs, pin, lab, tone, lit, interactive):
+    """arcs: lista de (p0, p1, bow, seta, tracejado). lit: None (todas), ou chave da rota acesa."""
+    dim = lit is not None and lit != key
+    attrs = (f' data-thread="{key}" data-fio="{key}" data-lk="{key}" tabindex="0" role="button" '
+             f'aria-pressed="false" aria-label="{title}"') if interactive else ""
+    out = [f'<g{attrs} class="mj08-route{" mj08-dim" if dim else ""}{" mj08-lit" if lit == key else ""}">']
+    for p0, p1, bow, arrow, dash in arcs:
+        d, c = _q(p0, p1, bow)
+        kw = {"stroke_dasharray": "5 4"} if dash else {}
+        out.append(S.path(d, fill="none", stroke=tone, stroke_width=2, class_="mj08-rhumb", **kw))
+        if interactive:
+            out.append(S.path(d, fill="none", stroke="transparent", stroke_width=21))
+        if arrow:
+            out.append(_head(c, p1, tone))
+    out.append(port(*pin, tone))
+    t, dx, dy, anchor = lab
+    a0, a1, bow = arcs[0][0], arcs[0][1], arcs[0][2]
+    c = ((a0[0] + a1[0]) / 2, (a0[1] + a1[1]) / 2 - bow)
+    lx, ly = _at(a0, c, a1, t)
+    out.append(label(lx + dx, ly + dy, title, kind="gloss", tone=tone, anchor=anchor))
+    out.append("</g>")
     return out
 
 
-def chart(portrait, variant):
+def chart(portrait, variant, lit=None, interactive=True):
     """Carta atlântica sobre a costa Natural Earth (mj05_circuito.Map). Só aparecem lugares que a aula nomeia:
-    Castela, Santo Domingo, Nova Espanha (região, sombreada), Peru/Lima. As rotas são esquemáticas."""
+    Castela, Santo Domingo, Nova Espanha (região, sombreada), Peru/Lima. As rotas são arcos esquemáticos
+    abaulados para norte; a de Lima atravessa o istmo a tracejado, não por terra."""
     if portrait:
         width, height = 350, 385
-        M = Map(width, height, [(-122, 0), (-99, 28), (-70, 128), (-5, 308), (15, 350)], [(48, 20), (-20, 365)], 1)
-        labels = [(194, 158), (60, 60), (190, 290)]
-        dates = [(4, 198, "1524", None), (4, 216, "1535", None)]
+        M = Map(width, height, [(-122, 0), (-99, 28), (-70, 128), (-5, 308), (15, 350)], [(48, 52), (-20, 368)], 1)
         rose = (262, 352)
-        nl, ll, cl = (6, 130, None), (120, 332, None), (300, 40, "end")
-        sdl = (92, 196, None)
     else:
         width, height = 790, 305
         M = Map(width, height, [(-120, 0), (-99, 67), (-70, 237), (-5, 640), (15, 790)], [(50, 14), (-20, 300)], 1)
-        labels = [(400, 98), (270, 60), (432, 218)]
-        dates = [(8, 172, "1524", None), (8, 190, "1535", None)]
         rose = (700, 250)
-        nl, ll, cl = (18, 106, None), (184, 272, "end"), (655, 40, "end")
-        sdl = (214, 176, None)
     madrid, mexico = M.xy(-4, 40), M.xy(-102, 23)
     domingo, lima = M.xy(-69.9, 18.5), M.xy(-77.0, -12.0)
-    mx, my = madrid
-    courses = [
-        (f"M{mx},{my} L{(mx+domingo[0])/2:.0f},{(my+domingo[1])/2-6:.0f} {domingo[0]},{domingo[1]}",),
-        (f"M{mx},{my} L{(mx+mexico[0])/2:.0f},{(my+mexico[1])/2-14:.0f} {mexico[0]},{mexico[1]}",),
-        (f"M{lima[0]},{lima[1]} L{(mx+lima[0])/2+20:.0f},{(my+lima[1])/2-30:.0f} {mx},{my}",
-         f"M{mx},{my} L{(mx+lima[0])/2+55:.0f},{(my+lima[1])/2+25:.0f} {lima[0]},{lima[1]}"),
-    ]
+    isth = M.xy(-80.5, 8.5)
     land = M.land(tol=.6, amin=10)
     out = [S.path(land, fill="none", stroke=S.GRID, stroke_width=7, stroke_linejoin="round", opacity=.7),
            S.path(land, fill=S.PAPER2, stroke=S.INK2, stroke_width=.6, stroke_linejoin="round"),
            S.path(M.land(only=("MEX",), tol=.4, amin=4), fill="var(--conc-wash)", stroke=S.CONC,
                   stroke_width=1.1, stroke_linejoin="round")]
     out.extend(compass(*rose))
-    out.append(label(cl[0], cl[1], "Castela", anchor=cl[2], size=16))
-    out.append(label(nl[0], nl[1], "Nova Espanha", anchor=nl[2], size=16))
-    out.append(label(sdl[0], sdl[1], "Santo Domingo", anchor=sdl[2], size=16))
-    out.append(label(ll[0], ll[1], "Lima", anchor=ll[2], size=16))
-    for x, y, date, align in dates:
-        out.append(label(x, y, date, kind="date", anchor=align, size=14))
-    for key, title, segments, pins, pos, tone in zip(
-        ("div", "mut", "dis"),
-        ("Diversidade", "Mutabilidade", "Distância"),
-        courses, ((domingo,), (mexico,), (lima,)), labels, (S.DIF, S.CONC, S.CONC),
-    ):
-        out.extend(rhumb(key, title, segments, pins, pos, tone))
+    if portrait:
+        bows = (50, 92, 26)
+        out.append(label(madrid[0] - 8, madrid[1] - 14, "Castela", anchor="end"))
+        out.append(label(4, 26, "Nova Espanha", tone=S.CONC))
+        out.append(label(4, 44, "1524 · 1535", kind="date", size=15, tone=S.CONC))
+        out.append(label(domingo[0] - 12, domingo[1] + 5, "Santo Domingo", anchor="end"))
+        out.append(label(lima[0] + 12, lima[1] + 4, "Lima"))
+        labs = ((.5, 0, -9, "middle"), (.45, 0, -9, "middle"), (.62, 6, 24, "middle"))
+    else:
+        bows = (46, 88, 22)
+        out.append(label(640, 28, "Castela", anchor="end"))
+        out.append(label(10, 34, "Nova Espanha", tone=S.CONC))
+        out.append(label(10, 54, "1524 · 1535", kind="date", size=14, tone=S.CONC))
+        out.append(label(domingo[0] - 12, domingo[1] + 5, "Santo Domingo", anchor="end"))
+        out.append(label(lima[0] - 12, lima[1] + 4, "Lima", anchor="end"))
+        labs = ((.5, 0, -9, "middle"), (.5, 0, -9, "middle"), (.6, 0, 26, "middle"))
+    specs = (
+        ("div", "Diversidade", [(madrid, domingo, bows[0], True, False)], domingo, labs[0], S.DIF),
+        ("mut", "Mutabilidade", [(madrid, mexico, bows[1], True, False)], mexico, labs[1], S.CONC),
+        ("dis", "Distância", [(madrid, isth, bows[2], False, False), (isth, lima, -14, True, True)],
+         lima, labs[2], S.CONC),
+    )
+    for key, title, arcs, pin, lab, tone in specs:
+        out.extend(route(key, title, arcs, pin, lab, tone, lit, interactive))
     out.append(port(*madrid))
     return S.svg(width, height, "Carta atlântica do Direito indiano", out).replace('role="img"', 'role="group"')
 
@@ -191,6 +221,8 @@ def build(params):
     mode = params["mode"]
     if mode == "hero":
         return chart(params.get("portrait", False), params.get("variant", "travessia")), []
+    if mode == "rumo":
+        return chart(params.get("portrait", False), "travessia", lit=params["route"], interactive=False), []
     if mode == "eclusa":
         return lock(params["state"]), []
     if mode == "pauta":
