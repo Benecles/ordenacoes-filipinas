@@ -618,10 +618,17 @@ def _hm(minutes: int) -> str:
 
 
 def _clock(minutes: int) -> str:
-    """A clock sector that winds to the reading time (60 min = full face)."""
-    fill = f"{min(minutes, 60) / 60 * 100:.4f}".rstrip("0").rstrip(".")
+    """A clock sector that winds to the reading time (60 min = full face).
+
+    Past the hour the face stays full and an outer arc winds around it
+    for the remaining minutes (capped at two hours)."""
+    def pct(m: int) -> str:
+        return f"{m / 60 * 100:.4f}".rstrip("0").rstrip(".")
     sector = (f'<circle cx="8" cy="8" r="4" pathLength="100" transform="rotate(-90 8 8)" '
-              f'class="reg-clock-fill" style="--clock-fill:{fill}"/>')
+              f'class="reg-clock-fill" style="--clock-fill:{pct(min(minutes, 60))}"/>')
+    if minutes > 60:
+        sector += (f'<circle cx="8" cy="8" r="5.5" pathLength="100" transform="rotate(-90 8 8)" '
+                   f'class="reg-clock-lap" style="--clock-fill:{pct(min(minutes - 60, 60))}"/>')
     return (f'<svg class="reg-clock" viewBox="0 0 16 16" aria-hidden="true">{sector}'
             '<circle cx="8" cy="8" r="7" class="reg-clock-rim"/></svg>')
 
