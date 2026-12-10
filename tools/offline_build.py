@@ -86,6 +86,9 @@ def add_script(path):
     open(full, 'w', encoding='utf-8').write(s)
     return True
 
+import build_search
+build_search.build(quiet=True)
+
 files = public_files()
 added = [p for p in files if p.endswith('.html') and add_script(p)]
 # Reader pages first, the backstage last: the service worker reports "ready to read" once the reader half is saved

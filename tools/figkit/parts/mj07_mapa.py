@@ -6,14 +6,22 @@ routes from earlier steps stay in muted ink, the ones the current paragraph intr
 Every place and relation is stated in the lesson paragraph that drives the step.
 """
 from . import svg as S
-from .mj05_circuito import Map, T, pin, arc, _mid
+from .mj05_circuito import T, pin, arc, _mid
+from ..mj_atlas import Frame
 
-DESK = dict(W=640, H=420, fs=13.5, fs2=12.5, ph=3, r=4.8, mapH=420,
-            lonk=[(-90, 0), (-78, 70), (-50, 250), (-14, 405), (4, 612)], latk=[(-42, 392), (20, 190), (34, 135), (45, 22)],
+DESK = dict(W=640, H=420, fs=13.5, fs2=12.5, r=4.8, center=(-33, 2), scale=5.0,
             pos=dict(ba=(-58.4, -34.6), ch=(-65.3, -19.0), ca=(-6.3, 36.5), co=(-3.7, 40.4)))
-PHONE = dict(W=343, H=524, fs=13, fs2=12, ph=2, r=4.2, mapH=524,
-             lonk=[(-100, 0), (-78, 95), (-50, 190), (-14, 262), (4, 322)], latk=[(-42, 486), (20, 290), (34, 150), (45, 24)],
+PHONE = dict(W=343, H=524, fs=13, fs2=12, r=4.2, center=(-33, 2), scale=4.15,
              pos=dict(ba=(-58.4, -34.6), ch=(-65.3, -19.0), ca=(-6.3, 36.5), co=(-3.7, 40.4)))
+
+class GeoMap:
+    def __init__(self, W, H, center, scale):
+        self.frame = Frame(W, H, center[0], center[1], scale)
+    def xy(self, lon, lat):
+        return self.frame.xy(lon, lat)
+    def land(self):
+        return ''.join(self.frame.land(tol=.45).values())
+
 
 TITLE = {1: "1 · A LEI E A ESCRITURA", 2: "2 · O COSTUME ALEGADO", 3: "3 · O RECURSO AO CONSELHO", 4: "4 · A DECISÃO E O SILÊNCIO"}
 ARIA = {
@@ -29,13 +37,12 @@ def build(params):
     ph = bool(params.get("portrait"))
     V = PHONE if ph else DESK
     W, H, fs, fs2, r = V["W"], V["H"], V["fs"], V["fs2"], V["r"]
-    M = Map(W, V["mapH"], V["lonk"], V["latk"], V["ph"])
+    M = GeoMap(W, H, V["center"], V["scale"])
     P = {k: M.xy(*v) for k, v in V["pos"].items()}
     ba, ch, ca, co = P["ba"], P["ch"], P["ca"], P["co"]
     o = [S.rect(0, 0, W, H, fill=S.PAPER)]
     land = M.land()
-    o.append(S.path(land, fill="none", stroke=S.GRID, stroke_width=7, stroke_linejoin="round", opacity=.7))
-    o.append(S.path(land, fill=S.PAPER2, stroke=S.INK2, stroke_width=.6, stroke_linejoin="round"))
+    o.append(f'<svg x="0" y="0" width="{W}" height="{H}" viewBox="0 0 {W} {H}" overflow="hidden"><path d="{land}" fill="none" stroke="{S.GRID}" stroke-width="7" stroke-linejoin="round" opacity=".7"/><path d="{land}" fill="{S.PAPER2}" stroke="{S.INK2}" stroke-width=".6" stroke-linejoin="round"/></svg>')
     o.append(T(12, 20, TITLE[st], size=fs2, fam=S.MONO, fill=S.INK2, ls="0.06em"))
     at = (282, 66) if not ph else (176, 92)   # open North Atlantic, clear of the arcs of every step
     o.append(T(at[0], at[1], "ATLÂNTICO", size=fs2, fam=S.SERIF, fill=S.MUTED, anchor="middle", italic=True, ls="0.3em"))

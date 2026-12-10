@@ -8,7 +8,8 @@ city. New elements carry mj10-draw / mj10-in (played by the page CSS when the pa
 """
 import math
 from . import svg as S
-from .mj05_circuito import Map, T, pin, _mid
+from .mj05_circuito import T, pin, _mid
+from ..mj_atlas import Frame
 
 
 def arc(a, b, bend, tone, w=2.4, dash=None, heads=(0, 1), trim=(6, 6), cls="", hs=6.5, opacity=None, hcls="", bar=False):
@@ -48,10 +49,9 @@ def arc(a, b, bend, tone, w=2.4, dash=None, heads=(0, 1), trim=(6, 6), cls="", h
     return out
 
 
-DESK = dict(W=640, H=350, fs=13, fs2=12.5, r=4.6,
-            lonk=[(-80, 10), (-40, 70), (-15, 160), (35, 628)], latk=[(62, 0), (37, 285), (15, 350)], ph=1)
-PHONE = dict(W=343, H=440, fs=12.5, fs2=12, r=4.2,
-             lonk=[(-20, 10), (22, 333)], latk=[(58, 0), (37, 330), (33, 440)], ph=1)
+DESK = dict(W=640, H=350, fs=13, fs2=12.5, r=4.6, center=8, latc=46, scale=8.0)
+PHONE = dict(W=343, H=440, fs=12.5, fs2=12, r=4.2, center=8, latc=46, scale=6.0)
+
 
 TITLE = {1: "1 · IRRADIAÇÃO HISPÂNICA", 2: "2 · MODELOS EUROPEUS", 3: "3 · O QUE FOI RECEBIDO", 4: "4 · DOMAT EM FRANCÊS"}
 ARIA = {
@@ -67,14 +67,14 @@ def build(params):
     ph = bool(params.get("portrait"))
     V = PHONE if ph else DESK
     W, H, fs, fs2, r = V["W"], V["H"], V["fs"], V["fs2"], V["r"]
-    M = Map(W, H, V["lonk"], V["latk"], 1)
+    M = Frame(W, H, V["center"], V["latc"], V["scale"])
     sp = M.xy(-4, 40.2)
     ce = M.xy(10, 50.5)
     ind = (3, sp[1] - 4) if not ph else (3, sp[1] + 24)
     out = [S.rect(0, 0, W, H, fill=S.PAPER)]
-    land = M.land(tol=.6, amin=8)
-    out.append(S.path(land, fill="none", stroke=S.GRID, stroke_width=7, stroke_linejoin="round", opacity=.7))
-    out.append(S.path(land, fill=S.PAPER2, stroke=S.INK2, stroke_width=.6, stroke_linejoin="round"))
+    land = M.land(tol=.45)
+    landpath = "".join(land.values())
+    out.append(f'<svg x="0" y="0" width="{W}" height="{H}" viewBox="0 0 {W} {H}" overflow="hidden"><path d="{landpath}" fill="none" stroke="{S.GRID}" stroke-width="7" stroke-linejoin="round" opacity=".7"/><path d="{landpath}" fill="{S.PAPER2}" stroke="{S.INK2}" stroke-width=".6" stroke-linejoin="round"/></svg>')
     out.append(T(12, 22, TITLE[state], size=fs2, fam=S.MONO, fill=S.INK2, ls="0.06em"))
     atl = (96, 170) if not ph else (62, 410)
     out.append(T(atl[0], atl[1], "ATLÂNTICO", size=fs2, fam=S.SERIF, fill=S.MUTED, anchor="middle", italic=True, ls="0.3em"))
@@ -84,7 +84,7 @@ def build(params):
         eu_tip = M.xy(24, 53.5)
         top1, top2, ty = (W, 175), (W, 222), 46
     else:
-        eu_tip = (W - 36, 62)
+        eu_tip = M.xy(24, 53.5)
         top1, top2, ty = (W, 195), (W, 232), 56
     op_old = .3
     dom = (300, 0) if not ph else (190, 0)   # Domat enters from the north frame edge, over France

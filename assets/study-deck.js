@@ -151,7 +151,7 @@
   backdrop.hidden = true;
   backdrop.innerHTML = [
     '<div class="of-modal" role="dialog" aria-modal="true" aria-label="Busca global Ordenações Filipinas">',
-    '  <div class="of-head"><input type="search" autocomplete="off" spellcheck="false" placeholder="Buscar aula, capítulo, conceito ou artigo (ex: evicção, art. 476, Zeca)…"><button type="button" data-close>Esc</button></div>',
+    '  <div class="of-head"><input type="search" autocomplete="off" spellcheck="false" placeholder="Buscar no texto das aulas, em títulos e artigos…"><button type="button" data-close>Esc</button></div>',
     '  <div class="of-tabs" role="group" aria-label="Filtrar resultados">',
     '    <button type="button" class="of-tab" data-k="all" aria-pressed="true">Tudo</button>',
     '    <button type="button" class="of-tab" data-k="l" aria-pressed="false">Aulas</button>',
@@ -170,7 +170,8 @@
   var countEl = backdrop.querySelector('.of-count');
   var tabs = [].slice.call(backdrop.querySelectorAll('.of-tab'));
   var indexData = null, courseMap = {}, filterK = 'all', selIdx = 0, visibleItems = [];
-  var KIND_LABEL = { c: 'Curso', l: 'Aula', h: 'Capítulo', t: 'Conceito', a: 'Artigo/Caso' };
+  var proseData = null, prosePromise = null, proseFailed = false;
+  var KIND_LABEL = { c: 'Curso', l: 'Aula', p: 'Trecho', h: 'Capítulo', t: 'Conceito', a: 'Artigo/Caso' };
 
   function loadIndex() {
     if (indexData) return Promise.resolve(indexData);
@@ -189,10 +190,62 @@
     });
   }
 
+  function loadProse() {
+    prosePromise = fetch(rootUrl + 'assets/search-prose.json').then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (d) {
+      d.forEach(function (row) { row._x = fold(row.x); });
+      proseData = d;
+    }).catch(function () {
+      proseFailed = true;
+    }).then(renderResults);
+  }
+
+  function proseMatches(q, terms) {
+    if (!proseData || !terms.length) return [];
+    var best = Object.create(null);
+    proseData.forEach(function (row) {
+      var text = row._x, positions = [], score = 0, ok = true;
+      for (var i = 0; i < terms.length; i++) {
+        var at = text.indexOf(terms[i]);
+        if (at < 0) { ok = false; break; }
+        positions.push(at);
+        var hits = 0, from = 0;
+        while ((from = text.indexOf(terms[i], from)) !== -1) { hits++; from += terms[i].length || 1; }
+        score += 10 + Math.min(hits - 1, 4) * 2;
+      }
+      if (!ok) return;
+      if (text.indexOf(q) !== -1) score += 12;
+      if (curCourse && row.c === curCourse) score += 12;
+      var lesson = row.u.split('#')[0];
+      if (!best[lesson] || best[lesson].score < score) {
+        var start = Math.max(0, positions[0] - 68), end = Math.min(row.x.length, positions[0] + 112);
+        if (start > 0) {
+          var nextSpace = row.x.indexOf(' ', start);
+          if (nextSpace >= 0 && nextSpace < positions[0]) start = nextSpace + 1;
+        }
+        if (end < row.x.length) {
+          var lastSpace = row.x.lastIndexOf(' ', end);
+          if (lastSpace > positions[0] + terms[0].length) end = lastSpace;
+        }
+        var snippet = row.x.slice(start, end);
+        if (start) snippet = '…' + snippet;
+        if (end < row.x.length) snippet += '…';
+        best[lesson] = { score: score, item: { k: 'p', c: row.c, t: row.t, d: snippet, u: row.u } };
+      }
+    });
+    return Object.keys(best).map(function (key) {
+      return [Math.min(best[key].score, 32), best[key].item];
+    });
+  }
+
   function renderResults() {
     if (!indexData) return;
     var q = fold(input.value).trim();
     var terms = q ? q.split(/\s+/).filter(Boolean) : [];
+    var searchProse = q.length >= 2 && (filterK === 'all' || filterK === 'l');
+    if (searchProse && !prosePromise) loadProse();
     var scored = [];
     for (var i = 0; i < indexData.items.length; i++) {
       var it = indexData.items[i];
@@ -218,7 +271,17 @@
       }
       scored.push([sc, it]);
     }
+    if (searchProse) scored = scored.concat(proseMatches(q, terms));
     scored.sort(function (a, b) { return b[0] - a[0]; });
+    var seenLessons = Object.create(null);
+    scored = scored.filter(function (entry) {
+      var it = entry[1];
+      if (it.k !== 'l' && it.k !== 'p') return true;
+      var key = it.u.split('#')[0];
+      if (seenLessons[key]) return false;
+      seenLessons[key] = true;
+      return true;
+    });
     visibleItems = scored.slice(0, 30).map(function (x) { return x[1]; });
     selIdx = 0;
 
@@ -226,9 +289,12 @@
     if (!visibleItems.length) {
       var empty = document.createElement('li');
       empty.className = 'of-empty';
-      empty.textContent = q ? 'Nenhum resultado para “' + input.value.trim() + '”.' : 'Digite um termo jurídico, número de artigo (ex: art. 476) ou nome de aula.';
+      var status = searchProse && !proseData
+        ? (proseFailed ? 'Busca no texto indisponível' : 'Buscando no texto das aulas…') : '';
+      empty.textContent = status || (q ? 'Nenhum resultado para “' + input.value.trim() + '”.'
+        : 'Digite um nome, uma expressão ou um número de artigo.');
       listEl.appendChild(empty);
-      countEl.textContent = '0 resultados';
+      countEl.textContent = status || '0 resultados';
       return;
     }
     visibleItems.forEach(function (it, idx) {
@@ -262,6 +328,7 @@
   }
 
   function openSearch() {
+    if (proseFailed) { proseFailed = false; prosePromise = null; }
     if (tocDrawer && !tocDrawer.hidden) { tocDrawer.hidden = true; tocBtn.setAttribute('aria-expanded', 'false'); }
     backdrop.hidden = false;
     input.focus();

@@ -1,9 +1,6 @@
-.mj-exams {
-  background: var(--paper);
-}
-
 .mj-exams .topbar {
   position: static;
+  align-items: center;
   flex-wrap: wrap;
   border-bottom: 1px solid var(--rule);
   padding-block: 5px;
@@ -23,6 +20,11 @@
 .mj-exams-tools :is(.of-btn, .cu-plane, .cu-hl-open, .theme-toggle),
 .mj-exams .topbar > a {
   min-height: 44px;
+}
+
+.mj-exams .topbar > a {
+  display: inline-flex;
+  align-items: center;
 }
 
 .mj-exams-tools button.cu-plane {
@@ -60,11 +62,11 @@
 }
 
 .mj-exams-header h1 {
-  max-width: 16ch;
   margin: 0;
   color: var(--ink);
-  font: 750 clamp(42px, 7vw, 91px)/.98 var(--sans);
-  letter-spacing: -.065em;
+  font: 800 clamp(38px, 6vw, 82px)/1.02 var(--sans);
+  font-stretch: 112%;
+  letter-spacing: -.045em;
 }
 
 .mj-exams-header > p:last-child {
@@ -296,6 +298,11 @@
 }
 
 @media (max-width: 670px) and (orientation:portrait) {
+  .mj-exams-header h1 {
+    max-width: 12ch;
+    text-wrap: balance;
+  }
+
   .mj-exams-spread {
     grid-template-columns: minmax(0, 1fr);
   }
