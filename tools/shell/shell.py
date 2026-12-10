@@ -106,7 +106,7 @@ class _Gate(HTMLParser):
 
 # ── Floors a script can see (Aula 01 audit, 03/11): each was a written rule the hand-built page broke because nothing
 # ran it. Every page: no hex colours, no plain bold, square corners, cuts marked "[...]". Lessons (kind: lesson) also: 3–6 chapters,
-# own prose over 6,500 words fails (a companion page takes the surplus; word counts decide layout only, never depth, 10/11), ≤ 5 links to other lessons outside the end nav, ledes that narrate, a hero that asks nothing,
+# no word limit of any kind (chairman 09/12: a lesson is as long as its content needs), ≤ 5 links to other lessons outside the end nav, ledes that narrate, a hero that asks nothing,
 # no signposting ("esta aula responde…", "em quatro passos").
 def lints(free: str, kind: str) -> list[str]:
     bad = []
@@ -124,14 +124,9 @@ def lints(free: str, kind: str) -> list[str]:
         bad.append('cut marked "[…]": the house mark is "[...]"')
     if kind == 'lesson':
         text = html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'(?is)<(style|svg|figure|nav)\b.*?</\1>', ' ', body)))
-        words = lesson_check.word_report(free)['totals']['own_prose']
         chapters = re.findall(r'(?is)<section\b[^>]*class="[^"]*\bchapter\b[^"]*"[^>]*>(.*?)</section>', body)
         if not 3 <= len(chapters) <= 6: bad.append(f'{len(chapters)} chapters (want 3–6)')
-        # Size never cuts content (ruling 10/11). Counted on the page's own prose (quotations and figure text apart;
-        # lesson_check reports all three). Words decide layout, never depth: no floor; past 6,500 it fails and the
-        # surplus becomes a companion page (aula-NN-<slug>.html).
-        if words > 6500:
-            bad.append(f'C53: {words} own-prose words (over 6,500: move a surplus to a companion page)')
+        # No word cap and no word floor (chairman 09/12): size never limits a lesson.
         # Chairman 05/11 reversed the 03/11 "lede = the chapter's question": a lesson is told as a development (where
         # the rule came from, how it works, how others do it, why it changed), so a lede starts the story.
         for i, ch in enumerate(chapters, 1):
