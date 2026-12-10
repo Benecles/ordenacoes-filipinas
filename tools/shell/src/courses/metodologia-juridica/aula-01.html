@@ -12,11 +12,11 @@ bar: Aula 01 · As escolas jurídicas na Idade Média
 .mj-hero .deck{font:400 21px/1.48 var(--serif);max-width:940px;margin:0 0 6px;color:var(--ink-2)}
 .mj-hero figure,.mj-hero figure.wide-art{margin:8px 0 0;padding:0;border:0;background:none;box-shadow:none}
 .mj-hero figure svg{width:100%;height:auto;display:block}
-.mj-hero svg .thread{cursor:pointer;outline:none;transition:opacity .35s ease}
-.mj-hero svg .thread.on{filter:none}
-.mj-hero svg .thread.on>.hit,.mj-hero svg .thread>.hit{stroke-width:22px}
-.mj-hero svg:has(.thread.on) .thread:not(.on){opacity:.16}
-.mj-hero svg:has(.thread.on) .thread.on text{font-weight:600}
+.mj01-repertorio svg .thread{cursor:pointer;outline:none;transition:opacity .35s ease}
+.mj01-repertorio svg .thread.on{filter:none}
+.mj01-repertorio svg .thread.on>.hit,.mj01-repertorio svg .thread>.hit{stroke-width:22px}
+.mj01-repertorio svg:has(.thread.on) .thread:not(.on){opacity:.16}
+.mj01-repertorio svg:has(.thread.on) .thread.on text{font-weight:600}
 
 /* one reading column; figures beside it or across the page; wide stops end level */
 .mj-body{max-width:1148px;box-sizing:border-box;padding:0 32px;margin:0 auto;--paper-2:var(--paper2,var(--paper));--gut:62px;--pull:-110px}
@@ -92,14 +92,59 @@ bar: Aula 01 · As escolas jurídicas na Idade Média
 @media print{.mj-sequence .panel{display:none}.mj-sequence .panel.on{display:block}}
 @media(max-width:1180px) and (orientation:portrait){.hero.mj-hero{margin-inline:32px}.mj-body{--gut:36px;--pull:-40px}.mj-body .margin-run,.mj-body .mj-sequence{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}.mj-body .margin-run.flip,.mj-body .mj-sequence.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.85fr)}}
 @media(max-width:760px) and (orientation:portrait){.mj-hero h1{white-space:normal}.hero.mj-hero{margin-inline:20px}.mj-body{padding-inline:20px}.mj-body .chapter{margin-top:84px}.mj-body .chapter-head{grid-template-columns:1fr;row-gap:12px;margin-bottom:34px}.mj-body .chapter-head .num{font-size:56px}.mj-body .chapter h2,.mj-body .mj-exams>h2{font-size:29px}.mj-body p.lede{font-size:23px}.mj-body .margin-run,.mj-body .margin-run.flip,.mj-body .mj-sequence,.mj-body .mj-sequence.flip,.mj-body .spread{grid-template-columns:1fr;row-gap:28px}.mj-body .margin-run>figure,.mj-body .mj-sequence figure.stage{max-width:380px;margin-inline:auto}.mj-body .reading>aside.fonte,.mj-body .reading>aside.fonte.pull{margin-inline:0}.mj-body aside.fonte.pull blockquote p{font-size:23px}.fonte.wide blockquote{columns:1}.mj-body figure.wide-art{margin:56px 0}.mj-body .reading p{font-size:19px}}
+
+.mj01-orientation { margin: 42px 0 0; }
+.mj01-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  gap: 12px clamp(18px, 4vw, 48px);
+  align-items: end;
+  padding-block: 19px 24px;
+  border-top: 1px solid var(--ink);
+}
+.mj01-intro h2 { margin: 0; font: 700 clamp(25px, 3.6vw, 43px)/1.08 var(--sans); letter-spacing: -.036em; text-wrap: balance; }
+.mj01-label { margin: 0 0 .55rem; font: 500 12px/1.45 var(--mono); color: var(--ink-2); letter-spacing: .055em; text-transform: uppercase; }
+.mj01-intro > p, .mj01-plan p, .mj01-novara p:not(.mj01-label) { margin: 0; font: 400 clamp(17px, 1.7vw, 20px)/1.55 var(--serif); }
+.mj01-plan {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(18px, 3vw, 40px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mj01-plan li { display: flex; flex-direction: column; gap: 8px; padding-block: 18px 12px; border-top: 1px solid var(--rule); }
+.mj01-plan h3, .mj01-novara h3 { margin: 0; font: 700 clamp(18px, 2vw, 24px)/1.15 var(--sans); }
+.mj01-plan a { display: flex; align-items: center; margin-top: auto; min-height: 44px; font: 650 14px/1.37 var(--sans); color: var(--dif); }
+.mj01-novara {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin: clamp(28px, 5vw, 58px) 0;
+  border-block: 1px solid var(--ink);
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+}
+.mj01-novara > div { padding: clamp(16px, 4vw, 36px); min-width: 0; }
+.mj01-novara-source { border-right: 1px solid var(--rule); }
+.mj01-novara-source blockquote { margin: .6rem 0 .9rem; }
+.mj01-novara-source blockquote p:not(.mj01-label) { font: italic 500 clamp(22px, 3.1vw, 34px)/1.27 var(--serif); }
+.mj01-novara-source p.mj01-credit:not(.mj01-label) { margin-top: 16px; font: 500 12px/1.5 var(--mono); }
+.mj01-novara-source a, .mj01-date a { text-decoration: underline; text-underline-offset: .16em; }
+.mj01-novara-reading h3 + p { margin-top: .75rem !important; }
+.mj01-novara .switcher { margin: 1.15rem 0 0; }
+.mj01-novara .switcher [data-view] { padding: 12px 14px; }
+.mj01-novara .switcher-tabs { flex-wrap: wrap; }
+.mj01-date { grid-column: 1 / -1; border-top: 1px solid var(--rule); padding: 7px clamp(16px, 4vw, 36px); }
+.mj01-date summary { padding: 10px 0; min-height: 44px; cursor: pointer; font: 650 14px/1.4 var(--sans); }
+.mj01-date p { padding-bottom: 12px; }
+@media (max-width: 760px) and (orientation: portrait) {
+  .mj01-intro, .mj01-plan, .mj01-novara { grid-template-columns: minmax(0, 1fr); }
+  .mj01-novara-source { border-right: 0; border-bottom: 1px solid var(--rule); }
+}
 </style>
 <header class="hero mj-hero">
- <div class="kicker"><span>Metodologia Jurídica · DIR03044</span><span>UFRGS · 2026/2 · Alfredo de J. Flores</span><span>Unidade I</span><span class="hero-pos">Aula 01 de 11</span></div>
+ <div class="kicker"><span>Metodologia Jurídica · DIR03044</span><span>UFRGS · 2026/2 · Alfredo de J. Flores</span><span>Unidade I</span><span class="hero-pos">Aula 01 de 15</span></div>
  <h1>As escolas jurídicas na Idade Média</h1>
- <p class="deck" data-claim="D">Juristas fizeram o direito comum: glosaram o texto romano em Bolonha, adaptaram-no às cidades italianas e o aplicaram onde as leis locais calavam.</p>
- <figure class="wide-art" data-mobile="redraw" data-genre="mapa" data-does="traçar · o leitor aponta ou foca um trilho, a Magna Glosa ou o consilium → o mapa acende o percurso dessa fonte até o século XVI e esmaece o resto">
- <div class="d-only"><!--part mj01 {"mode":"hero"}--></div><div class="m-only"><!--part mj01 {"mode":"hero","portrait":true}--></div>
- </figure>
+ <p class="deck" data-claim="D">Na Idade Média, as cidades tinham regras próprias e os juristas estudavam textos romanos antigos. A aula começa pelo encontro entre essas duas formas de direito e acompanha o que os juristas fizeram com elas.</p>
 </header>
 <main class="mj-body">
 <style>
@@ -122,11 +167,70 @@ bar: Aula 01 · As escolas jurídicas na Idade Média
 .mj-body svg .gl:focus{outline:none}
 @media(prefers-reduced-motion:reduce){.mj-body svg .gl,.mj-body svg .gl .th{transition:none}}
 </style>
+
+<section id="percurso" class="mj01-orientation" aria-labelledby="mj01-orientation-title">
+  <div class="mj01-intro">
+    <div>
+      <p class="mj01-label">Antes da primeira leitura · Plano de ensino de DIR03044</p>
+      <h2 id="mj01-orientation-title">Da regra à resposta para um caso</h2>
+    </div>
+    <p>Metodologia Jurídica estuda como os juristas encontram e justificam uma solução. O curso segue essa pergunta no tempo: quem podia criar regras, que textos tinham autoridade e o que fazer quando as fontes davam respostas diferentes ou deixavam um problema sem solução.</p>
+  </div>
+  <ol class="mj01-plan" aria-label="As unidades do curso">
+    <li>
+      <h3>I · A tradição do direito comum</h3>
+      <p>Começamos nas cidades e universidades medievais. Depois seguimos as técnicas de leitura dos juristas por Portugal e pela América ibérica, onde livros e tribunais as empregaram diante de problemas locais.</p>
+      <a href="#comum">Aulas 01–06 · Começar em Novara ↓</a>
+    </li>
+    <li>
+      <h3>II · A ascensão da sistematização</h3>
+      <p>O costume e as circunstâncias do caso orientam a decisão. As propostas de sistema perguntam como ordenar as regras e justificar respostas a partir de princípios comuns.</p>
+      <a href="aula-07.html">Aulas 07–10 · O costume e o caso →</a>
+    </li>
+    <li>
+      <h3>III · Tradição e codificação</h3>
+      <p>A reforma das fontes e dos cursos jurídicos muda o trabalho de quem interpreta. O debate sobre os códigos e a leitura de Cirne Lima retomam a relação entre a norma escrita e as práticas que sustentam o direito.</p>
+      <a href="aula-11.html">Aulas 11–15 · O trabalho do jurista →</a>
+    </li>
+  </ol>
+</section>
 <section class="chapter" id="comum" aria-labelledby="c1">
 <div class="chapter-head"><span class="num">01</span><h2 id="c1">Antes dos códigos, um direito feito por juristas</h2></div>
+
 <div class="reading">
-<p data-claim="P1" class="lede">Os estatutos de Novara, de 1227, mandavam resolver as questões jurídicas segundo a forma do estatuto e, faltando os estatutos, segundo as leis romanas; os de Modena, de 1327, diziam o mesmo. Em 1231, Frederico II determinava para o reino da Sicília que se atendesse às suas constituições, depois aos costumes aprovados e por fim aos direitos comuns, longobardo e romano. As Siete Partidas de Afonso X, obra doutrinal de forte influência romanista, adquiriram em 1348 a força de direito subsidiário em Castela.</p>
-<p data-claim="P2">Tome-se o estatuto de uma cidade sobre a apresentação em processo de um documento ou de uma testemunha. Se ele trata do procurador, aplica-se o estatuto; se cala, o juiz busca a solução no direito romano. O litigante ausente é hipótese; o estatuto e o parecer de Bártolo são reais.</p>
+  <p data-claim="P1" class="lede">Novara era uma cidade do norte da Itália organizada como comuna, com governo e justiça próprios. Seu <span class="term" tabindex="0" data-def="Neste contexto, conjunto de regras escritas da comuna que organizava a cidade e disciplinava assuntos de sua jurisdição.">estatuto</span> reunia regras locais. Uma delas dizia em que ordem o juiz devia procurar a solução de uma controvérsia.</p>
+  <p>Os estatutos podiam organizar os cargos da cidade, fixar deveres dos oficiais e disciplinar a justiça local. Em Novara, o <i>podestà</i> era um magistrado que dirigia o governo comunal e exercia funções judiciais. Saber a que regras ele devia obedecer era uma questão de governo da cidade.</p>
+</div>
+<div class="mj01-novara">
+  <div class="mj01-novara-source">
+    <p class="mj01-label">Novara · A cláusula de julgamento</p>
+    <blockquote>
+      <p lang="la">Secundum formam statuti, ubi sunt statuta, et statutis deficientibus, secundum leges romanas.</p>
+    </blockquote>
+    <p>Julgar segundo o estatuto onde houver regra estatutária. Na falta dela, julgar segundo as leis romanas.</p>
+    <p class="mj01-credit">Tradução de leitura. <a href="https://www.derecho.uba.ar/publicaciones/rev_juridica/rjba-II-2015.pdf#page=89">Texto latino reproduzido em <i>Consideraciones acerca de los principios del derecho</i>, p. 77.</a></p>
+  </div>
+  <div class="mj01-novara-reading">
+    <h3>O que muda quando a regra local se cala?</h3>
+    <p>Imagine que alguém precise apresentar uma testemunha por meio de procurador, a pessoa que o representa no processo. O exemplo mostra como funciona a ordem de consulta da cláusula de Novara.</p>
+    <div class="switcher" aria-label="Testar a regra de Novara">
+      <div class="switcher-tabs" role="group" aria-label="O que diz o estatuto">
+        <button type="button" class="on" data-pick="previsto" aria-pressed="true">O estatuto prevê</button>
+        <button type="button" data-pick="omisso" aria-pressed="false">O estatuto se cala</button>
+      </div>
+      <p data-view="previsto">Se o estatuto já disser quando o procurador pode apresentar a testemunha, o juiz aplica essa regra da cidade.</p>
+      <p data-view="omisso">Se o estatuto não resolver a questão, a própria regra da cidade remete às leis romanas. Elas entram como <span class="held">direito subsidiário</span>, isto é, como a fonte que supre o que falta.</p>
+    </div>
+  </div>
+  <details class="mj01-date">
+    <summary>Por que aparecem 1227 e 1277 nas fontes?</summary>
+    <p>Hespanha cita a cláusula sob a data de 1227 na leitura da aula (p. 442). A publicação que transcreve a mesma fórmula e o inventário do Arquivo de Estado de Novara usam 1277 para os estatutos desse período. A tradição estatutária da comuna já existia no início do século XIII. O exemplo usa a regra de consulta, comum às duas referências. <a href="https://archiviodistatonovara.cultura.gov.it/fileadmin/risorse/Atti_e_inventari/Inventari/Comune_di_Novara_Parte_III_inventario.pdf#page=3">Inventário do Arquivo de Estado de Novara.</a></p>
+  </details>
+</div>
+<div class="reading">
+  <p data-claim="P2">A remissão a Roma criava trabalho para o jurista. A cidade medieval tinha de aplicar a um problema novo textos que haviam sido reunidos séculos antes para outra sociedade. Para encontrar uma resposta, era preciso interpretar as palavras, comparar passagens e decidir em que medida a regra antiga cabia na situação presente. A aula acompanha como esse trabalho deu origem a escolas de juristas.</p>
+  <h3>Cada lugar escrevia sua ordem de consulta</h3>
+  <p>Modena, em 1327, também mandava consultar primeiro o estatuto e, na sua falta, recorrer ao direito erudito. Na Sicília, em 1231, Frederico II dava precedência às suas constituições. Depois vinham os costumes aprovados e, em último lugar, os direitos longobardo e romano. Em Castela, as <i>Siete Partidas</i> de Afonso X, obra de forte influência romanista, passaram a valer subsidiariamente em 1348. O exemplo de Novara ensina a operação. A comparação mostra por que a ordem concreta dependia do lugar.</p>
 </div>
 <figure class="wide-art" data-mobile="redraw" data-genre="objeto" data-does="percorrer · o leitor segue cada pilha do volume de cima ao de baixo → a ordem da consulta vem escrita no direito particular e varia de lugar a lugar">
 <div class="d-only"><!--part mj01 {"mode":"consulta"}--></div><div class="m-only"><!--part mj01 {"mode":"consulta","portrait":true}--></div>
@@ -212,6 +316,9 @@ bar: Aula 01 · As escolas jurídicas na Idade Média
 </div>
 <figure class="stage" data-genre="passos" data-does="cotejar · o leitor acompanha a mesma folha entre as glosas, as remissões e a Magna Glosa → o texto fica no lugar e a tradição passa a envolvê-lo"><div class="stage-panels"><div class="panel on" id="glosa-1"><!--part mj01 {"mode":"glosa","state":1}--></div><div class="panel" id="glosa-2"><!--part mj01 {"mode":"glosa","state":2}--></div><div class="panel" id="glosa-3"><!--part mj01 {"mode":"glosa","state":3}--></div></div></figure>
 </div>
+ <figure class="wide-art mj01-repertorio" data-mobile="redraw" data-genre="instrumento" data-does="traçar · o leitor aponta ou foca um trilho, a Magna Glosa ou o consilium → a duração de cada tradição aparece ao lado das demais">
+ <div class="d-only"><!--part mj01 {"mode":"hero"}--></div><div class="m-only"><!--part mj01 {"mode":"hero","portrait":true}--></div>
+ </figure>
 <!--quote {"src": "hespanha-historia-instituicoes-1982/04-14-3-2-glosadores.txt", "from": "uma actividade jurídico-científica deste tipo", "to": "sistematização são já sensíveis.", "who": "António Manuel Hespanha · História das instituições", "kind": "wide"}-->
 <aside class="fonte wide" data-spliced data-source="hespanha-historia-instituicoes-1982/04-14-3-2-glosadores.txt" data-locator="p. 459"><blockquote><p>uma actividade jurídico-científica deste tipo não podia desenvolver-se senão em moldes predominantemente analíticos; isto é, o trabalho dos juristas consistia numa análise independente de cada texto jurídico, realizada — ao correr da sua "leitura" — quer sobre a forma de glosas interlinhadas ou marginadas, quer sob a de um comentário mais completo (apparatus) — sem que (pelo menos, de princípio) houvesse a preocupação de referir entre si vários textos analisados.</p><p>A "glosa" — explicação breve de um passo do Corpus Iuris obscuro ou que suscitasse dificuldades — era, portanto, o objectivo do trabalho desta escola; no entanto, o trabalho da escola encerra uma gama muito variada de tipos literários: desde a simples glosa exegética ou que indicava os lugares paralelos até ao curto tratado sintetizando um título ou um instituto (summa), passando pela formulação de regras doutrinais (brocarda, regulae), pela discussão de questões jurídicas controversas (dissensiones doctorum, quaestiones vexatae ou disputae), pelo arrolamento dos argumentos utilizáveis nas discussões jurídicas (argumenta), pela análise de casos práticos (casus). Em alguns destes tipos literários as preocupações de síntese e de sistematização são já sensíveis.</p></blockquote><footer><span>António Manuel Hespanha · História das instituições</span><span class="loc">p. 459</span></footer></aside>
 <div class="margin-run"><div class="reading">
@@ -517,13 +624,14 @@ bar: Aula 01 · As escolas jurídicas na Idade Média
 <nav class="endnav" aria-label="Percurso do curso"><a href="index.html">← Metodologia Jurídica</a><a href="aula-02.html">Aula 02 · Recepção em Portugal e Humanismo →</a></nav>
 </main>
 <script>
-(() => {
- const hero = document.querySelector('.mj-hero svg');
- if (!hero) return;
- const light = (key, on) => hero.querySelectorAll('.thread[data-lk="' + key + '"]').forEach(el => el.classList.toggle('on', on));
- hero.querySelectorAll('.thread').forEach(el => {
-  el.addEventListener('focus', () => light(el.dataset.lk, true));
-  el.addEventListener('blur', () => light(el.dataset.lk, false));
+document.querySelectorAll('.mj01-repertorio svg').forEach(figure => {
+ const threads = [...figure.querySelectorAll('.thread')];
+ const light = (key, on) => threads.forEach(thread => {
+  if (thread.dataset.lk === key) thread.classList.toggle('on', on);
  });
-})();
+ threads.forEach(thread => {
+  thread.addEventListener('focus', () => light(thread.dataset.lk, true));
+  thread.addEventListener('blur', () => light(thread.dataset.lk, false));
+ });
+});
 </script>

@@ -52,7 +52,7 @@ document.querySelectorAll('.scrolly').forEach(function (block) {
   var panels = [].slice.call(block.querySelectorAll('.panel[id]'));
   var steps = [].slice.call(block.querySelectorAll('.step[data-panel]'));
   if (!panels.length || !steps.length) return;
-  if (block.querySelector('.panel.on') && window.__cursoScrolly) return;
+  if (block.hasAttribute('data-curso-scrolly') || (block.querySelector('.panel.on') && window.__cursoScrolly)) return;
   function activate(id) {
     panels.forEach(function (p) { p.classList.toggle('on', p.id === id); });
     steps.forEach(function (s) { s.classList.toggle('on', s.getAttribute('data-panel') === id); });
