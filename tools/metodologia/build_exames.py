@@ -202,8 +202,10 @@ def study_lesson(record, talks, data_readings):
         f'<div>{paragraphs(section["paragraphs"])}</div></section>'
         for section in record["sections"]
     )
-    coverage = "".join(
-        f'<li><strong>{escape(row["source"])} · {escape(row["locator"])}</strong><p>{escape(row["note"])}</p></li>'
+    reading_guide = "".join(
+        f'<li><strong>{escape(row["source"])} · {escape(row["locator"])}</strong>'
+        f'<p>{escape(row["note"])}</p>'
+        f'<p>{link("aula-{}.html#{}".format(aula, row["anchor"]), "Ver a passagem na aula")}</p></li>'
         for row in record["coverage"]
     )
     related = [
@@ -230,13 +232,15 @@ def study_lesson(record, talks, data_readings):
  <h2 id="titulo-{aula}">{escape(title)}</h2>
  {link(f"aula-{aula}.html", "Voltar à aula completa →")}
 </header>
+<details class="mj-exams-source" id="leituras-{aula}">
+ <summary>O que observar nas leituras</summary><ul>{reading_guide}</ul>
+</details>
 {notes}
 {pointers}
 <section class="mj-exams-practice" aria-labelledby="questoes-{aula}">
  <h3 id="questoes-{aula}">Questões de revisão</h3>
  {questions}
 </section>
-<details class="mj-exams-source"><summary>O que conferir nas leituras da aula</summary><ul>{coverage}</ul></details>
 </section>'''
 
 
