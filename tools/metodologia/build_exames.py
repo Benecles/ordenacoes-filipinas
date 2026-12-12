@@ -125,6 +125,23 @@ def source_gaps(readings, talks):
 </section>'''
 
 
+def study_routes(routes):
+    sections = []
+    for route in routes:
+        steps = "".join(f"<li>{link(*step)}</li>" for step in route["steps"])
+        sections.append(
+            f'<section><h3>{escape(route["title"])}</h3>'
+            f'<ol>{steps}</ol>'
+            f'<p>{escape(route["task"])}</p>'
+            f'<p>{link(*route["practice"])}</p></section>'
+        )
+    return (
+        '<article class="mj-exams-article" id="roteiros" aria-labelledby="roteiros-titulo">'
+        '<h2 id="roteiros-titulo">Roteiros entre aulas</h2>'
+        + "".join(sections) + "</article>"
+    )
+
+
 def overview(data):
     exam = data["past_exams"]
     sections = "".join(
@@ -140,11 +157,13 @@ def overview(data):
         "Releia os pontos decisivos de cada aula, compare as fontes do programa e resolva questões que exigem distinguir argumentos, exemplos e exceções.",
         '<nav class="mj-exams-nav" aria-label="Revisão">'
         + link("#unidades", "As 15 aulas")
+        + link("#roteiros", "Roteiros entre aulas")
         + link("exames-palestras.html", "Palestras indicadas")
         + link("exames-bibliografia.html", "Leituras complementares")
         + link("#provas-anteriores", "Provas anteriores")
         + (link("#fontes-pendentes", "Fontes a conferir") if source_gaps(data["readings"], data["talks"]) else "")
         + '</nav><section id="unidades" aria-label="As três unidades">' + lesson_index() + '</section>'
+        + study_routes(data["study_routes"])
         + '<article class="mj-exams-article" id="provas-anteriores"><h2>O que observar nas provas anteriores</h2>'
         + sections
         + f'<details class="mj-exams-source"><summary>Origem das questões e dos exemplos</summary><ul>{provenance}</ul></details></article>'

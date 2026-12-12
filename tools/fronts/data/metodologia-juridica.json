@@ -5,15 +5,15 @@
   "prof": "Prof. Alfredo de J. Flores",
   "n_aulas": 15,
   "title": "Metodologia Jurídica",
-  "deck": "O direito comum, o peso dos casos e a formação dos sistemas.",
+  "deck": "Como os juristas passaram de textos herdados e casos concretos à construção de sistemas jurídicos?",
   "deck_flag": false,
-  "exam_html": "<aside class=\"exam-card\" aria-labelledby=\"exam-title\">\n    <h2 id=\"exam-title\">Por onde começar</h2>\n    <p>Ao terminar cada aula, use os testes para identificar o que precisa revisar.</p>\n    <a href=\"exames.html\"><span>Preparar as duas provas</span><span aria-hidden=\"true\">→</span></a><a href=\"cartoes.html\"><span>Revisar com os cartões</span><span aria-hidden=\"true\">→</span></a><a href=\"aula-01.html\"><span>Começar pela Aula 01</span><span aria-hidden=\"true\">→</span></a>\n  </aside>",
+  "exam_html": "<aside class=\"exam-card\" aria-labelledby=\"exam-title\">\n    <h2 id=\"exam-title\">Por onde começar</h2>\n    <p>Compare passagens de aulas diferentes e teste sua explicação com as questões de revisão.</p>\n    <a href=\"exames.html#roteiros\"><span>Revisar por tema e por aula</span><span aria-hidden=\"true\">→</span></a><a href=\"cartoes.html\"><span>Revisar com os cartões</span><span aria-hidden=\"true\">→</span></a><a href=\"aula-01.html\"><span>Começar pela Aula 01</span><span aria-hidden=\"true\">→</span></a>\n  </aside>",
   "review_href": "cartoes.html",
   "units": [
     {
       "label": "Unidade I · Aulas 01–06",
       "title": "A tradição do direito comum",
-      "desc": "A formação do direito comum medieval e sua circulação em Portugal e na América ibérica, da leitura dos textos à prática jurídica.",
+      "desc": "Da interpretação medieval dos textos à escolha das fontes em Portugal e à prática dos juristas na América ibérica.",
       "lessons": [
         {
           "href": "aula-01.html",
@@ -22,7 +22,7 @@
           "complementary": false,
           "desc": "O direito comum medieval se formou pelo trabalho dos juristas sobre textos romanos e canônicos. A aula compara os métodos dos glosadores e comentadores e acompanha a mudança trazida pelo Humanismo.",
           "reg": {
-            "does": "Distinguir glosadores e comentadores pelo uso do ius commune e dos iura propria."
+            "does": "Distinguir a leitura dos glosadores da adaptação do direito comum pelos comentadores."
           }
         },
         {
@@ -42,7 +42,7 @@
           "complementary": false,
           "desc": "Para Víctor Tau, a atenção ao caso concreto funcionava como pressuposto compartilhado da cultura jurídica dos séculos XVI e XVII, não apenas como técnica. A aula distingue essa crença social do sentido posterior e pejorativo de “casuísmo”.",
           "reg": {
-            "does": "Avaliar um caso concreto e identificar a circunstância que altera a razão da regra."
+            "does": "Explicar por que uma circunstância muda a aplicação da regra no casuísmo."
           }
         },
         {
@@ -52,7 +52,7 @@
           "complementary": false,
           "desc": "A aula acompanha como normas eclesiásticas foram aplicadas em uma sociedade colonial, em relação com as condições locais e com autoridades civis e indígenas. A prática não se reduz à cópia de Trento nem à autonomia da Igreja em relação ao poder político.",
           "reg": {
-            "does": "Interpretar uma norma conciliar pelo território, autoridade e efeito sobre a comunidade."
+            "does": "Ler uma norma conciliar à luz das disputas de jurisdição e das condições locais."
           }
         },
         {
@@ -62,7 +62,7 @@
           "complementary": false,
           "desc": "Thomas Duve acompanha como um prático seleciona e interpreta materiais normativos para resolver um caso. A aula define a literatura normativa pragmática pelo trabalho que esses textos permitem, não apenas pelo título ou pelo assunto.",
           "reg": {
-            "does": "Classificar um texto pela função de sustentar a legitimidade de uma ação."
+            "does": "Reconhecer a literatura pragmática pelo uso de um texto para orientar uma decisão."
           }
         },
         {
@@ -80,7 +80,7 @@
     {
       "label": "Unidade II · Aulas 07–10",
       "title": "A ascensão da sistematização no direito",
-      "desc": "Costume, caso e sistema no Direito indiano; a mudança gradual da prática casuística à sistematização.",
+      "desc": "Do costume e das circunstâncias locais às propostas de ordenar o direito e o governo como sistemas.",
       "lessons": [
         {
           "href": "aula-07.html",
@@ -89,7 +89,7 @@
           "complementary": false,
           "desc": "Víctor Tau propõe estudar como lei, costume, uso e prática se combinavam em cada situação do Direito indiano. O caso Beruti mostra o costume influindo na decisão sem, por si só, resolver a questão normativa.",
           "reg": {
-            "does": "Examinar como lei, costume e prática se combinam num conflito do Direito indiano."
+            "does": "Explicar como a prática de Beruti ajuda a ver a relação entre lei e costume."
           }
         },
         {
@@ -109,7 +109,7 @@
           "complementary": false,
           "desc": "A ideia de sistema ganhou força no século XVIII, mas a prática casuística não desapareceu de imediato. A aula distingue os sentidos de sistema e acompanha a duração dessa mudança até sua consolidação no século XIX.",
           "reg": {
-            "does": "Distinguir a crítica ilustrada ao casuísmo da consolidação gradual da ideia de sistema."
+            "does": "Distinguir a crítica ao casuísmo da formação gradual de um direito sistemático."
           }
         },
         {
@@ -119,7 +119,7 @@
           "complementary": false,
           "desc": "A ideia de sistema sai dos livros de direito e passa a ordenar a vida hispânica: a cidade em grade de 1573, as contas do Estado, as Intendências, o léxico preciso dos juristas. Tau mostra o critério da razão tomando o lugar do critério de autoridade.",
           "reg": {
-            "does": "Reconhecer a ideia de sistema na cidade, no Estado e no uso da razão."
+            "does": "Relacionar a ideia de sistema à cidade em grade, à administração e ao método jurídico."
           }
         }
       ]
@@ -127,7 +127,7 @@
     {
       "label": "Unidade III · Aulas 11–15",
       "title": "Tradição e codificação no século XIX",
-      "desc": "Prática dos juristas, Lei da Boa Razão, codificação, ensino jurídico no Brasil e dogmática jurídica.",
+      "desc": "Da reforma das fontes e do ensino às disputas sobre codificação e à organização da dogmática jurídica.",
       "lessons": [
         {
           "href": "aula-11.html",
@@ -136,7 +136,7 @@
           "complementary": false,
           "desc": "Depois da Lei da Boa Razão, os juristas portugueses esvaziaram o direito antigo e preencheram a lacuna com princípios modernos. A aula mostra como a reforma de Coimbra e os novos gêneros fixaram a mudança.",
           "reg": {
-            "does": "Distinguir como os juristas afastam o direito antigo e preenchem lacunas após 1769."
+            "does": "Explicar como a reforma das fontes abriu espaço para o trabalho dos juristas."
           }
         },
         {
@@ -146,7 +146,7 @@
           "complementary": false,
           "desc": "O programa de uma lei não é a sua recepção. A aula compara a Lei da Boa Razão em Lisboa com o uso que os manuais lhe deram no Brasil.",
           "reg": {
-            "does": "Distinguir o programa da Lei da Boa Razão da sua recepção no Brasil."
+            "does": "Comparar a regra portuguesa de 1769 com os usos da lei em manuais brasileiros."
           }
         },
         {
@@ -176,7 +176,7 @@
           "complementary": false,
           "desc": "A aula acompanha a ordem entre os termos da dogmática jurídica: o fato social que mantém a relação, a vontade no domínio e no dote, a ordem das normas e seu fundamento, e a vigência da lei diante da prática do costume.",
           "reg": {
-            "does": "Explicar como a dogmática ordena relação, fato e norma, e a tradição que as sustenta."
+            "does": "Explicar o que mantém uma relação jurídica e o que a norma faz sobre ela."
           }
         }
       ]
