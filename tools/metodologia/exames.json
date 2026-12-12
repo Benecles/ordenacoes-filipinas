@@ -77,9 +77,10 @@
       "coverage": [
         {
           "source": "Hespanha 1982",
-          "locator": "pp. 439–488; capítulo 14, §§ 14.1–14.3.5",
+          "locator": "cap. 14, §§ 14.3.2–14.3.3, pp. 457–477",
           "status": "partial",
-          "note": "A aula cobre o deslocamento para a dogmática, pluralismo e recepção subsidiária; os blocos sobre corpus e fatores de recepção, formação/unificação, glosadores, comentadores, método escolástico, crise e escolas estão presentes, mas a cadeia técnica de operações e as diferenças entre fases não recebem desenvolvimento equivalente. O trecho final sobre condicionantes sociais da recepção deve conservar a ressalva historiográfica de Hespanha."
+          "note": "Ao ler as passagens sobre glosadores e comentadores, compare o que cada grupo fazia com os textos romanos. Anote um exemplo de interpretação que esclarece o texto e outro de adaptação a problemas de seu próprio tempo.",
+          "anchor": "comentario"
         }
       ],
       "sections": [
@@ -172,9 +173,10 @@
       "coverage": [
         {
           "source": "Hespanha 1982",
-          "locator": "pp. 489–530; cap. 15 e seção sobre humanismo jurídico português",
+          "locator": "pp. 500–503 da edição impressa (PDF do excerto, pp. 12–15)",
           "status": "partial",
-          "note": "A aula acompanha exemptio imperii/plenitudo potestatis, canais de recepção, estrangulamento local, fontes subsidiárias nas Ordenações, mudanças Afonsinas-Manuelinas-Filipinas, humanismo filológico e reação forense. Merecem contraste mais preciso a autoridade distinta de Acúrsio e Bártolo e a diferença entre crítica humanista e superação efetiva da praxe medieval."
+          "note": "Ao acompanhar a ordem subsidiária afonsina, desenhe a sequência que vai das fontes do reino às autoridades comuns. Marque em que etapa entram as glosas de Acúrsio e em que etapa se recorre a Bártolo; depois compare essa solução com a alteração manuelina.",
+          "anchor": "ordem-subsidiaria"
         }
       ],
       "sections": [
@@ -266,9 +268,10 @@
       "coverage": [
         {
           "source": "Tau 2024",
-          "locator": "pp. 29–70 [páginas impressas 1–42]",
+          "locator": "pp. 59–70 da revista (PDF, pp. 31–42)",
           "status": "partial",
-          "note": "A aula desenvolve crença casuísta, herança romana e comum, caso/fato/ocasião, providência e lei viva, probabilismo, barroco, desigualdade, Bermúdez, Solórzano, Matienzo, Mendoza e Cuzco. O recorte final concentra-se na argumentação até p. 35 e pouco examina a consequência institucional e epistemológica das páginas 36–70: ofícios e consultas, resolução prudencial, papel do letrado e a tensão entre caso e regra/sistema. Há ao menos seis itens de prova existentes; os tópicos finais precisam de complemento."
+          "note": "Ao ler o trecho final, escolha uma regra ou formulação geral e teste-a contra o caso concreto discutido por Tau. Que circunstâncias exigem prudência na decisão? Registre também o que o caso permite afirmar sobre a tensão entre casuísmo e sistematização.",
+          "anchor": "caso-eixo-juridico"
         }
       ],
       "sections": [
@@ -381,9 +384,10 @@
       "coverage": [
         {
           "source": "Flores 2017",
-          "locator": "pp. 153–180; seções 1–6",
+          "locator": "seções 1–2, pp. 159–164 [paginação impressa; o p. 154 não consta no PDF local]",
           "status": "partial",
-          "note": "A aula já articula Magistério regional, terminologia política, reduções e autonomia cotutelada. O artigo também fundamenta a leitura na crítica das fontes e nos pressupostos historiográficos; convém explicitar que tutela e proteção coexistiam com a incorporação imperial, sem reduzir a atuação eclesial a uma narrativa unívoca."
+          "note": "Ao ler a discussão das fontes, identifique uma norma conciliar e pergunte que evidência seria necessária para saber como ela operou numa situação local. Compare a intenção de proteção aos indígenas com sua inserção na ordem da monarquia e do Padroado.",
+          "anchor": "autonomia-modus-vivendi"
         }
       ],
       "sections": [
@@ -475,9 +479,10 @@
       "coverage": [
         {
           "source": "Duve 2020",
-          "locator": "seções 1–8, pp. 3–43",
+          "locator": "seções 2–3, pp. 5–16 [páginas impressas]",
           "status": "partial",
-          "note": "A aula já cobre intertextualidade diacrônica, saturação informacional, tradução, forum internum, teologia prática, definição funcional, livros em ação e circulação imperial. Reforçar a distinção entre informação e conhecimento normativo e a forma como a prática concretiza materiais heterogêneos, além da dimensão religiosa e secular."
+          "note": "Ao ler Duve, escolha um exemplo de informação normativa que circula entre textos ou autoridades. Identifique quem a seleciona ou traduz, qual problema prático está em jogo e como esse trabalho a transforma em conhecimento capaz de orientar uma decisão.",
+          "anchor": "intertextualidade-diacronica"
         }
       ],
       "sections": [
@@ -578,15 +583,17 @@
       "coverage": [
         {
           "source": "Flores e Risso 2022",
-          "locator": "pp. 81–99; seções 1–4",
+          "locator": "seção 3, pp. 90–95",
           "status": "partial",
-          "note": "A aula já apresenta trajetória de Solórzano, Política Indiana, quatro fontes, auctoritas e justiça. O artigo desenvolve com mais detalhe o contexto de publicação, a resposta a críticos e a classificação territorial e das intenções públicas; convém tornar explícitos os três sentidos de justiça e as tensões entre defesa imperial e prudência jurídica."
+          "note": "Ao ler a resposta de Solórzano aos críticos, separe os sentidos de justiça que o artigo mobiliza e anote que autoridade sustenta cada um. Depois avalie se a defesa do domínio imperial decorre apenas de uma regra jurídica ou também de uma escolha prudencial.",
+          "anchor": "justica-criticos"
         },
         {
           "source": "Jaeger Requejo, tradução brasileira",
-          "locator": "seções 1–3 e Conclusões; tradução de texto originalmente publicado em 1997, pp. 95–102",
+          "locator": "seções 1–3 e Conclusões",
           "status": "added",
-          "note": "Leitura recomendada não está incorporada. Acrescentar a importância da Universidade de San Marcos, das redes familiares e da continuidade entre cátedra, magistratura, Cabildo e aconselhamento governamental, sem transformar o panorama prosopográfico em biografia de Solórzano."
+          "note": "Ao percorrer os perfis reunidos por Jaeger Requejo, trace em duas colunas os vínculos universitários e os cargos de governo ou justiça. Use os casos para identificar padrões de circulação entre San Marcos, magistratura e aconselhamento; não trate o conjunto prosopográfico como se fosse a biografia de Solórzano. A tradução brasileira corresponde a texto publicado originalmente em 1997, pp. 95–102.",
+          "anchor": "carreira-oficio"
         }
       ],
       "sections": [
@@ -692,19 +699,22 @@
           "source": "Tau 2023a",
           "locator": "pp. 313–354 (revista)",
           "status": "live",
-          "note": "Aula percorre a realidade local, mosaico consuetudinário, interação lei-costume, usos indígenas e espaço intelectual do costume; acrescenta o caso Beruti como ponte à historiografia posterior."
+          "note": "Ao acompanhar a análise do fundamento consuetudinário, escolha um exemplo em que a norma régia e o costume coexistam. Identifique quem pratica o costume, em que contexto local ele ganha força e como o autor explica sua relação com a lei; depois compare essa explicação com a ideia de que o costume seria apenas uma regra residual.",
+          "anchor": "fundo-consuetudinario"
         },
         {
           "source": "Tau 2023b",
           "locator": "pp. 27–49 (revista)",
           "status": "partial",
-          "note": "A cultura do código, a volta dogmática/histórica e a ambivalência do costume aparecem; faltam distinções mais explícitas entre retorno especulativo, positivo restrito e histórico necessário, e o contraste Gény/Altamira."
+          "note": "Ao ler a volta do costume à dogmática e à história, classifique os argumentos do texto como especulativos, positivos ou históricos. Em seguida, compare a pergunta de Gény sobre a insuficiência da lei com a investigação histórica de Altamira: que tipo de prova cada caminho exige?",
+          "anchor": "retorno-do-costume"
         },
         {
           "source": "Hespanha 2006 (recomendado)",
-          "locator": "§§ 1–6; pp. 59–90 da revista",
+          "locator": "§§ 1–3.2; pp. 59–74 da revista",
           "status": "partial",
-          "note": "Compatível com a autonomia jurídica colonial e pluralismo; a aula menciona o argumento indiretamente, sem desenvolver a tese brasileira da abertura do direito comum e os mecanismos de costume, graça e privilégio."
+          "note": "Ao ler Hespanha, registre um mecanismo pelo qual o direito comum se abria a soluções locais e outro pelo qual a autoridade podia ajustar a regra, como costume, graça ou privilégio. Pergunte que autonomia esses mecanismos permitiam e quais limites mantinham dentro da ordem colonial; a leitura é recomendada para esta aula.",
+          "anchor": "lei-e-costume"
         }
       ],
       "sections": [
@@ -789,15 +799,17 @@
       "coverage": [
         {
           "source": "Tau 2025a",
-          "locator": "pp. 12–51 (revista); texto PDF pp. 1–40",
+          "locator": "§§ 2.1–3.3 e 4; PDF pp. 5–24 (revista pp. 16–35)",
           "status": "live",
-          "note": "Aula acompanha precedente castelhano, fato e direito, peculiaridade indiana, conhecimento da terra e casuísmo de governo; complementa com casos e passagens do texto integral."
+          "note": "Escolha um caso situado nas Índias e acompanhe como a distância entre a regra geral e os fatos locais altera a solução. Marque quais informações sobre a terra tornam o caso inteligível e explique por que o exemplo sustenta uma progressão do casuísmo, sem concluir que toda decisão era arbitrária.",
+          "anchor": "c3"
         },
         {
           "source": "Tau 2023a",
           "locator": "pp. 313–354",
           "status": "partial",
-          "note": "Aula 07 já introduz variedade local e flexibilidade; a relação com a progressão casuística e com o fundamento social do costume pode ser explicitada."
+          "note": "Retome um exemplo de costume do texto e relacione-o à progressão casuística: que circunstância social ou territorial faz a regra variar? Diferencie a flexibilidade apoiada em práticas locais de uma simples exceção decidida sem fundamento.",
+          "anchor": "c3"
         }
       ],
       "sections": [
@@ -880,15 +892,17 @@
       "coverage": [
         {
           "source": "Tau 2025b",
-          "locator": "pp. 47–78 (revista)",
+          "locator": "§§ 1–4, pp. 47–72",
           "status": "live",
-          "note": "Aula cobre crítica ao casuísmo, propostas sistemáticas, vocabulário de sistema/método/regra e coexistência com resistências sociais."
+          "note": "Ao ler as críticas à jurisprudência de casos e os projetos de reforma, faça uma linha do tempo com uma proposta de sistematização e uma resistência ou limite a ela. Use os termos “sistema”, “método” e “regra” conforme aparecem no texto e verifique se cada mudança substitui de fato a prática anterior ou convive com ela.",
+          "anchor": "c4"
         },
         {
           "source": "Tau 2025a",
           "locator": "pp. 12–51 (revista)",
           "status": "partial",
-          "note": "Aula recupera corretamente a sustentação social do casuísmo; a tensão entre inovação e continuidade poderia ser explicitada como desenvolvimento não linear."
+          "note": "Compare um exemplo de adaptação casuística nas Índias com uma proposta posterior de regra mais geral. Identifique o que mudou e o que permaneceu na forma de tratar os fatos locais; use essa comparação para testar a hipótese de uma transição gradual, sem projetar uma ruptura instantânea.",
+          "anchor": "c1"
         }
       ],
       "sections": [
@@ -971,15 +985,17 @@
       "coverage": [
         {
           "source": "Tau 2026",
-          "locator": "pp. 152–226 (revista); PDF pp. 1–75",
+          "locator": "exemplar consultado, Revista da Faculdade de Direito da UFRGS, n. 61, pp. 152–226",
           "status": "live",
-          "note": "Aula cobre desenvolvimento teórico, racionalismo, valores sociais, segurança, unificação e perfil sistemático do aparelho estatal, com exemplos das Índias e da administração setecentista."
+          "note": "Acompanhe um exemplo de ordenação da cidade ou da administração. Indique o que as partes ganham quando passam a obedecer a um plano comum e que ajuste local ainda é necessário.",
+          "anchor": "estado"
         },
         {
           "source": "Hespanha 2006 (recomendado)",
           "locator": "§§ 1–6; pp. 59–90 da revista",
           "status": "partial",
-          "note": "Aula usa o pluralismo e a prática colonial como contraste, mas não resume a tese específica de Hespanha sobre direito colonial brasileiro; é leitura recomendada, não eixo da aula."
+          "note": "Como leitura recomendada, use Hespanha para contrastar a organização geral do direito com a pluralidade da prática colonial brasileira. Localize um mecanismo de adaptação e explique que problema ele resolvia; depois indique por que essa leitura oferece um contraponto ao projeto de uniformização discutido na aula.",
+          "anchor": "estado"
         }
       ],
       "sections": [
@@ -1066,13 +1082,15 @@
           "source": "Hespanha 1978",
           "locator": "cap. I, pp. 71–149 (edição impressa; OCR local pp. 1–34)",
           "status": "partial",
-          "note": "A aula acompanha a explicação das condições sociais, profissionais, escolares e de público da prática dogmática, a mudança das fontes e a tensão entre lei e construção dos juristas. Também cobre o ensino reformado, gêneros de obras e usos práticos; faltam algumas distinções concretas e a conclusão do capítulo. O intervalo bibliográfico total pp. 70–164 inclui ainda o capítulo seguinte, sobre os Estatutos Pombalinos, que não é o foco desta aula."
+          "note": "Ao acompanhar a explicação da Lei da Boa Razão, monte um quadro com a fonte que entra quando falta lei nacional e com o papel que a lei reserva à interpretação. Depois, compare esse programa com a descrição de Hespanha sobre o trabalho efetivo dos juristas: o que mudou nas referências doutrinais sem eliminar a atividade interpretativa? O intervalo amplo do programa também alcança o capítulo seguinte, sobre os Estatutos Pombalinos; esta aula trabalha o capítulo I.",
+          "anchor": "fontes"
         },
         {
           "source": "Wehling e Wehling 2019",
           "locator": "seções 1–4; páginas impressas 413–424, conforme cabeçalhos do artigo",
           "status": "partial",
-          "note": "A aula incorpora argumentos do artigo por meio da discussão da Lei da Boa Razão, fontes e uniformização, mas não desenvolve seu enquadramento mais amplo da centralização administrativa nem as nuances das práticas judiciárias e das conclusões dos autores."
+          "note": "Separe as medidas que dão mais controle à administração dos indícios de que o foro já agia segundo elas. Compare a regra sobre as fontes com os limites que os autores identificam na prática.",
+          "anchor": "fontes"
         }
       ],
       "sections": [
@@ -1170,13 +1188,15 @@
           "source": "Flores e Sliwka 2020",
           "locator": "pp. 541–553 (capítulo; numeração impressa do livro pp. 541–553)",
           "status": "partial",
-          "note": "A aula cobre a contextualização, o programa da Lei da Boa Razão, as hipóteses de Hespanha, usos em manuais brasileiros, disputas sobre costumes e a conclusão cautelosa. Lacunas: explicitar a proposta comparativa inconclusa com a literatura portuguesa e distinguir melhor a hipótese de recepção prática positiva da rejeição ideológica; a aula traz a comparação como ressalva, mas não organiza essas duas hipóteses com a mesma nitidez do artigo."
+          "note": "Ao ler os exemplos dos manuais, escolha uma citação da Lei da Boa Razão e classifique sua função: fonte do direito, regra de interpretação, dever do juiz ou argumento para o advogado. Compare o uso observado com o projeto português de 1769 e indique por que uma citação isolada não basta para provar a recepção integral desse projeto.",
+          "anchor": "c4"
         },
         {
           "source": "Wehling e Wehling 2019 (republicado/citado em Flores e Sliwka)",
           "locator": "seções 1–4; páginas impressas 413–424 do artigo original",
           "status": "partial",
-          "note": "A aula cita a síntese sobre centralização, uniformização e enquadramento das fontes, mas omite boa parte da crítica historiográfica à narrativa de ruptura e a análise da prática judiciária como solução de compromisso."
+          "note": "Ao ler a síntese sobre centralização, separe o objetivo de uniformizar as fontes da maneira como os juristas trabalhavam no foro. Que exemplo de costume ou de interpretação mostra um compromisso entre a norma régia e a prática? Trate a referência ao artigo original como indicação bibliográfica reproduzida por Flores e Sliwka.",
+          "anchor": "c1"
         }
       ],
       "sections": [
@@ -1274,7 +1294,8 @@
           "source": "Savigny 2026",
           "locator": "Sobre a vocação do nosso tempo, capítulos 9–10 (edição: pp. 171–200) e Apêndice I (pp. 221–253); Moodle id 6415141, identificado como ‘parte final’",
           "status": "partial",
-          "note": "A aula explica a controvérsia, a formação jurídica sob códigos existentes, a comparação do ensino francês, a unidade científica comum e a réplica a Thibaut. O arquivo local disponível é a parte final: não comprova cobertura do prefácio e dos capítulos 1–8 citados no sumário da edição; a bibliografia do plano dá o título integral sem delimitar páginas."
+          "note": "Na parte final disponível, compare a formação oferecida sob códigos já vigentes com a proposta de um código geral: que conhecimento comum Savigny considera possível ensinar antes de qualquer unificação? Use os capítulos 9–10 e o Apêndice I indicados na edição como localizadores; o OCR local confirma apenas a parte final e não permite verificar os capítulos 1–8 mencionados no sumário.",
+          "anchor": "codigos-existentes"
         }
       ],
       "sections": [
@@ -1379,19 +1400,8 @@
           "source": "Pimenta; Flores 2025",
           "locator": "Revista do Instituto Histórico e Geográfico Brasileiro, v. 186, n. 497, pp. 11–28 (2025)",
           "status": "live",
-          "note": "A leitura e a aula cobrem a controvérsia sobre a tradição de Coimbra, os Estatutos de 1825, o curso projetado no Rio e a lei de 1827, com comparação de disciplinas e continuidade institucional. Moodle lista links duplicados; a cópia local correta da leitura está na pasta Course Corpus com o título de Pimenta e Flores."
-        },
-        {
-          "source": "Petersen; Flores 2018",
-          "locator": "‘Os sistemas administrativos, do Império à Primeira República’, Revista Brasileira de História do Direito (texto local com esse título)",
-          "status": "added",
-          "note": "Não é a leitura de Aula 14 e não deve ser citada como ‘Os Estatutos do Visconde da Cachoeira’. Trata de justiça dual e jurisdição única. A bibliografia e a aula atribuem a leitura obrigatória a Pimenta; Flores 2025."
-        },
-        {
-          "source": "Flores; Gonçalves 1854",
-          "locator": "‘A fundação do Instituto Histórico-Geográfico del Río de la Plata (1854)’ (texto OCR local)",
-          "status": "partial",
-          "note": "É um texto local adicional sem identificação na bibliografia ou nos itens Moodle da Aula 14. Não oferece base para substituir a leitura obrigatória sobre os Estatutos da Cachoeira."
+          "note": "Ao ler a comparação entre os Estatutos de Cachoeira e a lei de 1827, marque o que foi proposto no projeto e o que a lei efetivamente determinou. Use o art. 10 para avaliar quais continuidades institucionais a documentação sustenta e quais conclusões sobre o curso projetado no Rio ela não autoriza.",
+          "anchor": "c5"
         }
       ],
       "sections": [
@@ -1506,13 +1516,15 @@
           "source": "Cirne Lima, Relação e norma (1958; republicação/edição 2026b)",
           "locator": "Revista da Faculdade de Direito da UFRGS, n. 60, pp. 11–26; texto local inclui a reprodução, notas editoriais e aparato (PDF pp. 1–16)",
           "status": "live",
-          "note": "A aula acompanha a distinção entre relação, fato, norma, ordenamento, direito positivo e natural e cobre a leitura republicada de 2026b."
+          "note": "Ao ler o texto de 1958, siga a passagem da relação jurídica ao fato duradouro que a mantém e depois à norma que organiza seus termos. Escolha um exemplo do autor — como o contrato ou o dote — e explique em que ponto a vontade dos sujeitos não basta, por si só, para definir a ordem jurídica. A reprodução de 2026 inclui notas editoriais; distinga-as do texto de 1958.",
+          "anchor": "coaptacao"
         },
         {
           "source": "Cirne Lima, Lei e costume (1958; edição 2026a)",
-          "locator": "Revista da Faculdade de Direito da UFRGS, n. 62, out. 2026, no prelo segundo o syllabus",
+          "locator": "Preparação à dogmática jurídica, ed. de 1958, §§ 1–3",
           "status": "partial",
-          "note": "A Aula 15 trata dessa leitura pela edição de 1958 de Preparação à dogmática jurídica. A republicação de 2026 indicada no programa ainda está por conferir."
+          "note": "Compare o testemunho do uso mercantil com o decreto de 1928. Que documento comprova a prática e que documento altera a consequência jurídica da falta de nomeação escrita? A reedição indicada no plano permanece por conferir.",
+          "anchor": "lei-e-costume"
         }
       ],
       "sections": [
