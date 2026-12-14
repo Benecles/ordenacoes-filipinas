@@ -1,6 +1,6 @@
 {
-"version":"07e76f09cd3d",
-"bytes":79001882,
+"version":"31dc21356929",
+"bytes":79009144,
 "reader":295,
 "files":[
 "assets/backstage-egg.js",
@@ -1707,7 +1707,7 @@
 "courses/processo-civil-i/cartoes.html":"a669baf97e",
 "courses/processo-civil-i/index.html":"fcafeb7b30",
 "courses/processo-civil-i/":"fcafeb7b30",
-"courses/processo-civil-i/revisao-p1.html":"40e4f2226c",
+"courses/processo-civil-i/revisao-p1.html":"8721cce136",
 "courses/teoria-do-delito/assets/curso.css":"bf04c7e09a",
 "courses/teoria-do-delito/assets/curso.js":"892e7f83db",
 "courses/teoria-do-delito/atelier/iter.css":"d2606d2570",

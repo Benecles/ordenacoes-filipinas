@@ -2,6 +2,7 @@
 """Generate the Processo Civil I P1 workbench and spaced-repetition cards from exam-bank.json."""
 from __future__ import annotations
 import argparse, html, json, re, hashlib
+import unicodedata
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -120,18 +121,72 @@ def answer_details(q, official_keys=None):
         ans += ' ' + key_record['status_note']
     return key,ans,('; '.join(basis) if basis else 'Base normativa não discriminada.'),'Resposta do banco'
 
+STUDY_DEFAULTS = {
+ 'semana-01': ('aula-01.html#peticao', 'Petição inicial e emenda'),
+ 'semanas-03-04': ('aula-03.html#c1', 'Partes e litisconsórcio'),
+ 'semanas-05-06': ('aula-04.html#c1', 'Intervenção de terceiros'),
+ 'semana-07': ('aula-06.html#c01', 'Atos e cooperação'),
+ 'semana-08': ('aula-08.html#c2', 'Contestação'),
+ 'semana-09': ('aula-09.html#c01', 'Nulidades processuais'),
+}
+
+def study_reference(q):
+    """Return a stable lesson heading and a short, topic-specific link label."""
+    text=unicodedata.normalize('NFD',str(q.get('verbatim_text','')).lower())
+    text=''.join(c for c in text if unicodedata.category(c)!='Mn')
+    topic=q.get('topic_id')
+    route,label=STUDY_DEFAULTS.get(topic, STUDY_DEFAULTS['semana-09'])
+    choices=[]
+    if topic=='semana-01':
+        choices=[(('pedido subsidiario','alternativo','cumula','pedidos'),('aula-01-pedidos.html#ped-rec-1','Pedidos subsidiários e cumulados')),
+                 (('emend','defeito','complementar','indeferimento'),('aula-01.html#peticao','Petição inicial e correção'))]
+    elif topic=='semanas-03-04':
+        choices=[(('unitari','uniform','simples'),('aula-03.html#c4','Litisconsórcio simples e unitário')),
+                 (('necessari','obrigatori','integrar','ausencia de'),('aula-03.html#c3','Quando a participação é obrigatória')),
+                 (('falta','ausencia','excluir','exclusao'),('aula-03.html#c5','Efeito da falta de litisconsorte')),
+                 (('polo','litisconsorcio','partes','juizo','competencia'),('aula-03.html#c2','Pluralidade de partes no processo'))]
+    elif topic=='semanas-05-06':
+        choices=[(('assistencia','assistente'),('aula-04.html#c1','Assistência e interesse jurídico')),
+                 (('denunciacao','regresso'),('aula-12.html#c02','Denunciação da lide e regresso')),
+                 (('amicus','amici'),('aula-05.html#a05-s3','Participação do amicus curiae')),
+                 (('desconsideracao','incidente'),('aula-05.html#a05-s2','Incidente de desconsideração')),
+                 (('chamamento','fianca','fiador'),('aula-05.html#a05-s1','Chamamento ao processo'))]
+    elif topic=='semana-07':
+        choices=[(('hora certa','ocultacao','duas buscas'),('aula-06-citacao.html#p-hora-certa-form','Requisitos da citação por hora certa')),
+                 (('intimacao','djen'),('aula-06-citacao.html#pci-a06c-nota','Intimação e ciência do ato')),
+                 (('citacao','citados','citado'),('aula-06-citacao.html#p-ar-record','Citação e registro do cumprimento')),
+                 (('prazo','vencimento','contagem','preclusao','recurso'),('aula-07.html#c2','Contagem de prazos e preclusão')),
+                 (('tempo e lugar','atos processuais','cooperacao','carta'),('aula-06.html#c05','Tempo e lugar dos atos'))]
+    elif topic=='semana-08':
+        choices=[(('revelia','nao contest','falta de contest','presuncao'),('aula-08-revelia.html#c4','Revelia, efeitos e exceções')),
+                 (('reconvencao','pretensao propria'),('aula-08-revelia.html#c2','Reconvenção e pretensão própria')),
+                 (('contestacao','resposta do reu','preliminar'),('aula-08.html#c2','Matérias da contestação'))]
+    elif topic=='semana-09':
+        choices=[(('ministerio publico','fiscal da ordem','intimacao do'),('aula-09.html#c05','Intervenção do Ministério Público')),
+                 (('estabiliz','saneamento','reorganiz','prova'),('aula-13.html#c05','Providências preliminares e saneamento')),
+                 (('merito','improcedencia','julgamento','decisao'),('aula-10.html#c1','Julgamento conforme o estado do processo')),
+                 (('nulidade','invalidade','irregularidade','vicio','comparecimento'),('aula-09.html#c02','Defeito, irregularidade e invalidade'))]
+    for needles, candidate in choices:
+        if any(n in text for n in needles):
+            route,label=candidate
+            break
+    return route,label
+
 def render_question(q, official_keys=None):
     question=esc(q.get('verbatim_text',''))
     exams='; '.join(q['exam_labels'])
     key,ans,basis,label=answer_details(q,official_keys)
     card_id=esc(q['id'])
-    return f'''<section class="bank-question" id="{card_id}"><h4>{esc(exams)}</h4><p class="pergunta">{question}</p><a class="practice-link" href="cartoes.html?questao={card_id}">Praticar esta questão</a><details><summary>Gabarito comentado</summary><p><span class="answer-label">Gabarito oficial:</span> {esc(key)}</p><p><span class="answer-label">{label}:</span> {esc(ans)}</p><p><span class="answer-label">Base:</span> {esc(basis)}</p></details></section>'''
+    study_href,study_label=study_reference(q)
+    return f'''<section class="bank-question" id="{card_id}"><h4>{esc(exams)}</h4><p class="pergunta">{question}</p><div class="question-links"><a class="study-link" href="{esc(study_href)}">Ler: {esc(study_label)}</a><a class="practice-link" href="cartoes.html?questao={card_id}">Praticar esta questão</a></div><details><summary>Gabarito comentado</summary><p><span class="answer-label">Gabarito oficial:</span> {esc(key)}</p><p><span class="answer-label">{label}:</span> {esc(ans)}</p><p><span class="answer-label">Base:</span> {esc(basis)}</p></details></section>'''
 
 def render_review(page, questions, index_path, official_keys=None):
     source=page.read_text()
     # Keep the current course identity, hero, styling, and course route; replace the page's review content.
     source=source.replace('<div role="listitem">Cobertura<b>Semanas 1–9</b></div><div role="listitem">Organização<b>ordem do programa</b></div><div role="listitem">Respostas<b>gabarito comentado</b></div>', '<div role="listitem">Cobertura<span class="title-value">Semanas 1–9</span></div><div role="listitem">Organização<span class="title-value">ordem do programa</span></div><div role="listitem">Respostas<span class="title-value">gabarito comentado</span></div>')
     if '.titleblock .title-value' not in source: source=source.replace('</style>', '.topic-block .answer-label{display:inline-block;margin-right:5px;font:500 10px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--conc)}.topic-block .frame .answer-label{display:block;margin:0 0 5px}.titleblock .title-value{display:block;font-weight:600}\n</style>', 1)
+    if '.question-links' not in source:
+        source=source.replace('</style>', '.question-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0}.question-links a{font:500 11px/1.5 var(--mono);letter-spacing:.04em;text-decoration:underline;text-underline-offset:3px}.question-links .study-link{color:var(--conc)}.question-links .practice-link{color:var(--ink-2)}@media(max-width:560px){.revisao-nav{gap:9px 14px;margin:16px auto 28px}.revisao-nav a{font-size:10px}.question-links{gap:8px 14px}.question-links a{font-size:10px}}\n</style>', 1)
     # Offsets are taken after the edits above: computing them first shifted the splice into the hero (gate 09/10).
     start=source.index('<nav class="revisao-nav"', source.index('</header>'))
     nav_end=source.index('</nav>',start)+len('</nav>')
