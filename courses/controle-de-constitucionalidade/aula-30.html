@@ -6,70 +6,387 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quando o STF confirma uma lei federal? · Controle de Constitucionalidade</title>
-<meta name="description" content="Aula 30 · A ação declaratória de constitucionalidade: cabimento, controvérsia judicial, procedimento, cautelar e efeitos do julgamento.">
+<meta name="description" content="Aula 30 · Ação declaratória de constitucionalidade: criação pela EC 3/1993, controvérsia judicial relevante, objeto, rito na Lei 9.868/1999, cautelar e efeitos.">
 <link rel="stylesheet" href="assets/controle.css?v=65abbf042f">
+<style>
+/* Aula 30 · presunção relativa vs. decisão vinculante */
+.autos-adc,.stf-dados {margin:34px 0 0}
+.autos-adc fieldset {min-inline-size:0;border:0;padding:0;margin:0}
+.autos-adc legend,.stf-dados figcaption,.plenario-adc figcaption {font:700 21px/1.25 var(--sans);padding:0;margin:0 0 13px}
+.autos-adc input {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.autos-adc label {display:inline-flex;align-items:center;gap:9px;font:600 15px/1.2 var(--sans);padding:10px 14px 10px 0;margin:0 12px 0 0;cursor:pointer;border-bottom:2px solid var(--grid-major)}
+.autos-adc label::before {content:"";width:11px;height:11px;border:1.5px solid currentColor;border-radius:50%;box-sizing:border-box}
+.autos-adc input:checked+label {color:var(--dif);border-color:currentColor}
+#adc-vinculante:checked+label {color:var(--conc)}
+.autos-adc input:checked+label::before {background:currentColor;box-shadow:inset 0 0 0 2px var(--paper)}
+.autos-adc input:focus-visible+label,.adc-leitura .term:focus-visible,.prosa .term:focus-visible {outline:2px solid var(--ink);outline-offset:4px}
+.adc-cena {display:grid;grid-template-columns:minmax(0,1.86fr) minmax(235px,1fr);align-items:center;gap:clamp(24px,4vw,60px);margin:6px 0 0}
+.adc-cena svg,.stf-dados svg {display:block;width:100%;height:auto}
+.adc-cena text,.stf-dados text {fill:var(--ink)}
+.adc-mono {font:500 12px var(--mono);letter-spacing:.06em}
+.adc-serif {font:italic 18px var(--serif)}
+.adc-art {font:650 15px var(--sans)}
+.adc-selo {font:700 11px var(--mono);letter-spacing:.08em}
+.adc-ilumina {fill:transparent}
+.adc-moldura {stroke:var(--ink)}
+.adc-selo-box {fill:none;stroke:var(--ink-2);stroke-width:1.4}
+.adc-barra {stroke:var(--grid-major);stroke-width:2;fill:none}
+.adc-estado-dif {opacity:1}
+.adc-estado-conc {opacity:0}
+#adc-difuso:checked~.adc-cena .d0 .adc-ilumina,#adc-difuso:checked~.adc-cena .d2 .adc-ilumina {fill:var(--dif-wash)}
+#adc-difuso:checked~.adc-cena .d1 .adc-ilumina {fill:var(--conc-wash)}
+#adc-difuso:checked~.adc-cena .d0 .adc-selo-box,#adc-difuso:checked~.adc-cena .d2 .adc-selo-box {stroke:var(--dif)}
+#adc-difuso:checked~.adc-cena .d1 .adc-selo-box {stroke:var(--conc)}
+#adc-vinculante:checked~.adc-cena .adc-ilumina {fill:var(--conc-wash)}
+#adc-vinculante:checked~.adc-cena .adc-moldura,#adc-vinculante:checked~.adc-cena .adc-selo-box {stroke:var(--conc)}
+#adc-vinculante:checked~.adc-cena .adc-barra {stroke:var(--conc)}
+#adc-vinculante:checked~.adc-cena .adc-estado-dif {opacity:0}
+#adc-vinculante:checked~.adc-cena .adc-estado-conc {opacity:1}
+@media(prefers-reduced-motion:no-preference){.adc-cena .adc-ilumina,.adc-cena .adc-moldura,.adc-cena .adc-selo-box,.adc-cena .adc-barra,.adc-cena .adc-estado-dif,.adc-cena .adc-estado-conc{transition:fill .18s,stroke .18s,opacity .18s}}
+.adc-estados {display:grid}
+.adc-estados>div {grid-area:1/1;align-self:center}
+.adc-estados h2 {font:710 clamp(22px,2.15vw,31px)/1.12 var(--sans);letter-spacing:-.02em;margin:0 0 11px;color:var(--dif)}
+.adc-estados .st-conc h2 {color:var(--conc)}
+.adc-estados p {font-size:18px;line-height:1.5;margin:0;max-width:39ch}
+#adc-difuso:checked~.adc-cena .st-conc,#adc-vinculante:checked~.adc-cena .st-dif {visibility:hidden}
+.autos-adc figcaption,.stf-dados .legenda {font:400 14px/1.5 var(--sans);color:var(--ink-2);max-width:74ch;margin:10px 0 0}
+.stf-dados {border:1.5px solid var(--ink);background:var(--paper);padding:20px 22px;margin:28px 0}
+.stf-dados figcaption {margin:0 0 4px}
+.stf-dados .sub {font:400 15px/1.45 var(--sans);color:var(--ink-2);margin:0 0 14px}
+.adc-leitura {display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);gap:clamp(32px,6vw,92px);align-items:start}
+.adc-leitura .prosa {width:100%;min-width:0;margin-inline:0}
+.adc-leitura+.prosa {max-width:67ch}
+.adc-margem,.plenario-adc {font:400 16px/1.5 var(--sans);border-top:2px solid var(--ink);color:var(--ink-2);padding:13px 0 0;margin:5px 0 20px}
+.adc-margem .label,.plenario-adc figcaption {color:var(--ink)}
+.adc-margem p,.plenario-adc p {margin:9px 0 12px}
+.adc-margem a {color:var(--conc);text-underline-offset:.19em}
+.prosa a,.fluxo a,.julgado a,.par a {text-decoration-thickness:1px;text-underline-offset:.2em}
+.adc-leitura .prosa:last-child {max-width:none}
+.prosa .term,.fluxo .term,.par .term {text-decoration:underline dotted var(--ink-2) 1.5px;text-underline-offset:.22em;cursor:help;position:relative}
+.prosa .held,.fluxo .held,.par .held {color:var(--dif);font-weight:600}
+.prosa .limit,.fluxo .limit,.par .limit {color:var(--conc);font-weight:600}
+:is(.prosa,.fluxo,.par) .term:is(:hover,:focus,.open):not(.fechado)::after {content:attr(data-def);position:absolute;left:0;top:calc(100% + 8px);z-index:5;width:max-content;max-width:29ch;padding:10px 12px;background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--grid-major);font:400 16px/1.45 var(--serif);letter-spacing:0;white-space:normal}
+.plenario-adc dl,.plenario-adc dd {margin:0}
+.plenario-adc dl>div {padding:14px 0;border-top:1px solid var(--grid-major)}
+.plenario-adc dt {font:650 15px/1.35 var(--sans);color:var(--ink)}
+.plenario-adc dd {font-size:15px}
+.plenario-adc small {display:inline-block;font:12px var(--mono);margin-left:4px}
+.bancada {display:flex;gap:4px;margin:10px 0;max-width:290px}
+.bancada i {height:19px;flex:1;border:1.3px solid var(--ink-2);border-radius:40% 40% 2px 2px;position:relative}
+.bancada i::after {content:"";position:absolute;left:1px;right:1px;bottom:3px;border-bottom:1px solid var(--grid-major)}
+.votos i:nth-child(-n+6),.oito i:nth-child(-n+8) {background:var(--conc);border-color:var(--conc)}
+.presenca i:nth-child(-n+8) {background:repeating-linear-gradient(135deg,var(--ink-2) 0 1.3px,transparent 1.3px 4px);border-color:var(--ink)}
+@media(max-width:800px) and (orientation:portrait){.adc-cena,.adc-leitura{display:block}.adc-cena svg{max-width:630px}.adc-estados{margin:8px 0 14px}.adc-margem,.plenario-adc{margin:18px 0 27px;max-width:52ch}.autos-adc label{padding-right:4px;margin-right:8px}.prosa .term:is(:hover,:focus,.open):not(.fechado)::after,.fluxo .term:is(:hover,:focus,.open):not(.fechado)::after,.par .term:is(:hover,:focus,.open):not(.fechado)::after{position:fixed;left:16px;right:16px;top:auto;bottom:16px;max-width:none;width:auto}}
+@media print{.autos-adc label{display:none}.adc-estados{display:block}.adc-estados>div{visibility:visible!important;margin-bottom:10px}.adc-leitura .term::after{display:none}.julgado,.plenario-adc,.stf-dados{break-inside:avoid}}
+.hero .titleblock {color:var(--ink)}
+</style>
 </head>
 <body>
 <nav class="topbar"><a href="index.html">← Controle de Constitucionalidade</a><span>Aula 30 de 36</span><button class="theme-toggle" type="button" aria-pressed="false" title="Alternar modo noite"><span class="tt-track" aria-hidden="true"><span class="tt-knob"></span></span><span class="tt-label">Modo noite</span></button></nav>
+
 <header class="hero">
   <div class="kicker label"><span>Programa · VI.2 Ação declaratória de constitucionalidade</span><span>UFRGS · DIR03027 · 2026/2</span></div>
-  <h1><span class="split">Quando uma lei</span><span class="split">precisa de resposta única?</span></h1>
-  <p class="deck">A ADC leva ao STF uma lei federal cuja aplicação já provoca uma controvérsia judicial relevante. O Tribunal não funciona como consultor prévio do governo: decide se a norma é compatível com a Constituição e encerra a incerteza com alcance geral.</p>
-  <svg class="hero-fork figkit" viewBox="0 0 1080 150" role="img" aria-label="Uma lei federal e seis juízos que a aplicam e a afastam alternadamente; a ADC no STF dá uma resposta única, com alcance geral"><path d="M20 30H208L220 42V126H20Z" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.4"/><text x="32" y="52" style="font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">LEI FEDERAL</text><line x1="32" y1="68" x2="200" y2="68" style="stroke:var(--ink-2);stroke-width:1"/><line x1="32" y1="79" x2="170" y2="79" style="stroke:var(--ink-2);stroke-width:1"/><line x1="32" y1="90" x2="200" y2="90" style="stroke:var(--ink-2);stroke-width:1"/><line x1="32" y1="101" x2="170" y2="101" style="stroke:var(--ink-2);stroke-width:1"/><path d="M260 34H328L340 46V88H260Z" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.4"/><text x="272" y="56" style="font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">JUÍZO 1</text><g transform="rotate(-4 300 112)"><rect x="266.8" y="99" width="66.4" height="24" rx="3" style="fill:none;stroke:var(--ink);stroke-width:2"/><text x="300" y="116" text-anchor="middle" style="font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;fill:var(--ink)">APLICA</text></g><path d="M352 34H420L432 46V88H352Z" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.4"/><text x="364" y="56" style="font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">JUÍZO 2</text><g transform="rotate(-1 392 112)"><rect x="358.8" y="99" width="66.4" height="24" rx="3" style="fill:none;stroke:var(--ink);stroke-width:2"/><text x="392" y="116" text-anchor="middle" style="font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;fill:var(--ink)">AFASTA</text></g><path d="M444 34H512L524 46V88H444Z" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.4"/><text x="456" y="56" style="font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">JUÍZO 3</text><g transform="rotate(2 484 112)"><rect x="450.8" y="99" width="66.4" height="24" rx="3" style="fill:none;stroke:var(--ink);stroke-width:2"/><text x="484" y="116" text-anchor="middle" style="font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;fill:var(--ink)">APLICA</text></g><path d="M536 34H604L616 46V88H536Z" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.4"/><text x="548" y="56" style="font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">JUÍZO 4</text><g transform="rotate(-4 576 112)"><rect x="542.8" y="99" width="66.4" height="24" rx="3" style="fill:none;stroke:var(--ink);stroke-width:2"/><text x="576" y="116" text-anchor="middle" style="font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;fill:var(--ink)">AFASTA</text></g><path d="M628 34H696L708 46V88H628Z" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.4"/><text x="640" y="56" style="font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">JUÍZO 5</text><g transform="rotate(-1 668 112)"><rect x="634.8" y="99" width="66.4" height="24" rx="3" style="fill:none;stroke:var(--ink);stroke-width:2"/><text x="668" y="116" text-anchor="middle" style="font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;fill:var(--ink)">APLICA</text></g><path d="M720 34H788L800 46V88H720Z" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.4"/><text x="732" y="56" style="font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">JUÍZO 6</text><g transform="rotate(2 760 112)"><rect x="726.8" y="99" width="66.4" height="24" rx="3" style="fill:none;stroke:var(--ink);stroke-width:2"/><text x="760" y="116" text-anchor="middle" style="font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;fill:var(--ink)">AFASTA</text></g><g transform="rotate(-5 950 76)"><rect x="871.7" y="60" width="156.7" height="30" rx="3" style="fill:none;stroke:var(--dif);stroke-width:2"/><text x="950" y="81.2" text-anchor="middle" style="font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.1em;fill:var(--dif)" data-color-role="decided">RESPOSTA ÚNICA</text></g><text x="950" y="120" text-anchor="middle" style="font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.08em;fill:var(--dif)" data-color-role="decided">ADC · ALCANCE GERAL</text></svg>
+  <h1><span class="split">Quando uma lei federal</span><span class="split">precisa de resposta única?</span></h1>
+  <p class="deck">Toda lei nasce presumida compatível com a Constituição, mas decisões opostas nos tribunais podem paralisar sua aplicação no país inteiro. A ação declaratória de constitucionalidade (ADC) leva essa norma federal ao Supremo Tribunal Federal para converter a presunção relativa em decisão vinculante — com o risco de a Corte declará-la inconstitucional.</p>
+  <figure class="autos-adc" data-genre="instrumento" data-does="alternar · o leitor compara decisões dispersas no controle difuso com a resposta única e vinculante das ADCs 43, 44 e 54">
+    <fieldset>
+      <legend>O que acontece com a mesma lei federal antes e depois da ADC?</legend>
+      <input type="radio" name="alcance-adc" id="adc-difuso" checked><label for="adc-difuso">Decisões dispersas</label>
+      <input type="radio" name="alcance-adc" id="adc-vinculante"><label for="adc-vinculante">ADCs 43, 44 e 54 no STF</label>
+      <div class="adc-cena">
+        <svg viewBox="0 0 660 278" role="img" aria-label="Três processos aplicam o artigo 283 do Código de Processo Penal de modos incompatíveis no controle difuso. Ao selecionar o julgamento das ADCs 43, 44 e 54 no STF, todos passam a seguir a mesma resposta vinculante.">
+          <g transform="translate(14 18)" class="d0">
+            <rect x="0" y="0" width="186" height="202" rx="2" fill="var(--paper)" class="adc-moldura" stroke-width="1.5"/>
+            <path d="M14 42H172" stroke="var(--grid-major)" stroke-width="1"/>
+            <text x="14" y="29" class="adc-mono">JUÍZO A · RS</text>
+            <text x="14" y="68" class="adc-serif">Execução da pena</text>
+            <path d="M14 82h140m-140 10h116" stroke="var(--ink-2)" stroke-width="1.15"/>
+            <rect x="12" y="106" width="162" height="28" class="adc-ilumina"/>
+            <text x="18" y="125" class="adc-art">Art. 283 do CPP</text>
+            <rect x="14" y="152" width="158" height="32" rx="2" class="adc-selo-box"/>
+            <g class="adc-estado-dif">
+              <text x="93" y="172" text-anchor="middle" class="adc-selo" fill="var(--dif)" data-color-role="decided">SÓ APÓS TRÂNSITO</text>
+            </g>
+            <g class="adc-estado-conc">
+              <text x="93" y="172" text-anchor="middle" class="adc-selo" fill="var(--conc)" data-color-role="decided">VINCULADO AO STF</text>
+            </g>
+          </g>
+          <g transform="translate(237 18)" class="d1">
+            <rect x="0" y="0" width="186" height="202" rx="2" fill="var(--paper)" class="adc-moldura" stroke-width="1.5"/>
+            <path d="M14 42H172" stroke="var(--grid-major)" stroke-width="1"/>
+            <text x="14" y="29" class="adc-mono">TRIBUNAL B · TRF</text>
+            <text x="14" y="68" class="adc-serif">Execução da pena</text>
+            <path d="M14 82h140m-140 10h128" stroke="var(--ink-2)" stroke-width="1.15"/>
+            <rect x="12" y="106" width="162" height="28" class="adc-ilumina"/>
+            <text x="18" y="125" class="adc-art">Art. 283 do CPP</text>
+            <rect x="14" y="152" width="158" height="32" rx="2" class="adc-selo-box"/>
+            <g class="adc-estado-dif">
+              <text x="93" y="172" text-anchor="middle" class="adc-selo" fill="var(--conc)" data-color-role="limit">PRENDE EM 2ª INST.</text>
+            </g>
+            <g class="adc-estado-conc">
+              <text x="93" y="172" text-anchor="middle" class="adc-selo" fill="var(--conc)" data-color-role="decided">VINCULADO AO STF</text>
+            </g>
+          </g>
+          <g transform="translate(460 18)" class="d2">
+            <rect x="0" y="0" width="186" height="202" rx="2" fill="var(--paper)" class="adc-moldura" stroke-width="1.5"/>
+            <path d="M14 42H172" stroke="var(--grid-major)" stroke-width="1"/>
+            <text x="14" y="29" class="adc-mono">TRIBUNAL C · TJ</text>
+            <text x="14" y="68" class="adc-serif">Execução da pena</text>
+            <path d="M14 82h140m-140 10h102" stroke="var(--ink-2)" stroke-width="1.15"/>
+            <rect x="12" y="106" width="162" height="28" class="adc-ilumina"/>
+            <text x="18" y="125" class="adc-art">Art. 283 do CPP</text>
+            <rect x="14" y="152" width="158" height="32" rx="2" class="adc-selo-box"/>
+            <g class="adc-estado-dif">
+              <text x="93" y="172" text-anchor="middle" class="adc-selo" fill="var(--dif)" data-color-role="decided">SÓ APÓS TRÂNSITO</text>
+            </g>
+            <g class="adc-estado-conc">
+              <text x="93" y="172" text-anchor="middle" class="adc-selo" fill="var(--conc)" data-color-role="decided">VINCULADO AO STF</text>
+            </g>
+          </g>
+          <path d="M107 220V242H553V220M330 242V220" class="adc-barra"/>
+          <g class="adc-estado-dif">
+            <text x="330" y="264" text-anchor="middle" class="adc-mono">PRESUNÇÃO RELATIVA · CONTROVÉRSIA JUDICIAL RELEVANTE</text>
+          </g>
+          <g class="adc-estado-conc">
+            <text x="330" y="264" text-anchor="middle" class="adc-mono" fill="var(--conc)" data-color-role="decided">CONSTITUCIONALIDADE CONFIRMADA · EFICÁCIA ERGA OMNES</text>
+          </g>
+        </svg>
+        <div class="adc-estados" aria-live="polite">
+          <div class="st-dif"><h2>A mesma lei recebe respostas opostas</h2><p>No controle difuso, cada órgão decide se a regra do Código de Processo Penal compatibiliza-se com a presunção de inocência. Essa divisão gera a controvérsia judicial que abre a porta da ADC.</p></div>
+          <div class="st-conc"><h2>Uma decisão vinculante encerra a divisão</h2><p>Em 07/11/2019, o STF julgou procedentes as ADCs 43, 44 e 54 e confirmou o art. 283 do CPP. O Judiciário e a Administração ficam vinculados à constitucionalidade da regra.</p></div>
+        </div>
+      </div>
+    </fieldset>
+    <figcaption>Na ADC, a presunção relativa de que a lei vale dá lugar a uma declaração definitiva com eficácia contra todos.</figcaption>
+  </figure>
   <div class="titleblock label" role="list">
-    <div role="listitem">Leitura<b>≈ 8 min</b></div>
+    <div role="listitem">Leitura<b>≈ 20 min</b></div>
     <div role="listitem">Antes<b>Aula 29 · Efeitos da decisão</b></div>
-    <div role="listitem">Depois<b>Aula 31 · Omissão constitucional</b></div>
-    <div role="listitem">Questão<b>Qual dúvida a ADC resolve?</b></div>
+    <div role="listitem">Depois<b>Aula 31 · ADO e MI</b></div>
+    <div role="listitem">Questão<b>Quando cabe e o que decide?</b></div>
   </div>
 </header>
 
-<section class="chapter" aria-labelledby="c1"><span class="num" aria-hidden="true">01</span><h2 id="c1">A ADC resolve uma disputa que já chegou aos tribunais</h2><p class="lede">A Constituição presume válidas as leis, mas aplicações judiciais incompatíveis podem criar insegurança concreta. A ADC permite que o STF resolva essa controvérsia em abstrato.</p></section>
+<section class="chapter" aria-labelledby="c1"><span class="num" aria-hidden="true">01</span><h2 id="c1">Por que pedir ao STF que confirme uma lei já presumida válida?</h2><p class="lede">Se toda norma federal já entra em vigor com presunção de constitucionalidade, a ação só faz sentido quando decisões judiciais conflitantes colocam essa presunção em xeque.</p></section>
 <div class="wide">
-  <div class="chave"><span class="label">Pergunta de cabimento</span>Há uma norma federal em vigor e decisões judiciais relevantes que divergem sobre sua aplicação constitucional? Se não há controvérsia judicial relevante, falta a razão específica para abrir uma ADC.</div>
+  <div class="adc-leitura">
+    <div class="prosa">
+      <p>Em 2016 e 2019, juízes e tribunais brasileiros aplicavam o mesmo texto legal com resultados opostos sobre a liberdade de réus condenados. O <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689.htm#art283">art. 283 do Código de Processo Penal</a> determinava que ninguém seria preso senão em flagrante, por ordem escrita e fundamentada em prisão cautelar — como a preventiva do art. 312 — ou em virtude de condenação criminal transitada em julgado, espelhando o <a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art5lvii">art. 5º, LVII e LXI, da Constituição</a>. Mesmo assim, parte do Judiciário ordenava o cumprimento imediato da pena após decisão de segunda instância, enquanto outra parte exigia o esgotamento dos recursos. Em 7 de novembro de 2019, ao julgar as ADCs 43, 44 e 54, o Supremo Tribunal Federal (STF) pôs fim à divisão confirmando a constitucionalidade do art. 283 do CPP.</p>
+      <p>O episódio mostra o problema que deu origem à <strong>ação declaratória de constitucionalidade</strong> (ADC). No Brasil, o poder público edita leis sob <span class="term" tabindex="0" data-def="Regra pela qual as leis são tidas como válidas desde a publicação, cabendo a quem as contesta provar a violação constitucional." aria-description="Regra pela qual as leis são tidas como válidas desde a publicação, cabendo a quem as contesta provar a violação constitucional.">presunção de constitucionalidade</span>, às vezes chamada de "privilégio do legislador". Ela repousa em dois fundamentos: formalmente, o ato emana da autoridade competente e vigora até declaração em contrário; materialmente, o Parlamento tem legitimação democrática, o que transfere a quem impugna a lei o ônus de demonstrar sua invalidade. Essa presunção, porém, é relativa (<i lang="la">juris tantum</i>): admite prova em contrário no <span class="term" tabindex="0" data-def="Fiscalização da constitucionalidade feita por qualquer juiz ou tribunal ao decidir um caso concreto, com efeitos restritos às partes." aria-description="Fiscalização da constitucionalidade feita por qualquer juiz ou tribunal ao decidir um caso concreto, com efeitos restritos às partes.">controle difuso</span>. Quando dezenas de órgãos afastam a norma em casos individuais, instala-se um quadro de insegurança jurídica e quebra de isonomia.</p>
+      <p>Para enfrentar essa dispersão, a <a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc03.htm">Emenda Constitucional nº 3, de 17 de março de 1993</a>, alterou o art. 102, I, <em>a</em>, e incluiu o § 2º na Constituição, criando a ADC ao lado da ação direta de inconstitucionalidade (ADI). A proposta originou-se em estudo de Gilmar Ferreira Mendes e Ives Gandra da Silva Martins apresentado pelo deputado Roberto Campos em 1992 e incorporado à reforma tributária relatada pelo deputado Luiz Carlos Hauly. A finalidade da ação é clara: <span class="held">converter a presunção relativa em certeza vinculante com eficácia contra todos</span>, pacificando desde logo controvérsias sobre normas federais de grande alcance social, econômico ou tributário.</p>
+    </div>
+    <aside class="adc-margem">
+      <span class="label">Antecedentes e resistência (1993)</span>
+      <p>Na doutrina, parte expressiva dos constitucionalistas atacou a EC nº 3/1993 por suposta ofensa à separação dos Poderes, ao acesso ao Judiciário, ao contraditório e à ampla defesa.</p>
+      <p>Como a ADI 913 não foi conhecida por ilegitimidade da Associação dos Magistrados Brasileiros, o STF enfrentou as objeções na Questão de Ordem da ADC 1-DF (sobre a COFINS, LC nº 70/1991) e declarou a ação constitucional por se tratar de <span class="term" tabindex="0" data-def="Processo abstrato sem partes em litígio nem interesse subjetivo, voltado exclusivamente à defesa da supremacia da Constituição." aria-description="Processo abstrato sem partes em litígio nem interesse subjetivo, voltado exclusivamente à defesa da supremacia da Constituição.">processo objetivo</span>.</p>
+    </aside>
+  </div>
+
+  <blockquote class="law">
+    <cite>STF · Questão de Ordem na ADC 1-DF (RTJ 157:371) · Min. Moreira Alves e Min. Néri da Silveira</cite>
+    "Portanto, por meio dessa ação, o Supremo Tribunal Federal uniformizará o entendimento judicial sobre a constitucionalidade, ou não, de um ato normativo federal em face da Carta Magna, sem qualquer caráter, pois, de órgão consultivo de outro Poder, e sem que, portanto, atue, de qualquer modo, como órgão de certa forma participante do processo legislativo." (Moreira Alves, relator) · Destina-se a ação a "tornar mais rápida a definição do Poder Judiciário, em abstrato, sobre a validade ou não de lei ou ato normativo federal, evitando-se, pois, se prolonguem, no tempo, com prejuízo à Justiça, as dúvidas sobre a constitucionalidade da norma, com autêntico tumulto nos Juízos e Tribunais que houverem de aplicá-la". (Néri da Silveira)
+  </blockquote>
+
   <div class="prosa">
-    <p>A ação não serve para obter uma opinião consultiva antes de um conflito nem para confirmar uma norma só porque uma autoridade deseja mais segurança. A inicial precisa demonstrar uma <strong>controvérsia judicial relevante</strong> sobre a aplicação da regra. Decisões judiciais em sentidos incompatíveis mostram como essa divergência ameaça a igualdade na aplicação do direito e a estabilidade das relações.</p>
-    <p>A discussão é objetiva: compara-se a norma federal com a Constituição, sem decidir o direito individual de quem ajuíza. O STF não pergunta se o autor sofreu um dano próprio; pergunta se a norma questionada resiste ao parâmetro constitucional.</p>
+    <p>Se a finalidade da ADC é confirmar uma lei federal válida, por que se diz que a ADI e a ADC são ações <strong>ambivalentes</strong> ou de "sinal trocado"? A resposta está na simetria estrutural entre ambas e no <a href="https://www.planalto.gov.br/ccivil_03/leis/l9868.htm#art24">art. 24 da Lei nº 9.868/1999</a>. Tanto na ADI quanto na ADC o STF realiza um controle judicial abstrato, concentrado e principal: confronta a norma em tese com a Constituição e pode chegar a qualquer um dos dois resultados. Quando proclama a constitucionalidade, julga procedente a ADC e improcedente eventual ADI; quando proclama a inconstitucionalidade, julga procedente a ADI e improcedente a ADC.</p>
+    <p>Por esse caráter dúplice — uma verdadeira "faca de dois gumes", nas palavras de Dimitri Dimoulis e Soraya Lunardi —, <span class="limit">ajuizar uma ADC carrega o risco do "tiro no pé"</span>. O autor entra no Supremo pedindo que a lei seja confirmada, mas não controla o desfecho nem pode desistir depois de propor a ação. Se a maioria concluir que a lei ofende a Constituição, a improcedência da ADC equivale exatamente a uma "ADI procedente não ajuizada": expulsa a norma do ordenamento com eficácia contra todos e efeito vinculante.</p>
   </div>
-</div>
 
-<section class="chapter" aria-labelledby="c2"><span class="num conc" aria-hidden="true">02</span><h2 id="c2">Quem pode propor e o que pode ser discutido</h2><p class="lede">A ADC tem um objeto delimitado e um rol fechado de autores. Os dois filtros mantêm a ação no campo do controle abstrato.</p></section>
-<div class="wide">
+  <figure class="stf-dados" data-genre="comparação" data-does="comparar · o leitor contrasta o volume anual de ADIs e ADCs ajuizadas no STF entre 2021 e 2025">
+    <figcaption>ADI × ADC ajuizadas no STF (2021–2025)</figcaption>
+    <p class="sub">Enquanto as ADIs somaram 1.264 processos no quinquênio, as ADCs somaram apenas 23. Embora rara em quantidade, a ação aparece em disputas de grande impacto institucional.</p>
+    <svg viewBox="0 0 820 238" role="img" aria-label="Gráfico de barras comparando o número anual de ações diretas de inconstitucionalidade e ações declaratórias de constitucionalidade no STF de 2021 a 2025: em 2021 foram 405 ADIs e 4 ADCs; em 2022, 272 e 4; em 2023, 252 e 4; em 2024, 192 e 6; em 2025, 143 e 5.">
+      <line x1="88" y1="22" x2="88" y2="202" stroke="var(--ink)" stroke-width="1.4"/>
+      <line x1="88" y1="202" x2="770" y2="202" stroke="var(--ink)" stroke-width="1.4"/>
+      <line x1="252" y1="22" x2="252" y2="202" stroke="var(--grid-major)" stroke-dasharray="3 4"/>
+      <line x1="416" y1="22" x2="416" y2="202" stroke="var(--grid-major)" stroke-dasharray="3 4"/>
+      <line x1="580" y1="22" x2="580" y2="202" stroke="var(--grid-major)" stroke-dasharray="3 4"/>
+      <line x1="744" y1="22" x2="744" y2="202" stroke="var(--grid-major)" stroke-dasharray="3 4"/>
+      <text x="88" y="220" text-anchor="middle" class="adc-mono">0</text>
+      <text x="252" y="220" text-anchor="middle" class="adc-mono">100</text>
+      <text x="416" y="220" text-anchor="middle" class="adc-mono">200</text>
+      <text x="580" y="220" text-anchor="middle" class="adc-mono">300</text>
+      <text x="744" y="220" text-anchor="middle" class="adc-mono">400</text>
+
+      <text x="74" y="47" text-anchor="end" class="adc-mono">2021</text>
+      <rect x="89" y="31" width="664" height="14" fill="var(--dif)"/>
+      <text x="761" y="42" class="adc-mono">405 ADI</text>
+      <rect x="89" y="48" width="8" height="10" fill="var(--conc)"/>
+      <text x="104" y="57" class="adc-mono">4 ADC</text>
+
+      <text x="74" y="83" text-anchor="end" class="adc-mono">2022</text>
+      <rect x="89" y="67" width="446" height="14" fill="var(--dif)"/>
+      <text x="543" y="78" class="adc-mono">272 ADI</text>
+      <rect x="89" y="84" width="8" height="10" fill="var(--conc)"/>
+      <text x="104" y="93" class="adc-mono">4 ADC</text>
+
+      <text x="74" y="119" text-anchor="end" class="adc-mono">2023</text>
+      <rect x="89" y="103" width="413" height="14" fill="var(--dif)"/>
+      <text x="510" y="114" class="adc-mono">252 ADI</text>
+      <rect x="89" y="120" width="8" height="10" fill="var(--conc)"/>
+      <text x="104" y="129" class="adc-mono">4 ADC</text>
+
+      <text x="74" y="155" text-anchor="end" class="adc-mono">2024</text>
+      <rect x="89" y="139" width="315" height="14" fill="var(--dif)"/>
+      <text x="412" y="150" class="adc-mono">192 ADI</text>
+      <rect x="89" y="156" width="11" height="10" fill="var(--conc)"/>
+      <text x="107" y="165" class="adc-mono">6 ADC</text>
+
+      <text x="74" y="191" text-anchor="end" class="adc-mono">2025</text>
+      <rect x="89" y="175" width="235" height="14" fill="var(--dif)"/>
+      <text x="332" y="186" class="adc-mono">143 ADI</text>
+      <rect x="89" y="192" width="9" height="10" fill="var(--conc)"/>
+      <text x="105" y="201" class="adc-mono">5 ADC</text>
+    </svg>
+    <p class="legenda">Fonte: Relatório do STF (material de aula · Prof. Marcelo Schenk Duque).</p>
+  </figure>
+
+  <div class="julgados">
+    <article class="julgado dif">
+      <header><b>ADC 49 (2017) e ADCs 58 e 59 (2018)</b><span>Impacto tributário e trabalhista</span></header>
+      <div class="corpo"><p>Na ADC 49, discutiu-se a incidência de ICMS na transferência de mercadorias entre estabelecimentos do mesmo contribuinte; nas ADCs 58 e 59, a correção monetária de débitos trabalhistas, com repercussão em massa na Justiça do Trabalho.</p></div>
+      <div class="tese">Mostram por que o instrumento, mesmo pouco frequente, concentra decisões de efeito nacional imediato.</div>
+    </article>
+    <article class="julgado">
+      <header><b>ADC 84 e ADC 85 (2023)</b><span>Receitas financeiras e política de armas</span></header>
+      <div class="corpo"><p>A ADC 84 enfrentou controvérsia judicial relevante sobre alíquotas de PIS/Cofins incidentes sobre receitas financeiras; a ADC 85 levou ao Plenário a regulação federal sobre armas.</p></div>
+      <div class="tese">Em ambas, a provocação buscou estabilizar normas federais contestadas em série pelo país.</div>
+    </article>
+  </div>
+
+  <div class="prosa">
+    <p>Há ainda uma exigência processual que separa a entrada da ADC e da ADI. Na ADI, basta promulgar e publicar a lei para impugná-la em abstrato, antes mesmo de qualquer processo concreto. Na ADC, o <a href="https://www.planalto.gov.br/ccivil_03/leis/l9868.htm#art14">art. 14, III, da Lei nº 9.868/1999</a> impõe um filtro próprio: o autor precisa provar a existência de <strong>controvérsia judicial relevante</strong> sobre a aplicação da disposição questionada. Sem decisões judiciais contraditórias juntadas na inicial, a petição é inepta.</p>
+    <p>Esse requisito explica por que divergência doutrinária não justifica o ajuizamento de uma ADC. Críticas em livros, pareceres ou debates acadêmicos, por mais contundentes que sejam, não suspendem a vigência nem impedem a aplicação da norma nos juízos. Se bastasse o dissenso teórico para acionar o STF, a Corte deixaria de pacificar conflitos reais da jurisdição para atuar como órgão de consulta prévia ou de homologação do legislador.</p>
+  </div>
+
   <div class="par">
-    <div class="regra"><span class="label conc">Objeto</span><p>Lei ou ato normativo <strong>federal</strong>, em vigor, confrontado diretamente com a Constituição. Norma estadual ou municipal não é objeto de ADC no STF.</p><p>A norma deve ser identificada com precisão, e a inicial deve juntar elementos que mostrem tanto a questão constitucional quanto a controvérsia judicial.</p></div>
-    <div class="excecao"><span class="label">Legitimidade</span><p>Podem ajuizar a ADC os legitimados do <strong>art. 103 da Constituição</strong>: Presidente da República; Mesas do Senado e da Câmara; Mesa de Assembleia Legislativa ou da Câmara Legislativa do DF; Governadores; PGR; Conselho Federal da OAB; partido com representação no Congresso; confederação sindical ou entidade de classe de âmbito nacional.</p><p>Para legitimados especiais, exige-se relação entre o tema e sua esfera de atuação. A lista constitucional atual vale para ADC após a EC 45/2004; a redação original do art. 13 da Lei 9.868/1999 é anterior a essa ampliação.</p></div>
+    <div class="regra"><span class="label">Critério quantitativo na jurisprudência do STF</span><p>Na ADC 8 (contribuição previdenciária de inativos), o voto do Min. Celso de Mello exigiu "volume expressivo de decisões conflitantes" capaz de gerar "cenário de perplexidade social e de grave comprometimento da estabilidade do sistema" — exigência reiterada na ADC 60 (rel. Min. Alexandre de Moraes), não conhecida por falta de controvérsia relevante.</p></div>
+    <div class="excecao"><span class="label">Crítica qualitativa na doutrina</span><p>Gilmar Mendes e Paulo Gonet Branco, assim como Dimitri Dimoulis e Soraya Lunardi, apontam que o art. 14, III fala em controvérsia <em>relevante</em>, e não <em>ampla</em>. Contar acórdãos desconsidera casos em que os juízes quase unanimemente invalidam uma lei federal de alta repercussão política ou econômica, anulando de fato a escolha do legislador.</p></div>
   </div>
-  <p class="note">Particulares não podem pedir ADC em nome próprio. Se uma pessoa discute a aplicação de uma norma ao seu caso, a questão pode chegar ao STF por recurso, se presentes os requisitos próprios, mas isso não transforma o processo individual em ADC.</p>
 </div>
 
-<section class="chapter" aria-labelledby="c3"><span class="num" aria-hidden="true">03</span><h2 id="c3">Do protocolo ao julgamento</h2><p class="lede">A sequência organiza a prova da controvérsia, a possível cautelar e a decisão de mérito.</p></section>
+<section class="chapter" aria-labelledby="c2"><span class="num conc" aria-hidden="true">02</span><h2 id="c2">Que normas cabem na ADC e quem pode propô-la?</h2><p class="lede">A Constituição restringe o objeto da ADC à esfera federal, mas desde 2004 abre sua legitimidade ativa ao mesmo rol da ADI.</p></section>
+<div class="wide">
+  <div class="prosa">
+    <p>O objeto da ADI é mais amplo do que o da ADC. Pelo art. 102, I, <em>a</em>, da Constituição, cabe ADI perante o STF contra lei ou ato normativo federal ou estadual; já a ADC perante o Supremo limita-se exclusivamente a lei ou ato normativo federal. Normas estaduais e municipais ficam fora da ADC no STF porque o constituinte restringiu esse mecanismo de confirmação abstrata ao direito federal — exclusão que parte da doutrina critica por assimetria, já que o argumento federativo não impediu a inclusão das leis estaduais na ADI.</p>
+    <p>Dentro do plano federal, trata-se de controle repressivo: o ato precisa estar promulgado, editado e publicado. Em tese, assim como na ADI, a lei em período de <i lang="la"><span class="term" tabindex="0" data-def="Intervalo entre a publicação da lei e a data em que ela passa a produzir efeitos obrigatórios." aria-description="Intervalo entre a publicação da lei e a data em que ela passa a produzir efeitos obrigatórios.">vacatio legis</span></i> já concluiu o processo legislativo e poderia ser examinada; na prática, porém, como a inicial depende de decisões judiciais divergentes sobre sua aplicação, dificilmente haverá controvérsia judicial formada antes da entrada em vigor.</p>
+  </div>
+
+  <div class="adc-leitura">
+    <div class="prosa">
+      <p>Podem ser objeto de ADC: leis complementares, leis ordinárias, leis delegadas, medidas provisórias, decretos legislativos, tratados internacionais regularmente promulgados, decretos presidenciais autônomos e atos normativos primários de tribunais federais ou de conselhos constitucionais — como a Resolução nº 7/2005 do Conselho Nacional de Justiça sobre nepotismo, confirmada na ADC 12. Também as emendas constitucionais podem figurar no debate em tese, embora Dimoulis e Lunardi observem que o art. 102, I, <em>a</em> menciona apenas "lei ou ato normativo", sem nomear o poder constituinte derivado.</p>
+      <p>Ficam de fora do controle na ADC os mesmos atos excluídos da ADI: atos normativos secundários ou meramente regulamentares (nos quais o confronto direto é com a lei, não com a Constituição), normas de efeito concreto sem generalidade e abstração, projetos de lei ou propostas de emenda, súmulas, normas anteriores à Constituição de 1988 (examinadas sob a ótica da recepção, inclusive por ADPF) e leis já revogadas — hipótese que acarreta perda de objeto, embora parte da doutrina discuta a continuidade do julgamento quando subsistirem efeitos residuais.</p>
+    </div>
+    <aside class="adc-margem">
+      <span class="label">E nos Estados?</span>
+      <p>A Constituição não prevê expressamente ADC estadual. Ainda assim, Luís Roberto Barroso, Clèmerson Merlin Clève e Alexandre de Moraes admitem que os Estados a criem em suas Constituições estaduais, por simetria ao art. 125, § 2º, tendo por objeto lei estadual ou municipal e por parâmetro a Carta estadual. José Afonso da Silva sustenta posição contrária.</p>
+    </aside>
+  </div>
+
+  <div class="prosa">
+    <p>Quanto à <strong>legitimidade ativa</strong>, é indispensável evitar uma armadilha legislativa. Em 1993, a EC nº 3 criou o § 4º do art. 103 restringindo a propositura da ADC a apenas quatro autoridades federais: Presidente da República, Mesas do Senado e da Câmara e Procurador-Geral da República. Era, nas palavras de Barroso, "um instrumento de governo e não propriamente da sociedade". A Lei nº 9.868/1999 reproduziu essa lista reduzida em seu art. 13.</p>
+    <p>Cinco anos depois, a Emenda Constitucional nº 45/2004 revogou o § 4º e deu nova redação ao <i lang="la">caput</i> do <a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art103">art. 103</a>, equiparando integralmente os legitimados da ADI e da ADC. <span class="limit">O art. 13 da Lei nº 9.868/1999 está superado</span> e não se aplica diante do art. 103 vigente, embora o texto legal nunca tenha sido alterado. Aplicam-se também à ADC todas as exigências construídas para a ADI: capacidade postulatória (procuração com poderes específicos quando subscrita por advogado, art. 14, parágrafo único) e comprovação de <span class="term" tabindex="0" data-def="Vínculo concreto entre o conteúdo da norma examinada e os interesses institucionais ou a categoria representada pelo autor especial." aria-description="Vínculo concreto entre o conteúdo da norma examinada e os interesses institucionais ou a categoria representada pelo autor especial.">pertinência temática</span> pelos legitimados especiais — Governadores, Mesas de Assembleias ou da CLDF, confederações sindicais e entidades de classe de âmbito nacional.</p>
+  </div>
+
+  <div class="table-wrap">
+    <table class="compare">
+      <thead>
+        <tr><th>Critério</th><th class="dif">ADI</th><th class="conc">ADC</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>Objeto no STF</th><td>Lei ou ato normativo <strong>federal ou estadual</strong> (art. 102, I, <em>a</em>, CF).</td><td>Somente lei ou ato normativo <strong>federal</strong> (art. 102, I, <em>a</em>, CF).</td></tr>
+        <tr><th>Controvérsia judicial prévia</th><td><strong>Dispensada.</strong> Basta a promulgação e publicação do ato normativo.</td><td><strong>Obrigatória.</strong> Petição inicial deve provar controvérsia judicial relevante (art. 14, III, Lei 9.868/1999).</td></tr>
+        <tr><th>Legitimidade ativa</th><td>Os nove legitimados do art. 103 da CF (universais e especiais com pertinência temática).</td><td>Os mesmos nove legitimados do art. 103 após a EC 45/2004 (art. 13 da Lei 9.868/1999 está superado).</td></tr>
+        <tr><th>Manifestação do AGU</th><td>Citado previamente para defender o ato ou texto impugnado (art. 103, § 3º, CF).</td><td>Em regra <strong>não é citado</strong>, pois o autor já pede a confirmação da norma (ressalvado debate no risco de improcedência).</td></tr>
+        <tr><th>Medida cautelar</th><td>Suspende a eficácia da norma impugnada, com efeito repristinatório em regra; sem prazo legal de caducidade.</td><td>Suspende o julgamento dos processos sobre a norma (art. 21); prazo legal de <strong>180 dias</strong>, embora prorrogado na prática do STF.</td></tr>
+        <tr><th>Natureza do resultado</th><td>Procedente = inconstitucional; improcedente = constitucional (art. 24).</td><td>Procedente = constitucional; improcedente = inconstitucional (art. 24).</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<section class="chapter" aria-labelledby="c3"><span class="num" aria-hidden="true">03</span><h2 id="c3">Como a ADC tramita: petição, silêncio do AGU e medida cautelar</h2><p class="lede">O procedimento na Lei nº 9.868/1999 é mais enxuto do que o da ADI, mas esconde vetos presidenciais, uma dúvida aberta sobre o AGU e uma liminar com prazo marcado.</p></section>
 <div class="wide">
   <ol class="fluxo">
-    <li class="conc"><b>Delimitar o conflito</b>Indicar o dispositivo federal, formular o pedido e demonstrar a divergência judicial sobre sua aplicação constitucional.</li>
-    <li><b>Instruir a causa objetiva</b>O relator pode pedir informações a tribunais, requisitar elementos adicionais e, se necessário, convocar perícia ou audiência pública. O PGR é ouvido.</li>
-    <li class="dif"><b>Se houver urgência, pedir cautelar</b>Por maioria absoluta, o STF pode ordenar que juízes e tribunais suspendam o julgamento dos processos que envolvam a norma até a decisão final. A cautelar não apaga nem suspende automaticamente a lei; a lei prevê julgamento da ADC em até 180 dias, sob pena de perda da eficácia cautelar.</li>
-    <li class="conc"><b>Julgar a questão constitucional</b>São necessários ao menos oito ministros presentes e seis votos no mesmo sentido para declarar a norma constitucional ou inconstitucional.</li>
+    <li class="conc"><b>Petição inicial, controle liminar e indisponibilidade (arts. 14 a 16)</b>A inicial indica cada dispositivo questionado, seus fundamentos e o pedido, anexando cópia da norma, procuração com poderes específicos e decisões que provam a controvérsia judicial relevante (art. 14). Se for inepta, não fundamentada ou manifestamente improcedente, o relator a indefere liminarmente — decisão impugnável por agravo em cinco dias (art. 15, parágrafo único). Proposta a ação, não se admite desistência (art. 16), e o STF julga com <span class="term" tabindex="0" data-def="O STF não fica restrito aos artigos constitucionais invocados pelo autor: pode declarar a constitucionalidade ou inconstitucionalidade por qualquer fundamento da Constituição." aria-description="O STF não fica restrito aos artigos constitucionais invocados pelo autor: pode declarar a constitucionalidade ou inconstitucionalidade por qualquer fundamento da Constituição.">causa de pedir aberta</span>, confrontando a norma com toda a Constituição.</li>
+    <li><b>Vedação de terceiros, vetos e <em>amicus curiae</em> (arts. 17, 18 e 7º, § 2º)</b>Na QO da ADC 1, o Min. Sepúlveda Pertence ficou vencido ao propor a publicação de edital para que outros legitimados pudessem contestar o pedido e garantir contraditório dialético. O projeto da Lei nº 9.868/1999 tentou criar esse edital e manifestação escrita (art. 17 e §§ 1º e 2º do art. 18), mas ambos foram vetados pelo Presidente da República. Subsistiu a proibição de intervenção de terceiros (art. 18). Por simetria à ADI, contudo, o STF admite a participação de <span class="term" tabindex="0" data-def="Órgão ou entidade representativa admitida pelo relator para trazer argumentos técnicos e institucionais ao julgamento objetivo, inclusive em sustentação oral." aria-description="Órgão ou entidade representativa admitida pelo relator para trazer argumentos técnicos e institucionais ao julgamento objetivo, inclusive em sustentação oral.">amicus curiae</span> (art. 7º, § 2º), antes da vista ao PGR ou excepcionalmente depois dela, inclusive com sustentação oral.</li>
+    <li class="dif"><b>Vista ao PGR e instrução probatória (arts. 19 e 20)</b>Sem oitiva de autoridades responsáveis pela edição da lei nem citação do AGU, abre-se vista obrigatória ao Procurador-Geral da República (PGR) para manifestar-se em 15 dias (art. 19). Se houver insuficiência fática, o relator pode requisitar informações adicionais, pedir dados aos Tribunais Superiores, federais e estaduais, designar peritos ou convocar audiência pública no prazo de 30 dias (art. 20, §§ 1º–3º), além de poder submeter o feito diretamente ao mérito pelo rito abreviado (aplicação analógica do art. 12).</li>
+    <li class="conc"><b>Medida cautelar e suspensão de processos (art. 21)</b>Embora o art. 102, I, <em>p</em>, da Constituição só mencionasse cautelar em ADI, o STF reconheceu o poder geral de cautela na ADC 4-DF (sobre a Lei nº 9.494/1997, que restringia tutelas contra a Fazenda Pública). A Corte rejeitou a proposta do Min. Néri da Silveira de declarar liminarmente a constitucionalidade da lei e adotou a suspensão dos julgamentos, positivada no art. 21. Por maioria absoluta (seis ministros), o STF determina que juízes e tribunais suspendam o julgamento dos processos que envolvam a aplicação da norma até a decisão definitiva — <span class="limit">sem suspender a vigência da lei</span> — e fixa prazo de 180 dias para o julgamento do mérito, sob pena de perda de eficácia da cautelar.</li>
   </ol>
-  <p class="note">O processo é indisponível depois de proposto: o autor não pode desistir. A decisão de mérito é irrecorrível, salvo embargos de declaração.</p>
+
+  <div class="adc-leitura">
+    <div class="prosa">
+      <p>Por que o Advogado-Geral da União (AGU) não é citado na ADC? O art. 103, § 3º, da Constituição ordena sua citação quando o STF aprecia a inconstitucionalidade de norma, para que atue como defensor da presunção de legitimidade do ato impugnado. Na ADC, o próprio autor já pede a declaração de constitucionalidade; por isso, na QO da ADC 1 entendeu-se dispensável a atuação do AGU, e a Lei nº 9.868/1999 não a previu.</p>
+      <p>Os apontamentos da disciplina destacam, contudo, uma tensão processual importante: em razão do caráter ambivalente da ADC, se o julgamento caminhar para a improcedência — isto é, para declarar a norma inconstitucional —, questiona-se se a ausência de intimação do AGU não comprometeria a defesa exigida pelo art. 103, § 3º, sobretudo porque o AGU, ao contrário do PGR, não figura entre os legitimados ativos do art. 103.</p>
+    </div>
+    <aside class="adc-margem">
+      <span class="label">Se a cautelar for negada</span>
+      <p>O indeferimento da medida cautelar em ADC não confirma a constitucionalidade da norma nem produz efeito vinculante.</p>
+      <p>Por isso, não cabe <span class="term" tabindex="0" data-def="Ação constitucional direta ao STF para preservar sua competência ou garantir a autoridade de suas decisões vinculantes." aria-description="Ação constitucional direta ao STF para preservar sua competência ou garantir a autoridade de suas decisões vinculantes.">reclamação</span> ao STF contra decisões de juízes ou tribunais após o indeferimento da liminar.</p>
+    </aside>
+  </div>
+
+  <div class="par">
+    <div class="regra"><span class="label">Na lei: caducidade de 180 dias</span><p>O parágrafo único do art. 21 manda publicar a liminar em dez dias no Diário Oficial e impõe o julgamento da ADC em 180 dias, prazo inexistente na cautelar de ADI. Como a lei silencia sobre efeitos temporais, discute-se se a suspensão alcança decisões já proferidas (<i lang="la">ex tunc</i>) ou apenas julgamentos futuros (<i lang="la">ex nunc</i>).</p></div>
+    <div class="excecao"><span class="label">Na prática do STF: prorrogação e efeito vinculante</span><p>O STF concedeu liminar com eficácia <i lang="la">ex nunc</i> na ADC 4 e com eficácia <i lang="la">ex tunc</i> e vinculante na ADC 9 (racionamento de energia, MP nº 2.152/2001) e na ADC 12 (nepotismo). Além disso, estendeu efeitos cautelares para além dos 180 dias: mais de dois anos na ADC 12 e mais de sete anos após prorrogação na ADC 11.</p></div>
+  </div>
 </div>
 
-<section class="chapter" aria-labelledby="c4"><span class="num mix" aria-hidden="true">04</span><h2 id="c4">A ADC pode terminar em constitucionalidade ou em inconstitucionalidade</h2><p class="lede">ADC não obriga o STF a confirmar a lei. A Corte verifica a constitucionalidade e o resultado segue a resposta, não o rótulo da ação.</p></section>
+<section class="chapter" aria-labelledby="c4"><span class="num mix" aria-hidden="true">04</span><h2 id="c4">Quóruns, ações paralelas e alcance da decisão</h2><p class="lede">Na hora de julgar, o Plenário segue as mesmas maiorias da ADI: uma ADC e uma ADI sobre a mesma lei nunca podem sair ambas procedentes.</p></section>
 <div class="wide">
-  <div class="par">
-    <div class="regra"><span class="label">Se a lei é constitucional</span><p>O pedido da ADC é <strong>procedente</strong>. A decisão definitiva de mérito produz eficácia contra todos e efeito vinculante para os demais órgãos do Judiciário e para a Administração Pública.</p><p>Uma ação direta de inconstitucionalidade sobre a mesma norma, se houver, será julgada improcedente quanto à questão resolvida.</p></div>
-    <div class="excecao"><span class="label conc">Se a lei é inconstitucional</span><p>O pedido da ADC é <strong>improcedente</strong>; a conclusão é de inconstitucionalidade e produz os efeitos próprios da decisão em controle abstrato.</p><p>O STF não protege a norma por ter sido acionado em ADC. O julgamento enfrenta a constitucionalidade em si.</p></div>
+  <div class="adc-leitura">
+    <div class="prosa">
+      <p>É comum que um legitimado proponha uma ADI atacando certa lei federal enquanto outro legitimado ajuíza uma ADC pedindo sua confirmação. Quando há ajuizamento paralelo sobre o mesmo dispositivo, o STF reúne as ações para julgamento conjunto. Mas uma ADI e uma ADC incidentes sobre o mesmo dispositivo legal e no mesmo sentido não podem ser julgadas procedentes ao mesmo tempo: pelo art. 24 da Lei nº 9.868/1999, o mérito tem dois desfechos mutuamente excludentes. Proclamada a constitucionalidade, a ADC é procedente e a ADI improcedente; proclamada a inconstitucionalidade, a ADI é procedente e a ADC improcedente.</p>
+      <p>Tanto para declarar a constitucionalidade quanto para declarar a inconstitucionalidade, exigem-se oito ministros presentes na sessão (quórum de deliberação, art. 22) e seis votos no mesmo sentido (maioria absoluta, art. 23). Se não se alcançar a maioria de seis votos por ausência de ministros em número capaz de alterar o resultado, suspende-se o julgamento para aguardar o voto dos ausentes (art. 23, parágrafo único). Se impedimentos definitivos tornarem matematicamente impossível atingir seis votos, a ADC é indeferida sem declarar a inconstitucionalidade — e a lei continua valendo sob sua presunção relativa originária.</p>
+    </div>
+    <figure class="plenario-adc" data-genre="comparação" data-does="comparar · o leitor distingue presença mínima para deliberar, maioria absoluta de votos e dois terços para modulação entre os onze ministros do STF">
+      <figcaption>Quóruns no Plenário do STF</figcaption>
+      <p>O Tribunal é composto por onze ministros (Constituição, art. 101).</p>
+      <dl>
+        <div><dt>Abrir a sessão de julgamento</dt><dd class="presenca"><span class="bancada" aria-hidden="true"><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i></span><strong>8 presentes</strong> na sessão <small>Art. 22</small></dd></div>
+        <div><dt>Cautelar ou decisão de mérito</dt><dd class="votos"><span class="bancada" aria-hidden="true"><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i></span><strong>6 votos</strong> no mesmo sentido <small>Arts. 21 e 23</small></dd></div>
+        <div><dt>Modular efeitos (se inconstitucional)</dt><dd class="oito"><span class="bancada" aria-hidden="true"><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i></span><strong>8 votos</strong> (dois terços) <small>Art. 27</small></dd></div>
+      </dl>
+    </figure>
   </div>
-  <p class="caso"><span class="label">Exemplo trabalhado</span>Uma lei federal institui um critério de cálculo de benefício. Em alguns tribunais, a regra é aplicada; em outros, afastada por incompatibilidade com a Constituição. Um legitimado do art. 103 reúne decisões que comprovam a divergência e propõe ADC. O STF primeiro verifica se a controvérsia é judicial e relevante; só então examina o mérito. Se considerar o critério constitucional, confirma a norma com alcance geral. Se entender que viola a Constituição, rejeita a ADC e declara a inconstitucionalidade. Sem decisões judiciais conflitantes, a mesma ação não vira um atalho para consulta abstrata.</p>
+
+  <div class="par">
+    <div class="regra"><span class="label">ADC procedente · constitucionalidade confirmada</span><p>A decisão definitiva de mérito ratifica a validade da lei federal desde sua edição, com eficácia contra todos (<i lang="la">erga omnes</i>) e efeito vinculante sobre os demais órgãos do Judiciário e a Administração Pública direta e indireta federal, estadual e municipal (art. 102, § 2º, CF; art. 28, parágrafo único, Lei 9.868/1999).</p><p>Eventual ADI paralela sobre a mesma norma é julgada improcedente. Se algum juiz ou autoridade administrativa continuar afastando a lei por inconstitucionalidade, cabe reclamação ao STF.</p></div>
+    <div class="excecao"><span class="label conc">ADC improcedente · inconstitucionalidade declarada</span><p>A rejeição no mérito produz o resultado inverso: declara a norma inconstitucional com eficácia <i lang="la">erga omnes</i> e efeito vinculante, tornando procedente eventual ADI conexa. A regra geral é a eficácia retroativa (<i lang="la">ex tunc</i>), salvo <span class="term" tabindex="0" data-def="Decisão tomada por dois terços do Plenário (oito ministros) para restringir os efeitos da inconstitucionalidade ou fixar outro marco temporal por segurança jurídica ou excepcional interesse social." aria-description="Decisão tomada por dois terços do Plenário (oito ministros) para restringir os efeitos da inconstitucionalidade ou fixar outro marco temporal por segurança jurídica ou excepcional interesse social.">modulação temporal</span> por dois terços dos ministros (art. 27).</p><p>O julgamento é irrecorrível — salvo embargos de declaração — e não admite ação rescisória (art. 26), devendo ser comunicado ao órgão expedidor (art. 25).</p></div>
+  </div>
+
+  <div class="prosa">
+    <p>Mesmo após uma ADC julgada procedente, o efeito vinculante guarda limites precisos. Primeiro, <span class="limit">não vincula o Poder Legislativo</span> (nem o próprio STF): o Congresso pode alterar ou revogar a norma confirmada, e o Supremo pode reexaminá-la em nova ADI se houver mudança constitucional, alteração relevante da realidade fática ou evolução da interpretação constitucional ("hoje, a lei pode ser constitucional, amanhã, não", observou o Min. Carlos Velloso na QO na ADC 1).</p>
+    <p>Segundo, conforme distingue Barroso, confirmar em abstrato a constitucionalidade de uma lei não impede juízes de afastar sua incidência em situações concretas extremas onde a aplicação literal produza resultado inconstitucional — como decidiu o Tribunal de Justiça do Rio Grande do Sul ao deferir tutela antecipada para fornecimento de medicamento vital após a cautelar da ADC 4. Terceiro, decisões individuais anteriores à ADC que tenham transitado em julgado obedecem ao regime da coisa julgada, somente podendo ser desconstituídas por ação rescisória se ainda estiver aberto o prazo legal de dois anos.</p>
+  </div>
 </div>
+
+<script>
+/* A definição acompanha o termo durante o foco, inclusive com o ponteiro fora da página. */
+for (const term of document.querySelectorAll('.term[data-def]')) {
+  term.addEventListener('focus', () => {
+    term.classList.remove('fechado');
+    term.classList.add('open');
+  });
+  term.addEventListener('blur', () => term.classList.remove('open', 'fechado'));
+  term.addEventListener('pointerenter', () => term.classList.remove('fechado'));
+  term.addEventListener('keydown', e => {
+    if (e.key === 'Escape') term.classList.add('fechado');
+  });
+}
+</script>
 
 <section class="chapter" aria-labelledby="c5"><span class="num" aria-hidden="true">05</span><h2 id="c5">Recupere sem olhar</h2><p class="lede">Responda primeiro; depois abra a resposta.</p></section>
 <div class="wide"><div class="quiz">
-  <details><summary>Qual é o filtro de cabimento que distingue a ADC de uma consulta prévia?</summary><p>A demonstração de <strong>controvérsia judicial relevante</strong> sobre a aplicação da disposição federal questionada.</p></details>
-  <details><summary>Uma lei estadual pode ser objeto de ADC no STF?</summary><p>Não. O objeto da ADC é lei ou ato normativo <strong>federal</strong>.</p></details>
-  <details><summary>Se o STF julga improcedente a ADC, isso significa que confirmou a lei?</summary><p>Não. Pelo caráter dúplice do julgamento, a improcedência da ADC corresponde à declaração de <strong>inconstitucionalidade</strong>.</p></details>
-  <details><summary>O que a cautelar suspende?</summary><p>Por maioria absoluta, suspende o julgamento dos processos que envolvam a aplicação da norma até o julgamento definitivo; não suspende automaticamente a vigência da lei.</p></details>
-</div></div>
+  <details><summary>Por que divergência doutrinária não basta para propor ADC?</summary><p>Porque o art. 14, III, da Lei nº 9.868/1999 exige <strong>controvérsia judicial relevante</strong>. Críticas doutrinárias não impedem a aplicação da lei nos tribunais; admitir ADC sem decisões judiciais conflitantes transformaria o STF em órgão consultivo do Legislativo.</p></details>
+  <details><summary>Por que o objeto da ADI é mais amplo do que o da ADC no STF?</summary><p>Pelo art. 102, I, <em>a</em>, da Constituição, a ADI alcança lei ou ato normativo <strong>federal ou estadual</strong>, ao passo que a ADC perante o STF restringe-se exclusivamente a <strong>lei ou ato normativo federal</strong>.</p></details>
+  <details><summary>O art. 13 da Lei nº 9.868/1999 ainda define quem pode propor ADC?</summary><p>Não. A EC nº 45/2004 revogou o § 4º do art. 103 da Constituição e estendeu à ADC todos os nove legitimados da ADI, tornando superada a lista restrita do art. 13 da Lei nº 9.868/1999.</p></details>
+  <details><summary>Uma ADI e uma ADC sobre o mesmo dispositivo podem ser julgadas procedentes ao mesmo tempo?</summary><p>Não. Pelo caráter ambivalente ("sinal trocado") e pelo art. 24 da Lei nº 9.868/1999, se o STF proclamar a constitucionalidade, a ADC é procedente e a ADI improcedente; se proclamar a inconstitucionalidade, ocorre o inverso.</p></details>
+  <details><summary>Qual é o papel do AGU na ADC e qual é a dúvida em caso de improcedência?</summary><p>Em regra, o AGU não é citado na ADC porque o autor já pede a confirmação da norma. Contudo, diante do risco de improcedência (declaração de inconstitucionalidade), discute-se se a falta de sua intimação não violaria o art. 103, § 3º, da Constituição, já que ele não tem legitimidade ativa.</p></details>
+  <details><summary>O que a medida cautelar na ADC suspende e o que ocorre se for indeferida?</summary><p>Por maioria absoluta (6 ministros), suspende o julgamento dos processos envolvendo a norma por até 180 dias na letra da lei, sem suspender a vigência da lei em si. Se for indeferida, não confirma a constitucionalidade nem gera efeito vinculante, não cabendo reclamação.</p></details>
+</div>
 <p class="note"><strong>Quer praticar com a lista completa do professor?</strong> <a href="revisao-adi-adc.html">Abra o roteiro de revisão de ADI e ADC</a> e tente responder antes de consultar cada aula.</p>
+</div>
 <nav class="endnav" aria-label="Aulas vizinhas"><a href="aula-29.html"><span>← Aula 29</span>Eficácia contra todos e efeito vinculante</a><a href="aula-31.html" style="text-align:right"><span>Aula 31 →</span>ADO e mandado de injunção</a></nav>
 <script src="assets/controle.js?v=f3b058afd3"></script>
 <script src="../../assets/offline.js" defer></script>
