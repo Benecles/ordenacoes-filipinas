@@ -100,6 +100,29 @@ bar: Aula 01 · As escolas jurídicas na Idade Média
  <figure class="wide-art" data-mobile="redraw" data-genre="mapa" data-does="traçar · o leitor aponta ou foca um trilho, a Magna Glosa ou o consilium → o mapa acende o percurso dessa fonte até o século XVI e esmaece o resto">
  <div class="d-only"><!--part mj01 {"mode":"hero"}--></div><div class="m-only"><!--part mj01 {"mode":"hero","portrait":true}--></div>
  </figure>
+<script>
+(()=>{
+ const svg=document.querySelector('.mj-hero figure svg[viewBox="0 0 296 1075"]');
+ if(!svg)return;
+ const fit=()=>{
+  const box=svg.getBoundingClientRect();
+  const rectInside=el=>{const r=el.getBoundingClientRect();return r.left>=box.left-1&&r.right<=box.right+1&&r.top>=box.top-1&&r.bottom<=box.bottom+1;};
+  for(const label of ['Cidades italianas · séc. XIV–XV','comentadores']){
+   const copies=[...svg.querySelectorAll('text')].filter(t=>t.textContent.trim()===label);
+   const fitted=copies.filter(rectInside);
+   if(fitted.length){
+    for(const copy of copies)if(!fitted.includes(copy))copy.setAttribute('display','none');
+    for(const copy of fitted){
+     copy.style.removeProperty('font-size');
+     if(innerWidth<=340)copy.style.fontSize='16.5px';
+    }
+   }
+  }
+ };
+ fit();
+ window.addEventListener('resize',fit,{passive:true});
+})();
+</script>
 </header>
 <main class="mj-body">
 <style>
