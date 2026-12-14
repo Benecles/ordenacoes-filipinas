@@ -1,6 +1,6 @@
 {
-"version":"aa5d7b867e19",
-"bytes":79584825,
+"version":"54b5bdf895ba",
+"bytes":79586267,
 "reader":296,
 "files":[
 "assets/backstage-egg.js",
@@ -1524,7 +1524,7 @@
 "assets/offline.js":"d0c763a9eb",
 "assets/plate.css":"b064b71b4f",
 "assets/search-index.json":"01fd71555a",
-"assets/search-prose.json":"e0496e05bb",
+"assets/search-prose.json":"054ff86bf0",
 "assets/study-deck.js":"880f4ec2bf",
 "assets/theme-toggle.js":"4a98d3aa29",
 "assets/turn.js":"7819d1d228",
@@ -1624,7 +1624,7 @@
 "courses/direito-constitucional-i/revisao-p1.html":"d3f337898a",
 "courses/direito-latino-americano/assets/curso.css":"1f678abaaf",
 "courses/direito-latino-americano/assets/curso.js":"7928ccf795",
-"courses/direito-latino-americano/aula-01.html":"d1b99d464e",
+"courses/direito-latino-americano/aula-01.html":"540a253ba5",
 "courses/direito-latino-americano/aula-02.html":"bbb378a0f6",
 "courses/direito-latino-americano/aula-03.html":"0b861ccf83",
 "courses/direito-latino-americano/aula-04.html":"2d3f280c63",
