@@ -1,6 +1,6 @@
 {
-"version":"b4904ab63927",
-"bytes":79597678,
+"version":"e39af23d9373",
+"bytes":79597570,
 "reader":296,
 "files":[
 "assets/backstage-egg.js",
@@ -1624,7 +1624,7 @@
 "courses/direito-constitucional-i/revisao-p1.html":"d3f337898a",
 "courses/direito-latino-americano/assets/curso.css":"1f678abaaf",
 "courses/direito-latino-americano/assets/curso.js":"7928ccf795",
-"courses/direito-latino-americano/aula-01.html":"8e5209c0fe",
+"courses/direito-latino-americano/aula-01.html":"540a253ba5",
 "courses/direito-latino-americano/aula-02.html":"bbb378a0f6",
 "courses/direito-latino-americano/aula-03.html":"0b861ccf83",
 "courses/direito-latino-americano/aula-04.html":"2d3f280c63",
