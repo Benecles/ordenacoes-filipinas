@@ -1,6 +1,6 @@
 {
-"version":"7f020a971062",
-"bytes":79597342,
+"version":"175ec3d26ecb",
+"bytes":79609579,
 "reader":296,
 "files":[
 "assets/backstage-egg.js",
@@ -1523,8 +1523,8 @@
 "assets/motion.js":"81dbcb664c",
 "assets/offline.js":"d0c763a9eb",
 "assets/plate.css":"b064b71b4f",
-"assets/search-index.json":"18dfa90a59",
-"assets/search-prose.json":"df4c4f835f",
+"assets/search-index.json":"69029ffc23",
+"assets/search-prose.json":"0f3b62d935",
 "assets/study-deck.js":"880f4ec2bf",
 "assets/theme-toggle.js":"4a98d3aa29",
 "assets/turn.js":"7819d1d228",
@@ -1777,7 +1777,7 @@
 "courses/teoria-geral-dos-contratos/aula-03-informacao.html":"b427071bdf",
 "courses/teoria-geral-dos-contratos/aula-03-silencio.html":"8a2d5822e5",
 "courses/teoria-geral-dos-contratos/aula-03.html":"da25bab606",
-"courses/teoria-geral-dos-contratos/aula-04-fundamentos.html":"27ab0ab009",
+"courses/teoria-geral-dos-contratos/aula-04-fundamentos.html":"d9cf6bcc42",
 "courses/teoria-geral-dos-contratos/aula-04.html":"c2b6c6263e",
 "courses/teoria-geral-dos-contratos/aula-05-garantias.html":"cfed018e01",
 "courses/teoria-geral-dos-contratos/aula-05.html":"3c2a4bdb95",
