@@ -1,48 +1,72 @@
 #!/usr/bin/env python3
-"""Every local link resolves: the file exists and, when it names a #fragment, an element with that id is in it.
-HOUSE T2.4 ("links and navigation work"). Added 17/11: a page merge left "aula-01.html#topica-ponte" pointing nowhere."""
-import re, sys
+"""Check local HTML links from the homepage and all course pages, including legacy lessons."""
+from functools import lru_cache
+from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 
-root = Path(__file__).resolve().parents[1]
-ids_cache = {}
-
-
-def ids(p):
-    if p not in ids_cache:
-        ids_cache[p] = set(re.findall(r'\bid="([^"]+)"', p.read_text(encoding='utf-8', errors='ignore')))
-    return ids_cache[p]
+ROOT = Path(__file__).resolve().parents[1]
 
 
-bad = 0
-shell = {('courses/' + str(s.relative_to(root / 'tools/shell/src/courses'))) for s in (root / 'tools/shell/src/courses').rglob('*.html')}
-warn = 0
+class Page(HTMLParser):
+    def __init__(self, source):
+        super().__init__()
+        self.links = []
+        self.anchors = set()
+        self.feed(source)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        if attributes.get("id"):
+            self.anchors.add(attributes["id"])
+        if tag == "a":
+            if attributes.get("name"):
+                self.anchors.add(attributes["name"])
+            if attributes.get("href"):
+                self.links.append(attributes["href"].strip())
 
 
-def flag(rel, msg):  # machine-built pages fail; legacy pages warn until they go through the line
-    global bad, warn
-    if str(rel) in shell or str(rel).endswith('index.html'):
-        bad += 1; print(f'FAIL {rel}: {msg}')
-    else:
-        warn += 1; print(f'WARN {rel}: {msg}')
+def check(root):
+    @lru_cache(maxsize=None)
+    def read(path):
+        return Page(path.read_text(encoding="utf-8", errors="replace"))
 
-pages = sorted((root / 'courses').rglob('*.html')) + [root / 'index.html']
-for page in pages:
-    html = page.read_text(encoding='utf-8', errors='ignore')
-    for href in re.findall(r'<a\b[^>]*\bhref="([^"]+)"', html):
-        if re.match(r'^(https?:|mailto:|javascript:|data:|//)', href) or "'+" in href:  # JS-built links aren't static
-            continue
-        path, _, frag = href.partition('#')
-        target = page if not path else (page.parent / unquote(path.split('?')[0])).resolve()
-        if target.is_dir():
-            target = target / 'index.html'
-        if target.suffix != '.html':
-            continue
-        rel = page.relative_to(root)
-        if not target.exists():
-            flag(rel, f'link to missing page {href}'); continue
-        if frag and frag not in ids(target):
-            flag(rel, f'link to missing anchor {href}')
-print(f"anchors: {'FAIL' if bad else 'PASS'} ({len(pages)} pages, {bad} dead link(s) on built pages, {warn} on legacy)")
-sys.exit(1 if bad else 0)
+    problems = []
+    pages = [root / "index.html", *sorted((root / "courses").rglob("*.html"))]
+    for page in pages:
+        for href in dict.fromkeys(read(page).links):
+            url = urlsplit(href)
+            if url.scheme or url.netloc:
+                continue
+            path = unquote(url.path)
+            if not path:
+                target = page
+            else:
+                base = root if path.startswith("/") else page.parent
+                target = (base / path.lstrip("/")).resolve()
+            if not target.is_relative_to(root):
+                continue
+            if target.is_dir():
+                target = target / "index.html"
+            if target.suffix.lower() not in (".html", ".htm"):
+                continue
+            name = unquote(url.fragment.split(":~:text=", 1)[0])
+            if not target.is_file():
+                problems.append((page.relative_to(root), "page", href))
+            elif name and name not in read(target).anchors:
+                problems.append((page.relative_to(root), "anchor", href))
+    return len(pages), problems
+
+
+def main():
+    count, problems = check(ROOT)
+    for page, kind, href in problems:
+        print(f"FAIL {page}: link to missing {kind} {href}")
+    status = "FAIL" if problems else "PASS"
+    print(f"anchors: {status} ({count} pages, {len(problems)} dead links)")
+    return int(bool(problems))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

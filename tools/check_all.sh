@@ -26,7 +26,7 @@ done
 python3 tools/fronts/check_front.py $slugs | grep -v '^WARN' || fail=1
 python3 tools/fronts/check_register_data.py $slugs | grep FAIL && fail=1
 python3 tools/shell/shell.py check || fail=1
-python3 tools/check_anchors.py | grep '^FAIL' ; python3 tools/check_anchors.py >/dev/null || fail=1   # every local link and #anchor resolves (HOUSE T2.4, 17/11)   # pages built from tools/shell/src: the frame is generated, never hand-edited
+python3 tools/check_anchors.py || fail=1
 python3 tools/anatomy_check.py | tail -1 | grep -q PASS || { python3 tools/anatomy_check.py | grep -v "^anatomy"; echo "FAIL anatomy (tools/anatomy_check.py)"; fail=1; }
 COURSE_FLOOR_BASE=${COURSE_FLOOR_BASE:-origin/main} python3 tools/check_course_floors.py processo-civil-i || fail=1
 python3 tools/proc_polish_verbatim.py . --bank tools/exam-bank/processo-verbatim-reference.json || fail=1
@@ -35,7 +35,7 @@ python3 tools/check_backstage_terms.py || fail=1
 python3 tools/check_data_does.py || fail=1
 python3 tools/lint/hover_reflow_lint.py | grep FAIL && fail=1   # hover never changes text metrics (03/12 jitter)
 python3 -m unittest discover -s tools/lint -p "test_*.py" >/dev/null 2>&1 || { python3 -m unittest discover -s tools/lint -p "test_*.py"; fail=1; }
-python3 -m unittest tools.test_lesson_check >/dev/null 2>&1 || { python3 -m unittest tools.test_lesson_check; fail=1; }
+python3 -m unittest tools.test_lesson_check tools.test_check_anchors >/dev/null 2>&1 || { python3 -m unittest tools.test_lesson_check tools.test_check_anchors; fail=1; }
 python3 tools/svg_breakout_check.py | grep -v PASS || true
 python3 tools/svg_breakout_check.py >/dev/null || fail=1
 # every shared script parses (backstage-egg.js shipped a bare comment on 15/10 and the home egg died silently)
