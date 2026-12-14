@@ -6,68 +6,333 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quando falta a norma que permite exercer um direito? · Controle de Constitucionalidade</title>
-<meta name="description" content="Aula 31 · ADO e mandado de injunção: como distinguir o controle objetivo da omissão e a tutela do direito inviabilizado pela falta de norma.">
+<meta name="description" content="Aula 31 · ADO e mandado de injunção: inconstitucionalidade por omissão, Lei nº 12.063/2009, ADI 3.682, evolução do MI nos MIs 107, 283, 670, 708 e 712 e Lei nº 13.300/2016.">
 <link rel="stylesheet" href="assets/controle.css?v=65abbf042f">
+<style>
+/* Aula 31 · omissão em abstrato vs. direito bloqueado */
+.autos-omissao,.mi-evolucao {margin:34px 0 0}
+.autos-omissao fieldset {min-inline-size:0;border:0;padding:0;margin:0}
+.autos-omissao legend,.mi-evolucao figcaption {font:700 21px/1.25 var(--sans);padding:0;margin:0 0 13px}
+.autos-omissao input {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.autos-omissao label {display:inline-flex;align-items:center;gap:9px;font:600 15px/1.2 var(--sans);padding:10px 14px 10px 0;margin:0 12px 0 0;cursor:pointer;border-bottom:2px solid var(--grid-major)}
+.autos-omissao label::before {content:"";width:11px;height:11px;border:1.5px solid currentColor;border-radius:50%;box-sizing:border-box}
+.autos-omissao input:checked+label {color:var(--conc);border-color:currentColor}
+#om-mi:checked+label {color:var(--dif)}
+.autos-omissao input:checked+label::before {background:currentColor;box-shadow:inset 0 0 0 2px var(--paper)}
+.autos-omissao input:focus-visible+label,.om-leitura .term:focus-visible,.prosa .term:focus-visible {outline:2px solid var(--ink);outline-offset:4px}
+.om-cena {display:grid;grid-template-columns:minmax(0,1.86fr) minmax(235px,1fr);align-items:center;gap:clamp(24px,4vw,60px);margin:6px 0 0}
+.om-cena svg,.mi-evolucao svg {display:block;width:100%;height:auto}
+.om-cena text,.mi-evolucao text {fill:var(--ink)}
+.om-mono {font:500 12px var(--mono);letter-spacing:.06em}
+.om-serif {font:italic 18px var(--serif)}
+.om-art {font:650 15px var(--sans)}
+.om-selo {font:700 11px var(--mono);letter-spacing:.08em}
+.om-box-solid {fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
+.om-box-dash {fill:var(--paper-2);stroke:var(--ink-2);stroke-width:1.4;stroke-dasharray:6 5}
+.om-resp-wash {fill:var(--conc-wash)}
+.om-resp-box {fill:none;stroke:var(--conc);stroke-width:1.5}
+.om-estado-ado {opacity:1}
+.om-estado-mi {opacity:0}
+#om-mi:checked~.om-cena .om-resp-wash {fill:var(--dif-wash)}
+#om-mi:checked~.om-cena .om-resp-box {stroke:var(--dif)}
+#om-mi:checked~.om-cena .om-estado-ado {opacity:0}
+#om-mi:checked~.om-cena .om-estado-mi {opacity:1}
+@media(prefers-reduced-motion:no-preference){.om-cena .om-resp-wash,.om-cena .om-resp-box,.om-cena .om-estado-ado,.om-cena .om-estado-mi{transition:fill .18s,stroke .18s,opacity .18s}}
+.om-estados {display:grid}
+.om-estados>div {grid-area:1/1;align-self:center}
+.om-estados h2 {font:710 clamp(22px,2.15vw,31px)/1.12 var(--sans);letter-spacing:-.02em;margin:0 0 11px;color:var(--conc)}
+.om-estados .st-mi h2 {color:var(--dif)}
+.om-estados p {font-size:18px;line-height:1.5;margin:0;max-width:39ch}
+#om-ado:checked~.om-cena .st-mi,#om-mi:checked~.om-cena .st-ado {visibility:hidden}
+.autos-omissao figcaption,.mi-evolucao .legenda {font:400 14px/1.5 var(--sans);color:var(--ink-2);max-width:74ch;margin:10px 0 0}
+.mi-evolucao {border:1.5px solid var(--ink);background:var(--paper);padding:20px 22px;margin:28px 0}
+.mi-evolucao figcaption {margin:0 0 4px}
+.mi-evolucao .sub {font:400 15px/1.45 var(--sans);color:var(--ink-2);margin:0 0 14px}
+.om-leitura {display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);gap:clamp(32px,6vw,92px);align-items:start}
+.om-leitura .prosa {width:100%;min-width:0;margin-inline:0}
+.om-leitura+.prosa {max-width:67ch}
+.om-margem {font:400 16px/1.5 var(--sans);border-top:2px solid var(--ink);color:var(--ink-2);padding:13px 0 0;margin:5px 0 20px}
+.om-margem .label {color:var(--ink)}
+.om-margem p {margin:9px 0 12px}
+.om-margem a {color:var(--conc);text-underline-offset:.19em}
+.prosa a,.fluxo a,.julgado a,.par a {text-decoration-thickness:1px;text-underline-offset:.2em}
+.om-leitura .prosa:last-child {max-width:none}
+.prosa .term,.fluxo .term,.par .term {text-decoration:underline dotted var(--ink-2) 1.5px;text-underline-offset:.22em;cursor:help;position:relative}
+.prosa .held,.fluxo .held,.par .held {color:var(--dif);font-weight:600}
+.prosa .limit,.fluxo .limit,.par .limit {color:var(--conc);font-weight:600}
+:is(.prosa,.fluxo,.par) .term:is(:hover,:focus,.open):not(.fechado)::after {content:attr(data-def);position:absolute;left:0;top:calc(100% + 8px);z-index:5;width:max-content;max-width:29ch;padding:10px 12px;background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--grid-major);font:400 16px/1.45 var(--serif);letter-spacing:0;white-space:normal}
+@media(max-width:800px) and (orientation:portrait){.om-cena,.om-leitura{display:block}.om-cena svg{max-width:630px}.om-estados{margin:8px 0 14px}.om-margem{margin:18px 0 27px;max-width:52ch}.autos-omissao label{padding-right:4px;margin-right:8px}.prosa .term:is(:hover,:focus,.open):not(.fechado)::after,.fluxo .term:is(:hover,:focus,.open):not(.fechado)::after,.par .term:is(:hover,:focus,.open):not(.fechado)::after{position:fixed;left:16px;right:16px;top:auto;bottom:16px;max-width:none;width:auto}}
+@media print{.autos-omissao label{display:none}.om-estados{display:block}.om-estados>div{visibility:visible!important;margin-bottom:10px}.om-leitura .term::after{display:none}.julgado,.mi-evolucao{break-inside:avoid}}
+.hero .titleblock {color:var(--ink)}
+</style>
 </head>
 <body>
 <nav class="topbar"><a href="index.html">← Controle de Constitucionalidade</a><span>Aula 31 de 36</span><button class="theme-toggle" type="button" aria-pressed="false" title="Alternar modo noite"><span class="tt-track" aria-hidden="true"><span class="tt-knob"></span></span><span class="tt-label">Modo noite</span></button></nav>
+
 <header class="hero">
   <div class="kicker label"><span>Programa · VI.3 ADO e mandado de injunção</span><span>UFRGS · DIR03027 · 2026/2</span></div>
   <h1><span class="split">A Constituição mandou.</span><span class="split">E a norma não veio.</span></h1>
-  <p class="deck">Quando o poder público deixa de editar uma norma necessária, há duas perguntas diferentes: a omissão frustra a Constituição em abstrato? Ou impede alguém de exercer um direito agora? A ADO responde à primeira; o mandado de injunção abre caminho para a segunda.</p>
-  <svg class="hero-fork figkit" viewBox="0 0 1080 150" role="img" aria-label="Uma folha tracejada, a norma que não veio, abre dois caminhos: a ADO para a omissão em abstrato; o mandado de injunção para o direito bloqueado"><path d="M20 30H228L240 42V126H20Z" style="fill:none;stroke:var(--ink-2);stroke-width:1.4;stroke-dasharray:6 5"/><text x="32" y="52" style="font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;fill:var(--ink-2)">A NORMA QUE NÃO VEIO</text><text x="270" y="58" style="font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">ADO</text><text x="330" y="58" style="font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.08em;fill:var(--ink)">a omissão frustra a Constituição, em abstrato</text><text x="270" y="108" style="font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">MI</text><text x="330" y="108" style="font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.08em;fill:var(--ink)">o direito de alguém está bloqueado, agora</text><path d="M244 52 H262 M244 102 H262" style="stroke:var(--ink);stroke-width:1.4"/><text x="900" y="84" text-anchor="middle" style="font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">QUEM PRECISA DA RESPOSTA?</text></svg>
+  <p class="deck">Quando o poder público deixa de editar uma regra exigida pela Constituição, o silêncio paralisa a própria força normativa do texto constitucional. A Constituição de 1988 criou duas respostas distintas: a ADO leva a omissão ao STF em abstrato; o mandado de injunção destrava o direito de quem ficou impedido de exercê-lo.</p>
+  <figure class="autos-omissao" data-genre="instrumento" data-does="alternar · o leitor compara a resposta objetiva da ADO com a tutela concretizadora do mandado de injunção diante da mesma lacuna normativa">
+    <fieldset>
+      <legend>Como o Judiciário responde quando falta a lei regulamentadora?</legend>
+      <input type="radio" name="via-omissao" id="om-ado" checked><label for="om-ado">Via abstrata · ADO</label>
+      <input type="radio" name="via-omissao" id="om-mi"><label for="om-mi">Via concreta · Mandado de Injunção</label>
+      <div class="om-cena">
+        <svg viewBox="0 0 684 278" role="img" aria-label="Três quadros ligam o comando do artigo 37, inciso VII, da Constituição, a lei específica ausente e a resposta judicial: na ADO, o STF declara a mora e dá ciência ao poder competente; no mandado de injunção, aplica a Lei 7.783/1989 aos servidores.">
+          <g transform="translate(14 26)">
+            <rect x="0" y="0" width="184" height="202" rx="2" class="om-box-solid"/>
+            <path d="M14 42H170" stroke="var(--grid-major)" stroke-width="1"/>
+            <text x="14" y="29" class="om-mono">CONSTITUIÇÃO</text>
+            <text x="14" y="68" class="om-serif">Direito de greve</text>
+            <text x="14" y="96" class="om-art">Art. 37, VII, CF</text>
+            <path d="M14 114h148m-148 11h120" stroke="var(--ink-2)" stroke-width="1.15"/>
+            <text x="14" y="156" class="om-mono">EXIGE LEI ESPECÍFICA</text>
+            <text x="14" y="176" class="om-mono">PARA OS SERVIDORES</text>
+          </g>
+          <path d="M198 127H226" stroke="var(--ink-2)" stroke-width="1.6"/>
+          <g transform="translate(226 26)">
+            <rect x="0" y="0" width="184" height="202" rx="2" class="om-box-dash"/>
+            <path d="M14 42H170" stroke="var(--grid-major)" stroke-width="1"/>
+            <text x="14" y="29" class="om-mono">LACUNA NORMATIVA</text>
+            <text x="14" y="68" class="om-serif">Inércia estatal</text>
+            <text x="14" y="96" class="om-art">Norma ausente</text>
+            <path d="M14 114h132m-132 11h94" stroke="var(--ink-2)" stroke-width="1.15" stroke-dasharray="4 4"/>
+            <text x="14" y="156" class="om-mono">SEM REGULAMENTAÇÃO</text>
+            <text x="14" y="176" class="om-mono">DESDE 1988</text>
+          </g>
+          <path d="M410 127H438" stroke="var(--ink-2)" stroke-width="1.6"/>
+          <g transform="translate(438 26)">
+            <rect x="0" y="0" width="232" height="202" rx="2" class="om-box-solid"/>
+            <path d="M14 42H218" stroke="var(--grid-major)" stroke-width="1"/>
+            <rect x="12" y="96" width="208" height="44" class="om-resp-wash"/>
+            <g class="om-estado-ado">
+              <text x="14" y="29" class="om-mono">STF · ART. 103, § 2º</text>
+              <text x="14" y="68" class="om-serif">Processo objetivo</text>
+              <text x="20" y="114" class="om-art">Autor: rol do art. 103</text>
+              <text x="20" y="132" class="om-mono">FOCO: A OMISSÃO</text>
+            </g>
+            <g class="om-estado-mi">
+              <text x="14" y="29" class="om-mono">MIs 670, 708 E 712</text>
+              <text x="14" y="68" class="om-serif">Tutela do direito</text>
+              <text x="20" y="114" class="om-art">Autor: titular / sindicato</text>
+              <text x="20" y="132" class="om-mono">FOCO: O EXERCÍCIO</text>
+            </g>
+            <rect x="14" y="152" width="204" height="32" rx="2" class="om-resp-box"/>
+            <g class="om-estado-ado">
+              <text x="116" y="172" text-anchor="middle" class="om-selo" fill="var(--conc)" data-color-role="decided">DECLARA MORA + CIÊNCIA</text>
+            </g>
+            <g class="om-estado-mi">
+              <text x="116" y="172" text-anchor="middle" class="om-selo" fill="var(--dif)" data-color-role="decided">APLICA LEI 7.783/1989</text>
+            </g>
+          </g>
+          <g class="om-estado-ado">
+            <text x="342" y="260" text-anchor="middle" class="om-mono" fill="var(--conc)" data-color-role="decided">ADO · CONTROLE ABSTRATO DA INÉRCIA NORMATIVA</text>
+          </g>
+          <g class="om-estado-mi">
+            <text x="342" y="260" text-anchor="middle" class="om-mono" fill="var(--dif)" data-color-role="decided">MANDADO DE INJUNÇÃO · VIABILIZAÇÃO CONCRETA DO DIREITO</text>
+          </g>
+        </svg>
+        <div class="om-estados" aria-live="polite">
+          <div class="st-ado"><h2>A omissão em si vai ao STF</h2><p>Um legitimado do art. 103 pede a declaração objetiva de inconstitucionalidade por omissão. O Tribunal reconhece a mora e dá ciência ao Poder competente — ou fixa prazo ao órgão administrativo.</p></div>
+          <div class="st-mi"><h2>O direito bloqueado pede solução imediata</h2><p>O titular do direito ou o sindicato mostra que a falta da lei impede a greve. Nos MIs 670, 708 e 712, o STF determinou a aplicação provisória da lei de greve privada enquanto persistir a lacuna.</p></div>
+        </div>
+      </div>
+    </fieldset>
+    <figcaption>Diante da mesma lacuna constitucional, a ADO e o mandado de injunção respondem a perguntas diferentes.</figcaption>
+  </figure>
   <div class="titleblock label" role="list">
-    <div role="listitem">Leitura<b>≈ 9 min</b></div>
+    <div role="listitem">Leitura<b>≈ 20 min</b></div>
     <div role="listitem">Antes<b>Aula 30 · ADC</b></div>
     <div role="listitem">Depois<b>Aula 32 · ADPF</b></div>
-    <div role="listitem">Questão<b>Quem precisa da resposta?</b></div>
+    <div role="listitem">Questão<b>Qual via destrava a omissão?</b></div>
   </div>
 </header>
 
-<section class="chapter" aria-labelledby="c1"><span class="num" aria-hidden="true">01</span><h2 id="c1">Quem precisa da tutela</h2><p class="lede">O ponto de partida é o que a falta de lei impede e quem pode levar o problema ao Judiciário.</p></section>
+<section class="chapter" aria-labelledby="c1"><span class="num" aria-hidden="true">01</span><h2 id="c1">Quando o silêncio do Estado viola a Constituição?</h2><p class="lede">Legislar, em regra, é uma escolha política do Parlamento. A inconstitucionalidade por omissão só nasce quando a Constituição impõe um dever específico de agir e o poder público não o cumpre.</p></section>
 <div class="wide">
-  <div class="chave"><span class="label">Pergunta de escolha</span>O pedido busca corrigir uma omissão que frustra a Constituição em si? A via é a ADO. Busca permitir que uma pessoa ou grupo exerça um direito constitucional inviabilizado pela falta da norma? A via é o mandado de injunção.</div>
+  <div class="om-leitura">
+    <div class="prosa">
+      <p>O <a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art37vii">art. 37, VII, da Constituição</a> garante aos servidores públicos civis o direito de greve, exercido "nos termos e nos limites definidos em lei específica". Passaram-se décadas após 1988 — mesmo depois de a Emenda Constitucional nº 19/1998 substituir a exigência de lei complementar pela de lei ordinária — sem que o Congresso aprovasse essa norma. Em 1994, no julgamento do MI 20-DF, o STF entendeu que se tratava de <span class="term" tabindex="0" data-def="Norma constitucional que depende de regulamentação infraconstitucional para produzir seus efeitos plenos na prática." aria-description="Norma constitucional que depende de regulamentação infraconstitucional para produzir seus efeitos plenos na prática.">norma de eficácia limitada</span> e apenas comunicou a mora ao Legislativo. Entre 2006 e 2007, ao julgar os MIs 670/ES, 708/DF e 712/PA, a Corte reverteu essa postura diante do quadro de insegurança criado por greves sem regra legal e mandou aplicar provisoriamente a <a href="https://www.planalto.gov.br/ccivil_03/leis/l7783.htm">Lei nº 7.783/1989</a> aos servidores públicos.</p>
+      <p>O problema de fundo atravessa a história constitucional brasileira. Como observa Luís Roberto Barroso, desde a Carta Imperial de 1824 — que prometia igualdade perante a lei sob a escravidão — até a Constituição de 1969 — que prometia colônias de férias e clínicas de repouso a todos os trabalhadores —, uma marca recorrente foi a <strong>insinceridade normativa</strong>. Ao optar em 1988 por uma <span class="term" tabindex="0" data-def="Constituição que, além de organizar o poder político, fixa metas, direitos sociais e deveres concretos de atuação para os poderes públicos." aria-description="Constituição que, além de organizar o poder político, fixa metas, direitos sociais e deveres concretos de atuação para os poderes públicos.">Constituição dirigente</span>, o constituinte enfrentou a inefetividade criando dois remédios contra a inércia: a <strong>ação direta de inconstitucionalidade por omissão (ADO)</strong>, no plano abstrato (art. 103, § 2º), e o <strong>mandado de injunção (MI)</strong>, no plano concreto (art. 5º, LXXI).</p>
+    </div>
+    <aside class="om-margem">
+      <span class="label">Raízes no direito comparado</span>
+      <p>Em 1911, Hans Kelsen ainda negava um dever jurídico do Estado de legislar. A virada veio com a Lei Fundamental de Bonn (1949), que vinculou expressamente o legislador aos direitos fundamentais.</p>
+      <p>Em 1957 e 1958, o Tribunal Constitucional alemão desenvolveu a declaração de incompatibilidade sem pronúncia de nulidade (<i lang="de">Unvereinbarerklärung</i>) e o apelo ao legislador (<i lang="de">Appellentscheidung</i>). Mais tarde, o art. 283 da Constituição portuguesa de 1976 inspirou diretamente a fiscalização abstrata da omissão no Brasil.</p>
+    </aside>
+  </div>
+
+  <div class="prosa">
+    <p>Nem todo silêncio do Parlamento ou do Executivo configura omissão inconstitucional. Em regra, editar uma lei ou escolher o momento de agir pertence à discricionariedade política dos representantes eleitos. A violação negativa da Constituição exige o descumprimento de um dever normativo concreto imposto por preceitos de eficácia limitada ("lei complementar organizará", "na forma da lei") ou por decisões constitucionais fundamentais. E a omissão controlável é sempre <strong>normativa</strong>: omissões administrativas isoladas combatem-se por mandado de segurança ou ação civil pública, e omissões judiciais resolvem-se no sistema recursal (Barroso; STF, ADI 19).</p>
+    <p>Mesmo quando há projetos em tramitação, o atraso prolongado pode caracterizar omissão inconstitucional. Em 9 de maio de 2007, ao julgar a <strong>ADI 3.682</strong> (rel. Min. Gilmar Mendes), proposta pela Assembleia Legislativa de Mato Grosso, o STF reconheceu que a <i lang="la"><span class="term" tabindex="0" data-def="Inércia das Casas Legislativas em votar e deliberar dentro de prazo razoável sobre projetos já apresentados." aria-description="Inércia das Casas Legislativas em votar e deliberar dentro de prazo razoável sobre projetos já apresentados.">inertia deliberandi</span></i> do Congresso por mais de dez anos após a EC nº 15/1996 — que exigia lei complementar federal para criação, incorporação, fusão e desmembramento de municípios — configurava mora inconstitucional.</p>
+  </div>
+
+  <blockquote class="law">
+    <cite>STF · ADI 1.458-DF (RDA 206:248, 1996) · Rel. Min. Celso de Mello</cite>
+    "Se o Estado deixar de adotar as medidas necessárias à realização concreta dos preceitos da Constituição, em ordem a torná-los efetivos, operantes e exeqüíveis, abstendo-se, em conseqüência, de cumprir o dever de prestação que a Constituição lhe impôs, incidirá em violação negativa do texto constitucional. Desse <em>non facere</em>, ou <em>non praestare</em>, resultará a inconstitucionalidade por omissão, que pode ser total, quando é nenhuma a providência adotada, ou parcial, quando é insuficiente a medida efetivada pelo Poder Público."
+  </blockquote>
+
   <div class="par">
-    <div class="regra"><span class="label conc">ADO · controle objetivo</span><p>Examina se um órgão ou Poder deixou de cumprir um <strong>dever constitucional de legislar</strong> ou de adotar uma providência administrativa necessária para tornar efetiva uma norma constitucional. A omissão pode ser total ou parcial.</p><p>O processo defende a força da Constituição como um todo. O autor não precisa demonstrar que o direito de uma pessoa específica ficou bloqueado.</p></div>
-    <div class="excecao"><span class="label">MI · tutela do direito inviabilizado</span><p>Protege o exercício de <strong>direitos e liberdades constitucionais</strong> e das prerrogativas de nacionalidade, soberania e cidadania quando a falta total ou parcial de norma regulamentadora torna esse exercício inviável.</p><p>Quem impetra afirma ser titular do direito afetado, sozinho ou por uma via coletiva prevista em lei, e aponta o poder, órgão ou autoridade responsável por editar a norma.</p></div>
+    <div class="regra"><span class="label conc">Omissão total (ou absoluta)</span><p>O legislador ou administrador não edita norma alguma para cumprir o comando constitucional. Foi o caso do art. 192, § 3º, sobre taxa de juros reais (antes de ser revogado pela EC nº 40/2003, ADI 4-DF) e da ausência de lei específica para a greve no serviço público (art. 37, VII).</p></div>
+    <div class="excecao"><span class="label">Omissão parcial (própria ou relativa)</span><p>Existe norma editada, mas insuficiente diante do texto constitucional (como um salário mínimo abaixo das necessidades do art. 7º, IV) ou discriminatória por conceder benefício a um grupo excluindo outro em violação à isonomia. Para Dimitri Dimoulis e Soraya Lunardi, porém, diante dos destinatários excluídos a violação já é completa, assim como subtrair parte do caixa não constitui "furto parcial".</p></div>
   </div>
 </div>
 
-<section class="chapter" aria-labelledby="c2"><span class="num conc" aria-hidden="true">02</span><h2 id="c2">Dois caminhos, dois tipos de pedido</h2><p class="lede">A falta de norma é comum aos dois instrumentos. Legitimidade, prova e tipo de resposta revelam a diferença.</p></section>
+<section class="chapter" aria-labelledby="c2"><span class="num conc" aria-hidden="true">02</span><h2 id="c2">ADO: o controle abstrato da omissão na Lei nº 12.063/2009</h2><p class="lede">Durante vinte e um anos, a ação direta por omissão tramitou sem lei própria. A Lei nº 12.063/2009 incorporou o procedimento à Lei nº 9.868/1999 e abriu espaço para liminares excepcionais.</p></section>
 <div class="wide">
+  <div class="prosa">
+    <p>Curiosamente, o texto da Constituição de 1988 sequer traz o nome "ação direta de inconstitucionalidade por omissão". O instituto resulta da leitura combinada do art. 102, I, <em>a</em>, com o art. 103, § 2º. Até outubro de 2008, o próprio STF autuava os pedidos de omissão dentro da numeração comum das ADIs — motivo pelo qual a decisão paradigmática de 2007 leva o número ADI 3.682. A regulamentação específica só veio com a <a href="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/lei/l12063.htm">Lei nº 12.063, de 27 de outubro de 2009</a>, que inseriu o Capítulo II-A (arts. 12-A a 12-H) na <a href="https://www.planalto.gov.br/ccivil_03/leis/l9868.htm#art12a">Lei nº 9.868/1999</a>.</p>
+    <p>Em casos de omissão parcial — nos quais há uma lei vigente, porém incompleta —, Gilmar Mendes e Paulo Gonet Branco destacam que ADI e ADO acabam incidindo substancialmente sobre o mesmo defeito. Ainda assim, o STF entende que não cabe ao Tribunal converter de ofício uma ação na outra por causa da diversidade de pedidos.</p>
+  </div>
+
   <ol class="fluxo">
-    <li class="conc"><b>Se for ADO: identifique o comando frustrado</b>O legitimado do art. 103 da Constituição aponta qual norma constitucional depende de providência legislativa ou administrativa e descreve a omissão total ou parcial. A inicial reúne elementos que mostrem a mora.</li>
-    <li><b>Localize o responsável e a espécie da omissão</b>A falta pode estar em uma lei que nunca foi editada, em regulamentação insuficiente ou em providência administrativa constitucionalmente exigida. ADO não é via para reclamar apenas da má aplicação de uma lei já existente.</li>
-    <li class="dif"><b>Se for MI: demonstre o bloqueio do direito</b>O impetrante relaciona o direito constitucional, a norma que falta e o modo como a omissão impede seu exercício. O polo passivo é ocupado por quem tem atribuição para regulamentar.</li>
-    <li class="conc"><b>Peça a resposta adequada</b>Na ADO, o STF reconhece a mora e comunica o Poder competente; se a omissão é administrativa, a regra legal é prazo de 30 dias, salvo prazo razoável excepcionalmente fixado. No MI, o tribunal pode fixar prazo e estabelecer condições temporárias para o exercício do direito, se a norma ainda não vier.</li>
+    <li class="conc"><b>Legitimidade e objeto da ADO (arts. 12-A e 12-B)</b>Podem propor ADO todos os nove legitimados do art. 103 da Constituição, observada a <span class="term" tabindex="0" data-def="Vínculo concreto entre o tema da omissão impugnada e as finalidades institucionais do legitimado especial (Governadores, Mesas estaduais/CLDF, confederações e entidades de classe)." aria-description="Vínculo concreto entre o tema da omissão impugnada e as finalidades institucionais do legitimado especial (Governadores, Mesas estaduais/CLDF, confederações e entidades de classe).">pertinência temática</span> pelos legitimados especiais. Embora parte dos autores públicos também tenha iniciativa legislativa, a ADO permite que um legitimado fiscalize a inércia de outro órgão — como um Governador questionando mora do Congresso. O objeto abrange omissão legislativa federal ou estadual em face da Constituição Federal e omissão normativa administrativa; <span class="limit">omissões municipais ficam fora da ADO no STF</span>.</li>
+    <li><b>Petição inicial, agravo e indisponibilidade (arts. 12-B a 12-D)</b>A inicial deve indicar especificamente a omissão total ou parcial (legislativa ou administrativa) e o pedido, com cópia dos documentos comprobatórios e procuração específica quando cabível. Petição inepta, não fundamentada ou manifestamente improcedente é indeferida liminarmente pelo relator, cabendo agravo em cinco dias (art. 12-C). Proposta a ADO, não se admite desistência (art. 12-D), e o STF julga com <span class="term" tabindex="0" data-def="O STF não fica restrito aos artigos constitucionais invocados na inicial: pode aferir a omissão inconstitucional à luz de toda a Constituição." aria-description="O STF não fica restrito aos artigos constitucionais invocados na inicial: pode aferir a omissão inconstitucional à luz de toda a Constituição.">causa de pedir aberta</span>.</li>
+    <li class="dif"><b>Informações, AGU facultativo e vista ao PGR (art. 12-E)</b>Aplicam-se subsidiariamente as regras da ADI: o órgão responsável pela omissão presta informações em 30 dias, e os demais legitimados do art. 103 podem apresentar manifestação escrita e memoriais nesse mesmo prazo (§ 1º). Como não há texto legal a defender na omissão total, o art. 12-E, § 2º faculta ao relator ouvir o AGU em 15 dias — com parecer livre, e não necessariamente defensivo da inércia —, embora Dimoulis e Lunardi observem que na omissão parcial a oitiva torna-se obrigatória por haver lei em exame. O PGR tem vista obrigatória por 15 dias quando não for o autor (§ 3º).</li>
+    <li class="conc"><b>Medida cautelar excepcional (arts. 12-F e 12-G)</b>Antes de 2009, o STF rejeitava cautelar em ADO por entender que o mérito se resumia à ciência da mora (ADI 267). A Lei nº 12.063/2009 passou a admiti-la em caso de <strong>excepcional urgência e relevância</strong>, por maioria absoluta (seis votos, com presença mínima de oito ministros), após ouvir em cinco dias as autoridades responsáveis pela omissão e, se indispensável, o PGR em três dias. A liminar permite suspender a norma com omissão parcial, suspender processos judiciais ou administrativos, ou adotar "outra providência" — hipótese criticada por Dimoulis e Lunardi quando o STF, em 2013, autorizou liminarmente a sobrevida temporária de lei inconstitucional sobre repasse de verbas aos Estados.</li>
   </ol>
-  <p class="note">Na ADO, a cautelar exige excepcional urgência e relevância, por maioria absoluta. Pode suspender uma norma questionada em caso de omissão parcial, processos ou procedimentos, ou adotar outra providência adequada. No MI, a lei disciplina a resposta de mérito nos arts. 8º e 9º; o rito é informado subsidiariamente pelas regras aplicáveis.</p>
-</div>
 
-<section class="chapter" aria-labelledby="c3"><span class="num mix" aria-hidden="true">03</span><h2 id="c3">A decisão não tem o mesmo alcance</h2><p class="lede">O tipo de processo também determina quem recebe o efeito prático da decisão.</p></section>
-<div class="wide">
-  <div class="par">
-    <div class="regra"><span class="label conc">ADO</span><p>Declarada a omissão, o órgão competente recebe ciência para adotar as providências necessárias. Para órgão administrativo, a Lei 9.868/1999 prevê 30 dias, admitindo prazo razoável maior em situação excepcional. Para omissão legislativa, a Constituição não fixa automaticamente o mesmo prazo de 30 dias.</p><p>Como o processo é objetivo, a resposta não depende de demonstrar um dano individual. O STF pode fixar prazo razoável ao legislador nas circunstâncias reconhecidas pela jurisprudência, sem converter isso em prazo constitucional universal.</p></div>
-    <div class="excecao"><span class="label">Mandado de injunção</span><p>A decisão tem, em regra, efeito entre as partes e dura até a norma regulamentadora. O tribunal reconhece a mora, pode determinar prazo e estabelece as condições para o titular exercer o direito ou buscar ação própria se a mora persistir.</p><p>O efeito pode ser estendido a outras pessoas quando isso for inerente ou indispensável ao direito; casos análogos também podem receber extensão nas condições previstas em lei.</p></div>
-  </div>
-  <p class="note">O MI não autoriza o Judiciário a escrever qualquer política pública que pareça conveniente. A solução provisória deve enfrentar a inviabilidade causada pela omissão identificada e permanecer vinculada ao direito constitucional reclamado.</p>
-</div>
-
-<section class="chapter" aria-labelledby="c4"><span class="num" aria-hidden="true">04</span><h2 id="c4">Exemplo comum: direito de greve no serviço público</h2><p class="lede">A Constituição reconhece o direito e prevê que seu exercício será definido por lei específica. A falta da regulamentação permite enxergar os dois instrumentos lado a lado.</p></section>
-<div class="wide">
-  <div class="caso"><span class="label">Aplicação</span>Uma entidade sindical que satisfaça os requisitos legais representa servidores cujo exercício do direito de greve está inviabilizado pela falta da lei prevista no art. 37, VII, da Constituição. Em mandado de injunção coletivo, ela pede uma resposta que permita aos integrantes do grupo exercer o direito enquanto a mora persistir. O STF reconheceu a omissão nos MIs 670, 708 e 712 e determinou, com adaptações, a aplicação da Lei 7.783/1989 ao serviço público. Como regra, a decisão injuncional alcança as partes; a Lei 13.300/2016 admite extensão quando isso for inerente ou indispensável ao exercício do direito. A solução dos MIs 670, 708 e 712 não significa que toda decisão tenha alcance universal.<br><br>Em paralelo, um legitimado do art. 103 poderia propor ADO para obter o reconhecimento objetivo da omissão e a ciência ao órgão competente. O foco do pedido muda: na ADO, a omissão constitucional; no MI, o direito concreto que a falta de norma bloqueou.</div>
-  <div class="par">
-    <div class="regra"><span class="label conc">A pergunta da ADO</span><p>Qual comando constitucional exige regulamentação, quem deveria agir e qual omissão mantém a Constituição sem efetividade?</p></div>
-    <div class="excecao"><span class="label">A pergunta do MI</span><p>Qual direito do impetrante não pode ser exercido, qual norma falta e que condição provisória remove esse bloqueio?</p></div>
+  <div class="om-leitura">
+    <div class="prosa">
+      <p>Na decisão definitiva de mérito (quórum de oito presentes e maioria absoluta, arts. 12-H e 22), os efeitos mudam conforme o destinatário da mora. Tratando-se de <strong>órgão administrativo</strong>, o art. 103, § 2º, da Constituição determina que a omissão seja suprida em <strong>30 dias</strong> — ordem cujo descumprimento gera responsabilização funcional e eventual dever de indenizar. O art. 12-H, § 1º, da Lei nº 9.868/1999 acrescentou que o STF pode fixar "prazo razoável" excepcional segundo o interesse público, solução criticada na doutrina por flexibilizar um limite constitucional expresso.</p>
+      <p>Quando o destinatário é o <strong>Poder Legislativo</strong> (ou outro titular de iniciativa privativa, como tribunais ou o PGR), o comando constitucional determina apenas que seja dada <strong>ciência</strong> para as providências necessárias, sem fixar prazo automático, em respeito à separação dos Poderes. Na ADI 3.682, contudo, diante de mais de uma década de inércia sobre a criação de municípios, o STF estabeleceu o prazo razoável de 18 meses para a deliberação legislativa — <span class="limit">medida rara na prática da Corte</span>: entre 1988 e 2009, das 29 ADOs julgadas procedentes, apenas uma fixou prazo ao Congresso.</p>
+    </div>
+    <aside class="om-margem">
+      <span class="label">ADO nos Estados e recursos</span>
+      <p>Por simetria à ADI estadual (art. 125, § 2º, CF), a doutrina majoritária admite que Constituições estaduais prevejam ADO perante o Tribunal de Justiça contra omissões estaduais ou municipais diante da Carta do Estado (como fazem São Paulo e Rio de Janeiro).</p>
+      <p>Da decisão final de mérito da ADO no STF não cabe recurso nem ação rescisória, ressalvados embargos de declaração (art. 26; art. 12-H, § 2º).</p>
+    </aside>
   </div>
 </div>
+
+<section class="chapter" aria-labelledby="c3"><span class="num" aria-hidden="true">03</span><h2 id="c3">Mandado de injunção: da comunicação inócua à tutela concretizadora</h2><p class="lede">Previsto no art. 5º, LXXI, para proteger liberdades e prerrogativas bloqueadas pela falta de norma, o mandado de injunção levou quase três décadas até ser regulado pela Lei nº 13.300/2016.</p></section>
+<div class="wide">
+  <div class="prosa">
+    <p>O <a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art5lxxi">art. 5º, LXXI, da Constituição</a> assegura o mandado de injunção sempre que a falta de norma regulamentadora torne inviável o exercício dos direitos e liberdades constitucionais e das prerrogativas inerentes à nacionalidade, à soberania e à cidadania. Nascido na Constituinte a partir da preocupação com a efetividade de direitos sociais como a educação, o instituto tem caráter <strong>subjetivo e concreto</strong>: não serve para fiscalizar omissões em abstrato, mas para remover o obstáculo que impede uma pessoa ou um grupo determinado de fruir um direito seu.</p>
+    <p>Por quase vinte e oito anos, o mandado de injunção operou sem lei própria, guiado exclusivamente pela jurisprudência do STF até o advento da <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/lei/l13300.htm">Lei nº 13.300, de 23 de junho de 2016</a>. Nesse período, a jurisprudência percorreu três fases distintas, todas incorporadas ou refinadas pela legislação de 2016.</p>
+  </div>
+
+  <figure class="mi-evolucao" data-genre="linha-do-tempo" data-does="acompanhar · o leitor percorre a mudança de entendimento do STF entre 1989 e a Lei nº 13.300/2016">
+    <figcaption>A virada jurisprudencial no mandado de injunção (1989–2016)</figcaption>
+    <p class="sub">Da simples declaração de mora em 1989 à fixação de regras provisórias que viabilizam o exercício do direito.</p>
+    <svg viewBox="0 0 840 238" role="img" aria-label="Linha do tempo em quatro marcos: 1989 no MI 107-QO, posição não-concretista apenas declarando a mora; 1991 e 1992 nos MIs 283 e 232, posição concretista intermediária fixando prazo e garantindo indenização ou imunidade; 2006 e 2007 nos MIs 670, 708 e 712, concretista geral aplicando a Lei 7.783/1989 à greve pública; e 2016 com a Lei 13.300 codificando prazo razoável, condições de exercício e extensão de efeitos.">
+      <line x1="56" y1="74" x2="784" y2="74" stroke="var(--ink)" stroke-width="2"/>
+
+      <circle cx="98" cy="74" r="8" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/>
+      <text x="98" y="24" text-anchor="middle" class="om-mono">1989</text>
+      <text x="98" y="44" text-anchor="middle" class="om-mono">MI 107-QO</text>
+      <text x="98" y="108" text-anchor="middle" class="om-art">Não-concretista</text>
+      <text x="98" y="130" text-anchor="middle" class="om-mono" fill="var(--conc)" data-color-role="limit">APENAS COMUNICA</text>
+      <text x="98" y="158" text-anchor="middle" class="om-mono">Declara a mora</text>
+      <text x="98" y="176" text-anchor="middle" class="om-mono">e dá ciência</text>
+      <text x="98" y="194" text-anchor="middle" class="om-mono">ao Congresso</text>
+
+      <circle cx="308" cy="74" r="8" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/>
+      <text x="308" y="24" text-anchor="middle" class="om-mono">1991–1992</text>
+      <text x="308" y="44" text-anchor="middle" class="om-mono">MIs 283 e 232</text>
+      <text x="308" y="108" text-anchor="middle" class="om-art">Intermediária</text>
+      <text x="308" y="130" text-anchor="middle" class="om-mono" fill="var(--dif)" data-color-role="decided">PRAZO + SANÇÃO</text>
+      <text x="308" y="158" text-anchor="middle" class="om-mono">Fixa prazo ao</text>
+      <text x="308" y="176" text-anchor="middle" class="om-mono">legislador; vencido,</text>
+      <text x="308" y="194" text-anchor="middle" class="om-mono">protege o autor</text>
+
+      <circle cx="524" cy="74" r="8" fill="var(--conc)" stroke="var(--conc)" stroke-width="2.2"/>
+      <text x="524" y="24" text-anchor="middle" class="om-mono">2006–2007</text>
+      <text x="524" y="44" text-anchor="middle" class="om-mono">MIs 670, 708, 712</text>
+      <text x="524" y="108" text-anchor="middle" class="om-art">Concretista geral</text>
+      <text x="524" y="130" text-anchor="middle" class="om-mono" fill="var(--dif)" data-color-role="decided">NORMA PROVISÓRIA</text>
+      <text x="524" y="158" text-anchor="middle" class="om-mono">Aplica Lei 7.783/89</text>
+      <text x="524" y="176" text-anchor="middle" class="om-mono">à greve no</text>
+      <text x="524" y="194" text-anchor="middle" class="om-mono">serviço público</text>
+
+      <circle cx="740" cy="74" r="8" fill="var(--dif)" stroke="var(--dif)" stroke-width="2.2"/>
+      <text x="740" y="24" text-anchor="middle" class="om-mono">2016</text>
+      <text x="740" y="44" text-anchor="middle" class="om-mono">LEI Nº 13.300</text>
+      <text x="740" y="108" text-anchor="middle" class="om-art">Marco legal</text>
+      <text x="740" y="130" text-anchor="middle" class="om-mono" fill="var(--dif)" data-color-role="decided">REGIME CODIFICADO</text>
+      <text x="740" y="158" text-anchor="middle" class="om-mono">Arts. 8º e 9º:</text>
+      <text x="740" y="176" text-anchor="middle" class="om-mono">condições e extensão</text>
+      <text x="740" y="194" text-anchor="middle" class="om-mono">ultra partes / erga omnes</text>
+    </svg>
+    <p class="legenda">Fonte: evolução jurisprudencial descrita em Mendes e Branco (2023, cap. 10, VII) e Lei nº 13.300/2016.</p>
+  </figure>
+
+  <div class="julgados">
+    <article class="julgado">
+      <header><b>MI 107-QO (1989) · MI 283 (1991) · MI 232 (1992)</b><span>Do aviso à reparação concreta</span></header>
+      <div class="corpo"><p>No MI 107 (oficial do Exército, art. 42, § 9º), o STF afastou a edição de regra concreta pelo juiz e equiparou os efeitos do MI aos da ADO. Dois anos depois, no MI 283 (rel. Min. Sepúlveda Pertence, reparação econômica a atingidos por portarias reservadas de 1964, art. 8º, § 3º, ADCT), deu ao Congresso 45 dias mais 15 de sanção, facultando ao impetrante liquidação por perdas e danos caso a lei não viesse. No MI 232 (rel. Min. Moreira Alves), fixou seis meses para regulamentar a imunidade de entidades beneficentes (art. 195, § 7º), garantindo a fruição direta da imunidade após o prazo.</p></div>
+      <div class="tese">A omissão persistente deixou de premiar o devedor público às custas do titular do direito.</div>
+    </article>
+    <article class="julgado dif">
+      <header><b>MIs 670/ES, 708/DF e 712/PA (2006–2007)</b><span>Greve dos servidores públicos</span></header>
+      <div class="corpo"><p>Nos votos dos ministros Gilmar Mendes e Eros Grau, o STF reconheceu que quase duas décadas de inércia criavam uma "lei da selva" prejudicial tanto a servidores quanto a cidadãos dependentes de serviços essenciais. Sem substituir definitivamente o legislador, o Tribunal determinou a aplicação provisória da Lei nº 7.783/1989, com adaptações para serviços inadiáveis (art. 11) e regras de competência baseadas na Lei nº 7.701/1988.</p></div>
+      <div class="tese">Adotou-se solução normativa e concretizadora provisória até o Congresso aprovar a lei específica.</div>
+    </article>
+  </div>
+
+  <div class="om-leitura">
+    <div class="prosa">
+      <p>A Lei nº 13.300/2016 consolidou esse percurso e disciplinou as duas vias do instituto. Cabe <strong>mandado de injunção individual</strong> a pessoas naturais ou jurídicas que se afirmem titulares dos direitos bloqueados (art. 3º), e <strong>mandado de injunção coletivo</strong> ao Ministério Público, a partido político com representação no Congresso, a organização sindical, entidade de classe ou associação em funcionamento há pelo menos um ano, e à Defensoria Pública (art. 12). Ao contrário da ADO, a competência não é exclusiva do STF: cabe ao Supremo quando a atribuição da norma faltante for de autoridades federais de cúpula (art. 102, I, <em>q</em>), cabendo a outros tribunais nos demais casos.</p>
+      <p>Reconhecida a mora legislativa (total ou parcial), o art. 8º autoriza o Judiciário a fixar prazo razoável para o impetrado editar a norma e, se não for atendido, <span class="held">estabelecer as condições de exercício do direito</span> ou autorizar ação própria. Pelo art. 9º, a decisão tem eficácia subjetiva limitada às partes em regra (<i lang="la">inter partes</i>), até o advento da lei, mas pode receber eficácia <i lang="la"><span class="term" tabindex="0" data-def="Extensão da decisão para além das partes do processo quando isso for inerente ou indispensável ao exercício do direito reclamado." aria-description="Extensão da decisão para além das partes do processo quando isso for inerente ou indispensável ao exercício do direito reclamado.">ultra partes</span></i> ou <i lang="la">erga omnes</i> quando for inerente ou indispensável ao exercício do direito (§ 1º), além de permitir ao relator estendê-la monocraticamente a casos análogos após o trânsito em julgado (§ 2º).</p>
+      <p>Dois mecanismos fecham o desenho da Lei nº 13.300/2016: se sobrevier lei regulamentadora, ela produz efeitos <i lang="la">ex nunc</i> — não retroage para prejudicar quem já se beneficiou da decisão, salvo se a lei nova for mais favorável (art. 11) —, e qualquer interessado pode propor <span class="term" tabindex="0" data-def="Ação destinada a rever ou desconstituir sentença de mandado de injunção quando houver alteração relevante das circunstâncias fáticas ou jurídicas." aria-description="Ação destinada a rever ou desconstituir sentença de mandado de injunção quando houver alteração relevante das circunstâncias fáticas ou jurídicas.">ação revisional</span> quando mudarem relevantemente as circunstâncias fáticas ou jurídicas (art. 10).</p>
+    </div>
+    <aside class="om-margem">
+      <span class="label">Limite material do MI</span>
+      <p>Como advertiu José Joaquim Calmon de Passos em passagem destacada por Mendes e Branco, o mandado de injunção não autoriza o juiz a implantar direitos que exijam organização prévia de serviços técnicos ou dotação orçamentária complexa, como o seguro-desemprego.</p>
+      <p>Nesses limites, a competência concretizadora não derroga as garantias orçamentárias nem transforma o Judiciário em administrador de finanças públicas.</p>
+    </aside>
+  </div>
+</div>
+
+<section class="chapter" aria-labelledby="c4"><span class="num mix" aria-hidden="true">04</span><h2 id="c4">ADO e mandado de injunção lado a lado</h2><p class="lede">Ambos atacam a falta total ou parcial de norma regulamentadora, mas operam em planos distintos de processo, legitimação e efeito.</p></section>
+<div class="wide">
+  <div class="table-wrap">
+    <table class="compare">
+      <thead>
+        <tr><th>Critério</th><th class="conc">ADO</th><th class="dif">Mandado de Injunção</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>Base legal</th><td>Art. 103, § 2º, CF; arts. 12-A a 12-H da Lei nº 9.868/1999 (Lei nº 12.063/2009).</td><td>Art. 5º, LXXI, CF; Lei nº 13.300/2016 (individual e coletivo).</td></tr>
+        <tr><th>Natureza</th><td>Processo <strong>objetivo</strong> e controle abstrato: protege a força normativa da Constituição em tese.</td><td>Processo <strong>subjetivo</strong> e concreto: tutela direito, liberdade ou prerrogativa individual ou coletiva bloqueada.</td></tr>
+        <tr><th>Legitimidade ativa</th><td>Rol fechado do art. 103 da Constituição (com pertinência temática para os especiais).</td><td>Qualquer titular do direito (MI individual) ou MP, partido, sindicato/associação e Defensoria (MI coletivo, art. 12).</td></tr>
+        <tr><th>Competência</th><td>Exclusiva do STF (quando o parâmetro é a CF; admite-se paralelo estadual nos TJs).</td><td>STF (art. 102, I, <em>q</em>, CF), STJ, tribunais ou juízos competentes conforme a autoridade omissa.</td></tr>
+        <tr><th>Medida cautelar</th><td>Cabível em excepcional urgência e relevância por maioria absoluta (art. 12-F).</td><td>Não há previsão de liminar satisfativa na Lei nº 13.300/2016; a jurisprudência do STF tradicionalmente resiste à cautelar no MI.</td></tr>
+        <tr><th>Conteúdo da decisão</th><td>Declara a mora: fixa 30 dias (ou prazo razoável) a órgão administrativo; dá ciência ao Legislativo (excepcionalmente com prazo, como 18 meses na ADI 3.682).</td><td>Fixa prazo razoável para editar a norma e estabelece as condições provisórias de exercício do direito se persistir a mora (art. 8º).</td></tr>
+        <tr><th>Alcance subjetivo</th><td>Decisão abstrata no STF (sem criar regra concreta de fruição individual).</td><td><em>Inter partes</em> em regra; excepcionalmente <em>ultra partes</em> ou <em>erga omnes</em> quando indispensável ao exercício do direito (art. 9º, § 1º).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="par">
+    <div class="regra"><span class="label conc">Como a ADO enquadra a greve do art. 37, VII</span><p>Um legitimado do art. 103 (como um partido político ou o PGR) aponta ao STF que o Congresso violou o dever constitucional de editar a lei específica de greve dos servidores. O pedido pede a declaração objetiva da inconstitucionalidade por omissão e a ciência formal ao Legislativo para suprir a lacuna.</p></div>
+    <div class="excecao"><span class="label">Como o MI enquadra a mesma lacuna</span><p>Um sindicato de servidores demonstra que a falta da lei específica inviabiliza o exercício concreto do direito de greve de seus filiados e pede ao STF (MIs 670, 708 e 712) que fixe as condições provisórias aplicáveis — no caso, a observância da Lei nº 7.783/1989 com ressalvas para serviços essenciais — até que o Parlamento legisle.</p></div>
+  </div>
+</div>
+
+<script>
+/* A definição acompanha o termo durante o foco, inclusive com o ponteiro fora da página. */
+for (const term of document.querySelectorAll('.term[data-def]')) {
+  term.addEventListener('focus', () => {
+    term.classList.remove('fechado');
+    term.classList.add('open');
+  });
+  term.addEventListener('blur', () => term.classList.remove('open', 'fechado'));
+  term.addEventListener('pointerenter', () => term.classList.remove('fechado'));
+  term.addEventListener('keydown', e => {
+    if (e.key === 'Escape') term.classList.add('fechado');
+  });
+}
+</script>
 
 <section class="chapter" aria-labelledby="c5"><span class="num" aria-hidden="true">05</span><h2 id="c5">Recupere sem olhar</h2><p class="lede">Responda primeiro; depois abra a resposta.</p></section>
 <div class="wide"><div class="quiz">
-  <details><summary>Uma pessoa quer exercer um direito constitucional, mas a falta da norma o impede. Qual via se ajusta melhor?</summary><p>Mandado de injunção, desde que a falta de norma torne inviável o exercício do direito e o impetrante seja seu titular ou esteja legitimado coletivamente.</p></details>
-  <details><summary>Uma entidade do art. 103 aponta omissão que frustra norma constitucional, sem defender um caso individual. Qual via?</summary><p>ADO, instrumento de controle objetivo da omissão constitucional.</p></details>
-  <details><summary>Na ADO, a lei dá sempre ao Congresso 30 dias para legislar?</summary><p>Não. A regra de 30 dias prevista no art. 12-H, § 1º, dirige-se à omissão administrativa. Para omissão legislativa, a Constituição prevê ciência ao Poder competente; eventual prazo razoável depende do caso e da resposta judicial cabível.</p></details>
-  <details><summary>O MI produz sempre efeitos para todas as pessoas?</summary><p>Não. A regra é efeito subjetivo limitado às partes; a lei admite extensão quando ela for inerente ou indispensável ao exercício do direito e em outras hipóteses legais.</p></details>
+  <details><summary>Uma pessoa que tem seu direito bloqueado pela falta de lei pode propor ADO?</summary><p>Não. A ADO tem legitimidade restrita ao rol do art. 103 da Constituição e natureza objetiva. O titular do direito deve impetrar <strong>mandado de injunção</strong> individual (ou ser alcançado por MI coletivo).</p></details>
+  <details><summary>Qual a diferença entre omissão total e omissão parcial?</summary><p>Na omissão total não há norma alguma regulamentando o comando constitucional; na omissão parcial existe norma, mas ela cumpre o dever de forma insuficiente (omissão própria) ou exclui grupo que deveria ser abrangido (omissão relativa).</p></details>
+  <details><summary>Na ADO, a regra dos 30 dias vale para o Congresso Nacional?</summary><p>Não. O prazo de 30 dias (art. 103, § 2º, CF; art. 12-H, § 1º) dirige-se a <strong>órgão administrativo</strong>. Para o Legislativo, a regra é dar ciência da mora, embora o STF possa excepcionalmente fixar prazo razoável, como os 18 meses na ADI 3.682.</p></details>
+  <details><summary>Como evoluiu a jurisprudência do STF no mandado de injunção do MI 107 aos MIs 670, 708 e 712?</summary><p>Passou da posição não-concretista (MI 107, mera ciência ao legislador) à concretista intermediária (MIs 283 e 232, prazo seguido de proteção ao autor) e chegou à concretista geral (MIs 670, 708 e 712, aplicando provisoriamente a Lei nº 7.783/1989).</p></details>
+  <details><summary>Cabe medida cautelar na ADO? O que ela pode determinar?</summary><p>Sim, desde a Lei nº 12.063/2009 (art. 12-F). Em excepcional urgência e relevância, por maioria absoluta e após oitiva dos responsáveis em cinco dias, o STF pode suspender a lei com omissão parcial, suspender processos ou determinar outra providência.</p></details>
+  <details><summary>O que ocorre com os beneficiários de um MI quando o Congresso finalmente aprova a lei?</summary><p>Pelo art. 11 da Lei nº 13.300/2016, a norma regulamentadora superveniente produz efeitos <em>ex nunc</em> em relação aos beneficiados pela decisão transitada em julgado, aplicando-se apenas se for mais favorável.</p></details>
 </div></div>
 <nav class="endnav" aria-label="Aulas vizinhas"><a href="aula-30.html"><span>← Aula 30</span>Ação declaratória de constitucionalidade</a><a href="aula-32.html" style="text-align:right"><span>Aula 32 →</span>Arguição de descumprimento de preceito fundamental</a></nav>
 <script src="assets/controle.js?v=f3b058afd3"></script>
