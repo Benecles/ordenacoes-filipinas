@@ -5,26 +5,27 @@
 <script>(function(){var k='ordenacoes-theme',r=document.documentElement;try{if(localStorage.getItem(k)==='dark')r.dataset.theme='dark'}catch(e){}document.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.theme-toggle');if(!b)return;function sync(){var d=r.dataset.theme==='dark';b.setAttribute('aria-pressed',d)}sync();b.addEventListener('click',function(){var d=r.dataset.theme!=='dark';if(d)r.dataset.theme='dark';else delete r.dataset.theme;try{localStorage.setItem(k,d?'dark':'light')}catch(e){}sync()})})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ADI: plenário virtual · Controle de Constitucionalidade</title>
-<meta name="description" content="Aula 27 · Sistemática do plenário virtual do STF: janela de votação, destaque, pedido de vista e o caso real da ADI 6200.">
+<title>ADI: plenário virtual, modulação e eficácia · Controle de Constitucionalidade</title>
+<meta name="description" content="Aula 14 · Sistemática do plenário virtual do STF: janela de votação, destaque, pedido de vista e o caso real da ADI 6200.">
 <link rel="stylesheet" href="assets/controle.css?v=65abbf042f">
 </head>
 <body>
 
-<nav class="topbar"><a href="index.html">← Controle de Constitucionalidade</a><span>Aula 27 de 36</span><button class="theme-toggle" type="button" aria-pressed="false" title="Alternar modo noite"><span class="tt-track" aria-hidden="true"><span class="tt-knob"></span></span><span class="tt-label">Modo noite</span></button></nav>
+<nav class="topbar"><a href="index.html">← Controle de Constitucionalidade</a><span>Aula 14 de 21</span><button class="theme-toggle" type="button" aria-pressed="false" title="Alternar modo noite"><span class="tt-track" aria-hidden="true"><span class="tt-knob"></span></span><span class="tt-label">Modo noite</span></button></nav>
 
 <header class="hero">
-  <div class="kicker label"><span>Programa · VI.1 ADI e sistemática de julgamento</span><span>UFRGS · DIR03027 · 2026/2</span></div>
-  <h1><span class="split">Plenário</span><span class="split">virtual</span></h1>
+  <div class="kicker label"><span>Programa · VI.1 · ADI: plenário virtual, modulação dos efeitos e eficácia</span><span>UFRGS · DIR03027 · 2026/2</span></div>
+  <h1><span class="split">ADI: plenário virtual,</span><span class="split">modulação e eficácia</span></h1>
   <p class="deck">Desde 2020 a maior parte dos processos do STF é julgada no plenário virtual: um ambiente eletrônico, assíncrono e público, dentro de uma janela de seis dias úteis. O pedido de vista suspende a conclusão sem fechar a votação; o destaque retira o processo do julgamento virtual e o desloca para o presencial. A mecânica vai do voto lançado ao resultado, e a ADI 6200 serve de estudo de caso.</p>
   <svg class="hero-fork figkit" viewBox="0 0 1080 150" role="img" aria-label="A janela da sessão virtual, de sexta a sexta, seis dias úteis; o destaque leva ao presencial"><rect x="20" y="40" width="100" height="50" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.3"/><text x="30" y="60" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">SEX</text><text x="30" y="80" style="font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">D1</text><rect x="130" y="40" width="100" height="50" style="fill:var(--paper-2);stroke:var(--ink);stroke-width:1.3"/><text x="140" y="60" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">SÁB</text><text x="140" y="80" style="font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;fill:var(--ink)"></text><rect x="240" y="40" width="100" height="50" style="fill:var(--paper-2);stroke:var(--ink);stroke-width:1.3"/><text x="250" y="60" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">DOM</text><text x="250" y="80" style="font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;fill:var(--ink)"></text><rect x="350" y="40" width="100" height="50" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.3"/><text x="360" y="60" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">SEG</text><text x="360" y="80" style="font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">D2</text><rect x="460" y="40" width="100" height="50" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.3"/><text x="470" y="60" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">TER</text><text x="470" y="80" style="font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">D3</text><rect x="570" y="40" width="100" height="50" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.3"/><text x="580" y="60" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">QUA</text><text x="580" y="80" style="font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">D4</text><rect x="680" y="40" width="100" height="50" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.3"/><text x="690" y="60" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">QUI</text><text x="690" y="80" style="font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">D5</text><rect x="790" y="40" width="100" height="50" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.3"/><text x="800" y="60" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">SEX</text><text x="800" y="80" style="font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">D6</text><text x="20" y="120" style="font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">JANELA DE 6 DIAS ÚTEIS · CADA MINISTRO VOTA NO SEU TEMPO</text><text x="1060" y="66" text-anchor="end" style="font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;fill:var(--ink)">DESTAQUE</text><text x="1060" y="86" text-anchor="end" style="font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;fill:var(--ink)">→ PRESENCIAL</text></svg>
   <div class="titleblock label" role="list">
 
-    <div role="listitem">Leitura<b>≈ 20 min</b></div>
-    <div role="listitem">Antes<b>Aula 26 · Efeito repristinatório da cautelar</b></div>
-    <div role="listitem">Depois<b>Aula 28 · Modulação dos efeitos</b></div>
+    <div role="listitem">Leitura<b>≈ 37 min</b></div>
+    <div role="listitem">Antes<b>Aula 13 · ADI: processamento, cautelar e repristinação</b></div>
+    <div role="listitem">Depois<b>Aula 15 · Quando o STF confirma uma lei federal?</b></div>
   </div>
 </header>
+
 
 <!-- ============ 01 · ABERTURA ============ -->
 <section class="chapter" aria-labelledby="c1">
@@ -384,29 +385,287 @@
 </div>
 
 <!-- ============ 11 · TESTE ============ -->
-<section class="chapter" aria-labelledby="c11">
-  <span class="num" aria-hidden="true">11</span>
-  <h2 id="c11">Teste rápido</h2>
-  <p class="lede">Responda antes de abrir.</p>
+
+<section class="chapter" aria-labelledby="c11"><span class="num" aria-hidden="true">11</span><h2 id="c11">Quando a decisão começa a valer?</h2><p class="lede">A regra é a eficácia retroativa (<em>ex tunc</em>) da declaração de inconstitucionalidade, ligada à teoria da nulidade. Em situações qualificadas, por razões de segurança jurídica ou excepcional interesse social, o STF pode restringir esses efeitos ou fixar outro marco temporal.</p></section>
+
+
+<!-- ============ 01 · RETOMADA ============ -->
+<section class="chapter" aria-labelledby="c12">
+  <span class="num" aria-hidden="true">12</span>
+  <h2 id="c12">Depois do julgamento, uma pergunta sobre o tempo</h2>
+  <p class="lede">Depois do ajuizamento, da instrução e do julgamento de mérito, surge uma questão temporal: desde quando a decisão produz efeitos?</p>
 </section>
 <div class="wide">
-  <div class="quiz">
-    <details><summary>Um ministro não vota dentro da janela. Isso conta como concordância com o relator?</summary><p>Não. O silêncio não vale como adesão ao relator; só manifestações expressas contam, e a ausência de votos pode até impedir a formação do quórum.</p></details>
-    <details><summary>A parte pode exigir que seu processo vá ao plenário presencial?</summary><p>Não. A parte pode pedir destaque até 48 horas antes do início da sessão, mas o efeito depende de acolhimento pelo relator; se indeferido, o julgamento permanece no virtual.</p></details>
-    <details><summary>Depois de um destaque, a janela virtual fecha imediatamente?</summary><p>Não. O processo já sairá do PV, mas a janela segue aberta: os demais ministros ainda podem votar ou revisar votos até o fim daquela sessão.</p></details>
-    <details><summary>Um ministro vota, se aposenta, e o julgamento migra ao presencial por destaque. O sucessor vota em seu lugar?</summary><p>Não. O voto já proferido é preservado; o sucessor não substitui esse voto: regra fixada na QO na ADI 5.399 e que vale inclusive na migração ao presencial.</p></details>
-    <details><summary>Um pedido de vista impede os demais ministros de votar?</summary><p>Não necessariamente. A vista suspende a conclusão do julgamento, não a atividade de votação: os demais podem continuar votando até o fim da janela virtual em curso.</p></details>
-    <details><summary>Na fotografia histórica da sessão de 11 a 18 de setembro de 2026, quais eram as posições exibidas?</summary><p>O painel registrava Min. Gilmar Mendes e Min. Rosa Weber divergindo do relator, e Min. Nunes Marques, Min. Edson Fachin e Min. Luiz Fux acompanhando divergências. Esse era um retrato parcial da sessão, não seu resultado final.</p></details><details><summary>Qual foi o resultado final da ADI 6200?</summary><p>O STF invalidou por unanimidade a Lei goiana 20.514/2019. A proposta de efeitos adiados não alcançou os oito votos necessários.</p></details>
+  <ol class="fluxo">
+    <li class="dif"><b>Ajuizamento</b>Manifestação das autoridades responsáveis pela norma e do PGR + AGU (esta última, exceto na ADC); facultativa se houver urgência.</li>
+    <li class="dif"><b>Medida cautelar</b>Fase eventual, já tratada na Aula 13.</li>
+    <li class="dif"><b>Análise do mérito</b>Instrução e debate sobre a constitucionalidade do ato normativo.</li>
+    <li class="conc"><b>Julgamento</b>É aqui que nasce a pergunta desta aula: a partir de quando a decisão produz efeitos?</li>
+  </ol>
+
+</div>
+
+<!-- ============ 02 · A REGRA ============ -->
+<section class="chapter" aria-labelledby="c13">
+  <span class="num" aria-hidden="true">13</span>
+  <h2 id="c13">A regra: efeitos <em>ex tunc</em>, ligados à teoria da nulidade</h2>
+  <p class="lede">O ponto de partida é a regra de retroatividade; a exceção depende de decisão expressa e fundamentada.</p>
+</section>
+<div class="wide">
+  <div class="prosa">
+    <p>Como regra, a norma inconstitucional é nula desde sua entrada em vigor, e os efeitos produzidos são desconstituídos desde então (<strong><em>ex tunc</em></strong>). Em plano distinto, a decisão do STF no controle abstrato adquire eficácia geral e vinculante a partir da publicação da ata de julgamento.</p>
+    <p>Essa regra tem uma filiação doutrinária: a <strong>teoria da nulidade</strong> (Aula 4). Se a lei inconstitucional é nula desde que nasceu, a decisão apenas declara algo que já era verdade, por isso retroage.</p>
+  </div>
+  <div class="chave"><span class="label">Exceção à regra</span>Excepcionalmente, pode haver efeitos <strong>pró-futuro/prospectivos (<em>ex nunc</em>)</strong> ou até mesmo <strong>modulados</strong>, em relação com a <strong>teoria da anulabilidade</strong>.</div>
+
+</div>
+
+<!-- ============ 03 · A EXCEÇÃO LEGAL ============ -->
+<section class="chapter" aria-labelledby="c14"><span class="num" aria-hidden="true">14</span><span class="num conc" aria-hidden="true">03</span>
+  <h2 id="c14"><span class="conc">A exceção:</span> o art. 27 da Lei 9.868/1999</h2>
+  <p class="lede">O art. 27 da Lei 9.868/1999 não obriga o STF a modular: confere uma faculdade condicionada a razões qualificadas e ao quórum legal.</p>
+</section>
+
+<div class="scrolly">
+  <div class="stage" aria-hidden="true">
+    <figure data-mobile="redraw"><div class="d-only">
+      <svg id="p-art27" class="panel fig figkit on" viewBox="0 0 600 600" role="img" aria-label="Formulário do art. 27: segurança jurídica ou excepcional interesse social, e dois terços dos membros, oito de onze cadeiras preenchidas; a modulação é faculdade"><text x="40" y="44" style="font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.12em;fill:var(--ink)">ART. 27 · QUANDO O STF PODE MODULAR</text><path d="M40 70H546L560 84V200H40Z" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.4"/><rect x="60" y="95" width="22" height="22" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><path d="M64 106 l6 6 l11 -15" style="fill:none;stroke:var(--ink);stroke-width:2.2"/><text x="94" y="112" style="font-family:var(--serif,serif);font-size:15px;fill:var(--ink)">Segurança jurídica  ou  excepcional interesse social</text><rect x="60" y="143" width="22" height="22" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><path d="M64 154 l6 6 l11 -15" style="fill:none;stroke:var(--ink);stroke-width:2.2"/><text x="94" y="160" style="font-family:var(--serif,serif);font-size:15px;fill:var(--ink)">Maioria de dois terços dos membros</text><circle cx="70" cy="250" r="9" style="fill:var(--ink)"/><circle cx="100" cy="250" r="9" style="fill:var(--ink)"/><circle cx="130" cy="250" r="9" style="fill:var(--ink)"/><circle cx="160" cy="250" r="9" style="fill:var(--ink)"/><circle cx="190" cy="250" r="9" style="fill:var(--ink)"/><circle cx="220" cy="250" r="9" style="fill:var(--ink)"/><circle cx="250" cy="250" r="9" style="fill:var(--ink)"/><circle cx="280" cy="250" r="9" style="fill:var(--ink)"/><circle cx="310" cy="250" r="9" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><circle cx="340" cy="250" r="9" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><circle cx="370" cy="250" r="9" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><text x="40" y="286" style="font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">8 DE 11 MINISTROS</text><text x="40" y="350" style="font-family:var(--serif,serif);font-size:16px;fill:var(--ink)">“Poderá”: uma faculdade do STF.</text><text x="40" y="390" style="font-family:var(--serif,serif);font-size:16px;fill:var(--ink);font-style:italic">Faltou um requisito, não há modulação.</text></svg>
+      </div><div class="m-only"><svg viewBox="0 0 350 270" role="img" aria-label="ART. 27 · QUANDO O STF PODE MODULAR"><path d="M20,76 V168" fill="none" stroke="var(--dif)" stroke-width="1.8"/><text x="12" y="22" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink-2)" letter-spacing="0.06em">ART. 27 · QUANDO O STF PODE</text><text x="12" y="42" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink-2)" letter-spacing="0.06em">MODULAR</text><path d="M12,56 H338" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="40" y="80" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">SEGURANÇA JURÍDICA OU</text><text x="40" y="100" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">EXCEPCIONAL INTERESSE SOCIAL</text><text x="40" y="120" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">Maioria de dois terços dos</text><text x="40" y="140" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">membros · 8 DE 11 MINISTROS</text><path d="M40,158 H338" fill="none" stroke="var(--grid-major)" stroke-width="0.9"/><text x="40" y="172" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">“PODERÁ”: UMA FACULDADE DO</text><text x="40" y="192" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">STF.</text><text x="40" y="212" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">Faltou um requisito, não há</text><text x="40" y="232" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">modulação.</text><circle cx="20" cy="76" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/><circle cx="20" cy="168" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/></svg></div><figcaption><span>Fig. 1 · Art. 27 da Lei 9.868/1999</span></figcaption>
+    </figure>
+  </div>
+  <div class="steps">
+    <div class="step" data-panel="p-art27"><div class="card">
+      <span class="label conc">O texto da lei</span>
+      <h3>Duas razões, um poder discricionário</h3>
+      <blockquote class="law"><cite>Lei 9.868/1999, art. 27</cite>Ao declarar a inconstitucionalidade de lei ou ato normativo, e tendo em vista razões de <strong>segurança jurídica</strong> ou de <strong>excepcional interesse social</strong>, <strong>poderá</strong> o Supremo Tribunal Federal, por <strong>maioria de dois terços</strong> de seus membros, <strong>restringir os efeitos</strong> daquela declaração ou decidir que ela <strong>só tenha eficácia</strong> a partir de seu <strong>trânsito em julgado</strong> ou de <strong>outro momento que venha</strong> a ser fixado.</blockquote>
+      <p>O verbo é <strong>poderá</strong>: a modulação é uma faculdade do STF, não um automatismo. O mesmo mecanismo vale para a ADPF: <strong>art. 11 da Lei 9.882/1999</strong> traz previsão idêntica.</p>
+
+    </div></div>
+    <div class="step" data-panel="p-art27"><div class="card">
+      <span class="label conc">Duas formas</span>
+      <h3>Restringir os efeitos, ou escolher outra data</h3>
+      <p>Modular consiste em <strong>restringir os efeitos</strong> da declaração de inconstitucionalidade, de duas formas possíveis:</p>
+      <ul class="requisitos">
+        <li><b>Efeitos não retroativos/prospectivos (<em>ex nunc</em>)</b>: a decisão vale a partir do <strong>trânsito em julgado</strong>.</li>
+        <li><b>Efeitos diferidos (modulados)</b>: a decisão vale a partir de <strong>outro momento fixado pelo próprio STF</strong>.</li>
+      </ul>
+      <p>Isso liga a modulação à <strong>teoria da anulabilidade</strong> (Aula 4): a lei não é tratada como nunca tendo existido, mas como algo que deixa de valer a partir de um marco escolhido. O quórum de <strong>2/3 dos membros</strong> do STF corresponde, na prática, a <strong>8 Ministros</strong>.</p>
+
+    </div></div>
   </div>
 </div>
 
+<!-- ============ 04 · A BIFURCAÇÃO NO TEMPO ============ -->
+<section class="chapter" aria-labelledby="c15"><span class="num" aria-hidden="true">15</span><span class="num conc" aria-hidden="true">04</span>
+  <h2 id="c15">A bifurcação: para trás ou para frente</h2>
+  <p class="lede">A partir do julgamento, distinguem-se dois caminhos temporais: retroatividade como regra e marco posterior quando a modulação é justificada.</p>
+</section>
+
+<div class="scrolly">
+  <div class="stage" aria-hidden="true">
+    <figure data-mobile="redraw"><div class="d-only">
+      <svg id="p-linha1" class="panel fig figkit on" viewBox="0 0 600 600" role="img" aria-label="Duas faixas da mesma lei: na regra, riscada desde a origem, ex tunc; na exceção, riscada só a partir do julgamento, ex nunc"><text x="40" y="44" style="font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.12em;fill:var(--ink)">REGRA E EXCEÇÃO NO TEMPO</text><text x="60" y="100" style="font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">REGRA · EX TUNC: RETROAGE À ORIGEM</text><rect x="60" y="110" width="500" height="22" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.2"/><line x1="60" y1="121" x2="560" y2="121" style="stroke:var(--dif);stroke-width:3"/><line x1="60" y1="104" x2="60" y2="138" style="stroke:var(--dif);stroke-width:2"/><text x="60" y="190" style="font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">EXCEÇÃO · EX NUNC: VALE DAQUI PARA FRENTE</text><rect x="60" y="200" width="300" height="22" style="fill:var(--ink)"/><rect x="360" y="200" width="200" height="22" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.2"/><line x1="360" y1="211" x2="560" y2="211" style="stroke:var(--dif);stroke-width:3"/><line x1="360" y1="194" x2="360" y2="228" style="stroke:var(--dif);stroke-width:2"/><line x1="60" y1="280" x2="560" y2="280" style="stroke:var(--ink-2);stroke-width:1"/><line x1="60" y1="275" x2="60" y2="285" style="stroke:var(--ink);stroke-width:1.2"/><text x="60" y="302" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink)">A LEI NASCE</text><line x1="360" y1="275" x2="360" y2="285" style="stroke:var(--ink);stroke-width:1.2"/><text x="360" y="302" text-anchor="middle" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink)">JULGAMENTO</text><text x="40" y="380" style="font-family:var(--serif,serif);font-size:16px;fill:var(--ink)">A regra apaga a lei desde que nasceu.</text><text x="40" y="404" style="font-family:var(--serif,serif);font-size:16px;fill:var(--ink);font-style:italic">Modulando, o STF fixa o marco do apagamento.</text></svg>
+      <svg id="p-linha2" class="panel fig figkit" viewBox="0 0 600 600" role="img" aria-label="A faixa da lei riscada a partir de uma data posterior ao julgamento, escolhida e justificada pelo STF"><text x="40" y="44" style="font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.12em;fill:var(--ink)">UM MARCO ESCOLHIDO E JUSTIFICADO</text><text x="60" y="100" style="font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">EFEITOS DIFERIDOS · OUTRA DATA FIXADA</text><rect x="60" y="110" width="370" height="22" style="fill:var(--ink)"/><rect x="430" y="110" width="130" height="22" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.2"/><line x1="430" y1="121" x2="560" y2="121" style="stroke:var(--dif);stroke-width:3"/><line x1="430" y1="104" x2="430" y2="138" style="stroke:var(--dif);stroke-width:2"/><path d="M360 150 H430" style="stroke:var(--conc);stroke-width:1.6;stroke-dasharray:4 4"/><text x="395" y="166" text-anchor="middle" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink)">INTERVALO</text><line x1="60" y1="240" x2="560" y2="240" style="stroke:var(--ink-2);stroke-width:1"/><line x1="60" y1="235" x2="60" y2="245" style="stroke:var(--ink);stroke-width:1.2"/><text x="60" y="262" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink)">A LEI NASCE</text><line x1="360" y1="235" x2="360" y2="245" style="stroke:var(--ink);stroke-width:1.2"/><text x="360" y="262" text-anchor="middle" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink)">JULGAMENTO</text><text x="40" y="330" style="font-family:var(--serif,serif);font-size:16px;fill:var(--ink)">Trânsito em julgado ou outra data: o STF escolhe</text><text x="40" y="354" style="font-family:var(--serif,serif);font-size:16px;fill:var(--ink)">e justifica por que a retroação total comprometeria</text><text x="40" y="378" style="font-family:var(--serif,serif);font-size:16px;fill:var(--ink)">a segurança jurídica ou o interesse social.</text></svg>
+      </div><div class="m-only"><svg viewBox="0 0 350 282" role="img" aria-label="REGRA E EXCEÇÃO NO TEMPO"><path d="M20,56 V220" fill="none" stroke="var(--dif)" stroke-width="1.8"/><text x="12" y="22" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink-2)" letter-spacing="0.06em">REGRA E EXCEÇÃO NO TEMPO</text><path d="M12,36 H338" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="40" y="60" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">REGRA · EX TUNC: RETROAGE À</text><text x="40" y="80" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">ORIGEM</text><text x="40" y="100" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">EXCEÇÃO · EX NUNC: VALE DAQUI</text><text x="40" y="120" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">PARA FRENTE</text><path d="M40,138 H338" fill="none" stroke="var(--grid-major)" stroke-width="0.9"/><text x="40" y="152" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">A LEI NASCE</text><text x="40" y="172" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">JULGAMENTO · A regra apaga a</text><text x="40" y="192" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">lei desde que nasceu.</text><path d="M40,210 H338" fill="none" stroke="var(--grid-major)" stroke-width="0.9"/><text x="40" y="224" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">MODULANDO, O STF FIXA O MARCO</text><text x="40" y="244" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">DO APAGAMENTO.</text><circle cx="20" cy="56" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/><circle cx="20" cy="148" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/><circle cx="20" cy="220" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/></svg></div><figcaption><span>Fig. 2 · Regra e exceção no tempo</span></figcaption>
+    </figure>
+  </div>
+  <div class="steps">
+    <div class="step" data-panel="p-linha1"><div class="card">
+      <span class="label mix">A bifurcação</span>
+      <h3>Do julgamento partem dois caminhos</h3>
+      <p>A linha do tempo passa por <strong>ajuizamento</strong>, <strong>julgamento</strong> e <strong>modulação de efeitos</strong>. A partir do julgamento, os efeitos seguem dois caminhos: para trás, com os <strong class="dif">efeitos <em>ex tunc</em> retroativos</strong> (a regra); para frente, com os <strong class="conc">efeitos prospectivos ou modulados</strong>, em que a inconstitucionalidade passa a valer <strong>daqui para frente (<em>ex nunc</em>)</strong>, a exceção.</p>
+
+    </div></div>
+    <div class="step" data-panel="p-linha2"><div class="card">
+      <span class="label conc">A mesma ideia, de novo</span>
+      <h3>Um intervalo, não um ponto único</h3>
+      <p>A modulação exige que o STF escolha e justifique o marco temporal adequado ao caso: o trânsito em julgado ou outra data expressamente fixada. Essa escolha não é automática; deve demonstrar por que a retroatividade integral comprometeria a segurança jurídica ou excepcional interesse social.</p>
+
+    </div></div>
+  </div>
+</div>
+
+<!-- ============ 05 · O PRECEDENTE ============ -->
+<section class="chapter" aria-labelledby="c16">
+  <span class="num" aria-hidden="true">16</span>
+  <h2 id="c16">Precedente sobre a constitucionalidade do art. 27: ADIs 2.154 e 2.258</h2>
+  <p class="lede">Nas ADIs 2.154 e 2.258, o STF julgou improcedente a impugnação ao art. 27 da Lei 9.868/1999 e reconheceu a constitucionalidade da autorização legal para modular efeitos. O julgamento explica a razão da técnica; não é um caso de modulação aplicada a uma norma invalidada nesse processo.</p>
+</section>
+<div class="wide">
+  <div class="julgados">
+    <div class="julgado">
+      <header><span>STF · ADIs 2.154 e 2.258</span><span>Red. p/ acórdão Min. Cármen Lúcia · DJE 05.07.2023</span></header>
+      <div class="corpo">
+        <p><strong>Item 5:</strong> mesmo antes do advento da Lei 9.868/1999, o STF já tinha mitigado a aplicação da <strong>teoria da nulidade</strong> em casos pontuais, preservando alguns dos efeitos produzidos pela norma declarada inconstitucional.</p>
+        <p><strong>Item 6:</strong> ao proceder à modulação de efeitos da declaração de inconstitucionalidade, o STF <strong>pondera entre preceitos constitucionais</strong> com a finalidade de preservar a <strong>unidade da Constituição</strong> e os princípios da <strong>segurança jurídica</strong> e da <strong>confiança no sistema jurídico</strong>.</p>
+      </div>
+      <div class="tese">Ao manter válido o art. 27, o STF explicou que a modulação permite ponderar preceitos constitucionais e proteger a segurança jurídica, direitos fundamentais e outros valores constitucionais.</div>
+    </div>
+  </div>
+  <p class="note">O precedente trata da validade constitucional do art. 27 e de sua justificativa. Ele não deve ser lido como um caso em que o STF declarou uma norma inconstitucional e modulou os efeitos dessa declaração.</p>
+
+</div>
+
+<!-- ============ 06 · RESUMO ============ -->
+<section class="chapter" aria-labelledby="c17">
+  <span class="num" aria-hidden="true">17</span>
+  <h2 id="c17">Resumo</h2>
+  <p class="lede">Regra e exceção, lado a lado.</p>
+</section>
+<div class="wide">
+  <div class="par">
+    <div class="regra"><span class="label">Regra</span><strong>Nulidade e eficácia geral</strong><p>A invalidade alcança a norma desde sua entrada em vigor (<em>ex tunc</em>); a decisão do STF tem eficácia geral e vinculante a partir da publicação da ata. O efeito retroativo não exige o quórum qualificado de dois terços reservado à modulação.</p></div>
+    <div class="excecao"><span class="label conc">Exceção · art. 27 da Lei 9.868/1999 (e art. 11 da Lei 9.882/1999)</span><strong class="conc">Modulação dos efeitos</strong><p>Por razões de segurança jurídica ou excepcional interesse social, e por maioria de 2/3 (8 Ministros): efeitos <em>ex nunc</em> a partir do trânsito em julgado, ou diferidos a partir de outro momento fixado pelo STF. Ligados à teoria da anulabilidade.</p></div>
+  </div>
+
+</div>
+
+<!-- ============ 07 · TESTE ============ -->
+
+<section class="chapter" aria-labelledby="c18"><span class="num" aria-hidden="true">18</span><h2 id="c18">Eficácia e efeito vinculante</h2><p class="lede">As decisões definitivas de mérito em ADI e ADC produzem eficácia contra todos e efeito vinculante nos termos constitucionais e legais. Embora a teoria da transcendência dos motivos proponha estender a vinculação aos fundamentos determinantes, o STF não a adota como regra geral.</p></section>
+
+
+<!-- ============ 01 · A BASE CONSTITUCIONAL ============ -->
+<section class="chapter" aria-labelledby="c19">
+  <span class="num" aria-hidden="true">19</span>
+  <h2 id="c19">O ponto de partida: art. 102, § 2º, da Constituição</h2>
+  <p class="lede">A Constituição confere os dois efeitos às decisões definitivas de mérito em ADI e ADC, com alcance subjetivo expressamente delimitado.</p>
+</section>
+<div class="wide">
+  <blockquote class="law"><cite>CF, art. 102, § 2º</cite>As decisões definitivas de mérito, proferidas pelo Supremo Tribunal Federal, nas ações diretas de inconstitucionalidade e nas ações declaratórias de constitucionalidade produzirão <strong>eficácia contra todos e efeito vinculante</strong>, relativamente aos demais órgãos do Poder Judiciário e à administração pública direta e indireta, nas esferas federal, estadual e municipal.</blockquote>
+  <div class="chave"><span class="label">Limite subjetivo</span>O dispositivo vincula os demais órgãos do Judiciário e a Administração Pública direta e indireta. O Poder Legislativo não consta desse rol e pode voltar a legislar, sujeito ao controle constitucional.</div>
+
+</div>
+
+<!-- ============ 02 · A LEI INFRACONSTITUCIONAL ============ -->
+<section class="chapter" aria-labelledby="c20">
+  <span class="num" aria-hidden="true">20</span>
+  <h2 id="c20">A lei amplia o alcance: também as técnicas de decisão</h2>
+  <p class="lede">O art. 28, parágrafo único, da Lei 9.868/1999 repete o texto constitucional, mas acrescenta duas técnicas de decisão que também produzem os mesmos efeitos.</p>
+</section>
+<div class="wide">
+  <blockquote class="law"><cite>Lei 9.868/1999, art. 28, parágrafo único</cite>A declaração de constitucionalidade ou de inconstitucionalidade, <strong>inclusive a interpretação conforme a Constituição e a declaração parcial de inconstitucionalidade sem redução de texto</strong>, têm <strong>eficácia contra todos e efeito vinculante</strong> em relação aos órgãos do Poder Judiciário e à Administração Pública federal, estadual e municipal.</blockquote>
+  <p class="note">A lei deixa expresso que não é só a declaração “pura” de (in)constitucionalidade que produz esses efeitos: a <strong>interpretação conforme a Constituição</strong> (Aula 9) e a <strong>declaração parcial de inconstitucionalidade sem redução de texto</strong> também os produzem.</p>
+
+</div>
+
+<!-- ============ 03 · OS DOIS EFEITOS, SEPARADOS ============ -->
+<section class="chapter" aria-labelledby="c21"><span class="num" aria-hidden="true">21</span><span class="num conc" aria-hidden="true">03</span>
+  <h2 id="c21">Dois efeitos, duas partes da decisão</h2>
+  <p class="lede">A eficácia contra todos e o efeito vinculante são efeitos distintos; a teoria da transcendência dos motivos determinantes propõe que a vinculação alcance também os fundamentos da decisão.</p>
+</section>
+<div class="wide"><p class="caso"><span class="label">Jurisprudência</span>A teoria da transcendência dos motivos determinantes não é regra geral do STF. A Corte exige, em reclamação, aderência estrita entre o ato reclamado e o conteúdo vinculante do paradigma; a mera semelhança de fundamentos não basta.</p></div>
+
+<div class="scrolly">
+  <div class="stage" aria-hidden="true">
+    <figure data-mobile="redraw"><div class="d-only">
+      <svg id="p-decisao" class="panel fig figkit on" viewBox="0 0 600 600" role="img" aria-label="Um acórdão desenhado com duas partes: os fundamentos, a ratio, e o dispositivo em azul, a conclusão com eficácia geral"><text x="40" y="44" style="font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.12em;fill:var(--ink)">A DECISÃO · DUAS PARTES</text><path d="M40 70H546L560 84V320H40Z" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.4"/><text x="54" y="96" style="font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">ADI · ACÓRDÃO</text><text x="54" y="128" style="font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">FUNDAMENTOS</text><rect x="50" y="138" width="500" height="58" style="fill:var(--paper-2);stroke:var(--ink);stroke-width:1.2"/><text x="60" y="162" style="font-family:var(--serif,serif);font-size:13px;fill:var(--ink-2);font-style:italic">ratio decidendi</text><text x="60" y="184" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink)">por que a lei é inconstitucional</text><line x1="54" y1="212" x2="530" y2="212" style="stroke:var(--ink-2);stroke-width:1"/><line x1="54" y1="224" x2="500" y2="224" style="stroke:var(--ink-2);stroke-width:1"/><line x1="54" y1="236" x2="530" y2="236" style="stroke:var(--ink-2);stroke-width:1"/><text x="54" y="266" style="font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.08em;fill:var(--ink)">DISPOSITIVO</text><rect x="50" y="274" width="500" height="34" style="fill:none;stroke:var(--dif);stroke-width:2"/><text x="60" y="296" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink)">a lei é inconstitucional</text><text x="40" y="380" style="font-family:var(--serif,serif);font-size:16px;fill:var(--ink)">A eficácia contra todos alcança o dispositivo:</text><text x="40" y="404" style="font-family:var(--serif,serif);font-size:16px;fill:var(--ink)">a conclusão, com força de lei, desde a ata.</text><text x="40" y="448" style="font-family:var(--serif,serif);font-size:16px;fill:var(--ink-2);font-style:italic">Os fundamentos explicam o porquê.</text></svg>
+      </div><div class="m-only"><svg viewBox="0 0 350 354" role="img" aria-label="A DECISÃO · DUAS PARTES"><path d="M20,56 V252" fill="none" stroke="var(--dif)" stroke-width="1.8"/><text x="12" y="22" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink-2)" letter-spacing="0.06em">A DECISÃO · DUAS PARTES</text><path d="M12,36 H338" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="40" y="60" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">ADI · ACÓRDÃO</text><text x="40" y="80" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">FUNDAMENTOS · ratio decidendi</text><path d="M40,98 H338" fill="none" stroke="var(--grid-major)" stroke-width="0.9"/><text x="40" y="112" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">POR QUE A LEI É</text><text x="40" y="132" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">INCONSTITUCIONAL</text><path d="M40,150 H338" fill="none" stroke="var(--grid-major)" stroke-width="0.9"/><text x="40" y="164" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">DISPOSITIVO</text><text x="40" y="184" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">a lei é inconstitucional · A</text><text x="40" y="204" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">eficácia contra todos alcança o</text><text x="40" y="224" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">dispositivo:</text><path d="M40,242 H338" fill="none" stroke="var(--grid-major)" stroke-width="0.9"/><text x="40" y="256" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">A CONCLUSÃO, COM FORÇA DE</text><text x="40" y="276" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">LEI, DESDE A ATA.</text><text x="40" y="296" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">Os fundamentos explicam o</text><text x="40" y="316" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">porquê.</text><circle cx="20" cy="56" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/><circle cx="20" cy="108" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/><circle cx="20" cy="160" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/><circle cx="20" cy="252" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/></svg></div><figcaption><span>Fig. 1 · Dispositivo e fundamentos</span></figcaption>
+    </figure>
+  </div>
+  <div class="steps">
+    <div class="step" data-panel="p-decisao"><div class="card">
+      <span class="label conc">Eficácia contra todos</span>
+      <h3>A parte dispositiva ganha “força de lei”</h3>
+      <p>A <strong class="conc">eficácia contra todos</strong> tende a contemplar apenas a <strong>parte dispositiva da decisão</strong>, a conclusão: a lei é, ou não, inconstitucional. Isso significa que essa parte da decisão do STF tem <strong>“força de lei”</strong>, com efeitos gerais reconhecidos a partir da publicação da ata de julgamento.</p>
+      <p>A <strong>resolução do Senado Federal</strong> prevista no <strong>art. 52, X, da CF</strong> se refere ao controle difuso. Uma corrente sustenta que, após mutação constitucional, ela teria função de publicidade; essa tese não se confunde com a eficácia geral que a própria decisão em ADI produz.</p>
+      <p class="note">A Lei 9.868/1999, art. 28, prevê a publicação da parte dispositiva do acórdão após o trânsito em julgado. A jurisprudência do STF reconhece eficácia geral e vinculante da decisão de mérito a partir da publicação da ata, sem confundir os dois marcos processuais.</p>
+
+    </div></div>
+    <div class="step" data-panel="p-decisao"><div class="card">
+      <span class="label mix">Efeito vinculante</span>
+      <h3>A teoria propõe que os fundamentos determinantes orientem casos posteriores</h3>
+      <p>A <strong class="mix">teoria da transcendência dos motivos determinantes</strong> propõe que os fundamentos essenciais (<em>ratio decidendi</em>) da decisão vinculem também a solução de outros casos, para além do dispositivo.</p>
+      <p>Na lógica dessa teoria, uma interpretação constitucional fixada num processo orientaria a solução de processos semelhantes. A ressalva acima mostra por que essa formulação não deve ser lida como regra geral do STF.</p>
+
+    </div></div>
+  </div>
+</div>
+
+
+<!-- ============ 04 · O EXEMPLO ============ -->
+<section class="chapter" aria-labelledby="c22"><span class="num" aria-hidden="true">22</span><span class="num mix" aria-hidden="true">04</span>
+  <h2 id="c22"><span class="mix">Transcendência dos motivos determinantes</span></h2>
+  <p class="lede">Um exemplo hipotético ajuda a testar a teoria: um fundamento constitucional usado num caso poderia orientar a solução de controvérsia sobre assunto distinto.</p>
+</section>
+
+<div class="scrolly">
+  <div class="stage" aria-hidden="true">
+    <figure data-mobile="redraw"><div class="d-only">
+      <svg id="p-transc" class="panel fig figkit on" viewBox="0 0 600 600" role="img" aria-label="Dois acórdãos: o fundamento do processo A, o Estado é laico, aparece tracejado no processo B, sobre outro assunto; hipótese teórica, não regra do STF"><text x="40" y="44" style="font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.12em;fill:var(--ink)">TRANSCENDÊNCIA DOS MOTIVOS · HIPÓTESE</text><path d="M40 70H276L290 84V320H40Z" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.4"/><text x="54" y="96" style="font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">PROCESSO A · ASSUNTO X</text><text x="54" y="128" style="font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">FUNDAMENTOS</text><rect x="50" y="138" width="230" height="58" style="fill:var(--paper-2);stroke:var(--ink);stroke-width:1.2"/><text x="60" y="162" style="font-family:var(--serif,serif);font-size:13px;fill:var(--ink-2);font-style:italic">ratio decidendi</text><text x="60" y="184" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink)">o Estado é laico</text><line x1="54" y1="212" x2="260" y2="212" style="stroke:var(--ink-2);stroke-width:1"/><line x1="54" y1="224" x2="230" y2="224" style="stroke:var(--ink-2);stroke-width:1"/><line x1="54" y1="236" x2="260" y2="236" style="stroke:var(--ink-2);stroke-width:1"/><text x="54" y="266" style="font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.08em;fill:var(--ink)">DISPOSITIVO</text><rect x="50" y="274" width="230" height="34" style="fill:none;stroke:var(--dif);stroke-width:2"/><text x="60" y="296" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink)">decide X</text><path d="M310 70H546L560 84V320H310Z" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.4"/><text x="324" y="96" style="font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">PROCESSO B · ASSUNTO Y</text><text x="324" y="128" style="font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">FUNDAMENTOS</text><rect x="320" y="138" width="230" height="58" style="fill:var(--paper-2);stroke:var(--ink);stroke-width:1.2;stroke-dasharray:5 4"/><text x="330" y="162" style="font-family:var(--serif,serif);font-size:13px;fill:var(--ink-2);font-style:italic">ratio decidendi</text><text x="330" y="184" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink)">o Estado é laico</text><line x1="324" y1="212" x2="530" y2="212" style="stroke:var(--ink-2);stroke-width:1"/><line x1="324" y1="224" x2="500" y2="224" style="stroke:var(--ink-2);stroke-width:1"/><line x1="324" y1="236" x2="530" y2="236" style="stroke:var(--ink-2);stroke-width:1"/><path d="M290 167 C 300 160, 300 160, 316 167" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><path d="M310 163 l7 4 l-7 4" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><text x="40" y="380" style="font-family:var(--serif,serif);font-size:16px;fill:var(--ink)">A teoria: a ratio de A orientaria B, noutro assunto.</text><text x="40" y="424" style="font-family:var(--serif,serif);font-size:16px;fill:var(--ink);font-style:italic">Exemplo hipotético; uma proposta teórica,</text><text x="40" y="448" style="font-family:var(--serif,serif);font-size:16px;fill:var(--ink);font-style:italic">fora da regra geral do STF.</text></svg>
+      </div><div class="m-only"><svg viewBox="0 0 350 386" role="img" aria-label="TRANSCENDÊNCIA DOS MOTIVOS · HIPÓTESE"><path d="M20,76 V344" fill="none" stroke="var(--dif)" stroke-width="1.8"/><text x="12" y="22" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink-2)" letter-spacing="0.06em">TRANSCENDÊNCIA DOS MOTIVOS ·</text><text x="12" y="42" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink-2)" letter-spacing="0.06em">HIPÓTESE</text><path d="M12,56 H338" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="40" y="80" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">PROCESSO A · ASSUNTO X</text><text x="40" y="100" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">FUNDAMENTOS · ratio decidendi</text><path d="M40,118 H338" fill="none" stroke="var(--grid-major)" stroke-width="0.9"/><text x="40" y="132" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">O ESTADO É LAICO</text><text x="40" y="152" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">DISPOSITIVO · decide X</text><path d="M40,170 H338" fill="none" stroke="var(--grid-major)" stroke-width="0.9"/><text x="40" y="184" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">PROCESSO B · ASSUNTO Y</text><text x="40" y="204" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">FUNDAMENTOS · ratio decidendi</text><path d="M40,222 H338" fill="none" stroke="var(--grid-major)" stroke-width="0.9"/><text x="40" y="236" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">O ESTADO É LAICO</text><text x="40" y="256" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">A teoria: a ratio de A</text><text x="40" y="276" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">orientaria B, noutro assunto. ·</text><text x="40" y="296" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">Exemplo hipotético; uma</text><text x="40" y="316" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">proposta teórica,</text><path d="M40,334 H338" fill="none" stroke="var(--grid-major)" stroke-width="0.9"/><text x="40" y="348" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">FORA DA REGRA GERAL DO STF.</text><circle cx="20" cy="76" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/><circle cx="20" cy="128" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/><circle cx="20" cy="180" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/><circle cx="20" cy="232" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/><circle cx="20" cy="344" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/></svg></div><figcaption><span>Fig. 2 · Transcendência dos motivos determinantes</span></figcaption>
+    </figure>
+  </div>
+  <div class="steps">
+    <div class="step" data-panel="p-transc"><div class="card">
+      <span class="label mix">Exemplo hipotético</span>
+      <h3>Um fundamento sobre laicidade atravessa dois assuntos diferentes</h3>
+      <p>No <strong>Processo A</strong>, sobre o <strong>Assunto X</strong>, o STF decide com base no <strong>Fundamento 1</strong>: o <strong>Estado é laico, neutro do ponto de vista religioso</strong>. Mais tarde, no <strong>Processo B</strong>, sobre o <strong>Assunto Y</strong>, um tema diferente, esse mesmo fundamento é <strong>empregado</strong> de novo: ele <strong>transcende</strong> do processo A para o processo B.</p>
+      <p>O exemplo é <strong>hipotético</strong> e serve apenas para ilustrar a proposta teórica; não representa um precedente nem prova que os fundamentos tenham efeito vinculante geral.</p>
+      <p class="caso"><span class="label">Nota sobre o exemplo</span>O exemplo ilustra a proposta teórica: se uma decisão afastasse uma lei do Assunto X, seu dispositivo produziria eficácia geral quanto àquela lei; a tese da transcendência propõe que um fundamento como a laicidade também oriente outros processos. O exemplo não demonstra, por si só, que os fundamentos tenham efeito vinculante geral.</p>
+
+    </div></div>
+  </div>
+</div>
+
+<!-- ============ 05 · RESUMO ============ -->
+<section class="chapter" aria-labelledby="c23">
+  <span class="num" aria-hidden="true">23</span>
+  <h2 id="c23">Resumo lado a lado</h2>
+  <p class="lede">Os dois efeitos, o que cada um atinge e de onde vêm.</p>
+</section>
+<div class="wide">
+  <dl class="termos">
+    <dt>Eficácia contra todos</dt><dd>Alcança a <strong>parte dispositiva</strong> (“força de lei”), e a lei processual disciplina a publicação do dispositivo; art. 28, caput, trata da publicação da parte dispositiva do acórdão após o trânsito em julgado. Base: CF, art. 102, § 2º; Lei 9.868/1999, art. 28, parágrafo único.</dd>
+    <dt>Efeito vinculante</dt><dd>O art. 102, § 2º, da CF e a Lei 9.868/1999 o preveem para as decisões indicadas. A teoria da transcendência propõe estender a vinculação aos fundamentos determinantes, mas o STF não a acolhe como regra geral; prevalece a exigência de aderência estrita.</dd>
+    <dt>Quem não é alcançado</dt><dd>O <strong>Poder Legislativo</strong> não é contemplado pelo art. 102, § 2º. A ressalva diz respeito ao efeito vinculante da decisão, não a uma proibição de o Legislativo legislar novamente.</dd>
+    <dt>Papel do Senado (art. 52, X, da CF)</dt><dd>Uma corrente doutrinária sustenta que a resolução teria função de publicidade após a mutação constitucional do art. 52, X. O dispositivo se refere à suspensão de lei declarada inconstitucional no controle difuso; em ADI, a eficácia geral decorre da própria decisão.</dd>
+  </dl>
+
+</div>
+
+<!-- ============ 06 · TESTE ============ -->
+<section class="chapter" aria-labelledby="recap"><span class="num" aria-hidden="true">↺</span><h2 id="recap">Recupere sem olhar</h2><p class="lede">Responda antes de abrir cada resposta.</p></section>
+<div class="wide">
+<p class="label">ADI e sistemática de julgamento</p>
+<div class="quiz">
+<details><summary>Um ministro não vota dentro da janela. Isso conta como concordância com o relator?</summary><p>Não. O silêncio não vale como adesão ao relator; só manifestações expressas contam, e a ausência de votos pode até impedir a formação do quórum.</p></details>
+<details><summary>A parte pode exigir que seu processo vá ao plenário presencial?</summary><p>Não. A parte pode pedir destaque até 48 horas antes do início da sessão, mas o efeito depende de acolhimento pelo relator; se indeferido, o julgamento permanece no virtual.</p></details>
+<details><summary>Depois de um destaque, a janela virtual fecha imediatamente?</summary><p>Não. O processo já sairá do PV, mas a janela segue aberta: os demais ministros ainda podem votar ou revisar votos até o fim daquela sessão.</p></details>
+<details><summary>Um ministro vota, se aposenta, e o julgamento migra ao presencial por destaque. O sucessor vota em seu lugar?</summary><p>Não. O voto já proferido é preservado; o sucessor não substitui esse voto: regra fixada na QO na ADI 5.399 e que vale inclusive na migração ao presencial.</p></details>
+<details><summary>Um pedido de vista impede os demais ministros de votar?</summary><p>Não necessariamente. A vista suspende a conclusão do julgamento, não a atividade de votação: os demais podem continuar votando até o fim da janela virtual em curso.</p></details>
+<details><summary>Na fotografia histórica da sessão de 11 a 18 de setembro de 2026, quais eram as posições exibidas?</summary><p>O painel registrava Min. Gilmar Mendes e Min. Rosa Weber divergindo do relator, e Min. Nunes Marques, Min. Edson Fachin e Min. Luiz Fux acompanhando divergências. Esse era um retrato parcial da sessão, não seu resultado final.</p></details>
+<details><summary>Qual foi o resultado final da ADI 6200?</summary><p>O STF invalidou por unanimidade a Lei goiana 20.514/2019. A proposta de efeitos adiados não alcançou os oito votos necessários.</p></details>
+</div>
+<p class="label">ADI e modulação dos efeitos</p>
+<div class="quiz">
+<details><summary>Desde quando retroage a invalidade da norma e quando a decisão do STF adquire eficácia geral?</summary><p>Como regra, a invalidade alcança a norma desde sua entrada em vigor (<strong><em>ex tunc</em></strong>), conforme a <strong>teoria da nulidade</strong>. A decisão do STF no controle abstrato tem eficácia geral e vinculante a partir da publicação da ata de julgamento, salvo modulação.</p></details>
+<details><summary>Que dois requisitos o art. 27 da Lei 9.868/1999 exige para a modulação, além do quórum?</summary><p><strong>Razões de segurança jurídica</strong> ou de <strong>excepcional interesse social</strong>.</p></details>
+<details><summary>Qual o quórum para modular, e a quantos Ministros ele corresponde?</summary><p><strong>Maioria de dois terços</strong>, ou seja, <strong>8 Ministros</strong>.</p></details>
+<details><summary>Quais são as duas modalidades possíveis de efeito modulado?</summary><p><strong>Ex nunc</strong>, a partir do trânsito em julgado, ou <strong>efeito diferido</strong>, a partir de outro momento expressamente fixado pelo STF.</p></details>
+<details><summary>A mesma possibilidade de modulação existe para a ADPF?</summary><p>Sim. O <strong>art. 11 da Lei 9.882/1999</strong> traz previsão equivalente à do art. 27 da Lei 9.868/1999.</p></details>
+<details><summary>O que o STF explicou, ao julgar constitucionais as regras do art. 27 nas ADIs 2.154 e 2.258, sobre a razão de ser da modulação?</summary><p>Que a autorização do art. 27, considerada constitucional pelo STF, se justifica como exercício de <strong>ponderação</strong> entre preceitos constitucionais, para preservar a <strong>unidade da Constituição</strong> e os princípios da <strong>segurança jurídica</strong> e da <strong>confiança no sistema jurídico</strong>.</p></details>
+</div>
+<p class="label">Transcendência dos efeitos</p>
+<div class="quiz">
+<details><summary>Onde está a base constitucional da eficácia contra todos e do efeito vinculante?</summary><p><strong>CF, art. 102, § 2º</strong>: decisões definitivas de mérito em ADI e ADC produzem eficácia contra todos e efeito vinculante quanto ao Judiciário e à Administração Pública.</p></details>
+<details><summary>O efeito vinculante alcança o Poder Legislativo?</summary><p>Não. O art. 102, § 2º, da CF <strong>não contempla o legislador</strong>.</p></details>
+<details><summary>Além da declaração pura de (in)constitucionalidade, que outras duas técnicas produzem os mesmos efeitos, segundo o art. 28, parágrafo único, da Lei 9.868/1999?</summary><p>A <strong>interpretação conforme a Constituição</strong> e a <strong>declaração parcial de inconstitucionalidade sem redução de texto</strong>.</p></details>
+<details><summary>Qual parte da decisão a eficácia contra todos alcança, e o que isso significa na prática?</summary><p>A <strong>parte dispositiva</strong>; ela passa a ter <strong>“força de lei”</strong>, a partir da publicação da ata de julgamento.</p></details>
+<details><summary>O que propõe a teoria da transcendência dos motivos determinantes?</summary><p>Ela propõe que os <strong>fundamentos determinantes</strong> (<em>ratio decidendi</em>) irradiem por meio do efeito vinculante, mas o STF não a adota como regra geral.</p></details>
+<details><summary>Qual é a tese de mutação constitucional sobre a resolução do Senado prevista no art. 52, X, da CF?</summary><p>Como <strong>mero efeito de publicidade</strong>, por uma tese de <strong>mutação constitucional</strong>. A eficácia geral da ADI, por sua vez, decorre da própria decisão de mérito no controle concentrado.</p></details>
+</div>
+</div>
+
 <nav class="endnav" aria-label="Aulas vizinhas">
-  <a href="aula-26.html"><span>← Aula 26</span>Efeito repristinatório da cautelar</a>
-  <a href="aula-28.html" style="text-align:right"><span>Aula 28 →</span>Modulação dos efeitos</a>
+  <a href="aula-24.html"><span>← Aula 13</span>ADI: processamento, cautelar e repristinação</a>
+  <a href="aula-30.html" style="text-align:right"><span>Aula 15 →</span>Quando o STF confirma uma lei federal?</a>
 </nav>
 
 
 <script src="assets/controle.js?v=f3b058afd3"></script>
+
+
 <script src="../../assets/offline.js" defer></script>
 <script src="../../assets/highlight.js" defer></script>
 <script src="../../assets/highlight-panel.js" defer></script>
