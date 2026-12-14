@@ -164,3 +164,60 @@
   mark();
   (mq.addEventListener ? mq.addEventListener('change', mark) : mq.addListener(mark));
 })();
+
+
+// A estante da aula 01 pode ser operada por toque, mouse ou teclado.
+(function () {
+  var svg = document.getElementById('consti-a01-shelf');
+  if (!svg) return;
+  var groups = Array.prototype.slice.call(svg.querySelectorAll(':scope > g.doc'));
+  var figcaption = svg.parentElement.querySelector('figcaption');
+  var originalViewBox = svg.getAttribute('viewBox');
+  var originalTransforms = groups.map(function (group) { return group.getAttribute('transform'); });
+  var floor = Array.prototype.slice.call(svg.querySelectorAll(':scope > path'));
+  var rails = [];
+  var ns = 'http://www.w3.org/2000/svg';
+  [183, 370, 557, 744].forEach(function (y) {
+    var rail = document.createElementNS(ns, 'path');
+    rail.setAttribute('d', 'M12 ' + y + 'H188');
+    rail.setAttribute('style', 'stroke:var(--ink);stroke-width:4');
+    rails.push(rail);
+  });
+  function layout() {
+    if (matchMedia('(max-width:560px) and (orientation:portrait)').matches) {
+      svg.setAttribute('viewBox', '0 0 200 760');
+      var lefts = [128, 346, 554, 770];
+      var tops = [112, 95, 78, 112];
+      groups.forEach(function (group, i) {
+        group.setAttribute('transform', 'translate(' + (24 - lefts[i] * .8) + ' ' + ([8, 195, 382, 569][i] - tops[i] * .8) + ') scale(.8)');
+      });
+      floor.forEach(function (path) { path.setAttribute('display', 'none'); });
+      rails.forEach(function (rail) { if (!rail.isConnected) svg.appendChild(rail); });
+    } else {
+      svg.setAttribute('viewBox', originalViewBox);
+      groups.forEach(function (group, i) {
+        if (originalTransforms[i] === null) group.removeAttribute('transform');
+        else group.setAttribute('transform', originalTransforms[i]);
+      });
+      floor.forEach(function (path) { path.removeAttribute('display'); });
+      rails.forEach(function (rail) { rail.remove(); });
+    }
+  }
+  layout();
+  addEventListener('resize', layout, { passive: true });
+  var labels = ['Magna Carta, 1215: o rei permanece sujeito à lei.', 'Bill of Rights, 1689: a Coroa não suspende leis sem consentimento parlamentar.', 'Constituição dos Estados Unidos, 1787: poderes constituídos sob uma Constituição escrita.', 'França, 1789 e 1791: reorganização do poder com direitos declarados.'];
+  function select(group) {
+    groups.forEach(function (item) {
+      var selected = item === group;
+      item.classList.toggle('is-selected', selected);
+      item.setAttribute('aria-pressed', String(selected));
+    });
+    if (figcaption) figcaption.textContent = labels[groups.indexOf(group)];
+  }
+  groups.forEach(function (group) {
+    group.addEventListener('click', function () { select(group); });
+    group.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); select(group); }
+    });
+  });
+})();

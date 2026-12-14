@@ -540,3 +540,10 @@
   font: italic 500 15px var(--serif);
   pointer-events: none;
 }
+
+
+/* No mapa da República, amplia o norte e afasta o nome do Atlântico do ponto do Rio. */
+@media (max-width:730px) and (orientation:portrait){
+  .atlas-chapter-imperio .atlas-chart.atlas-phone .atlas-watername{transform:translateY(-16px)}
+  .atlas-chart.atlas-phone .atlas-north{font-size:13px;letter-spacing:.08em}
+}
