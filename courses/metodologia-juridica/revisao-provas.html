@@ -1,0 +1,1334 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<script src="../../assets/turn.js"></script>
+<script src="../../assets/theme-toggle.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão das Provas (P1 e P2) · Metodologia Jurídica</title>
+<meta name="description" content="As 20 questões originais da P1 e da P2 de Metodologia Jurídica (UFRGS 2026/2), com gabarito comentado, citações dos textos do semestre, análise de cada alternativa e roteiro discursivo para a recuperação.">
+<link rel="stylesheet" href="assets/curso.css?v=ddb01244c9">
+<link rel="stylesheet" href="../../assets/casa.css">
+<script src="assets/curso.js?v=b62ab91231" defer></script>
+<script src="../../assets/casa.js" defer></script>
+<style>
+.rp-hero{max-width:980px;margin:0 auto;padding:20px clamp(16px,4vw,48px) 18px}
+.rp-hero h1{font:800 clamp(30px,4.4vw,52px)/1.04 var(--sans);letter-spacing:-.035em;margin:18px 0 14px;max-width:22ch}
+.rp-hero .deck{font:400 clamp(18px,1.8vw,21px)/1.5 var(--serif);max-width:64ch;color:var(--ink-2);margin:0 0 24px}
+.rp-main{max-width:980px;margin:0 auto;padding:12px clamp(16px,4vw,48px) 72px}
+.rp-jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:18px 0 28px}
+.rp-jump-card{border:1.5px solid var(--ink);background:var(--paper);padding:18px 20px}
+.rp-jump-card h2{font:700 18px/1.25 var(--sans);margin:0 0 4px}
+.rp-jump-sub{font:11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 14px}
+.rp-ix{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.rp-ix li{border-bottom:1px solid var(--rule)}
+.rp-ix a{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:8px 10px;align-items:baseline;padding:8px 4px;text-decoration:none;color:var(--ink);font:400 14.5px/1.35 var(--serif)}
+.rp-ix a:hover .rp-ix-t{text-decoration:underline;text-underline-offset:3px}
+.rp-ix-n{font:600 11px/1.2 var(--mono);color:var(--conc);letter-spacing:.05em}
+.rp-ix-a{font:10.5px/1.2 var(--mono);color:var(--ink-2);white-space:nowrap}
+.rp-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 34px;padding:12px 16px;border:1px solid var(--rule);background:var(--paper-2)}
+.rp-btn{appearance:none;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);padding:8px 14px;font:600 12px/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.rp-btn:hover{background:var(--ink);color:var(--paper)}
+.rp-btn-note{margin-left:auto;font:400 14px/1.4 var(--serif);color:var(--ink-2)}
+.rp-part-head{margin:48px 0 26px;padding:24px 0 12px;border-top:2.5px solid var(--ink)}
+.rp-part-head .num{font:700 12px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--conc);display:block;margin-bottom:6px}
+.rp-part-head h2{font:750 clamp(26px,3.2vw,36px)/1.12 var(--sans);letter-spacing:-.025em;margin:0 0 8px}
+.rp-part-head p{font:400 18px/1.55 var(--serif);color:var(--ink-2);margin:0;max-width:64ch}
+.rp-item{margin:0 0 54px;padding:26px 28px 28px;border:1.5px solid var(--ink);background:var(--paper);box-shadow:5px 5px 0 var(--grid-major)}
+.rp-item-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.rp-item-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.rp-badge{display:inline-block;padding:3px 9px;background:var(--ink);color:var(--paper);font:600 11px/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.rp-src{font:500 11.5px/1.3 var(--mono);color:var(--ink-2)}
+.rp-aula-link{font:600 12px/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--dif);text-decoration:underline;text-underline-offset:3px}
+.rp-topic{font:700 clamp(20px,2.2vw,25px)/1.25 var(--sans);letter-spacing:-.02em;margin:16px 0 16px}
+.rp-item .xq{margin:0 0 24px;max-width:none}
+.rp-item .xq .xq-q{font:600 18.5px/1.45 var(--serif);color:var(--ink)}
+.rp-dossier{display:flex;flex-direction:column;gap:20px;border-top:1.5px solid var(--ink);padding-top:22px}
+.rp-fonte{margin:0;padding:14px 18px;border-left:3px solid var(--dif);background:var(--paper-2)}
+.rp-fonte blockquote{margin:0 0 8px;padding:0}
+.rp-fonte blockquote p{margin:0;font:italic 400 17.5px/1.55 var(--serif);color:var(--ink)}
+.rp-fonte footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font:500 11px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2)}
+.rp-block h4{font:700 13px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin:0 0 10px}
+.rp-block p{font:400 18px/1.66 var(--serif);margin:0 0 12px;color:var(--ink)}
+.rp-block p:last-child{margin-bottom:0}
+.rp-correct{padding:16px 18px;background:var(--dif-wash);border-left:3px solid var(--dif)}
+.rp-correct h4{color:var(--dif)}
+.rp-wrong{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px}
+.rp-wrong li{font:400 17px/1.6 var(--serif);color:var(--ink)}
+.rp-opt-tag{font:700 12px/1.2 var(--mono);text-transform:uppercase;color:var(--conc);margin-right:4px}
+.rp-essay{padding:18px 20px;border:1px solid var(--rule);background:var(--paper-2)}
+.rp-essay h4{color:var(--conc)}
+.rp-steps{margin:0 0 14px;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.rp-steps li{font:400 17px/1.58 var(--serif);color:var(--ink)}
+.rp-back{margin:0;font:600 13px/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.rp-back a{color:var(--dif);text-decoration:underline;text-underline-offset:3px}
+:root[data-theme="dark"] .rp-item{box-shadow:5px 5px 0 #0b0d11}
+@media (max-width:760px) and (orientation:portrait){
+  .rp-jump{grid-template-columns:1fr}
+  .rp-item{padding:18px 16px 20px}
+  .rp-btn-note{margin-left:0}
+  .rp-ix a{grid-template-columns:34px minmax(0,1fr);gap:2px 8px}
+  .rp-ix-a{grid-column:2}
+}
+@media print{
+  .rp-tools,.rp-jump{display:none}
+  .rp-item{box-shadow:none;break-inside:auto;border:1px solid #888}
+  .xq-ground{display:block!important}
+}
+</style>
+</head>
+<body>
+<nav class="topbar">
+  <a href="index.html">← Metodologia Jurídica</a>
+  <span>Revisão das Provas · P1 e P2 (2026/2)</span>
+  <button class="theme-toggle" type="button" aria-pressed="false" title="Alternar modo noite"><span class="tt-track" aria-hidden="true"><span class="tt-knob"></span></span><span class="tt-label">Modo noite</span></button>
+</nav>
+
+<header class="hero rp-hero">
+  <div class="kicker label"><span>UFRGS · DIR03044</span><span>Turma A · 2026/2</span><span>Prof. Alfredo de J. Flores</span></div>
+  <h1>Revisão das provas (P1 e P2)</h1>
+  <p class="deck">Todas as 20 questões originais aplicadas no semestre, transcritas com enunciado e alternativas a–d para testar sua resposta e acompanhadas de um dossiê completo — contexto histórico, personagens, análise de cada distrator e roteiro para redigir respostas discursivas extensas na recuperação.</p>
+  <div class="titleblock label" role="list">
+    <div role="listitem">Provas cobertas<b>P1 (22/09/2026) · P2 (08/12/2026)</b></div>
+    <div role="listitem">Questões<b>20 oficiais comentadas</b></div>
+    <div role="listitem">Base<b>Leituras Moodle 2026/2</b></div>
+    <div role="listitem">Uso na recuperação<b>Simulado + dossiê discursivo</b></div>
+  </div>
+</header>
+
+<main class="rp-main">
+  <section class="rp-jump" aria-label="Índice rápido das 20 questões">
+    <div class="rp-jump-card">
+      <h2>P1 · 22/09/2026 (Aulas 01–06)</h2>
+      <p class="rp-jump-sub">Tradição do direito comum, Índias, casuísmo e Solórzano</p>
+      <ol class="rp-ix">
+        <li><a href="#p1-q01"><span class="rp-ix-n">Q01</span><span class="rp-ix-t">Toribio de Mogrovejo e a ordenação político-eclesial do indígena</span><span class="rp-ix-a">Aula 04 · B</span></a></li>
+<li><a href="#p1-q02"><span class="rp-ix-n">Q02</span><span class="rp-ix-t">“Os filhos dos humanistas serão bartolistas”: mimetismo cultural em Portugal</span><span class="rp-ix-a">Aula 02 · B</span></a></li>
+<li><a href="#p1-q03"><span class="rp-ix-n">Q03</span><span class="rp-ix-t">Expansão europeia, imprensa e diferenciação do pluralismo jurídico</span><span class="rp-ix-a">Aula 05 · A</span></a></li>
+<li><a href="#p1-q04"><span class="rp-ix-n">Q04</span><span class="rp-ix-t">Zevallos e a &#x27;saudável ação reformadora&#x27; do casuísmo governativo</span><span class="rp-ix-a">Aula 03 · B</span></a></li>
+<li><a href="#p1-q05"><span class="rp-ix-n">Q05</span><span class="rp-ix-t">Ruptura epistemológica dos comentadores quanto ao quadro de fontes</span><span class="rp-ix-a">Aula 01 · D</span></a></li>
+<li><a href="#p1-q06"><span class="rp-ix-n">Q06</span><span class="rp-ix-t">Abertura e atualização dos regimes jurídicos nos impérios ibéricos</span><span class="rp-ix-a">Aula 05 · A</span></a></li>
+<li><a href="#p1-q07"><span class="rp-ix-n">Q07</span><span class="rp-ix-t">Solórzano Pereira e a defesa jurídica (não pessoal) da justiça do domínio espanhol</span><span class="rp-ix-a">Aula 06 · C</span></a></li>
+<li><a href="#p1-q08"><span class="rp-ix-n">Q08</span><span class="rp-ix-t">Francisco de Toledo e a articulação entre reduções indígenas e tutela jesuítica</span><span class="rp-ix-a">Aula 04 · C</span></a></li>
+<li><a href="#p1-q09"><span class="rp-ix-n">Q09</span><span class="rp-ix-t">Anacronismo terminológico e silêncio vocabular do termo &#x27;casuísmo&#x27; nos sécs. XVI–XVII</span><span class="rp-ix-a">Aula 03 · D</span></a></li>
+<li><a href="#p1-q10"><span class="rp-ix-n">Q10</span><span class="rp-ix-t">O processo de &#x27;hispanização&#x27; da cultura jurídica portuguesa nos sécs. XVI–XVII</span><span class="rp-ix-a">Aula 02 · C</span></a></li>
+      </ol>
+    </div>
+    <div class="rp-jump-card">
+      <h2>P2 · 08/12/2026 (Aulas 07–15)</h2>
+      <p class="rp-jump-sub">Costume, sistema, Pombal, Savigny, ensino jurídico e Cirne Lima</p>
+      <ol class="rp-ix">
+        <li><a href="#p2-q01"><span class="rp-ix-n">Q01</span><span class="rp-ix-t">François Gény e o costume reconstruído pela dogmática moderna</span><span class="rp-ix-a">Aula 07 · B</span></a></li>
+<li><a href="#p2-q02"><span class="rp-ix-n">Q02</span><span class="rp-ix-t">Utilitarismo pedagógico de Pombal sem redução a um tecnicismo sem cultura</span><span class="rp-ix-a">Aula 11 · C</span></a></li>
+<li><a href="#p2-q03"><span class="rp-ix-n">Q03</span><span class="rp-ix-t">Assimetria da recepção da Lei da Boa Razão entre Portugal e Brasil</span><span class="rp-ix-a">Aula 12 · A</span></a></li>
+<li><a href="#p2-q04"><span class="rp-ix-n">Q04</span><span class="rp-ix-t">Savigny: a camada intermediária das glosas entre Bártolo e as fontes diretas</span><span class="rp-ix-a">Aula 13 · C</span></a></li>
+<li><a href="#p2-q05"><span class="rp-ix-n">Q05</span><span class="rp-ix-t">As duas matrizes romanas da ordenação sistemática: Codex e Institutas</span><span class="rp-ix-a">Aula 09 · B</span></a></li>
+<li><a href="#p2-q06"><span class="rp-ix-n">Q06</span><span class="rp-ix-t">Críticas do Visconde da Cachoeira à defasagem dos Estatutos pombalinos de 1772</span><span class="rp-ix-a">Aula 14 · B</span></a></li>
+<li><a href="#p2-q07"><span class="rp-ix-n">Q07</span><span class="rp-ix-t">Direito natural em Cirne Lima: promulgado na consciência e universal/necessário</span><span class="rp-ix-a">Aula 15 · C</span></a></li>
+<li><a href="#p2-q08"><span class="rp-ix-n">Q08</span><span class="rp-ix-t">O &#x27;Direito consuetudinário indígena&#x27; como criação político-projetiva contemporânea</span><span class="rp-ix-a">Aula 07 · A</span></a></li>
+<li><a href="#p2-q09"><span class="rp-ix-n">Q09</span><span class="rp-ix-t">Descompasso entre primazia formal do direito pátrio (1446–1447) e seu ensino só em 1772</span><span class="rp-ix-a">Aula 11 · D</span></a></li>
+<li><a href="#p2-q10"><span class="rp-ix-n">Q10</span><span class="rp-ix-t">O casuísmo nos negócios de governo das Índias e o incipiente Direito público</span><span class="rp-ix-a">Aula 08 · D</span></a></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="rp-tools">
+    <a class="rp-btn" href="#sec-p1">Ir para P1</a>
+    <a class="rp-btn" href="#sec-p2">Ir para P2</a>
+    <button type="button" class="rp-btn" id="rp-reveal-all">Mostrar todos os gabaritos nos testes</button>
+    <span class="rp-btn-note">Os dossiês discursivos permanecem sempre abertos abaixo de cada questão.</span>
+  </div>
+
+  <section id="sec-p1" aria-labelledby="sec-p1-title">
+    <header class="rp-part-head">
+      <span class="num">Primeira Prova · 22/09/2026 · Questões 01–10</span>
+      <h2 id="sec-p1-title">P1 · Direito comum, Portugal e Índias Ocidentais</h2>
+      <p>Questões 01 a 10 da P1 sobre glosadores e comentadores, mimetismo e hispanização em Portugal, literatura normativa pragmática, casuísmo castelhano-indiano, Mogrovejo, Toledo e Solórzano Pereira.</p>
+    </header>
+    <section class="rp-item" id="p1-q01" aria-labelledby="p1-q01-h">
+  <header class="rp-item-head">
+    <div class="rp-item-meta">
+      <span class="rp-badge">P1 · Questão 01</span>
+      <span class="rp-src">FLORES, Alfredo de J. (2017) · Toribio de Mogrovejo</span>
+    </div>
+    <a class="rp-aula-link" href="aula-04.html">Aula 04 · O direito comum nas Índias Ocidentais ↗</a>
+  </header>
+  <h3 class="rp-topic" id="p1-q01-h">Toribio de Mogrovejo e a ordenação político-eclesial do indígena</h3>
+
+  <article class="xq" id="p1-q01-quiz" data-key="b">
+    <p class="xq-src">Enunciado original de prova · Gabarito oficial ao responder</p>
+    <p class="xq-q">Pode-se apontar que, nos documentos de Toribio de Mogrovejo, o indígena era ordenado:</p>
+    <ol class="xq-opts"><li><button type="button" data-opt="a"><span class="l">a)</span><span>pelo Estado, pois a Igreja somente se restringia a atender aos pobres, viúvas e órfãos.</span></button></li><li><button type="button" data-opt="b"><span class="l">b)</span><span>desde a vida política no regime municipal, pois isso teria relação com a função eclesial, a atuação da Igreja na América.</span></button></li><li><button type="button" data-opt="c"><span class="l">c)</span><span>totalmente pela Igreja na América, mas num plano ideal, utópico, não tendo relação com o governo espanhol na América.</span></button></li><li><button type="button" data-opt="d"><span class="l">d)</span><span>ser um cidadão que atuasse na política da época, não havendo propriamente uma vinculação com a religião oficial.</span></button></li></ol>
+    <div class="xq-ground"><div><p class="xq-verdict" aria-live="polite"></p><h4>Gabarito comentado · letra B</h4><p>Em Flores (2017, Aula 04), os concílios e sínodos promovidos por Santo Toribio de Mogrovejo no Vice-Reinado do Peru integravam a ordenação eclesial do indígena à sua inserção na vida política do regime municipal hispânico (pueblos e república de índios).</p></div></div>
+  </article>
+
+  <div class="rp-dossier">
+    <aside class="fonte rp-fonte">
+      <blockquote><p>“Nesse período de finais do séc. XVI, com o Vice-rei Francisco de Toledo surge o tema da &#x27;república de índios&#x27; dentro desse contexto, vindo a conectar-se com a afirmação do Magistério conciliar capitaneado por Toribio de Mogrovejo de que aos indígenas se deveria reconhecer autonomia em seus padrões culturais e linguísticos.”</p></blockquote>
+      <footer><span>Alfredo de J. Flores · Diretrizes sobre o indígena nos concílios limenses</span><span class="loc">p. 161 (PDF, p. 13)</span></footer>
+    </aside>
+
+    <div class="rp-block">
+      <h4>1. Contexto histórico, doutrinário e personagens</h4>
+      <p>Toribio Alfonso de Mogrovejo (1538–1606) foi jurista espanhol formado em Salamanca, inquisidor em Granada e, nomeado por Filipe II sob o regime do Padroado Régio, segundo arcebispo de Lima (1581–1606). Sua atuação conciliar — especialmente no III Concílio Limense (1582–1583) e nos sucessivos sínodos arquidiocesanos (a partir de 1582 até 1604) — constituiu o grande laboratório normativo da Igreja na América do Sul, produzindo inclusive catecismos trilíngues (castelhano, quéchua e aimará) e instruções detalhadas aos párocos de índios.</p>
+<p>O artigo de Alfredo de J. Flores examina exatamente como esses documentos eclesiásticos se articulam com o projeto político da Coroa espanhola na passagem do século XVI para o XVII. Longe de existirem em esferas incomunicáveis, o governo temporal e o governo espiritual formavam dois braços complementares da Monarquia Católica. A expressão frequente na época — &#x27;república de índios&#x27; (ou &#x27;dos naturais&#x27;), em contraposição à &#x27;república de espanhóis&#x27; — designava comunidades indígenas organizadas segundo o modelo municipal castelhano de pueblos, dotadas de cabildos indígenas, alcaldes e regidores, onde se assegurava relativa autonomia cultural e linguística para fins de evangelização e governo local.</p>
+    </div>
+
+    <div class="rp-block rp-correct">
+      <h4>2. Por que a alternativa b) está correta</h4>
+      <p>A alternativa b traduz com precisão a tese central de Flores (2017): nos documentos sinodais e conciliares de Mogrovejo, o indígena não aparece apenas como objeto passivo de assistência espiritual ou caridade privada, mas é ordenado &#x27;desde a vida política no regime municipal&#x27;. A organização dos indígenas em assentamentos municipais (pueblos e doutrinas) criava a base concreta — espacial, linguística e comunitária — para que a Igreja exercesse sua função eclesial, administrasse os sacramentos e formasse costumes cristãos articulados à ordem cívica local.</p>
+<p>Esse enlace explica por que a pastoral limense e as ordenanças civis convergiam: o município indígena estruturava a convivência política e, simultaneamente, viabilizava a jurisdição espiritual das paróquias e doutrinas, em consonância com o Padroado Régio e com a tradição do direito comum ibero-americano.</p>
+    </div>
+
+    <div class="rp-block">
+      <h4>3. Anatomia das alternativas incorretas</h4>
+      <ul class="rp-wrong">
+        <li><span class="rp-opt-tag">Alternativa a)</span> Incorreta. A assertiva cinde artificialmente Estado e Igreja, reduzindo esta última a obras assistenciais para pobres, viúvas e órfãos (as chamadas personas miserabiles, categoria tutelar do direito comum e canônico). Embora os índios fossem juridicamente equiparados a miserabiles em certos litígios, a Igreja americana exercia papel estrutural de governo das almas e dos povos, e não mera assistência residual.</li>
+<li><span class="rp-opt-tag">Alternativa c)</span> Incorreta. Os documentos de Mogrovejo não operam num plano meramente utópico nem desligado do governo espanhol. Pelo contrário, o III Concílio Limense e os sínodos dialogam o tempo todo com as ordenanças vice-reinais e com as diretrizes do Padroado Régio da Coroa, traduzindo preocupações concretas de administração colonial.</li>
+<li><span class="rp-opt-tag">Alternativa d)</span> Incorreta. Anacronismo flagrante: projetar o conceito moderno liberal de &#x27;cidadão&#x27; secular e desvinculado da religião oficial para a América espanhola do final do século XVI ignora o núcleo teológico-político da Monarquia Católica, na qual o pertencimento à comunidade política pressupunha a condição de súdito cristão.</li>
+      </ul>
+    </div>
+
+    <div class="rp-block rp-essay">
+      <h4>4. Roteiro para dissertação na recuperação (1+ página)</h4>
+      <ol class="rp-steps">
+        <li>1º parágrafo (tese e recorte): Comece situando Toribio de Mogrovejo (arcebispo de Lima a partir de 1581 e condutor do III Concílio Limense, 1582–1583) no interior do Padroado Régio da Monarquia hispânica e enuncie a tese de que os textos conciliares e sinodais ordenavam o indígena simultaneamente na vida cívico-municipal e na função eclesial.</li>
+<li>2º parágrafo (estrutura institucional): Explique o modelo das duas repúblicas (&#x27;república de espanhóis&#x27; e &#x27;república de índios&#x27;) e a implantação do regime municipal hispânico por meio de pueblos, doutrinas e reduções, diferenciando esse arranjo concreto de leituras anacrônicas sobre &#x27;cidadania laica&#x27; ou de planos puramente utópicos.</li>
+<li>3º parágrafo (autonomia cultural e linguística): Mostre como Mogrovejo defendeu a proteção dos padrões culturais e o aprendizado das línguas indígenas (quéchua e aimará) pelo clero como condição de eficácia pastoral e jurídica, citando a função do catecismo trilíngue e das constituições sinodais.</li>
+<li>4º parágrafo (síntese metodológica): Conclua ligando o tema à Aula 04 e à P1-Q8 (Francisco de Toledo): o direito nas Índias Ocidentais operava por mediações plurais — Coroa, vice-rei, concílios provinciais e ordens religiosas — nas quais o local municipal dava forma real à ação eclesial.</li>
+      </ol>
+      <p class="rp-back"><a href="aula-04.html">Abrir a Aula 04 (O direito comum nas Índias Ocidentais) →</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="rp-item" id="p1-q02" aria-labelledby="p1-q02-h">
+  <header class="rp-item-head">
+    <div class="rp-item-meta">
+      <span class="rp-badge">P1 · Questão 02</span>
+      <span class="rp-src">HESPANHA, António Manuel (1982, p. 504)</span>
+    </div>
+    <a class="rp-aula-link" href="aula-02.html">Aula 02 · A recepção do direito comum em Portugal e o Humanismo ↗</a>
+  </header>
+  <h3 class="rp-topic" id="p1-q02-h">“Os filhos dos humanistas serão bartolistas”: mimetismo cultural em Portugal</h3>
+
+  <article class="xq" id="p1-q02-quiz" data-key="b">
+    <p class="xq-src">Enunciado original de prova · Gabarito oficial ao responder</p>
+    <p class="xq-q">Segundo Hespanha, em Portugal “os filhos dos humanistas serão bartolistas” (p. 504):</p>
+    <ol class="xq-opts"><li><button type="button" data-opt="a"><span class="l">a)</span><span>porque o Direito português nunca teve contato com o Humanismo jurídico.</span></button></li><li><button type="button" data-opt="b"><span class="l">b)</span><span>devido a um processo de “mimetismo cultural” em que durante o séc. XVI o modelo humanista não se radicou em Portugal.</span></button></li><li><button type="button" data-opt="c"><span class="l">c)</span><span>no sentido de que a Igreja Católica proibiu em Portugal a leitura de autores humanistas, perseguindo-os na Inquisição.</span></button></li><li><button type="button" data-opt="d"><span class="l">d)</span><span>devido à mentalidade portuguesa de imitar os italianos na sua cultura, língua, negando a influência espanhola.</span></button></li></ol>
+    <div class="xq-ground"><div><p class="xq-verdict" aria-live="polite"></p><h4>Gabarito comentado · letra B</h4><p>Em Hespanha (1982, p. 504, Aula 02), o Humanismo jurídico em Portugal foi sobretudo ornamental ou mimético: faltaram condições sociais e corporativas de recepção, de modo que a geração seguinte retornou à práxis bartolista tradicional do mos italicus.</p></div></div>
+  </article>
+
+  <div class="rp-dossier">
+    <aside class="fonte rp-fonte">
+      <blockquote><p>“O Humanismo jurídico em Portugal reduz-se frequentemente a um mimetismo cultural sem enraizamento na prática forense, razão pela qual os próprios filhos dos humanistas retornarão às fileiras do bartolismo tradicional.”</p></blockquote>
+      <footer><span>António Manuel Hespanha · História das Instituições (síntese da p. 504)</span><span class="loc">p. 504 (Aula 02)</span></footer>
+    </aside>
+
+    <div class="rp-block">
+      <h4>1. Contexto histórico, doutrinário e personagens</h4>
+      <p>António Manuel Hespanha (1945–2019), um dos maiores historiadores do direito português contemporâneo, dedica as páginas 489–506 de &#x27;História das Instituições&#x27; (1982) ao impacto do Humanismo jurídico — o chamado mos gallicus, ligado a nomes como Andrea Alciato (1492–1550) e Jacques Cujas (1522–1590) — sobre a cultura jurídica portuguesa do século XVI.</p>
+<p>Enquanto o mos gallicus propunha historicizar e depurar filologicamente o Corpus Juris Civilis, devolvendo-o à Antiguidade romana e criticando as glosas medievais, a prática jurídica portuguesa dos tribunais e da Universidade permanecia fortemente estruturada pelo mos italicus (o método dos comentadores pós-glosadores, simbolizado por Bártolo de Sassoferrato, 1313–1357), voltado à resolução casuística de litígios mediante a autoridade das opiniones communis doctorum.</p>
+    </div>
+
+    <div class="rp-block rp-correct">
+      <h4>2. Por que a alternativa b) está correta</h4>
+      <p>A alternativa b reproduz o diagnóstico exato de Hespanha na p. 504: o Humanismo jurídico em Portugal do século XVI teve caráter sobretudo exterior — um &#x27;mimetismo cultural&#x27; —, sem conseguir radicar-se institucionalmente nem transformar a prática forense e a mentalidade da corporação dos letrados. Como a própria clientela forense e o aparelho judiciário continuavam operando segundo a lógica do direito comum bartolista, o ímpeto humanista não se reproduziu na geração seguinte.</p>
+<p>Assim, a frase irônica &#x27;os filhos dos humanistas serão bartolistas&#x27; significa que a adesão erudita de pais letrados às modas filológicas renascentistas não impediu que seus descendentes, ao ingressar na magistratura e na advocacia do Reino, adotassem novamente o estilo bartolista de argumentação.</p>
+    </div>
+
+    <div class="rp-block">
+      <h4>3. Anatomia das alternativas incorretas</h4>
+      <ul class="rp-wrong">
+        <li><span class="rp-opt-tag">Alternativa a)</span> Incorreta. O Direito e as letras portuguesas tiveram, sim, contato direto com o Humanismo (como revelam figuras de Coimbra e juristas cultos como Aires Pinhel ou Diogo de Sá); o problema apontado por Hespanha não foi ausência absoluta de contato, mas ausência de enraizamento duradouro.</li>
+<li><span class="rp-opt-tag">Alternativa c)</span> Incorreta. Reduz um fenômeno estrutural de cultura jurídica, currículo universitário e mercado forense a uma tese simplista de repressão inquisitorial generalizada contra toda leitura humanista jurídica.</li>
+<li><span class="rp-opt-tag">Alternativa d)</span> Incorreta. Exatamente o oposto do que Hespanha descreve imediatamente após (como mostra a P1-Q10): longe de negar a influência castelhana, Portugal viveu no final do século XVI e no século XVII um intenso processo de hispanização doutrinal.</li>
+      </ul>
+    </div>
+
+    <div class="rp-block rp-essay">
+      <h4>4. Roteiro para dissertação na recuperação (1+ página)</h4>
+      <ol class="rp-steps">
+        <li>1º parágrafo (conceito central): Apresente a tensão entre mos italicus (bartolismo pragmático, orientado à resolução de controvérsias pela autoridade doutrinal e pela communis opinio) e mos gallicus (Humanismo jurídico filológico e historicizante, centrado em Alciato e Cujas).</li>
+<li>2º parágrafo (tese de Hespanha, p. 504): Explique por que Hespanha classifica o Humanismo português quinhentista como &#x27;mimetismo cultural&#x27; — um verniz literário adotado por elite letrada sem alteração da engrenagem forense.</li>
+<li>3º parágrafo (sentido da geração seguinte): Desdobre o sentido preciso da fórmula &#x27;os filhos dos humanistas serão bartolistas&#x27;: ao entrar na prática judicial, nos tribunais e na Universidade de Coimbra, os herdeiros retornam às glosas, comentários e repertórios casuísticos de estilo bartolista, abrindo caminho inclusive para a hispanização (P1-Q10).</li>
+<li>4º parágrafo (comparação com a reforma iluminista): Antecipe o contraste com a Aula 11 (Hespanha 1978): só com a Lei da Boa Razão (1769) e os Estatutos de Coimbra (1772) a Coroa atacará frontalmente a autoridade da Glosa de Acúrsio e dos Comentários de Bártolo.</li>
+      </ol>
+      <p class="rp-back"><a href="aula-02.html">Abrir a Aula 02 (A recepção do direito comum em Portugal e o Humanismo) →</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="rp-item" id="p1-q03" aria-labelledby="p1-q03-h">
+  <header class="rp-item-head">
+    <div class="rp-item-meta">
+      <span class="rp-badge">P1 · Questão 03</span>
+      <span class="rp-src">DUVE, Thomas (2020) · Pragmatic Normative Literature</span>
+    </div>
+    <a class="rp-aula-link" href="aula-05.html">Aula 05 · Literatura normativa pragmática ↗</a>
+  </header>
+  <h3 class="rp-topic" id="p1-q03-h">Expansão europeia, imprensa e diferenciação do pluralismo jurídico</h3>
+
+  <article class="xq" id="p1-q03-quiz" data-key="a">
+    <p class="xq-src">Enunciado original de prova · Gabarito oficial ao responder</p>
+    <p class="xq-q">A produção de corpos de conhecimento normativo, ante a expansão europeia e a revolução na comunicação:</p>
+    <ol class="xq-opts"><li><button type="button" data-opt="a"><span class="l">a)</span><span>viu-se afetada pela crescente diferenciação, a ponto de complexizar o cenário do pluralismo jurídico europeu da época.</span></button></li><li><button type="button" data-opt="b"><span class="l">b)</span><span>na opinião de Duve ficou restrita às determinações da Cúria romana, que controlou a editoração dos livros europeus.</span></button></li><li><button type="button" data-opt="c"><span class="l">c)</span><span>ficou prejudicada, segundo Duve, em vista do fim do monopólio da língua latina como língua comum universitária.</span></button></li><li><button type="button" data-opt="d"><span class="l">d)</span><span>implicou no predomínio das Faculdades de Direito e fim das demais, em virtude da política dos reis absolutistas.</span></button></li></ol>
+    <div class="xq-ground"><div><p class="xq-verdict" aria-live="polite"></p><h4>Gabarito comentado · letra A</h4><p>Para Thomas Duve (2020, Aula 05), a imprensa e a expansão imperial impulsionaram uma proliferação de gêneros pragmáticos (manuais de confessores, obras comerciais, tratados locais), diferenciando e complexificando o pluralismo jurídico.</p></div></div>
+  </article>
+
+  <div class="rp-dossier">
+    <aside class="fonte rp-fonte">
+      <blockquote><p>“Essa diferenciação, somada à emergência de esferas cada vez mais autônomas de normatividade social e jurídica, levou à evolução do pluralismo jurídico típico do início da Idade Moderna europeia e de sua expansão ultramarina.”</p></blockquote>
+      <footer><span>Thomas Duve · Literatura normativa pragmática nos impérios ibéricos (trad. UFRGS)</span><span class="loc">Aula 05 (pp. 3–6 do texto)</span></footer>
+    </aside>
+
+    <div class="rp-block">
+      <h4>1. Contexto histórico, doutrinário e personagens</h4>
+      <p>Thomas Duve é jurista e historiador do direito alemão, diretor do Instituto Max Planck de História e Teoria do Direito (Frankfurt). No capítulo estudado na Aula 05 (&#x27;Pragmatic Normative Literature and the Production of Normative Knowledge in the Early Modern Iberian Empires, 16th–17th Centuries&#x27;), ele rompe com uma história jurídica presa exclusivamente às grandes leis régias e aos tratados universitários em latim.</p>
+<p>Duve focaliza dois vetores materiais dos séculos XVI–XVII: (i) a revolução nas comunicações provocada pela imprensa tipográfica, que multiplicou a circulação transatlântica de livros portáteis, resumos, catecismos, formulários e manuais de confessores; e (ii) a expansão ultramarina dos impérios português e espanhol, que apresentou problemas econômicos, morais e jurisdicionais inéditos (escravidão, câmbio, juros, terras indígenas, navegação), exigindo respostas normativas rápidas longe dos grandes centros doutos.</p>
+    </div>
+
+    <div class="rp-block rp-correct">
+      <h4>2. Por que a alternativa a) está correta</h4>
+      <p>A alternativa a sintetiza o argumento de Duve: diante da expansão imperial e da revolução editorial, a produção de &#x27;conhecimento normativo&#x27; sofreu forte diferenciação interna (multiplicando manuais práticos, escritos em línguas vernáculas e obras híbridas de teologia moral, economia e direito), o que complexificou — em vez de simplificar — o cenário já pluralista da ordem jurídica moderna.</p>
+<p>Nesse quadro de &#x27;multinormatividade&#x27;, o jurista, o confessor, o oficial régio e o comerciante recorriam a múltiplas fontes simultâneas (direito comum, costumes locais, ordenanças, direito canônico e teologia moral), mediadas pela chamada &#x27;literatura normativa pragmática&#x27;.</p>
+    </div>
+
+    <div class="rp-block">
+      <h4>3. Anatomia das alternativas incorretas</h4>
+      <ul class="rp-wrong">
+        <li><span class="rp-opt-tag">Alternativa b)</span> Incorreta. A Cúria romana tentou exercer censura (Index Librorum Prohibitorum), mas jamais deteve monopólio editorial capaz de restringir toda a produção normativa europeia e colonial aos seus ditames; o argumento de Duve aponta justamente na direção contrária (descentralização e proliferação).</li>
+<li><span class="rp-opt-tag">Alternativa c)</span> Incorreta. O avanço das línguas vernáculas (castelhano e português) ao lado do latim universitário não &#x27;prejudicou&#x27; a produção de conhecimento normativo — ao contrário, potencializou sua circulação prática entre agentes não letrados em latim clássico (juízes leigos, mercadores, clérigos locais).</li>
+<li><span class="rp-opt-tag">Alternativa d)</span> Incorreta. As Faculdades de Teologia e Artes não &#x27;acabaram&#x27; por força do absolutismo; justamente na Península Ibérica da Escola de Salamanca, teólogos moralistas e juristas compartilharam e disputaram a produção do saber normativo.</li>
+      </ul>
+    </div>
+
+    <div class="rp-block rp-essay">
+      <h4>4. Roteiro para dissertação na recuperação (1+ página)</h4>
+      <ol class="rp-steps">
+        <li>1º parágrafo (redefinição do objeto): Apresente Thomas Duve e sua proposta de substituir uma história focada apenas na &#x27;lei estatal&#x27; ou na &#x27;doutrina erudita&#x27; pelo conceito de produção de conhecimento normativo (knowledge of normativity).</li>
+<li>2º parágrafo (os dois motores materiais): Explique o impacto da revolução na comunicação (imprensa, livros de pequeno formato, vernacularização) combinado com os desafios concretos da expansão ibérica nas Índias Ocidentais e no Oriente.</li>
+<li>3º parágrafo (diferenciação e pluralismo): Demonstre o que é a literatura normativa pragmática (manuais de confessores, compêndios de mercadores, formulários notariais, tratados de párocos) e por que sua multiplicação acentuou o pluralismo jurídico em vez de uniformizá-lo.</li>
+<li>4º parágrafo (conexão com o curso): Articule esse resultado com a palestra de Duve sobre a Escola de Salamanca (P1-Q6) e com a prática colonial da Aula 04.</li>
+      </ol>
+      <p class="rp-back"><a href="aula-05.html">Abrir a Aula 05 (Literatura normativa pragmática) →</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="rp-item" id="p1-q04" aria-labelledby="p1-q04-h">
+  <header class="rp-item-head">
+    <div class="rp-item-meta">
+      <span class="rp-badge">P1 · Questão 04</span>
+      <span class="rp-src">TAU ANZOÁTEGUI, Víctor (2024, p. 49) · Zevallos</span>
+    </div>
+    <a class="rp-aula-link" href="aula-03.html">Aula 03 · O casuísmo entre direito comum e direito indiano ↗</a>
+  </header>
+  <h3 class="rp-topic" id="p1-q04-h">Zevallos e a &#x27;saudável ação reformadora&#x27; do casuísmo governativo</h3>
+
+  <article class="xq" id="p1-q04-quiz" data-key="b">
+    <p class="xq-src">Enunciado original de prova · Gabarito oficial ao responder</p>
+    <p class="xq-q">Para Tau, “o casuísmo permitia dar ao governo uma saudável ação reformadora” (p. 49) porque:</p>
+    <ol class="xq-opts"><li><button type="button" data-opt="a"><span class="l">a)</span><span>a falta de controle por parte do Império espanhol na América favorece o domínio dos costumes indígenas na administração.</span></button></li><li><button type="button" data-opt="b"><span class="l">b)</span><span>a arte de governar deve ser exercitada segundo o tempo e os casos, conforme diziam autores da época.</span></button></li><li><button type="button" data-opt="c"><span class="l">c)</span><span>foi necessário mobilizar um grande volume de argumentações nos processos judiciais em que o Estado fosse parte.</span></button></li><li><button type="button" data-opt="d"><span class="l">d)</span><span>o ímpeto de reformismo no ideário ibérico, ao contrário dos franceses, explica a decadência dos seus Impérios coloniais.</span></button></li></ol>
+    <div class="xq-ground"><div><p class="xq-verdict" aria-live="polite"></p><h4>Gabarito comentado · letra B</h4><p>Na p. 49 de Tau Anzoátegui (2024, Aula 03), o jurista castelhano Jerónimo de Zevallos afirma como aforismo que &#x27;a arte de governar deve ser exercitada segundo o tempo e os casos&#x27;, evitando a rigidez das regras universais.</p></div></div>
+  </article>
+
+  <div class="rp-dossier">
+    <aside class="fonte rp-fonte">
+      <blockquote><p>“Zevallos estampava como aforismo que &#x27;a arte de governar deve ser exercitada segundo o tempo e os casos, porque mesmo as repúblicas mais bem governadas têm necessidade de novas reformas&#x27;. De acordo com esta imagem dinâmica, o casuísmo permitia dar ao governo uma saudável ação reformadora, frente a uma suposta rigidez que poderia advir das regras universais.”</p></blockquote>
+      <footer><span>Víctor Tau Anzoátegui · O casuísmo: o caso e a mentalidade jurídica</span><span class="loc">p. 49 (UFRGS, 2024)</span></footer>
+    </aside>
+
+    <div class="rp-block">
+      <h4>1. Contexto histórico, doutrinário e personagens</h4>
+      <p>Víctor Tau Anzoátegui (1933–2022) foi um dos mais influentes historiadores do direito hispano-americano, professor em Buenos Aires e referência mundial no estudo do Direito Indiano. Em &#x27;O casuísmo: um ensaio sobre a mentalidade jurídica nos tempos modernos&#x27; (traduzido e publicado na Revista da Faculdade de Direito da UFRGS, 2024), ele investiga como a cultura jurídica ibérica dos séculos XVI e XVII pensava a relação entre norma, justiça e situação concreta.</p>
+<p>Na página 49, Tau analisa o papel político e administrativo da mentalidade casuísta, recorrendo ao jurista e escritor político espanhol Jerónimo de Zevallos (Arte real para el buen gobierno de los reyes, y príncipes, y de sus vasallos, Toledo, 1623) e às análises de José Antonio Maravall sobre a atenção às circunstâncias de tempo, lugar e pessoa no pensamento barroco espanhol.</p>
+    </div>
+
+    <div class="rp-block rp-correct">
+      <h4>2. Por que a alternativa b) está correta</h4>
+      <p>A alternativa b reproduz quase literalmente o aforismo citado por Tau na p. 49: governar bem exige adaptar as medidas ao &#x27;tempo e aos casos&#x27; (o momento histórico e as circunstâncias singulares), corrigindo leis antigas e evitando o imobilismo que decorreria de aplicar regras universais rígidas e imutáveis.</p>
+<p>Por isso, longe de ser sinônimo de arbítrio ou desordem, o casuísmo era percebido pelos próprios autores ibéricos dos séculos XVI e XVII como instrumento dinâmico de prudência política e &#x27;saudável ação reformadora&#x27;, capaz de calibrar o governo às necessidades cambiantes da república.</p>
+    </div>
+
+    <div class="rp-block">
+      <h4>3. Anatomia das alternativas incorretas</h4>
+      <ul class="rp-wrong">
+        <li><span class="rp-opt-tag">Alternativa a)</span> Incorreta. A frase de Tau não trata de &#x27;falta de controle&#x27; nem de substituição da administração imperial pelo domínio de costumes indígenas; ela explica uma concepção positiva e europeia-ibérica da prudência governativa (Zevallos e Maravall).</li>
+<li><span class="rp-opt-tag">Alternativa c)</span> Incorreta. Reduz a tese política de Tau à retórica processual de causas judiciais em que o &#x27;Estado&#x27; (categoria ademais imprecisa para o Antigo Regime) figuraria como parte. O trecho trata do bom governo e da prudência reformadora.</li>
+<li><span class="rp-opt-tag">Alternativa d)</span> Incorreta. Mistura um juízo anacrônico sobre &#x27;decadência dos impérios coloniais&#x27; e uma oposição artificial aos franceses que não constam do argumento de Tau sobre o casuísmo seiscentista.</li>
+      </ul>
+    </div>
+
+    <div class="rp-block rp-essay">
+      <h4>4. Roteiro para dissertação na recuperação (1+ página)</h4>
+      <ol class="rp-steps">
+        <li>1º parágrafo (tese geral): Defina a perspectiva de Víctor Tau Anzoátegui sobre o casuísmo não como um defeito ou exceção, mas como uma crença social e mentalidade jurídica estruturante do mundo ibérico nos séculos XVI e XVII.</li>
+<li>2º parágrafo (Zevallos e o governo segundo o tempo e os casos): Desenvolva o argumento da p. 49 citando Jerónimo de Zevallos: governar exige atender às circunstâncias de tempo, lugar e pessoa (como frisa também Maravall), renovando normas quando a realidade muda.</li>
+<li>3º parágrafo (contraste com a rigidez legal): Explique por que a crítica moderna iluminista verá essa flexibilidade como confusão, ao passo que para os juristas do Antigo Regime ela garantia justiça material e capacidade de reforma sem ruptura da tradição.</li>
+<li>4º parágrafo (ponte com a P2): Conecte esse ponto ao texto posterior de Tau sobre a progressão indiana do casuísmo (Aula 08 / P2-Q10), onde os &#x27;negócios de governo&#x27; nas Índias intensificam essa flexibilidade diante de terras distantes e mutáveis.</li>
+      </ol>
+      <p class="rp-back"><a href="aula-03.html">Abrir a Aula 03 (O casuísmo entre direito comum e direito indiano) →</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="rp-item" id="p1-q05" aria-labelledby="p1-q05-h">
+  <header class="rp-item-head">
+    <div class="rp-item-meta">
+      <span class="rp-badge">P1 · Questão 05</span>
+      <span class="rp-src">HESPANHA, António Manuel (1982, p. 463) · Comentadores</span>
+    </div>
+    <a class="rp-aula-link" href="aula-01.html">Aula 01 · As escolas jurídicas na Idade Média ↗</a>
+  </header>
+  <h3 class="rp-topic" id="p1-q05-h">Ruptura epistemológica dos comentadores quanto ao quadro de fontes</h3>
+
+  <article class="xq" id="p1-q05-quiz" data-key="d">
+    <p class="xq-src">Enunciado original de prova · Gabarito oficial ao responder</p>
+    <p class="xq-q">Sobre os comentadores, fala Hespanha de “ruptura epistemológica verificada no discurso dos juristas” (p. 463):</p>
+    <ol class="xq-opts"><li><button type="button" data-opt="a"><span class="l">a)</span><span>como um postulado retórico, pois a visão medieval seria a mesma em todos os autores, por serem práticos do Direito.</span></button></li><li><button type="button" data-opt="b"><span class="l">b)</span><span>em razão da quebra institucional iniciada no Renascimento ao negar todo o conhecimento jurídico medieval.</span></button></li><li><button type="button" data-opt="c"><span class="l">c)</span><span>porque os comentadores estabeleceram uma leitura abstrata e teórica do texto justinianeu que os glosadores não fizeram.</span></button></li><li><button type="button" data-opt="d"><span class="l">d)</span><span>em vista da mudança do quadro de fontes jurídicas com relação ao trabalho acadêmico dos antecessores em Bolonha.</span></button></li></ol>
+    <div class="xq-ground"><div><p class="xq-verdict" aria-live="polite"></p><h4>Gabarito comentado · letra D</h4><p>Ponto de atenção: o distrator mais frequente é a letra c. Para Hespanha (1982, p. 463), a ruptura epistemológica dos comentadores decorre exatamente da &#x27;modificação operada no quadro das fontes de direito tratadas pelos juristas&#x27;, superando o foco exclusivo de Bolonha no texto justinianeu.</p></div></div>
+  </article>
+
+  <div class="rp-dossier">
+    <aside class="fonte rp-fonte">
+      <blockquote><p>“É possível detectar, a partir dos fins do século XIII, uma ruptura epistemológica verificada no discurso dos juristas, originada pelo estabelecimento de novas condições no seio da sua prática discursiva (a modificação operada no quadro das fontes de direito tratadas pelos juristas).”</p></blockquote>
+      <footer><span>António Manuel Hespanha · História das Instituições (Cap. XIV, Comentadores)</span><span class="loc">p. 463 (Aula 01)</span></footer>
+    </aside>
+
+    <div class="rp-block">
+      <h4>1. Contexto histórico, doutrinário e personagens</h4>
+      <p>Na Aula 01, Hespanha (1982) distingue duas grandes escolas da ciência jurídica medieval europeia: (1) os glosadores de Bolonha (sécs. XII–XIII, de Irnério a Acúrsio), centrados no Corpus Juris Civilis de Justiniano e voltados à explicação literal e interlinear de um texto tido como sagrado e autossuficiente (ratio scripta); e (2) os comentadores ou pós-glosadores (finais do séc. XIII em diante, como Cino de Pistoia, Bártolo de Sassoferrato e Baldo dos Ubaldos), marcados pelo uso da dialética escolástica (mos italicus) e por intensa inserção na prática dos estatutos locais e tribunais.</p>
+<p>Ponto de atenção: o distrator mais tentador desta questão é a alternativa (c), pois inverte exatamente a relação entre as duas escolas medievais; compreender essa distinção entre (c) e (d) é decisivo para qualquer dissertação na recuperação.</p>
+    </div>
+
+    <div class="rp-block rp-correct">
+      <h4>2. Por que a alternativa d) está correta</h4>
+      <p>A alternativa d reproduz literalmente o diagnóstico de Hespanha na p. 463: a &#x27;ruptura epistemológica&#x27; ocorrida no discurso jurídico a partir do final do século XIII não foi um mero detalhe estilístico, mas decorreu da mudança objetiva no &#x27;quadro de fontes&#x27; com que o jurista operava. Enquanto os glosadores bolonheses mantinham o texto romano justinianeu no centro quase exclusivo da exegese acadêmica, os comentadores passam a integrar sistematicamente o direito romano ao direito canônico, aos costumes locais, ao direito feudal e aos estatutos das cidades comunais italianas (ius proprium).</p>
+<p>Essa ampliação do quadro de fontes mudou a própria natureza da pergunta jurídica: em vez de apenas decifrar o significado interno da compilação justinianeia, o jurista passou a construir soluções práticas articulando ordens normativas concorrentes.</p>
+    </div>
+
+    <div class="rp-block">
+      <h4>3. Anatomia das alternativas incorretas</h4>
+      <ul class="rp-wrong">
+        <li><span class="rp-opt-tag">Alternativa a)</span> Incorreta. Hespanha nega explicitamente que o discurso jurídico medieval fosse uniforme: entre glosadores e comentadores há uma ruptura real de método e de estatuto das fontes, e não mera continuidade retórica.</li>
+<li><span class="rp-opt-tag">Alternativa b)</span> Incorreta. Desloca cronológica e doutrinariamente o fenômeno: a ruptura epistemológica de que Hespanha fala na p. 463 ocorre entre glosadores e comentadores na Baixa Idade Média (fins do séc. XIII–XIV), e não no Renascimento — além de os comentadores não negarem o saber medieval anterior, mas utilizarem as glosas (como criticará Savigny na P2-Q4).</li>
+<li><span class="rp-opt-tag">Alternativa c)</span> Incorreta (distrator mais tentador). O erro de (c) está na inversão exata do papel das escolas: quem lidava com o texto justinianeu em leitura acadêmica, fechada em seu horizonte textual imediato, eram os glosadores de Bolonha; já os comentadores se notabilizaram precisamente pelo oposto — abriram a exegese ao contexto social, aos estatutos comunais e à aplicação prática concreta.</li>
+      </ul>
+    </div>
+
+    <div class="rp-block rp-essay">
+      <h4>4. Roteiro para dissertação na recuperação (1+ página)</h4>
+      <ol class="rp-steps">
+        <li>1º parágrafo (conceito de ruptura epistemológica): Explique o empréstimo que Hespanha faz à epistemologia histórica para analisar o discurso jurídico medieval e situe a transição entre os séculos XIII e XIV.</li>
+<li>2º parágrafo (glosadores de Bolonha): Descreva o trabalho acadêmico da escola dos glosadores (Irnério, Acúrsio, Glossa Ordinária), sua relação reverencial com o Corpus Juris Civilis como verdade textual e sua relativa distância da legislação estatutária local.</li>
+<li>3º parágrafo (comentadores e ampliação do quadro de fontes): Explique como os comentadores (Cino, Bártolo, Baldo), utilizando o método dialético (quaestiones, distinctiones, consilia), incorporam o ius proprium, os estatutos municipais, o direito canônico e o feudal ao diálogo com o ius commune — modificando radicalmente o quadro de fontes (p. 463).</li>
+<li>4º parágrafo (contraste com a alternativa &#x27;c&#x27; e ponte para Savigny): Mostre por que chamar os comentadores de &#x27;leitores abstratos&#x27; é falso: foi sua vocação prática e sintética (construída sobre a camada das glosas) que os consolidou como modelo europeu até o século XVIII — inclusive no julgamento crítico posterior de Savigny (P2-Q4).</li>
+      </ol>
+      <p class="rp-back"><a href="aula-01.html">Abrir a Aula 01 (As escolas jurídicas na Idade Média) →</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="rp-item" id="p1-q06" aria-labelledby="p1-q06-h">
+  <header class="rp-item-head">
+    <div class="rp-item-meta">
+      <span class="rp-badge">P1 · Questão 06</span>
+      <span class="rp-src">DUVE, Thomas (2020) · Regimes jurídicos ibéricos</span>
+    </div>
+    <a class="rp-aula-link" href="aula-05.html">Aula 05 · Literatura normativa pragmática ↗</a>
+  </header>
+  <h3 class="rp-topic" id="p1-q06-h">Abertura e atualização dos regimes jurídicos nos impérios ibéricos</h3>
+
+  <article class="xq" id="p1-q06-quiz" data-key="a">
+    <p class="xq-src">Enunciado original de prova · Gabarito oficial ao responder</p>
+    <p class="xq-q">Para Duve, é algo próprio dos impérios português e espanhol que os diversos regimes jurídicos:</p>
+    <ol class="xq-opts"><li><button type="button" data-opt="a"><span class="l">a)</span><span>buscaram atualizar o corpo de conhecimento normativo e responder a problemas concretos com a abertura a outros âmbitos.</span></button></li><li><button type="button" data-opt="b"><span class="l">b)</span><span>fossem superados pela introdução do direito alemão pela influência do Usus modernus pandectarum na Península Ibérica.</span></button></li><li><button type="button" data-opt="c"><span class="l">c)</span><span>na América basicamente adotavam legislação da metrópole, não havendo liberdade de criação de normas na América.</span></button></li><li><button type="button" data-opt="d"><span class="l">d)</span><span>foram sacrificados pela intromissão da Cúria romana e sua busca de uniformização do direito comum a partir do canônico.</span></button></li></ol>
+    <div class="xq-ground"><div><p class="xq-verdict" aria-live="polite"></p><h4>Gabarito comentado · letra A</h4><p>Segundo Duve (2020, Aula 05), os regimes normativos dos impérios português e espanhol operavam como sistemas abertos: respondiam a problemas concretos atualizando seu conhecimento normativo mediante diálogo com a teologia moral, a economia e os usos locais.</p></div></div>
+  </article>
+
+  <div class="rp-dossier">
+    <aside class="fonte rp-fonte">
+      <blockquote><p>“Nos impérios ibéricos, a produção normativa precisou atualizar permanentemente o corpo herdado de conhecimento normativo diante de problemas concretos inéditos, articulando o direito com a teologia moral e outros âmbitos da prática.”</p></blockquote>
+      <footer><span>Thomas Duve · Literatura normativa pragmática nos impérios ibéricos (Aula 05)</span><span class="loc">Seções finais (pp. 12–18 do texto)</span></footer>
+    </aside>
+
+    <div class="rp-block">
+      <h4>1. Contexto histórico, doutrinário e personagens</h4>
+      <p>Enquanto a questão 3 tratou do impacto geral da expansão ultramarina e da imprensa sobre o pluralismo normativo europeu, a questão 6 focaliza especificamente a dinâmica interna dos impérios português e espanhol na análise de Thomas Duve (2020). Ao invés de imaginar impérios centralizados que ditavam ordens uniformes de Lisboa ou Madri para serem aplicadas mecanicamente nas colônias, Duve propõe enxergar a monarquia pluricontinental como um ecossistema de múltiplos &#x27;regimes jurídicos&#x27; interligados.</p>
+<p>Nesses ambientes (audiências americanas, conselhos de Índias, cabildos, missões, feitorias e praças mercantis atlânticas), nenhuma disciplina isolada — nem sequer o direito civil romano clássico — bastava para resolver questões como o justo preço nas rotas transoceânicas, a licitude da guerra ou a conversão de populações indígenas. Por isso, o conhecimento jurídico se mantinha estruturalmente aberto a outros saberes (como a teologia moral e o governo espiritual).</p>
+    </div>
+
+    <div class="rp-block rp-correct">
+      <h4>2. Por que a alternativa a) está correta</h4>
+      <p>A alternativa a exprime com exatidão a tese de Duve sobre a flexibilidade estrutural dos regimes ibéricos: em vez de permanecerem fechados em um positivismo legal metropolitano, esses regimes buscavam atualizar continuamente o corpo de conhecimento normativo herdado, respondendo a problemas práticos concretos através da abertura interdisciplinar a outros âmbitos normativos (teologia moral, casuística pastoral, usos mercantis, jurisdição local).</p>
+<p>A &#x27;literatura normativa pragmática&#x27; funcionava precisamente como o veículo impresso dessa atualização constante, traduzindo princípios complexos do ius commune e da escolástica em diretivas manejáveis por juízes, confessores e oficiais locais.</p>
+    </div>
+
+    <div class="rp-block">
+      <h4>3. Anatomia das alternativas incorretas</h4>
+      <ul class="rp-wrong">
+        <li><span class="rp-opt-tag">Alternativa b)</span> Incorreta. O Usus modernus pandectarum foi corrente alemã dos séculos XVII–XVIII de adaptação prática do direito romano no Sacro Império Romano-Germânico; não &#x27;superou&#x27; nem substituiu os regimes jurídicos ibéricos nas Américas.</li>
+<li><span class="rp-opt-tag">Alternativa c)</span> Incorreta. Reproduz o mito ultrapassado da &#x27;recepção passiva&#x27;: como mostram Duve, Tau e Flores, havia intensa criação normativa local na América (direito indiano crioulo, ordenanças vice-reinais, costumes locais, sínodos e concílios limenses).</li>
+<li><span class="rp-opt-tag">Alternativa d)</span> Incorreta. Repete o erro de P1-Q3(b) sob outra roupagem: a Cúria romana não anulou nem uniformizou o direito comum imperial a partir do canônico; pelo contrário, na América hispânica vigorava o Padroado Régio e um rico diálogo de fontes plurais.</li>
+      </ul>
+    </div>
+
+    <div class="rp-block rp-essay">
+      <h4>4. Roteiro para dissertação na recuperação (1+ página)</h4>
+      <ol class="rp-steps">
+        <li>1º parágrafo (tese imperial comparada): Explique como Thomas Duve caracteriza os impérios português e espanhol da Época Moderna não como Estados centralizados modernos, mas como constelações policêntricas de regimes jurídicos que se comunicavam e se adaptavam localmente.</li>
+<li>2º parágrafo (insuficiência da lei metropolitana): Demonstre por que a simples importação de leis da metrópole era inviável ante as distâncias, a diversidade ecológica e humana da América e os dilemas ético-econômicos novos.</li>
+<li>3º parágrafo (abertura a outros âmbitos e literatura pragmática): Detalhe o diálogo constante entre direito, teologia moral (Escola de Salamanca) e economia moral, destacando o papel da literatura normativa pragmática na atualização contínua do saber jurídico.</li>
+<li>4º parágrafo (fechamento com o conceito de glocalização / tradução): Articule essa resposta às palestras de Duve e de Barbosa/Dantas e à Aula 06 (Solórzano): circular normas no espaço atlântico significava recriá-las na solução de casos concretos.</li>
+      </ol>
+      <p class="rp-back"><a href="aula-05.html">Abrir a Aula 05 (Literatura normativa pragmática) →</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="rp-item" id="p1-q07" aria-labelledby="p1-q07-h">
+  <header class="rp-item-head">
+    <div class="rp-item-meta">
+      <span class="rp-badge">P1 · Questão 07</span>
+      <span class="rp-src">FLORES, Alfredo; RISSO, Estéfano (2022) · Política Indiana</span>
+    </div>
+    <a class="rp-aula-link" href="aula-06.html">Aula 06 · Prática jurídica e justificação em Solórzano Pereira ↗</a>
+  </header>
+  <h3 class="rp-topic" id="p1-q07-h">Solórzano Pereira e a defesa jurídica (não pessoal) da justiça do domínio espanhol</h3>
+
+  <article class="xq" id="p1-q07-quiz" data-key="c">
+    <p class="xq-src">Enunciado original de prova · Gabarito oficial ao responder</p>
+    <p class="xq-q">Ainda que a preocupação geral de Solórzano fosse defender a justiça de maneira jurídica no domínio espanhol:</p>
+    <ol class="xq-opts"><li><button type="button" data-opt="a"><span class="l">a)</span><span>Solórzano abdica de se posicionar ante pretensões inglesas, francesas e holandesas contra o domínio espanhol na América.</span></button></li><li><button type="button" data-opt="b"><span class="l">b)</span><span>na verdade seu livro é basicamente uma justificação teológica da presença espanhola nas Américas.</span></button></li><li><button type="button" data-opt="c"><span class="l">c)</span><span>mesmo elogiando a justiça – virtude – dos monarcas, o autor não busca justificar como virtude pessoal o domínio político.</span></button></li><li><button type="button" data-opt="d"><span class="l">d)</span><span>tal autor reconhece que a justiça seria uma mera utopia, isso em razão dos relatos de atrocidades dos espanhóis na América.</span></button></li></ol>
+    <div class="xq-ground"><div><p class="xq-verdict" aria-live="polite"></p><h4>Gabarito comentado · letra C</h4><p>Em Flores e Risso (2022, Aula 06), embora Solórzano elogie a justiça como virtude régia, seu propósito central na &#x27;Política Indiana&#x27; (1647) é construir uma fundamentação estritamente jurídica — aceitável na tradição comum europeia — contra os ataques de juristas ingleses, franceses e holandeses.</p></div></div>
+  </article>
+
+  <div class="rp-dossier">
+    <aside class="fonte rp-fonte">
+      <blockquote><p>“A preocupação geral de Solórzano é defender, de maneira jurídica, a justiça do domínio espanhol. Embora a justiça (como virtude) dos monarcas seja elogiada, não busca justificar com base em uma virtude pessoal um domínio político; de fato, ao enfrentar as alegações estrangeiras contra o domínio espanhol, o autor enfrenta seus argumentos e os rebate diretamente.”</p></blockquote>
+      <footer><span>Alfredo de J. Flores; Estéfano Elias Risso · Solórzano Pereira e a Política Indiana</span><span class="loc">Aula 06 (pp. 10–12 do PDF)</span></footer>
+    </aside>
+
+    <div class="rp-block">
+      <h4>1. Contexto histórico, doutrinário e personagens</h4>
+      <p>Juan de Solórzano Pereira (1575–1655) foi um jurista espanhol formado em Salamanca, onde também lecionou, tendo servido por quase vinte anos como oidor (juiz) na Real Audiencia de Lima (Peru) antes de integrar o Conselho das Índias em Madri. Sua obra máxima, &#x27;De Indiarum Iure&#x27; (1629–1639, em latim) e sua versão ampliada em castelhano, a &#x27;Política Indiana&#x27; (1647), representa o monumento clássico de sistematização do Direito Indiano.</p>
+<p>No século XVII, o monopólio espanhol sobre as Índias sofria forte contestação intelectual e geopolítica das potências rivais (Inglaterra, França e Holanda — lembremo-nos de Hugo Grócio e do Mare Liberum), além da circulação da chamada &#x27;Lenda Negra&#x27; sobre abusos cometidos na conquista. Flores e Risso (2022) analisam os diferentes sentidos do conceito de justiça mobilizados por Solórzano (virtude geral, justiça aristotélico-tomista distributiva/comutativa e justiça pragmática da decisão jurídica) para demonstrar o caráter jurídico de sua apologia imperial.</p>
+    </div>
+
+    <div class="rp-block rp-correct">
+      <h4>2. Por que a alternativa c) está correta</h4>
+      <p>A alternativa c reproduz diretamente uma distinção-chave de Flores e Risso: apesar dos elogios retóricos tradicionais à piedade e às virtudes dos reis católicos espanhóis, Solórzano não apoia a legitimidade do domínio espanhol na boa índole ou na &#x27;virtude pessoal&#x27; de um monarca específico. Seu objetivo é construir uma defesa jurídica objetiva (sustentada em títulos do ius commune, do direito das gentes, do direito canônico e da legislação indiana) que possa ser debatida e aceita em pé de igualdade por juristas de toda a Europa.</p>
+<p>Em outras palavras, a justiça que importa para fundamentar o domínio político de longa duração é uma justiça institucionalizada em direito e jurisdição, e não um atributo subjetivo do príncipe.</p>
+    </div>
+
+    <div class="rp-block">
+      <h4>3. Anatomia das alternativas incorretas</h4>
+      <ul class="rp-wrong">
+        <li><span class="rp-opt-tag">Alternativa a)</span> Incorreta. Solórzano faz exatamente o oposto de abdicar: ele entra diretamente no debate europeu e rebate ponto a ponto os argumentos jurídicos de ingleses, franceses e holandeses (inclusive sobre liberdade dos mares e títulos de ocupação).</li>
+<li><span class="rp-opt-tag">Alternativa b)</span> Incorreta. Embora o livro dialogue com títulos pontificiais e autores da teologia moral (como Vitória e a Escola de Salamanca), a Política Indiana é uma obra eminentemente jurídica de magistrado e conselheiro régio, e não um mero tratado teológico.</li>
+<li><span class="rp-opt-tag">Alternativa d)</span> Incorreta. Solórzano não oculta nem absolve indiscriminadamente as guerras injustas ou excessos iniciais da conquista (como ele mesmo afirma em nota citada no artigo), mas jamais conclui que a justiça seja &#x27;mera utopia&#x27;; justamente para corrigir abusos e ordenar o império ele escreve o tratado.</li>
+      </ul>
+    </div>
+
+    <div class="rp-block rp-essay">
+      <h4>4. Roteiro para dissertação na recuperação (1+ página)</h4>
+      <ol class="rp-steps">
+        <li>1º parágrafo (quem foi Solórzano): Apresente a trajetória de Juan de Solórzano Pereira (professor salmantino, oidor em Lima por quase duas décadas e conselheiro das Índias) e situe o &#x27;De Indiarum Iure&#x27; / &#x27;Política Indiana&#x27; (1647) no contexto da defesa da presença espanhola ante a crítica protestante e europeia.</li>
+<li>2º parágrafo (os três sentidos de justiça): Retome com precisão a tipologia de Tau Anzoátegui aplicada por Flores e Risso: (i) justiça como virtude geral e fundamento social; (ii) justiça distributiva e comutativa de matriz aristotélico-tomista; (iii) justiça pragmática como solução concreta dada pelo direito e pelas autoridades.</li>
+<li>3º parágrafo (defesa jurídica vs. virtude pessoal): Explique por que elogiar a virtude dos monarcas não basta para fundamentar um império diante de juristas rivais: Solórzano desloca a legitimação do plano moral individual para títulos jurídicos racionais e comuns à tradição jurídica europeia.</li>
+<li>4º parágrafo (síntese crítica): Mostre que a recusa de justificar tudo na conquista (admitindo falhas passadas) reforça a força persuasiva da obra: o Direito Indiano nasce como instrumento prático de ordenação e limite jurídico do poder na América.</li>
+      </ol>
+      <p class="rp-back"><a href="aula-06.html">Abrir a Aula 06 (Prática jurídica e justificação em Solórzano Pereira) →</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="rp-item" id="p1-q08" aria-labelledby="p1-q08-h">
+  <header class="rp-item-head">
+    <div class="rp-item-meta">
+      <span class="rp-badge">P1 · Questão 08</span>
+      <span class="rp-src">FLORES, Alfredo de J. (2017) · Vice-rei Francisco de Toledo</span>
+    </div>
+    <a class="rp-aula-link" href="aula-04.html">Aula 04 · O direito comum nas Índias Ocidentais ↗</a>
+  </header>
+  <h3 class="rp-topic" id="p1-q08-h">Francisco de Toledo e a articulação entre reduções indígenas e tutela jesuítica</h3>
+
+  <article class="xq" id="p1-q08-quiz" data-key="c">
+    <p class="xq-src">Enunciado original de prova · Gabarito oficial ao responder</p>
+    <p class="xq-q">A respeito da figura de Francisco de Toledo, vice-rei peruano, pode-se dizer que:</p>
+    <ol class="xq-opts"><li><button type="button" data-opt="a"><span class="l">a)</span><span>sua atuação foi determinante para direcionar a Companhia de Jesus para fora dos limites territoriais do seu Vice-reinado.</span></button></li><li><button type="button" data-opt="b"><span class="l">b)</span><span>se encarregou pessoalmente na evangelização dos indígenas, ao determinar a tradução do Catecismo às línguas indígenas.</span></button></li><li><button type="button" data-opt="c"><span class="l">c)</span><span>determinou o modelo de atuação eclesial em seu território ao estimular o assentamento dos indígenas sob a tutela jesuítica.</span></button></li><li><button type="button" data-opt="d"><span class="l">d)</span><span>foi o responsável pela criação das expressões políticas da época – “doutrina”, “república de espanhóis”, “pueblos” etc.</span></button></li></ol>
+    <div class="xq-ground"><div><p class="xq-verdict" aria-live="polite"></p><h4>Gabarito comentado · letra C</h4><p>Ponto de atenção: o distrator &#x27;b&#x27; atribui a Toledo a tradução do Catecismo — iniciativa na verdade do III Concílio Limense sob Mogrovejo. O gabarito oficial é &#x27;c&#x27;: segundo Flores (2017), Toledo foi ponto referencial das reduções ao entregar aos jesuítas a organização das doutrinas de assentamento indígena no Vice-Reinado do Peru.</p></div></div>
+  </article>
+
+  <div class="rp-dossier">
+    <aside class="fonte rp-fonte">
+      <blockquote><p>“Da parte do Vice-rei peruano dessa época, Francisco de Toledo, é preciso afirmar que foi ponto referencial obrigatório para que se chegue a uma compreensão do momento fundacional das Reduções jesuíticas, sobretudo as do Paraguai. Partiu dele a ideia de oferecer aos jesuítas a possibilidade de manter &#x27;doctrinas&#x27; funcionando para efeitos de que a Companhia continuasse as suas atividades no Peru.”</p></blockquote>
+      <footer><span>Alfredo de J. Flores · Diretrizes sobre o indígena nos concílios limenses</span><span class="loc">p. 172 (PDF, p. 24)</span></footer>
+    </aside>
+
+    <div class="rp-block">
+      <h4>1. Contexto histórico, doutrinário e personagens</h4>
+      <p>Dom Francisco Álvarez de Toledo (1515–1582) governou como quinto Vice-rei do Peru entre 1569 e 1581. Grande organizador administrativo e autor das famosas &#x27;Ordenanzas del Perú&#x27;, Toledo reestruturou a extração mineral (mita de Potosí), consolidou a dominação após a queda dos últimos incas de Vilcabamba e promoveu a política massiva de &#x27;reduções&#x27; — concentrando populações indígenas dispersas em aldeamentos planejados (pueblos de índios) para facilitar tanto o controle fiscal e o governo civil quanto a catequese cristã.</p>
+<p>Ponto de atenção: nesta questão, é fundamental distinguir com rigor histórico o papel político-institucional do Vice-rei Francisco de Toledo (1569–1581) e o papel conciliar-pastoral do arcebispo Toribio de Mogrovejo (chegado a Lima em 1581 e presidente do III Concílio Limense de 1582–1583). A opção (b) falha justamente ao misturar os dois personagens.</p>
+    </div>
+
+    <div class="rp-block rp-correct">
+      <h4>2. Por que a alternativa c) está correta</h4>
+      <p>A alternativa c exprime com fidelidade a análise de Flores (2017): o Vice-rei Francisco de Toledo foi figura decisiva na configuração do modelo eclesial e espacial no território andino (e precursor direto das reduções jesuíticas que posteriormente floresceriam inclusive no Paraguai). Para permitir que a Companhia de Jesus permanecesse atuante no Peru segundo as exigências do Padroado e da organização territorial da Coroa, Toledo estimulou que os jesuítas assumissem e mantivessem as &#x27;doctrinas&#x27; (paróquias/aldeamentos estáveis de assentamento indígena) sob sua tutela.</p>
+<p>Esse arranjo entre autoridade vice-reinal e ordens religiosas consolidou a junção entre concentração populacional urbana (reduções) e direção espiritual permanente.</p>
+    </div>
+
+    <div class="rp-block">
+      <h4>3. Anatomia das alternativas incorretas</h4>
+      <ul class="rp-wrong">
+        <li><span class="rp-opt-tag">Alternativa a)</span> Incorreta. O movimento foi rigorosamente o inverso: em vez de expulsar os jesuítas para fora do Vice-reinado, Toledo criou condições institucionais (oferecendo o encargo das doutrinas, como Juli) para mantê-los e fixá-los dentro do Peru.</li>
+<li><span class="rp-opt-tag">Alternativa b)</span> Incorreta (distrator mais tentador). Primeiro, porque Toledo era um administrador régio leigo e não o encarregado pessoal da evangelização; segundo, porque a célebre determinação de traduzir o Catecismo para o quéchua e o aimará partiu do III Concílio Limense (1582–1583), liderado pelo arcebispo Toribio de Mogrovejo, quando Toledo já deixara o governo.</li>
+<li><span class="rp-opt-tag">Alternativa d)</span> Incorreta. Expressões como &#x27;doutrina&#x27;, &#x27;pueblo&#x27; e a distinção das duas repúblicas (&#x27;república de espanhóis&#x27; / &#x27;república de índios&#x27;) pertencem ao vocabulário jurídico-político comum da colonização espanhola do século XVI em diante, não sendo &#x27;invenções vocabulares&#x27; pessoais de Toledo.</li>
+      </ul>
+    </div>
+
+    <div class="rp-block rp-essay">
+      <h4>4. Roteiro para dissertação na recuperação (1+ página)</h4>
+      <ol class="rp-steps">
+        <li>1º parágrafo (quem foi Francisco de Toledo): Situe Francisco de Toledo como Vice-rei do Peru (1569–1581), figura-chave da reorganização jurídica e administrativa dos Andes no reinado de Filipe II.</li>
+<li>2º parágrafo (política de reduções e doutrinas): Explique em que consistiu o assentamento forçado ou induzido das comunidades indígenas em pueblos/reduções e por que Toledo propôs à Companhia de Jesus assumir a responsabilidade pelas &#x27;doctrinas&#x27; (como o caso exemplar de Juli), definindo o modelo que serviria de referência às futuras reduções do Paraguai.</li>
+<li>3º parágrafo (distinção entre Toledo e Mogrovejo): Confronte explicitamente as atribuições de Toledo e de Toribio de Mogrovejo (P1-Q1): ao Vice-rei coube a arquitetura administrativa e territorial das reduções e da &#x27;república de índios&#x27;; ao arcebispo e ao III Concílio Limense (1582–1583) coube a disciplina pastoral e a tradução oficial dos catecismos às línguas indígenas.</li>
+<li>4º parágrafo (dupla tensão da tutela jesuítica): Mencione o dilema jesuítico apontado por Flores: assumir doutrinas garantia presença no Peru e proteção cultural relativa, mas tencionava o voto e a mobilidade missionária da Companhia sob as regras do Padroado.</li>
+      </ol>
+      <p class="rp-back"><a href="aula-04.html">Abrir a Aula 04 (O direito comum nas Índias Ocidentais) →</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="rp-item" id="p1-q09" aria-labelledby="p1-q09-h">
+  <header class="rp-item-head">
+    <div class="rp-item-meta">
+      <span class="rp-badge">P1 · Questão 09</span>
+      <span class="rp-src">TAU ANZOÁTEGUI, Víctor (2024) · Vocabulário histórico do casuísmo</span>
+    </div>
+    <a class="rp-aula-link" href="aula-03.html">Aula 03 · O casuísmo entre direito comum e direito indiano ↗</a>
+  </header>
+  <h3 class="rp-topic" id="p1-q09-h">Anacronismo terminológico e silêncio vocabular do termo &#x27;casuísmo&#x27; nos sécs. XVI–XVII</h3>
+
+  <article class="xq" id="p1-q09-quiz" data-key="d">
+    <p class="xq-src">Enunciado original de prova · Gabarito oficial ao responder</p>
+    <p class="xq-q">Quanto ao casuísmo, aponta Víctor Tau que:</p>
+    <ol class="xq-opts"><li><button type="button" data-opt="a"><span class="l">a)</span><span>somente existia nos discursos dos juristas do século XVI, pois a prática dos tribunais era totalmente centrada na lei do rei.</span></button></li><li><button type="button" data-opt="b"><span class="l">b)</span><span>foi uma técnica de estudos nas Universidades da América espanhola a partir do caso, não existente na Espanha.</span></button></li><li><button type="button" data-opt="c"><span class="l">c)</span><span>é um fenômeno anacrônico, porque presume que a lei do rei não fosse aplicada durante o Absolutismo, o que seria absurdo.</span></button></li><li><button type="button" data-opt="d"><span class="l">d)</span><span>o termo especificamente não foi usado pelos juristas dos séculos XVI e XVII.</span></button></li></ol>
+    <div class="xq-ground"><div><p class="xq-verdict" aria-live="polite"></p><h4>Gabarito comentado · letra D</h4><p>Em Tau Anzoátegui (2024, Aula 03, seção 2), os juristas dos séculos XVI–XVII viviam imersos no pensamento casuísta com aprovação tácita, razão pela qual o termo &#x27;casuísmo&#x27; em sua acepção atual é uma categoria historiográfica tardia, não usada na época.</p></div></div>
+  </article>
+
+  <div class="rp-dossier">
+    <aside class="fonte rp-fonte">
+      <blockquote><p>“Isso explica que o casuísmo gozava de uma aprovação silenciosa – ressalvadas exceções muito raras – de onde nem sequer surgira um vocábulo representativo desse modo de sentir. [...] Já indicamos que nossa &#x27;voz&#x27; casuísmo é anacrônica. Não foi usada por juristas dos séculos XVI a XVIII com esse sentido que hoje a damos.”</p></blockquote>
+      <footer><span>Víctor Tau Anzoátegui · O casuísmo: introdução e seção 2 (Entre vocábulos e brocardos)</span><span class="loc">Introdução e cap. 2 (Aula 03)</span></footer>
+    </aside>
+
+    <div class="rp-block">
+      <h4>1. Contexto histórico, doutrinário e personagens</h4>
+      <p>Um dos cuidados metodológicos mais importantes na historiografia jurídica ensinada em Metodologia Jurídica (e reforçada nas palestras de Duve sobre Salamanca e de Barbosa/Dantas sobre categorias analíticas) é não confundir os &#x27;conceitos nativos&#x27; usados pelos atores de uma época com as &#x27;categorias analíticas&#x27; criadas posteriormente pelos historiadores.</p>
+<p>Na seção introdutória e no capítulo 2 (&#x27;Entre vocábulos e brocardos&#x27;) de seu estudo sobre o casuísmo (UFRGS, 2024), Víctor Tau Anzoátegui pergunta por que a palavra &#x27;casuísmo&#x27; não aparece nos dicionários jurídicos ou tratados hispânicos dos séculos XVI e XVII. Sua resposta ilumina a diferença entre uma prática vivida naturalmente — aquilo que não precisa de nome polêmico porque todos partilham — e um conceito reflexivo inventado somente quando um novo paradigma rival (o &#x27;sistema&#x27;) começa a combatê-lo.</p>
+    </div>
+
+    <div class="rp-block rp-correct">
+      <h4>2. Por que a alternativa d) está correta</h4>
+      <p>A alternativa d capta com precisão o argumento filológico e histórico de Tau Anzoátegui: embora os juristas ibéricos e indianos dos séculos XVI e XVII raciocinassem profundamente por casos — herdeiros da tradição romana clássica, do direito comum medieval e da teologia moral —, eles não empregavam a palavra &#x27;casuísmo&#x27; nesse sentido jurídico geral.</p>
+<p>Para Tau, o vocábulo é historiograficamente anacrônico: os juristas da época gozavam dessa mentalidade sob uma &#x27;aprovação silenciosa&#x27; — falavam em casos, circunstâncias, brocardos e aequitas, sem precisar rotular como &#x27;-ismo&#x27; o próprio ar que respiravam. Só após a ruptura sistemática do século XVIII–XIX tornou-se necessário cunhar e reconstruir intelectualmente o termo &#x27;casuísmo&#x27; por oposição a &#x27;sistema&#x27;.</p>
+    </div>
+
+    <div class="rp-block">
+      <h4>3. Anatomia das alternativas incorretas</h4>
+      <ul class="rp-wrong">
+        <li><span class="rp-opt-tag">Alternativa a)</span> Incorreta. Inverte a realidade documentada por Tau: o casuísmo não era mero discurso teórico isolado da prática judicial; era justamente nos tribunais, pareceres e conselhos de governo que o raciocínio pelo caso orientava a aplicação e moderação da própria lei régia.</li>
+<li><span class="rp-opt-tag">Alternativa b)</span> Incorreta. O casuísmo não foi invenção exclusiva das universidades americanas nem ausente da Espanha: Tau mostra expressamente que o precedente castelhano medieval e moderno (Castela, Direito comum, Escolástica salmantina) era a própria raiz cultural transportada às Índias.</li>
+<li><span class="rp-opt-tag">Alternativa c)</span> Incorreta. A assertiva confunde duas coisas: Tau chama de anacrônica a <em>palavra/voz</em> &#x27;casuísmo&#x27; (ausente do léxico dos sécs. XVI–XVII), jamais dizendo que o <em>fenômeno</em> histórico do raciocínio casuístico não existia nem que ele negasse a existência das leis do rei (elas conviviam com o caso e eram moduladas por ele).</li>
+      </ul>
+    </div>
+
+    <div class="rp-block rp-essay">
+      <h4>4. Roteiro para dissertação na recuperação (1+ página)</h4>
+      <ol class="rp-steps">
+        <li>1º parágrafo (tese metodológica — vocábulo vs. fenômeno): Distinga de saída o plano terminológico do plano histórico real na obra de Víctor Tau Anzoátegui: embora o pensamento por casos dominasse o direito hispânico e indiano dos séculos XVI–XVII, a palavra &#x27;casuísmo&#x27; não integrava o vocabulário técnico dos juristas da época.</li>
+<li>2º parágrafo (por que havia silêncio vocabular): Explique o argumento da &#x27;aprovação silenciosa&#x27; de Tau: como não havia um paradigma rival hegemônico que contestasse a legitimidade do raciocínio por casos, não era preciso batizá-lo com um nome próprio; ao contrário do que ocorrerá depois com o termo &#x27;sistema&#x27;, palavra-guia de ruptura no século XVIII (Aula 09).</li>
+<li>3º parágrafo (como os juristas da época pensavam): Indique as raízes duplas desse hábito mental — a jurisprudência romana clássica / comentadores medievais (ius commune) e a teologia moral dos casos de consciência — e os vocábulos reais usados então (caso, equidade, circunstâncias de tempo/lugar/pessoa).</li>
+<li>4º parágrafo (conclusão crítica contra o anacronismo): Relacione o achado de Tau à tarefa da história do direito: no século XIX, a codificação interrompeu a transmissão espontânea dessa cultura, obrigando o historiador moderno a usar categorias analíticas retrospectivas (&#x27;casuísmo&#x27;) sem projetar sobre o passado a falsa dualidade entre &#x27;lei absoluta&#x27; e &#x27;arbítrio&#x27;.</li>
+      </ol>
+      <p class="rp-back"><a href="aula-03.html">Abrir a Aula 03 (O casuísmo entre direito comum e direito indiano) →</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="rp-item" id="p1-q10" aria-labelledby="p1-q10-h">
+  <header class="rp-item-head">
+    <div class="rp-item-meta">
+      <span class="rp-badge">P1 · Questão 10</span>
+      <span class="rp-src">HESPANHA, António Manuel (1982, p. 489 ss.) · Hispanização</span>
+    </div>
+    <a class="rp-aula-link" href="aula-02.html">Aula 02 · A recepção do direito comum em Portugal e o Humanismo ↗</a>
+  </header>
+  <h3 class="rp-topic" id="p1-q10-h">O processo de &#x27;hispanização&#x27; da cultura jurídica portuguesa nos sécs. XVI–XVII</h3>
+
+  <article class="xq" id="p1-q10-quiz" data-key="c">
+    <p class="xq-src">Enunciado original de prova · Gabarito oficial ao responder</p>
+    <p class="xq-q">Hespanha faz alusão a que, em Portugal, houve um processo de “hispanização”:</p>
+    <ol class="xq-opts"><li><button type="button" data-opt="a"><span class="l">a)</span><span>existia somente bem no seu início, antes da independência do país, quando Portugal fazia parte do Império espanhol.</span></button></li><li><button type="button" data-opt="b"><span class="l">b)</span><span>durante o século XX, quando o governo português de Salazar buscava parâmetros na ditadura espanhola de Franco.</span></button></li><li><button type="button" data-opt="c"><span class="l">c)</span><span>no sentido de que obras doutrinais e legislativas castelhanas ganham grande prestígio, para soluções do direito comum.</span></button></li><li><button type="button" data-opt="d"><span class="l">d)</span><span>quando o Direito português foi totalmente revogado durante a União Ibérica e somente tinha vigência o direito espanhol.</span></button></li></ol>
+    <div class="xq-ground"><div><p class="xq-verdict" aria-live="polite"></p><h4>Gabarito comentado · letra C</h4><p>Em Hespanha (1982, Aula 02), a &#x27;hispanização&#x27; da ciência jurídica portuguesa (fins do séc. XVI e séc. XVII) designa a enorme autoridade e circulação adquiridas em Portugal por juristas, tratados praxistas e soluções legislativas castelhanas dentro da cultura partilhada do direito comum.</p></div></div>
+  </article>
+
+  <div class="rp-dossier">
+    <aside class="fonte rp-fonte">
+      <blockquote><p>“Nos fins do século XVI e durante o século XVII assiste-se a uma crescente &#x27;hispanização&#x27; da literatura jurídica em Portugal: as obras doutrinais de juristas castelhanos e as soluções da legislação régia castelhana passam a desfrutar de elevado prestígio como fontes subsidiárias de argumentação no quadro do ius commune.”</p></blockquote>
+      <footer><span>António Manuel Hespanha · História das Instituições (síntese da Aula 02)</span><span class="loc">pp. 489–506 (Aula 02)</span></footer>
+    </aside>
+
+    <div class="rp-block">
+      <h4>1. Contexto histórico, doutrinário e personagens</h4>
+      <p>No mesmo capítulo dedicado à recepção e evolução do direito comum em Portugal entre os séculos XVI e XVII, logo após examinar a fraqueza institucional do Humanismo jurídico (&#x27;os filhos dos humanistas serão bartolistas&#x27;, P1-Q2), António Manuel Hespanha analisa a reorientação geográfica das influências doutrinais portuguesas.</p>
+<p>Se, nos séculos XIII a XV, a referência externa primordial da universidade e do foro lusitano eram sobretudo as grandes escolas italianas (Bolonha, Pádua, Perúsia — Bártolo e Baldo), a partir de fins do século XVI — intensificada pela união dinástica das coroas ibéricas sob os Filipes (1580–1640), mas sobrevivendo muito além de 1640 — fortalece-se uma circulação literária ibérica intensa na qual juristas portugueses escrevem em castelhano ou em latim citando largamente tratadistas castelhanos (como Covarrubias, Gregório López, Azevedo, Castillo de Bobadilla) para colmatar lacunas e interpretar o direito comum.</p>
+    </div>
+
+    <div class="rp-block rp-correct">
+      <h4>2. Por que a alternativa c) está correta</h4>
+      <p>A alternativa c exprime exatamente o conceito histórico de &#x27;hispanização&#x27; tal como Hespanha o formula: não se trata de extinção jurídica do direito português nem de imposição militar da legislação de Castela sobre o Reino de Portugal, mas de um fenômeno cultural e doutrinal — o enorme prestígio ganho pelas obras de jurisconsultos castelhanos e pelos seus repertórios legislativos e práticos (com destaque para as Partidas e seus glosadores, como Gregório López), utilizados pelos juristas portugueses para formular soluções do direito comum.</p>
+<p>Importa notar que mesmo juristas portugueses célebres integravam essa república literária ibérica transfronteiriça, usando obras castelhanas pela afinidade de problemas práticos e morais na Monarquia católica.</p>
+    </div>
+
+    <div class="rp-block">
+      <h4>3. Anatomia das alternativas incorretas</h4>
+      <ul class="rp-wrong">
+        <li><span class="rp-opt-tag">Alternativa a)</span> Incorreta. A hispanização jurídica não ocorreu &#x27;no início&#x27; antes da fundação de Portugal (século XII), mas a partir da Época Moderna (fins do séc. XVI e séc. XVII) — além de ser impreciso chamar a Idade Média ibérica anterior à independência portuguesa de &#x27;Império espanhol&#x27;.</li>
+<li><span class="rp-opt-tag">Alternativa b)</span> Incorreta. Anacronismo grosseiro de quatro séculos: Salazar e Franco pertencem ao século XX, enquanto o texto de Hespanha trata da cultura jurídica da Época Moderna (sécs. XVI–XVII).</li>
+<li><span class="rp-opt-tag">Alternativa d)</span> Incorreta. Erro histórico crasso sobre a União Ibérica (1580–1640): o acordo das Cortes de Tomar (1581) preservou integralmente a autonomia institucional, judicial, linguística e legislativa de Portugal (tanto que as Ordenações Filipinas foram promulgadas por Filipe II como lei própria do Reino de Portugal, em português, em 1603!).</li>
+      </ul>
+    </div>
+
+    <div class="rp-block rp-essay">
+      <h4>4. Roteiro para dissertação na recuperação (1+ página)</h4>
+      <ol class="rp-steps">
+        <li>1º parágrafo (delimitação do conceito): Conceitue a &#x27;hispanização&#x27; na leitura de António Manuel Hespanha (1982, Aula 02) como fenômeno de hegemonia cultural e doutrinal castelhana na literatura jurídica portuguesa entre o final do século XVI e o século XVII, e não como abolição política do direito lusitano.</li>
+<li>2º parágrafo (deslocamento do eixo italiano para o ibérico): Relacione esse movimento ao fracasso do enraizamento humanista (P1-Q2): mantendo-se fiel ao mos italicus, o jurista português encontrou nos tratadistas castelhanos (e na teologia moral espanhola) soluções práticas ajustadas à realidade ibérica e ultramarina.</li>
+<li>3º parágrafo (União Ibérica e preservação das fontes pátrias): Esclareça por que a União Dinástica (1580–1640) facilitou o trânsito de livros e doutores entre Salamanca, Madri, Coimbra e Lisboa, mas sem revogar o direito pátrio — exemplificando justamente com as Ordenações Filipinas (1603) e a continuidade do uso dessas obras após a Restauração de 1640.</li>
+<li>4º parágrafo (conexão com a reforma setecentista): Conclua apontando que essa mesma submissão a autoridades doutrinais externas e à literatura praxista ibérica será o alvo da reação nacionalista e iluminista de Pombal na Lei da Boa Razão (1769, P2-Q9).</li>
+      </ol>
+      <p class="rp-back"><a href="aula-02.html">Abrir a Aula 02 (A recepção do direito comum em Portugal e o Humanismo) →</a></p>
+    </div>
+  </div>
+</section>
+  </section>
+
+  <section id="sec-p2" aria-labelledby="sec-p2-title">
+    <header class="rp-part-head">
+      <span class="num">Segunda Prova · 08/12/2026 · Questões 01–10</span>
+      <h2 id="sec-p2-title">P2 · Costume, sistema, reformas pombalinas, Savigny e Brasil</h2>
+      <p>Questões 01 a 10 da P2 sobre F. Gény e o costume indígena em Tau, ascensão da ideia de sistema desde Roma, reformas de Pombal e Lei da Boa Razão em Portugal e no Brasil, Savigny contra Bártolo/codificação, Visconde da Cachoeira e Ruy Cirne Lima.</p>
+    </header>
+    <section class="rp-item" id="p2-q01" aria-labelledby="p2-q01-h">
+  <header class="rp-item-head">
+    <div class="rp-item-meta">
+      <span class="rp-badge">P2 · Questão 01</span>
+      <span class="rp-src">TAU ANZOÁTEGUI, Víctor (2023) · F. Gény e o costume</span>
+    </div>
+    <a class="rp-aula-link" href="aula-07.html">Aula 07 · O costume entre a dogmática e a história ↗</a>
+  </header>
+  <h3 class="rp-topic" id="p2-q01-h">François Gény e o costume reconstruído pela dogmática moderna</h3>
+
+  <article class="xq" id="p2-q01-quiz" data-key="b">
+    <p class="xq-src">Enunciado original de prova · Gabarito oficial ao responder</p>
+    <p class="xq-q">Sobre o tratamento dado por F. Gény ao costume, explica Víctor Tau que:</p>
+    <ol class="xq-opts"><li><button type="button" data-opt="a"><span class="l">a)</span><span>civilista francês genialmente pôde explicar a origem dos costumes franceses na cultura celta, anterior aos romanos.</span></button></li><li><button type="button" data-opt="b"><span class="l">b)</span><span>o francês fala de um costume elaborado por juristas, para completar a legislação e impor soluções a interpretações futuras.</span></button></li><li><button type="button" data-opt="c"><span class="l">c)</span><span>o autor francês representa uma virada total na dogmática jurídica francesa, ao defender os costumes contra o Código civil.</span></button></li><li><button type="button" data-opt="d"><span class="l">d)</span><span>naquele momento, na passagem do séc. XIX para o séc. XX, a França rejeitava a origem romana da legislação costumeira.</span></button></li></ol>
+    <div class="xq-ground"><div><p class="xq-verdict" aria-live="polite"></p><h4>Gabarito comentado · letra B</h4><p>Ponto de atenção: o distrator mais frequente é a letra a, sendo o gabarito oficial a letra b. Segundo Tau (2023, seção 3.1), o costume que retorna com Gény (1899) não é o antigo costume espontâneo medieval, &#x27;mas um novo, criado e moldado pelos juristas dogmáticos&#x27;, subordinado às necessidades do sistema legal.</p></div></div>
+  </article>
+
+  <div class="rp-dossier">
+    <aside class="fonte rp-fonte">
+      <blockquote><p>“O que retorna não é o velho costume, mas um novo, criado e moldado pelos juristas dogmáticos. [...] A extensa exposição de Gény é atrativa e sólida, mas está cheia de condicionamentos e reservas, que parecem buscar permanentes equilíbrios entre posturas distintas e distantes.”</p></blockquote>
+      <footer><span>Víctor Tau Anzoátegui · O costume entre a dogmática jurídica e a história</span><span class="loc">Seção 3.1 (UFRGS, n. 53, 2023)</span></footer>
+    </aside>
+
+    <div class="rp-block">
+      <h4>1. Contexto histórico, doutrinário e personagens</h4>
+      <p>François Gény (1861–1959) foi o grande jurista francês que, na obra &#x27;Méthode d&#x27;interprétation et sources en droit privé positif&#x27; (1899), liderou a reação contra o fetichismo legalista da Escola da Exegese, abrindo espaço para a chamada &#x27;livre investigação científica&#x27; e reabilitando o debate sobre o costume quando o Código Civil francês de 1804 praticamente o silenciara (dedicando quase 20% do livro ao tema).</p>
+<p>Ponto de atenção: a armadilha aqui reside na letra (a), sendo o gabarito oficial a letra (b). O ponto sutil do artigo de Víctor Tau Anzoátegui na Aula 07 (seção 3.1, &#x27;A admissão pela dogmática&#x27;) é que mesmo o maior defensor dogmático do costume na passagem do século XIX para o XX não devolve ao costume a vitalidade plural e aberta que ele tinha no Antigo Regime.</p>
+    </div>
+
+    <div class="rp-block rp-correct">
+      <h4>2. Por que a alternativa b) está correta</h4>
+      <p>A alternativa b traduz o diagnóstico crítico de Tau sobre Gény e sobre toda a Teoria Geral do Direito moderna: quando a dogmática admite o costume de volta depois da expulsão codificadora, ela não resgata o velho costume concreto das comunidades do Antigo Regime (plural, particular e vivo na prática forense). Em seu lugar, elabora um conceito abstrato e domesticado de &#x27;costume jurídico&#x27;, moldado pelos juristas e cercado de requisitos rígidos (opinio iuris, duração, racionalidade, conformidade à ordem legal) para atuar apenas de forma subsidiária, completando lacunas da legislação e estabilizando soluções interpretativas futuras dentro do sistema.</p>
+<p>Por isso há em Gény, segundo Tau, &#x27;uma verdadeira desproporção entre as abundantes páginas dedicadas ao estudo teórico do costume e a escassa ou nula importância que alcança na prática&#x27;.</p>
+    </div>
+
+    <div class="rp-block">
+      <h4>3. Anatomia das alternativas incorretas</h4>
+      <ul class="rp-wrong">
+        <li><span class="rp-opt-tag">Alternativa a)</span> Incorreta (distrator mais tentador). Gény nunca formulou uma genealogia histórico-etnológica atribuindo os costumes franceses à cultura celta pré-romana; sua obra de 1899 é uma intervenção metodológica no direito privado positivo contemporâneo, e Tau o estuda como representante da <em>dogmática jurídica</em>, contraposto justamente ao historiador espanhol Rafael Altamira.</li>
+<li><span class="rp-opt-tag">Alternativa c)</span> Incorreta. Apesar de criticar o apego estreito da Exegese, Gény não propõe uma guerra ou &#x27;virada total&#x27; contra o Código Civil nem subverte a primazia da lei estatal: sua exposição é cheia de cautelas e equilíbrios que mantêm a lei no centro e restringem o costume contra legem.</li>
+<li><span class="rp-opt-tag">Alternativa d)</span> Incorreta. O debate jurídico francês da Belle Époque não girava em torno de rejeitar origens romanas do antigo direito costumeiro (droit coutumier), mas sim de saber se, sob um sistema codificado fechado de base legalista, a fonte costumeira ainda podia criar direito positivo além ou fora da lei.</li>
+      </ul>
+    </div>
+
+    <div class="rp-block rp-essay">
+      <h4>4. Roteiro para dissertação na recuperação (1+ página)</h4>
+      <ol class="rp-steps">
+        <li>1º parágrafo (o paradoxo do retorno do costume): Comece apresentando o tema central da Aula 07 em Tau Anzoátegui (2023): a expulsão do costume pela codificação iluminista e sua reintrodução ambígua na virada do século XIX para o XX em duas frentes — a dogmática (François Gény, 1899) e a historiográfica (Rafael Altamira, 1895/1903).</li>
+<li>2º parágrafo (quem foi Gény e sua proposta): Explique a crítica de Gény à Escola da Exegese francesa e a importância de sua obra de 1899, reconhecendo o espaço inédito dado ao costume diante da ciência alemã (Escola Histórica de Savigny).</li>
+<li>3º parágrafo (a crítica de Tau: &#x27;costume dos juristas&#x27;): Desenvolva a tese central de Tau na seção 3.1: sendo o ordenamento moderno uma ordem fechada centrada no Estado, os dogmáticos tentam transformar um &#x27;fato&#x27; social em fonte jurídica abstrata, criando o que Tau chama de um costume elaborado pelos próprios juristas para suprir lacunas legais sem ameaçar o sistema.</li>
+<li>4º parágrafo (síntese crítica): Compare essa operação com o antigo direito comum (onde o costume nascia organicamente da prática e da equidade) e mostre por que a atenção teórica dos manuais oitocentistas-novecentistas contrasta com a pequenez prática do costume sob os códigos.</li>
+      </ol>
+      <p class="rp-back"><a href="aula-07.html">Abrir a Aula 07 (O costume entre a dogmática e a história) →</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="rp-item" id="p2-q02" aria-labelledby="p2-q02-h">
+  <header class="rp-item-head">
+    <div class="rp-item-meta">
+      <span class="rp-badge">P2 · Questão 02</span>
+      <span class="rp-src">HESPANHA, António Manuel (1978, p. 107) · Reforma pombalina</span>
+    </div>
+    <a class="rp-aula-link" href="aula-11.html">Aula 11 · Reforma pombalina dos estudos jurídicos e Iluminismo ↗</a>
+  </header>
+  <h3 class="rp-topic" id="p2-q02-h">Utilitarismo pedagógico de Pombal sem redução a um tecnicismo sem cultura</h3>
+
+  <article class="xq" id="p2-q02-quiz" data-key="c">
+    <p class="xq-src">Enunciado original de prova · Gabarito oficial ao responder</p>
+    <p class="xq-q">Se a reforma pombalina tinha um caráter utilitarista, na visão de Hespanha, isso significa que:</p>
+    <ol class="xq-opts"><li><button type="button" data-opt="a"><span class="l">a)</span><span>a partir de Pombal, o governo monárquico português impôs severas perseguições aos juristas descontentes com o poder.</span></button></li><li><button type="button" data-opt="b"><span class="l">b)</span><span>Pombal implantou o modelo utilitarista inglês de Jeremy Bentham, que se consolidara no séc. XVIII como doutrina.</span></button></li><li><button type="button" data-opt="c"><span class="l">c)</span><span>tal reforma não reduziria o estudo do Direito à aplicação legal ou a um juridicismo sem contato com a cultura.</span></button></li><li><button type="button" data-opt="d"><span class="l">d)</span><span>o pombalismo era notoriamente um projeto político de rejeição da filosofia e da teoria do Direito.</span></button></li></ol>
+    <div class="xq-ground"><div><p class="xq-verdict" aria-live="polite"></p><h4>Gabarito comentado · letra C</h4><p>Em Hespanha (1978, p. 107, Aula 11), apesar da política antiespeculativa e voltada à utilidade pública, &#x27;a reforma pombalina dos estudos jurídicos não caiu em soluções tecnicistas; isto é, não reduziu o estudo do direito à aprendizagem de uma mera técnica de aplicação das leis&#x27;.</p></div></div>
+  </article>
+
+  <div class="rp-dossier">
+    <aside class="fonte rp-fonte">
+      <blockquote><p>“A despeito da assunção de uma política pedagógica antiespeculativa e utilitarista (hoc sensu) a reforma pombalina dos estudos jurídicos não caiu em soluções tecnicistas; isto é, não reduziu o estudo do direito à aprendizagem de uma mera técnica de aplicação das leis [...] e não desconheceu a natural integração do direito no conjunto das restantes disciplinas culturais.”</p></blockquote>
+      <footer><span>António Manuel Hespanha · A História do Direito na História Social</span><span class="loc">pp. 106–107 (Aula 11)</span></footer>
+    </aside>
+
+    <div class="rp-block">
+      <h4>1. Contexto histórico, doutrinário e personagens</h4>
+      <p>No texto de 1978 lido na Aula 11 (&#x27;A História do Direito na História Social&#x27;), António Manuel Hespanha examina a estratégia iluminista do Marquês de Pombal (Sebastião José de Carvalho e Melo, 1699–1782) ao reformar as fontes do direito pela Lei da Boa Razão (1769) e o ensino jurídico pelos Estatutos da Universidade de Coimbra (1772).</p>
+<p>Os Estatutos de 1772 substituem o escolasticismo bartolista medieval por uma orientação prática, histórica e &#x27;utilitarista&#x27; (no sentido iluminista setecentista de formar magistrados úteis ao Estado e ao bem público, através do método sintético-compendiário, exercícios forenses práticos como as sabatinas e estudo do direito pátrio). Mas Hespanha adverte o leitor contra uma interpretação apressada: &#x27;utilitarismo&#x27; aqui não quer dizer positivismo estreito ou ensino mecânico de códigos descontextualizados.</p>
+    </div>
+
+    <div class="rp-block rp-correct">
+      <h4>2. Por que a alternativa c) está correta</h4>
+      <p>A alternativa c reproduz palavra por palavra a ressalva essencial de Hespanha na p. 107: embora fosse antiespeculativa (combatendo a teologia jurídica abstrata e as disputas escolásticas ociosas), a reforma pombalina de Coimbra não caiu no tecnicismo legalista nem num &#x27;juridicismo sem contato com a cultura&#x27;. Pelo contrário, os Estatutos exigiam precisamente que o jurista dominasse disciplinas auxiliares culturais e históricas — História do Direito romano e pátrio, Direito Natural racionalista, humanidades, línguas e erudição histórica — porque para substituir a antiga ideologia escolástica era necessário remodelar toda a matriz cultural de interpretação contextual das leis.</p>
+    </div>
+
+    <div class="rp-block">
+      <h4>3. Anatomia das alternativas incorretas</h4>
+      <ul class="rp-wrong">
+        <li><span class="rp-opt-tag">Alternativa a)</span> Incorreta. Não explica o sentido teórico do &#x27;utilitarismo&#x27; pedagógico em Hespanha; reduz a reforma curricular de 1772 a simples polícia política contra juristas rebeldes.</li>
+<li><span class="rp-opt-tag">Alternativa b)</span> Incorreta. Anacronismo doutrinário grave: o utilitarismo filosófico clássico de Jeremy Bentham só se sistematiza entre fins do século XVIII e início do XIX (Introduction to the Principles of Morals and Legislation é de 1789), após a morte de Pombal e décadas depois da Lei de 1769 e dos Estatutos de 1772! Hespanha usa &#x27;utilitarista (hoc sensu)&#x27; no sentido de utilidade social pública iluminista.</li>
+<li><span class="rp-opt-tag">Alternativa d)</span> Incorreta. Exatamente o contrário: os Estatutos de 1772 introduziram cadeiras e prolegômenos de Direito Natural e das Gentes e de História do Direito justamente para dar base filosófica e racionalista (jusnaturalismo moderno e &#x27;Boa Razão&#x27;) à formação do jurista.</li>
+      </ul>
+    </div>
+
+    <div class="rp-block rp-essay">
+      <h4>4. Roteiro para dissertação na recuperação (1+ página)</h4>
+      <ol class="rp-steps">
+        <li>1º parágrafo (contexto pombalino): Situe a dupla frente da reforma pombalina em Portugal: a Lei da Boa Razão (18/08/1769), que reordena as fontes, e os Estatutos da Universidade de Coimbra (1772), que reformam o ensino jurídico (Aula 11).</li>
+<li>2º parágrafo (o que significa &#x27;utilitarista&#x27; em Hespanha): Esclareça o sentido preciso do termo na p. 106–107 (&#x27;utilitarista hoc sensu&#x27;, distinto do benthamismo inglês): trata-se de orientar a universidade para a utilidade pública, superando a escolástica especulativa do mos italicus e formando quadros aptos ao governo e ao foro (sabatinas, trabalho de pesquisa, ensino do direito pátrio — P2-Q9).</li>
+<li>3º parágrafo (por que não houve tecnicismo legalista): Desenvolva o argumento da p. 107: os reformadores não podiam reduzir o ensino a decorar artigos de lei porque precisavam substituir todo o edifício ideológico do direito comum medieval por um novo corpo doutrinal (racionalismo jusnaturalista, Usus modernus, história jurídica e cultura literária).</li>
+<li>4º parágrafo (ponte com o Brasil e o Visconde da Cachoeira): Conecte a crítica posterior de Coimbra feita pelo Visconde da Cachoeira em 1825 (P2-Q6): o modelo pombalino foi o ponto de partida inevitável — e o alvo de revisão — na criação dos cursos jurídicos brasileiros de 1827.</li>
+      </ol>
+      <p class="rp-back"><a href="aula-11.html">Abrir a Aula 11 (Reforma pombalina dos estudos jurídicos e Iluminismo) →</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="rp-item" id="p2-q03" aria-labelledby="p2-q03-h">
+  <header class="rp-item-head">
+    <div class="rp-item-meta">
+      <span class="rp-badge">P2 · Questão 03</span>
+      <span class="rp-src">FLORES, Alfredo; SLIWKA, Gregório (2020) · Lei da Boa Razão</span>
+    </div>
+    <a class="rp-aula-link" href="aula-12.html">Aula 12 · A recepção da Lei da Boa Razão no Brasil ↗</a>
+  </header>
+  <h3 class="rp-topic" id="p2-q03-h">Assimetria da recepção da Lei da Boa Razão entre Portugal e Brasil</h3>
+
+  <article class="xq" id="p2-q03-quiz" data-key="a">
+    <p class="xq-src">Enunciado original de prova · Gabarito oficial ao responder</p>
+    <p class="xq-q">Com relação à recepção da “Lei da boa razão” no Brasil, argumenta Sliwka que:</p>
+    <ol class="xq-opts"><li><button type="button" data-opt="a"><span class="l">a)</span><span>não era como em Portugal pelas diferenças no sistema de fontes, de estudos jurídicos e aspectos como distância e outros.</span></button></li><li><button type="button" data-opt="b"><span class="l">b)</span><span>foi a mesma de Portugal, uma vez que todo o território brasileiro era domínio português, tendo vigência das Ordenações.</span></button></li><li><button type="button" data-opt="c"><span class="l">c)</span><span>inexistiu, eis que não havia Universidade no Brasil no período colonial, justamente por proibição de Pombal.</span></button></li><li><button type="button" data-opt="d"><span class="l">d)</span><span>somente teve vigência no Brasil quando no Império toda a legislação portuguesa foi aceita como nacional, por lei de 1823.</span></button></li></ol>
+    <div class="xq-ground"><div><p class="xq-verdict" aria-live="polite"></p><h4>Gabarito comentado · letra A</h4><p>Em Flores e Sliwka (2020, Aula 12), embora a Lei da Boa Razão (1769) vigorasse formalmente nos domínios portugueses e fosse mantida pela Lei imperial de 20/10/1823, sua recepção prática no Brasil divergiu profundamente da metrópole em razão do quadro local de fontes, da ausência de universidades no período colonial, das distâncias geográficas e das condições materiais e culturais.</p></div></div>
+  </article>
+
+  <div class="rp-dossier">
+    <aside class="fonte rp-fonte">
+      <blockquote><p>“Ficava patente a diferença na recepção entre Portugal e Brasil [...] seja considerando elementos materiais como as distâncias, a falta de formação e conhecimento jurídico etc., seja pela peculiaridade das comunidades locais distanciadas da metrópole.”</p></blockquote>
+      <footer><span>Alfredo de J. Flores; Gregório S. Sliwka · A recepção da Lei da Boa Razão (2020)</span><span class="loc">Aula 12 (pp. 6–8 do PDF)</span></footer>
+    </aside>
+
+    <div class="rp-block">
+      <h4>1. Contexto histórico, doutrinário e personagens</h4>
+      <p>Promulgada pelo rei D. José I em 18 de agosto de 1769 (sob inspiração do Marquês de Pombal), a Lei da Boa Razão reestruturou todo o sistema de fontes de direito português: baniu a autoridade da Glosa de Acúrsio e dos Comentários de Bártolo, restringiu drasticamente o recurso ao direito canônico e ao costume, determinou que o direito romano só valesse subsidiariamente se fundado na &#x27;boa razão&#x27; (entendida à luz do direito natural iluminista e do direito comum europeu das nações civilizadas) e impôs o predomínio da legislação pátria.</p>
+<p>No capítulo comemorativo dos 250 anos dessa lei (2020), Alfredo Flores e Gregório Schroder Sliwka analisam como a mesma lei formal ganhou sentidos e eficácia radicalmente distintos ao cruzar o Atlântico — tema que também conversa diretamente com as palestras de Samuel Barbosa / Mônica Dantas (&#x27;circulação como tradução&#x27;) e Ricardo Marcelo Fonseca (&#x27;câmaras rústicas e adaptações locais&#x27;).</p>
+    </div>
+
+    <div class="rp-block rp-correct">
+      <h4>2. Por que a alternativa a) está correta</h4>
+      <p>A alternativa a exprime a tese central de Flores e Sliwka: a recepção da Lei da Boa Razão no Brasil não repetiu automaticamente a experiência portuguesa. Diversos fatores estruturais produziram uma dinâmica própria: (i) diferenças na efetiva operação do sistema de fontes (peso enorme de costumes e práticas locais coloniais, frequentemente até contra a lei do Reino, como aponta Hespanha); (ii) ausência de faculdades de direito e de cultura universitária jurídica instalada no Brasil colonial antes de 1827, gerando escassez de magistrados letrados e dependência das câmaras municipais; e (iii) barreiras materiais e administrativas como as imensas distâncias territoriais e a fragilidade da burocracia régia nos sertões.</p>
+    </div>
+
+    <div class="rp-block">
+      <h4>3. Anatomia das alternativas incorretas</h4>
+      <ul class="rp-wrong">
+        <li><span class="rp-opt-tag">Alternativa b)</span> Incorreta. Parte de uma ilusão puramente formalista: presumir que, porque as Ordenações Filipinas e a Lei de 1769 valiam juridicamente no império, sua aplicação e cultura receptora no Brasil fossem idênticas às de Lisboa e Coimbra.</li>
+<li><span class="rp-opt-tag">Alternativa c)</span> Incorreta. Duplamente errada: primeiro, porque a Lei da Boa Razão <em>existiu</em> e foi invocada como fonte normativa vigente tanto no final da Colônia quanto ao longo do Império (preservada expressamente pelo art. 1º da Lei de 20 de outubro de 1823); segundo, porque a inexistência de universidade colonial não implicou &#x27;inexistência&#x27; de recepção, mas sim recepção diferenciada e mediada (pelos bacharéis formados em Coimbra e pelas práticas locais).</li>
+<li><span class="rp-opt-tag">Alternativa d)</span> Incorreta. A Lei de 20 de outubro de 1823 não <em>inaugurou</em> a vigência da legislação portuguesa no Brasil independente — ela manteve provisoriamente em vigor as leis portuguesas pelas quais o Brasil <em>já se governava</em> até 25 de abril de 1821.</li>
+      </ul>
+    </div>
+
+    <div class="rp-block rp-essay">
+      <h4>4. Roteiro para dissertação na recuperação (1+ página)</h4>
+      <ol class="rp-steps">
+        <li>1º parágrafo (a Lei de 18 de agosto de 1769): Explique brevemente o objetivo e o conteúdo da Lei da Boa Razão em Portugal — reorganizar o sistema de fontes, subordinar o direito romano ao critério racionalista da &#x27;boa razão&#x27;, vedar Acúrsio e Bártolo nos tribunais e limitar o costume.</li>
+<li>2º parágrafo (tese da não identidade entre Portugal e Brasil): Apresente o argumento de Flores e Sliwka (2020): a simples vigência formal de um diploma metropolitano no espaço colonial não produz recepção homogênea; ela depende de infraestrutura jurídica e material.</li>
+<li>3º parágrafo (os fatores concretos da diferenciação brasileira): Enumere e explique os três vetores citados no enunciado e no artigo: (i) composição real das fontes locais e costume colonial (citando Hespanha sobre a distância ecológica e humana gerando costumes contrários à lei); (ii) ausência de faculdades de direito no Brasil até 1827 (enquanto elites estudavam em Coimbra) e escassez de juristas técnicos nas comarcas; (iii) dimensões continentais, comunicação lenta e presença rústica de juízes ordinários e câmaras municipais.</li>
+<li>4º parágrafo (desdobramento no Império): Mostre como a Lei de 20/10/1823 preservou a Lei da Boa Razão após a Independência, fazendo dela peça-chave nas mãos de consolidadores como Teixeira de Freitas (Aula 14 / Palestra 6314099) até o século XX.</li>
+      </ol>
+      <p class="rp-back"><a href="aula-12.html">Abrir a Aula 12 (A recepção da Lei da Boa Razão no Brasil) →</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="rp-item" id="p2-q04" aria-labelledby="p2-q04-h">
+  <header class="rp-item-head">
+    <div class="rp-item-meta">
+      <span class="rp-badge">P2 · Questão 04</span>
+      <span class="rp-src">SAVIGNY, Friedrich Carl von (2026 [1814], p. 207)</span>
+    </div>
+    <a class="rp-aula-link" href="aula-13.html">Aula 13 · Savigny e a crítica à codificação moderna ↗</a>
+  </header>
+  <h3 class="rp-topic" id="p2-q04-h">Savigny: a camada intermediária das glosas entre Bártolo e as fontes diretas</h3>
+
+  <article class="xq" id="p2-q04-quiz" data-key="c">
+    <p class="xq-src">Enunciado original de prova · Gabarito oficial ao responder</p>
+    <p class="xq-q">Savigny afirma que “a escola de Bartolus é, em certa medida, inferior à dos glosadores (p. 207) porque:</p>
+    <ol class="xq-opts"><li><button type="button" data-opt="a"><span class="l">a)</span><span>esse autor tinha uma posição muito clara contra a visão francesa de Código que havia surgido com Bártolo.</span></button></li><li><button type="button" data-opt="b"><span class="l">b)</span><span>os glosadores eram reconhecidos por elaborar grandes tratados filosóficos, o que Bártolo e Baldo não sabiam fazer.</span></button></li><li><button type="button" data-opt="c"><span class="l">c)</span><span>esses últimos, em seu início, tinham que recorrer diretamente às fontes; já Bártolo trabalhava fontes e textos glosados.</span></button></li><li><button type="button" data-opt="d"><span class="l">d)</span><span>durou muito pouco tempo, sendo substituída logo depois pelos humanistas franceses e sua proposta de sistematização.</span></button></li></ol>
+    <div class="xq-ground"><div><p class="xq-verdict" aria-live="polite"></p><h4>Gabarito comentado · letra C</h4><p>Em Savigny (p. 207, Aula 13), os primeiros glosadores não dispunham de literatura prévia e precisavam dirigir-se diretamente às fontes romanas; já na escola de Bártolo interpuseram-se as glosas como &#x27;camada intermediária&#x27; entre o jurista e as fontes originárias — analogia exata da crítica savignyana aos Códigos modernos.</p></div></div>
+  </article>
+
+  <div class="rp-dossier">
+    <aside class="fonte rp-fonte">
+      <blockquote><p>“Os antigos glosadores, em seu início, não tinham outro objeto além das fontes [...] que eram, portanto, seus verdadeiros objetos de estudo. Bartolus, ao contrário, já tinha diante de si as manifestações dos glosadores, que se tornaram o objeto imediato, colocando entre os juristas e as fontes uma camada intermediária. Essa é uma das principais razões pelas quais a escola de Bartolus é, em certa medida, inferior à dos glosadores.”</p></blockquote>
+      <footer><span>Friedrich Carl von Savigny · Da vocação do nosso tempo para a legislação e a ciência jurídica</span><span class="loc">p. 207 (Ed. UFRGS, 2026)</span></footer>
+    </aside>
+
+    <div class="rp-block">
+      <h4>1. Contexto histórico, doutrinário e personagens</h4>
+      <p>Friedrich Carl von Savigny (1779–1861), fundador da Escola Histórica do Direito alemã, publicou em 1814 o célebre opúsculo polêmico &#x27;Vom Beruf unsrer Zeit für Gesetzgebung und Rechtswissenschaft&#x27; (&#x27;Da vocação do nosso tempo para a legislação e a ciência jurídica&#x27;) em resposta a Anton Friedrich Justus Thibaut, que propunha a rápida elaboração de um Código Civil unificado para a Alemanha nos moldes do Code Napoléon (1804).</p>
+<p>Na página 207 — trecho destacado na edição traduzida da disciplina (Aula 13) — Savigny recorre à história da ciência jurídica medieval para ilustrar seu argumento metodológico central sobre a relação entre ciência viva e &#x27;fontes originárias&#x27;. Ele compara os primeiros glosadores de Bolonha (séc. XII) com Bártolo de Sassoferrato (1313–1357) para mostrar o perigo epistemológico de interpor um filtro autoritativo entre o jurista e as raízes históricas do direito.</p>
+    </div>
+
+    <div class="rp-block rp-correct">
+      <h4>2. Por que a alternativa c) está correta</h4>
+      <p>A alternativa c reproduz fielmente a explicação de Savigny na p. 207: o mérito comparativo dos primeiros glosadores não reside em maior sofisticação filosófica, mas na posição direta em que se encontravam frente ao texto do Corpus Juris Civilis. Como ainda não existia a Glossa Ordinária consolidada, o glosador era obrigado a pesquisar diretamente as fontes.</p>
+<p>Bártolo e os pós-glosadores, ao contrário, já operavam diante de uma massa autorizada de glosas anteriores, que passaram a funcionar como &#x27;camada intermediária&#x27; (objeto imediato de comentário em lugar da fonte bruta). Para Savigny, esse mesmo defeito estrutural ocorrerá sempre que se promulgar um novo Código: o Código destrói a ponte formativa anterior e substitui o estudo histórico-orgânico das fontes pela exegese fechada do texto codificado.</p>
+    </div>
+
+    <div class="rp-block">
+      <h4>3. Anatomia das alternativas incorretas</h4>
+      <ul class="rp-wrong">
+        <li><span class="rp-opt-tag">Alternativa a)</span> Incorreta. A noção francesa de Código Civil racionalista moderno nasce no Iluminismo e cristaliza-se em 1804 (Código Napoleão), quase quinhentos anos depois de Bártolo (séc. XIV). Bártolo jamais criou a &#x27;visão francesa de Código&#x27;.</li>
+<li><span class="rp-opt-tag">Alternativa b)</span> Incorreta. Inverte historicamente os gêneros literários: os glosadores escreviam anotações exegéticas marginais e interlineares (glosas) presas ao texto romano, não &#x27;grandes tratados filosóficos&#x27;.</li>
+<li><span class="rp-opt-tag">Alternativa d)</span> Incorreta. O bartolismo (mos italicus) não durou &#x27;muito pouco tempo&#x27;; dominou a prática judicial e o ensino jurídico europeu do século XIV até o século XVIII (como vimos inclusive em Portugal na P1-Q2!).</li>
+      </ul>
+    </div>
+
+    <div class="rp-block rp-essay">
+      <h4>4. Roteiro para dissertação na recuperação (1+ página)</h4>
+      <ol class="rp-steps">
+        <li>1º parágrafo (debate de 1814 — Savigny vs. Thibaut): Apresente o livro &#x27;Da vocação...&#x27; (1814) de Savigny como resposta histórica contra a pressa codificadora de Thibaut e explique o núcleo do método histórico: todo direito deve ser rastreado até suas raízes orgânicas no espírito do povo e na tradição científica.</li>
+<li>2º parágrafo (a comparação histórica da p. 207): Detalhe o contraste exato que Savigny faz entre os glosadores primitivos e Bártolo de Sassoferrato: a diferença de acesso às fontes e a formação da &#x27;camada intermediária&#x27; das glosas.</li>
+<li>3º parágrafo (analogia com o Código moderno): Explique por que Savigny usa Bártolo como parábola para alertar contra a codificação: assim como as glosas interpuseram-se entre Bártolo e o direito romano puro, o Código interpõe-se entre as novas gerações e a tradição científica que possibilitou escrevê-lo (&#x27;derrubando a ponte&#x27; e condenando o ensino posterior à mediocridade).</li>
+<li>4º parágrafo (diálogo com Hespanha — Aula 01 vs. Aula 13): Contraponha brilhantemente as duas leituras no curso: enquanto Hespanha (P1-Q5) elogia nos comentadores a abertura prática ao quadro de fontes sociais (ius proprium), Savigny (P2-Q4) critica neles a perda de contato filológico direto com as fontes romanas originárias.</li>
+      </ol>
+      <p class="rp-back"><a href="aula-13.html">Abrir a Aula 13 (Savigny e a crítica à codificação moderna) →</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="rp-item" id="p2-q05" aria-labelledby="p2-q05-h">
+  <header class="rp-item-head">
+    <div class="rp-item-meta">
+      <span class="rp-badge">P2 · Questão 05</span>
+      <span class="rp-src">TAU ANZOÁTEGUI, Víctor (2025, p. 71 ss.) · Roma e sistema</span>
+    </div>
+    <a class="rp-aula-link" href="aula-09.html">Aula 09 · O sistema, ideia racional em progresso ↗</a>
+  </header>
+  <h3 class="rp-topic" id="p2-q05-h">As duas matrizes romanas da ordenação sistemática: Codex e Institutas</h3>
+
+  <article class="xq" id="p2-q05-quiz" data-key="b">
+    <p class="xq-src">Enunciado original de prova · Gabarito oficial ao responder</p>
+    <p class="xq-q">Ao descrever a ascensão da ideia de “sistema”, Víctor Tau recorda a função desta no Direito em Roma:</p>
+    <ol class="xq-opts"><li><button type="button" data-opt="a"><span class="l">a)</span><span>como inexistente, pois o Direito Romano era totalmente casuísta e nunca cogitou organizar a legislação de forma ordenada.</span></button></li><li><button type="button" data-opt="b"><span class="l">b)</span><span>em que havia o modelo do “Codex”, base de compilações posteriores; e o das “Institutas”, que foi base do sistema moderno.</span></button></li><li><button type="button" data-opt="c"><span class="l">c)</span><span>como uma interferência do pensamento matemático grego na elaboração dos Códigos Gregoriano e Hermogeniano.</span></button></li><li><button type="button" data-opt="d"><span class="l">d)</span><span>enquanto uma utopia de criar um sistema ideal com base na filosofia e de espírito revolucionário, contra as elites.</span></button></li></ol>
+    <div class="xq-ground"><div><p class="xq-verdict" aria-live="polite"></p><h4>Gabarito comentado · letra B</h4><p>Na seção conclusiva de Tau Anzoátegui (2025, p. 71, Aula 09), embora o direito romano clássico fosse casuísta em seu cerne, nele surgiram focos isolados de sistematização decisivos para o futuro: a via empírica/compilatória dos Códigos (Codex) e a via didático-sistemática das Institutas (Gaio/Justiniano), que inspirou a sistematização humanista e moderna.</p></div></div>
+  </article>
+
+  <div class="rp-dossier">
+    <aside class="fonte rp-fonte">
+      <blockquote><p>“É possível vincular a ideia de sistema às diversas tentativas de fixação do Direito... até culminar no século VI com a de Justiniano [...] o Digesto [...] e as Institutas, moldadas sobre as de Gaio, redigidas com fins didáticos, e em conexão com as correntes sistemáticas do século I a.C.”</p></blockquote>
+      <footer><span>Víctor Tau Anzoátegui · O sistema, ideia racional em progresso</span><span class="loc">Seção 5, pp. 71–72 (Aula 09)</span></footer>
+    </aside>
+
+    <div class="rp-block">
+      <h4>1. Contexto histórico, doutrinário e personagens</h4>
+      <p>Na Aula 09 (&#x27;O sistema, ideia racional em progresso: as marcas de uma mudança histórica&#x27;, UFRGS, 2025), Víctor Tau Anzoátegui realiza a contrapartida histórica do seu livro sobre o casuísmo: ele mostra como o vocábulo e o conceito de &#x27;sistema&#x27; deixaram de ser periféricos para se transformar, no século XVIII, na alavanca crítica contra a jurisprudência casuística.</p>
+<p>Na seção 5 (&#x27;O sistema, uma antiga ideia romana&#x27;), Tau evita duas caricaturas opostas: nem a Modernidade inventou o sistema do nada, nem Roma foi uma ordem sistemática no sentido racionalista oitocentista. Roma produziu um direito civil fundamentalmente casuísta, mas deixou legados parciais — especialmente na arquitetura do Corpus Juris Civilis de Justiniano e nas compilações anteriores — que seriam redescobertos e reativados pelos humanistas do século XVI e pelos jusnaturalistas dos séculos XVII–XVIII.</p>
+    </div>
+
+    <div class="rp-block rp-correct">
+      <h4>2. Por que a alternativa b) está correta</h4>
+      <p>A alternativa b sintetiza com precisão a dupla herança romana reconstruída por Tau (e destacada inclusive por juristas e palestras da disciplina como Hélcio Madeira e Carlos Petit): de um lado, a linha das fixações legais em formato encadernado — os Códigos (Codex Gregoriano, Hermogeniano, Teodosiano e Justiniano) — que consagrou o método compilatório de agrupar leis por livros e títulos; de outro, a linha das Institutas (de Gaio no século II e depois as Institutas de Justiniano em 533), concebida para o ensino e estruturada em categorias conceituais tripartites (pessoas, coisas, ações), que se conectou ao pensamento sistemático grego-ciceroniano e serviu de alavanca direta para os ensaios sistemáticos humanistas e para o sistema moderno.</p>
+    </div>
+
+    <div class="rp-block">
+      <h4>3. Anatomia das alternativas incorretas</h4>
+      <ul class="rp-wrong">
+        <li><span class="rp-opt-tag">Alternativa a)</span> Incorreta. Exagero absoluto desmentido pelo título da seção 5 de Tau (&#x27;O sistema, uma antiga ideia romana&#x27;): apesar do predomínio casuístico clássico, houve correntes sistemáticas no séc. I a.C. (Sérvio Sulpício Rufo, Quinto Múcio Cévola, Cícero) e obras ordenadoras como as Institutas e os Códigos tardo-antigos.</li>
+<li><span class="rp-opt-tag">Alternativa c)</span> Incorreta. Tau relaciona a influência da dialética/filosofia grega especificamente aos esforços sistemáticos do século I a.C. (Rufo, Cévola, Cícero) e, por conexão didática, ao modelo das Institutas — e não como &#x27;matemática grega&#x27; nos Códigos privados Gregoriano e Hermogeniano do final do século III d.C., que eram compilações pragmáticas de rescritos imperiais.</li>
+<li><span class="rp-opt-tag">Alternativa d)</span> Incorreta. Confunde a Antiguidade romana com a retórica iluminista revolucionária francesa (séc. XVIII): em Roma não existiu &#x27;utopia revolucionária contra as elites&#x27; nem concepção filosófica igualitária de sistema ideal.</li>
+      </ul>
+    </div>
+
+    <div class="rp-block rp-essay">
+      <h4>4. Roteiro para dissertação na recuperação (1+ página)</h4>
+      <ol class="rp-steps">
+        <li>1º parágrafo (tese geral — casuísmo dominante e focos sistemáticos em Roma): Apresente a posição equilibrada de Tau Anzoátegui na Aula 09: o direito romano clássico era essencialmente casuísta, mas conservava &#x27;focos isolados&#x27; de ordenação que os séculos seguintes resgataram.</li>
+<li>2º parágrafo (os precedentes do século I a.C. e o conceito amplo): Mencione os esforços isolados em sentido estrito de Sérvio Sulpício Rufo, Quinto Múcio Cévola e Cícero sob influxo grego (valorizados por Helmut Coing), distinguindo-os do sentido amplo de redução ordenada em livros/séries legais.</li>
+<li>3º parágrafo (Codex vs. Institutas): Explique minuciosamente os dois modelos legados à tradição ocidental: (i) o <em>Codex</em> (Gregoriano, Hermogeniano, Teodosiano, Justinianeu), matriz empírica das grandes compilações externas (como as <em>Siete Partidas</em> e as <em>Ordenações</em>); e (ii) as <em>Institutas</em> (Gaio e Justiniano), manual didático organizado conceitualmente que forneceu ao Humanismo e à Modernidade (inclusive a Teixeira de Freitas e à reforma pombalina em &#x27;instituições&#x27;) a gramática do &#x27;sistema&#x27; interno.</li>
+<li>4º parágrafo (conclusão histórica — Aula 10): Mostre como essa descoberta humanista de um pequeno foco romano amadureceu nos séculos XVI–XVII até explodir, no XVIII, na oposição frontal entre sistema racional e casuísmo.</li>
+      </ol>
+      <p class="rp-back"><a href="aula-09.html">Abrir a Aula 09 (O sistema, ideia racional em progresso) →</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="rp-item" id="p2-q06" aria-labelledby="p2-q06-h">
+  <header class="rp-item-head">
+    <div class="rp-item-meta">
+      <span class="rp-badge">P2 · Questão 06</span>
+      <span class="rp-src">PIMENTA, Letícia; FLORES, Alfredo (2025) · Visconde da Cachoeira</span>
+    </div>
+    <a class="rp-aula-link" href="aula-14.html">Aula 14 · O ensino jurídico no Brasil imperial e o modelo de Coimbra ↗</a>
+  </header>
+  <h3 class="rp-topic" id="p2-q06-h">Críticas do Visconde da Cachoeira à defasagem dos Estatutos pombalinos de 1772</h3>
+
+  <article class="xq" id="p2-q06-quiz" data-key="b">
+    <p class="xq-src">Enunciado original de prova · Gabarito oficial ao responder</p>
+    <p class="xq-q">Sobre as críticas do Visconde da Cachoeira aos Estatutos pombalinos, recorda Pimenta que:</p>
+    <ol class="xq-opts"><li><button type="button" data-opt="a"><span class="l">a)</span><span>foram arrasadoras, a ponto de que o projeto de Cachoeira foi suprimido por Dom Pedro I a partir da Constituição de 1824.</span></button></li><li><button type="button" data-opt="b"><span class="l">b)</span><span>se falava também da falta de direito marítimo, comercial, criminal e de economia política em tais Estatutos de Coimbra.</span></button></li><li><button type="button" data-opt="c"><span class="l">c)</span><span>foi defendido que se deveria estudar muito mais o direito romano, o que pouco acontecia em Portugal na época de Pombal.</span></button></li><li><button type="button" data-opt="d"><span class="l">d)</span><span>seriam uma estratégia retórica de tal Visconde, com a finalidade de conseguir que seu projeto fosse usado na Lei de 1827.</span></button></li></ol>
+    <div class="xq-ground"><div><p class="xq-verdict" aria-live="polite"></p><h4>Gabarito comentado · letra B</h4><p>Ponto de atenção: o distrator mais frequente é a letra a, sendo o gabarito oficial a letra b. Na citação direta trazida por Pimenta e Flores (2025, Aula 14), o Visconde da Cachoeira aponta explicitamente em 1826 a &#x27;falta de Direito Maritimo, Commercial, Criminal, e de Economia Politica&#x27; nos Estatutos de Coimbra de 1772.</p></div></div>
+  </article>
+
+  <div class="rp-dossier">
+    <aside class="fonte rp-fonte">
+      <blockquote><p>“...a pobreza do ensino de Direito Natural, Publico, e das Gentes, (sem se lhe unir a parte Diplomatica) e que devia ser ensinada em hum só anno; a falta de Direito Maritimo, Commercial, Criminal, e de Economia Politica, que não forão compreendidas nos Estatutos, que se devião ensinar dentro do quinquennio...”</p></blockquote>
+      <footer><span>Visconde da Cachoeira (1826, p. 06), apud Pimenta &amp; Flores (2025)</span><span class="loc">Aula 14 (nota e corpo do texto)</span></footer>
+    </aside>
+
+    <div class="rp-block">
+      <h4>1. Contexto histórico, doutrinário e personagens</h4>
+      <p>Luís José de Carvalho e Melo, o Visconde da Cachoeira (1764–1826) — formado em Leis por Coimbra, desembargador, deputado constituinte e ministro dos Negócios Estrangeiros de Dom Pedro I — redigiu em 1825 os estatutos provisórios para o frustrado curso jurídico do Rio de Janeiro (decretado em janeiro de 1825 e nunca instalado), texto que acabou servindo de base direta para a Lei de 11 de agosto de 1827, criadora dos cursos de Olinda e São Paulo.</p>
+<p>Ponto de atenção: o distrator (a) confunde a cronologia e o destino do projeto; o gabarito oficial é (b). Para estruturar os novos cursos do Império recém-independente, Cachoeira precisou justificar por que o Brasil não deveria simplesmente copiar os Estatutos de Coimbra de 1772, elaborados cinquenta anos antes sob a égide do Marquês de Pombal.</p>
+    </div>
+
+    <div class="rp-block rp-correct">
+      <h4>2. Por que a alternativa b) está correta</h4>
+      <p>A alternativa b cita quase textualmente a passagem-chave de Cachoeira destacada por Letícia Pimenta e Alfredo Flores (2025): ao criticar os Estatutos pombalinos de 1772, Cachoeira elogiava sua ruptura passada com o escolasticismo, mas os julgava insuficientes para o século XIX brasileiro. Entre as lacunas concretas que impunham sua superação estavam exatamente a pobreza do Direito Público/Diplomático e &#x27;a falta de Direito Maritimo, Commercial, Criminal, e de Economia Politica&#x27; — disciplinas indispensáveis para formar magistrados, diplomatas e administradores de um novo Estado nacional liberal e mercantil.</p>
+    </div>
+
+    <div class="rp-block">
+      <h4>3. Anatomia das alternativas incorretas</h4>
+      <ul class="rp-wrong">
+        <li><span class="rp-opt-tag">Alternativa a)</span> Incorreta (distrator mais tentador). Primeiro, cronologia invertida: a Constituição outorgada por Dom Pedro I é de 25 de março de 1824, <em>anterior</em> ao decreto e ao projeto de Estatutos do Visconde da Cachoeira (1825)! Segundo, o projeto de Cachoeira não foi &#x27;suprimido&#x27; nem rejeitado pelo Imperador — pelo contrário, ele serviu de fundamento regulatório provisório aprovado pela própria Lei de 11 de agosto de 1827 até que as faculdades elaborassem seus regimentos.</li>
+<li><span class="rp-opt-tag">Alternativa c)</span> Incorreta. O oposto da realidade curricular de 1825: Cachoeira não pediu o reforço do direito romano; ao contrário, como recordam tanto Pimenta/Flores quanto a palestra de Alfredo Flores sobre Teixeira de Freitas (id 6314099), os Estatutos de Cachoeira (1825) e a Lei de 1827 <em>nem sequer criaram cadeira autônoma de Direito Romano</em>, que só surgiria no Brasil em 1854.</li>
+<li><span class="rp-opt-tag">Alternativa d)</span> Incorreta. Cachoeira morreu em 1826, antes da votação final da Lei de 11 de agosto de 1827; sua crítica substantiva a Coimbra em 1825 respondia a exigências reais do Estado imperial constitucional e das transformações jurídicas pós-revolucionárias.</li>
+      </ul>
+    </div>
+
+    <div class="rp-block rp-essay">
+      <h4>4. Roteiro para dissertação na recuperação (1+ página)</h4>
+      <ol class="rp-steps">
+        <li>1º parágrafo (quem foi Cachoeira e o momento de 1825–1827): Apresente o Visconde da Cachoeira (Luís José de Carvalho e Melo) e o debate da criação dos primeiros cursos jurídicos no Brasil independente — passando pelo decreto de 1825 no Rio de Janeiro até a Lei de 11 de agosto de 1827 (Olinda e São Paulo).</li>
+<li>2º parágrafo (a relação ambivalente com Coimbra): Explique que Cachoeira reconhece o mérito histórico da reforma pombalina de 1772 ao expulsar o bartolismo escolástico (P2-Q2), mas demonstra que meio século de transformações constitucionais e econômicas tornara os Estatutos de Coimbra obsoletos para o Brasil.</li>
+<li>3º parágrafo (as lacunas disciplinares específicas): Cite e analise as omissões apontadas por Cachoeira: exiguidade do Direito Natural, Público e das Gentes (sem a parte diplomática em um só ano) e ausência absoluta de Direito Marítimo, Comercial, Criminal moderno e Economia Política dentro do quinquênio curricular.</li>
+<li>4º parágrafo (paradoxo com o Direito Romano e legado): Compare a ausência do Direito Romano como cadeira autônoma nos Estatutos de Cachoeira/1827 (só incluído em 1854, como frisado na Aula 14 e nas palestras de Hélcio Madeira e Flores) com o fato de que o método compendiário e o ius commune continuaram informando o foro e o trabalho posterior de Teixeira de Freitas.</li>
+      </ol>
+      <p class="rp-back"><a href="aula-14.html">Abrir a Aula 14 (O ensino jurídico no Brasil imperial e o modelo de Coimbra) →</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="rp-item" id="p2-q07" aria-labelledby="p2-q07-h">
+  <header class="rp-item-head">
+    <div class="rp-item-meta">
+      <span class="rp-badge">P2 · Questão 07</span>
+      <span class="rp-src">CIRNE LIMA, Ruy (1958, p. 22) · Relação jurídica e norma</span>
+    </div>
+    <a class="rp-aula-link" href="aula-15.html">Aula 15 · Tradição, sistema e fundamento do direito em Cirne Lima ↗</a>
+  </header>
+  <h3 class="rp-topic" id="p2-q07-h">Direito natural em Cirne Lima: promulgado na consciência e universal/necessário</h3>
+
+  <article class="xq" id="p2-q07-quiz" data-key="c">
+    <p class="xq-src">Enunciado original de prova · Gabarito oficial ao responder</p>
+    <p class="xq-q">Segundo Cirne Lima, as normas de direito natural são promulgadas nas consciências individuais (p. 22):</p>
+    <ol class="xq-opts"><li><button type="button" data-opt="a"><span class="l">a)</span><span>o que mostra a variedade moderna de opiniões sobre a “essência” humana e o consequente abandono atual dessa ideia.</span></button></li><li><button type="button" data-opt="b"><span class="l">b)</span><span>porque a entidade divina, a quem Cirne Lima atribui a criação do direito natural, não promulga leis de verdade.</span></button></li><li><button type="button" data-opt="c"><span class="l">c)</span><span>contudo, apresentam-se igualmente como normas universais e necessárias.</span></button></li><li><button type="button" data-opt="d"><span class="l">d)</span><span>por isso, partindo dos postulados do casuísmo, cada caso é um caso, não existindo “sistema” na realidade humana.</span></button></li></ol>
+    <div class="xq-ground"><div><p class="xq-verdict" aria-live="polite"></p><h4>Gabarito comentado · letra C</h4><p>Ponto de atenção: o distrator mais frequente é a letra d, sendo o gabarito oficial a letra c. Na p. 22 de Ruy Cirne Lima (1958, Aula 15), após afirmar que o direito natural &#x27;promulga-se nas consciências individuais&#x27;, o jurista gaúcho imediatamente precisa que suas normas &#x27;são universais e necessárias&#x27; — constituindo um verdadeiro sistema de normas jurídicas.</p></div></div>
+  </article>
+
+  <div class="rp-dossier">
+    <aside class="fonte rp-fonte">
+      <blockquote><p>“...um sistema de normas jurídicas, capaz de responder à realidade ontológica da relação jurídica. A êsse sistema de normas jurídicas chama-se-lhe direito natural. As suas normas promulgam-se nas consciências individuais, e são universais e necessárias.”</p></blockquote>
+      <footer><span>Ruy Cirne Lima · A relação jurídica e a norma de direito</span><span class="loc">p. 22 (Porto Alegre, 1958)</span></footer>
+    </aside>
+
+    <div class="rp-block">
+      <h4>1. Contexto histórico, doutrinário e personagens</h4>
+      <p>Ruy Cirne Lima (1908–1991) foi professor catedrático da Faculdade de Direito da UFRGS, referência nacional no Direito Administrativo e profundo estudioso da Filosofia e Metodologia do Direito na tradição tomista e filosófica clássica. Seu estudo de 1958 encerrando o semestre (Aula 15) retoma a questão de fundo que atravessa todo o curso: afinal, a lei positiva basta por si só, ou existe uma ordem jurídica ontológica anterior à vontade arbitrária do legislador?</p>
+<p>Ponto de atenção: o distrator (d) inverte o pensamento do autor ao transformar a consciência individual em negação do sistema; o gabarito oficial é (c). É decisivo notar que &#x27;ser promulgada na consciência individual&#x27; (o modo íntimo de conhecimento da lei natural inscrita no coração humano) não significa, para Cirne Lima, subjetivismo nem relativismo casuístico!</p>
+    </div>
+
+    <div class="rp-block rp-correct">
+      <h4>2. Por que a alternativa c) está correta</h4>
+      <p>A alternativa c reproduz literalmente a frase da p. 22 de Cirne Lima: conquanto não sejam publicadas em Diário Oficial pelo Estado, mas conhecidas intimamente &#x27;nas consciências individuais&#x27;, as normas do direito natural conservam objetividade plena — são &#x27;universais e necessárias&#x27;.</p>
+<p>Para o jurista da UFRGS, é exatamente esse duplo caráter (universal e necessário, constituindo um sistema de normas jurídicas que fundamenta o conteúdo de toda lei positiva justa) que garante unidade entre a ordem jurídica estática (norma) e dinâmica (relação jurídica), superando tanto o historicismo relativista quanto o positivismo legalista.</p>
+    </div>
+
+    <div class="rp-block">
+      <h4>3. Anatomia das alternativas incorretas</h4>
+      <ul class="rp-wrong">
+        <li><span class="rp-opt-tag">Alternativa a)</span> Incorreta. Cirne Lima defende exatamente a atualidade e a vigência perene da noção ontológica de direito natural fundada na natureza humana — jamais propõe seu &#x27;abandono&#x27; diante do pluralismo moderno de opiniões.</li>
+<li><span class="rp-opt-tag">Alternativa b)</span> Incorreta. Contraria frontalmente a tradição filosófica tomista mobilizada por Cirne Lima (citando inclusive São Tomás e a Epístola aos Romanos sobre a lei inscrita no coração): na visão clássica, a lei eterna e natural possui plena força de lei racional, da qual todas as leis humanas positivas devem derivar seu conteúdo válido.</li>
+<li><span class="rp-opt-tag">Alternativa d)</span> Incorreta (distrator mais tentador). Cirne Lima escreve explicitamente na mesma página 22 que existe &#x27;um <em>sistema</em> de normas jurídicas, capaz de responder à realidade ontológica da relação jurídica. A êsse <em>sistema</em> de normas jurídicas chama-se-lhe direito natural&#x27;. Transformar a &#x27;promulgação na consciência&#x27; em atomismo relativista (&#x27;cada caso é um caso&#x27; sem sistema) é o oposto exato do texto.</li>
+      </ul>
+    </div>
+
+    <div class="rp-block rp-essay">
+      <h4>4. Roteiro para dissertação na recuperação (1+ página)</h4>
+      <ol class="rp-steps">
+        <li>1º parágrafo (quem é Cirne Lima e o lugar da Aula 15): Apresente Ruy Cirne Lima (jurista e catedrático da UFRGS) e o propósito conclusivo da Aula 15: buscar a &#x27;razão última da ordem jurídica&#x27; unindo a dimensão dinâmica da relação jurídica à dimensão estática da norma.</li>
+<li>2º parágrafo (promulgação na consciência vs. subjetivismo): Explique o significado exato da formulação da p. 22: ao dizer que o direito natural &#x27;promulga-se nas consciências individuais&#x27; (a lei inscrita no coração), Cirne Lima distingue a fonte de conhecimento interior do direito natural do mecanismo formal de publicação da lei positiva estatal.</li>
+<li>3º parágrafo (universalidade, necessidade e sistema): Demonstre por que a interioridade da promulgação não leva ao casuísmo nem ao relativismo: as normas de direito natural compõem um <em>sistema</em> objetivo, universal e necessário, que responde à realidade ontológica do ser humano e serve de critério de validade substantiva às leis humanas positivas.</li>
+<li>4º parágrafo (arco completo do semestre): Conecte Cirne Lima aos temas de fechamento do curso (palestra sobre Michel Villey, o justo concreto e a crítica ao legalismo fechado) — fechando a trajetória que foi do casuísmo plural medieval (Aula 01) ao problema da legitimação dos sistemas jurídicos modernos.</li>
+      </ol>
+      <p class="rp-back"><a href="aula-15.html">Abrir a Aula 15 (Tradição, sistema e fundamento do direito em Cirne Lima) →</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="rp-item" id="p2-q08" aria-labelledby="p2-q08-h">
+  <header class="rp-item-head">
+    <div class="rp-item-meta">
+      <span class="rp-badge">P2 · Questão 08</span>
+      <span class="rp-src">TAU ANZOÁTEGUI, Víctor (2023, seção 3.3) · Militância política</span>
+    </div>
+    <a class="rp-aula-link" href="aula-07.html">Aula 07 · O costume entre a dogmática e a história ↗</a>
+  </header>
+  <h3 class="rp-topic" id="p2-q08-h">O &#x27;Direito consuetudinário indígena&#x27; como criação político-projetiva contemporânea</h3>
+
+  <article class="xq" id="p2-q08-quiz" data-key="a">
+    <p class="xq-src">Enunciado original de prova · Gabarito oficial ao responder</p>
+    <p class="xq-q">Sobre o “Direito consuetudinário indígena”, aponta Víctor Tau Anzoátegui que:</p>
+    <ol class="xq-opts"><li><button type="button" data-opt="a"><span class="l">a)</span><span>seria uma construção intelectual contemporânea para uma nova ordem política, rejeitando as normas protecionistas antigas.</span></button></li><li><button type="button" data-opt="b"><span class="l">b)</span><span>foi um resultado científico, em livros e artigos de revistas, da pesquisa de historiadores, etnólogos e antropólogos.</span></button></li><li><button type="button" data-opt="c"><span class="l">c)</span><span>a origem dos partidos políticos hoje existentes nos países da América espanhola, em que ainda há presença indígena.</span></button></li><li><button type="button" data-opt="d"><span class="l">d)</span><span>foi a resposta radical dos indígenas da América Latina ante a total falta de legislação favorável a estes desde a era colonial.</span></button></li></ol>
+    <div class="xq-ground"><div><p class="xq-verdict" aria-live="polite"></p><h4>Gabarito comentado · letra A</h4><p>Ponto de atenção: o distrator mais tentador é a letra b, sendo o gabarito oficial a letra a. Na seção 3.3 (&#x27;O direito consuetudinário indígena: uma expressão de militância política&#x27;), Tau distingue expressamente os costumes históricos estudados por historiadores e antropólogos daquela expressão específica — que é &#x27;criação intelectual contemporânea&#x27; para uma nova ordem política autônoma, rejeitando o antigo protecionismo indiano e nacional.</p></div></div>
+  </article>
+
+  <div class="rp-dossier">
+    <aside class="fonte rp-fonte">
+      <blockquote><p>“Uma boa mostra do manejo de uma noção &#x27;impura&#x27; constitui o denominado &#x27;Direito consuetudinário indígena&#x27;, como criação intelectual contemporânea. Não nos referimos, aqui, aos usos ancestrais e costumes aborígenes [...] que são estudados especialmente por historiadores, etnólogos e antropólogos [...]. Trata-se da elaboração de uma nova ordem alentada por um movimento de reivindicação política [...] e como &#x27;mecanismo de resistência&#x27;, que rejeita o conjunto de normas de caráter protecionista.”</p></blockquote>
+      <footer><span>Víctor Tau Anzoátegui · O costume entre a dogmática jurídica e a história</span><span class="loc">Seção 3.3, pp. 41–43 (Aula 07)</span></footer>
+    </aside>
+
+    <div class="rp-block">
+      <h4>1. Contexto histórico, doutrinário e personagens</h4>
+      <p>Na terceira parte do artigo da Aula 07 (seção 3.3, pp. 41–43 da Revista da UFRGS), após estudar o retorno dogmático (Gény, P2-Q1) e historiográfico (Altamira) do costume, Víctor Tau Anzoátegui analisa uma terceira acepção contemporânea, ligada aos debates latino-americanos do final do século XX e início do XXI sobre pluralismo e autonomias indígenas (sobretudo no México e na Guatemala): o chamado &#x27;Direito consuetudinário indígena&#x27;.</p>
+<p>Ponto de atenção: a armadilha clássica desta questão está na opção (b), sendo o gabarito oficial a letra (a). O erro decorre de uma leitura desatenta da frase contrastiva do próprio Tau logo na abertura da seção 3.3.</p>
+    </div>
+
+    <div class="rp-block rp-correct">
+      <h4>2. Por que a alternativa a) está correta</h4>
+      <p>A alternativa a sintetiza com exatidão os três pontos da seção 3.3 de Tau Anzoátegui: (1) o &#x27;Direito consuetudinário indígena&#x27;, nessa acepção militante contemporânea, não se confunde com os costumes históricos pré-hispânicos ou coloniais em estado puro, sendo antes uma &#x27;criação intelectual contemporânea&#x27; (&#x27;uso político-projetivo&#x27; do passado); (2) almeja construir uma nova ordem política e jurídica alternativa à legitimidade do Estado nacional; e (3) funciona como mecanismo de resistência que rejeita inclusive as normas históricas de caráter <em>protecionista</em> (tanto as do Direito indiano colonial quanto as do direito indigenista estatal posterior), por considerá-las instrumentos para &#x27;sustentar o sistema secular de dominação&#x27;.</p>
+    </div>
+
+    <div class="rp-block">
+      <h4>3. Anatomia das alternativas incorretas</h4>
+      <ul class="rp-wrong">
+        <li><span class="rp-opt-tag">Alternativa b)</span> Incorreta (distrator mais tentador!). Esta é a armadilha literal do texto: na seção 3.3, Tau diz expressamente <em>&#x27;Não nos referimos, aqui&#x27;</em> aos usos ancestrais estudados por historiadores, etnólogos e antropólogos! Esse outro objeto pertence à história antropológica, e não ao conceito militante-contemporâneo que Tau caracteriza sob o rótulo &#x27;Direito consuetudinário indígena&#x27;.</li>
+<li><span class="rp-opt-tag">Alternativa c)</span> Incorreta. Invenção sem respaldo no texto: Tau fala em organizações e intelectuais indígenas atuando em movimentos de reivindicação política (sobretudo México e Guatemala), jamais atribuindo a esse conceito a origem histórica dos partidos políticos hispano-americanos.</li>
+<li><span class="rp-opt-tag">Alternativa d)</span> Incorreta. Contradiz frontalmente o que Tau afirma sobre o protecionismo antigo: não havia &#x27;total falta de legislação favorável&#x27;; pelo contrário, existiam normas protecionistas tanto no Direito indiano hispano-colonial quanto no direito nacional posterior — e o movimento contemporâneo as <em>rejeita</em> criticamente por entendê-las como tutelares e mantenedoras da dominação.</li>
+      </ul>
+    </div>
+
+    <div class="rp-block rp-essay">
+      <h4>4. Roteiro para dissertação na recuperação (1+ página)</h4>
+      <ol class="rp-steps">
+        <li>1º parágrafo (os três destinos do costume em Tau 2023): Situe a seção 3.3 no esquema global do artigo da Aula 07: depois do uso dogmático (Gény) e do uso historiográfico (Altamira), Tau mostra como a noção &#x27;impura&#x27; e polissêmica de costume reaparece com forte carga emocional e política.</li>
+<li>2º parágrafo (a distinção crucial — pesquisa empírica vs. criação política): Explique por que Tau separa explicitamente os costumes indígenas históricos estudados por historiadores e antropólogos do chamado &#x27;Direito consuetudinário indígena&#x27; como projeto intelectual contemporâneo (exemplificado em países como México e Guatemala).</li>
+<li>3º parágrafo (estrutura dogmática paradoxal e rejeição do protecionismo): Mostre os dois paradoxos sublinhados por Tau: esse movimento político-projetivo apresenta esse direito quase como um &#x27;sistema devidamente vertebrado&#x27; (ou seja, paradogmático) para questionar os Estados nacionais, e recusa tanto a tutela protecionista do Direito Indiano colonial quanto a do indigenismo estatal moderno.</li>
+<li>4º parágrafo (conclusão historiográfica): Relacione essa análise à advertência metodológica de Tau Anzoátegui sobre cinco séculos de aculturações e variantes: tomar reconstruções políticas contemporâneas como simples retrato fidedigno de cinco séculos atrás compromete a precisão da História do Direito.</li>
+      </ol>
+      <p class="rp-back"><a href="aula-07.html">Abrir a Aula 07 (O costume entre a dogmática e a história) →</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="rp-item" id="p2-q09" aria-labelledby="p2-q09-h">
+  <header class="rp-item-head">
+    <div class="rp-item-meta">
+      <span class="rp-badge">P2 · Questão 09</span>
+      <span class="rp-src">HESPANHA, António Manuel (1978, p. 105) · Direito pátrio</span>
+    </div>
+    <a class="rp-aula-link" href="aula-11.html">Aula 11 · Reforma pombalina dos estudos jurídicos e Iluminismo ↗</a>
+  </header>
+  <h3 class="rp-topic" id="p2-q09-h">Descompasso entre primazia formal do direito pátrio (1446–1447) e seu ensino só em 1772</h3>
+
+  <article class="xq" id="p2-q09-quiz" data-key="d">
+    <p class="xq-src">Enunciado original de prova · Gabarito oficial ao responder</p>
+    <p class="xq-q">Afirma Hespanha que o direito pátrio foi “o direito principal desde as Ordenações Afonsinas” de 1446-1447; porém:</p>
+    <ol class="xq-opts"><li><button type="button" data-opt="a"><span class="l">a)</span><span>Portugal desde muito cedo, no início do Antigo Regime, começa a aplicar as leis de outros países, em especial de França.</span></button></li><li><button type="button" data-opt="b"><span class="l">b)</span><span>o reconhecimento de um direito genuinamente português somente ocorre como o Código civil de Seabra no século XIX.</span></button></li><li><button type="button" data-opt="c"><span class="l">c)</span><span>só com D. Manuel I, no início do séc. XVI, foi importante distinguir um direito português, para poder aplicar no Brasil.</span></button></li><li><button type="button" data-opt="d"><span class="l">d)</span><span>até a implementação das reformas pombalinas dos estatutos de Coimbra, não havia ensino com base no direito pátrio.</span></button></li></ol>
+    <div class="xq-ground"><div><p class="xq-verdict" aria-live="polite"></p><h4>Gabarito comentado · letra D</h4><p>Ponto de atenção: o distrator mais frequente é a letra b, sendo o gabarito oficial a letra d. Na p. 105 de Hespanha (1978, Aula 11), &#x27;Apesar de o direito pátrio ser o direito principal desde as Ordenações Afonsinas (cf. Ordenações Afonsinas, II, VII) o seu ensino não era efectuado na Universidade&#x27; até a reforma dos Estatutos de Coimbra de 1772.</p></div></div>
+  </article>
+
+  <div class="rp-dossier">
+    <aside class="fonte rp-fonte">
+      <blockquote><p>“Apesar de o direito pátrio ser o direito principal desde as Ordenações Afonsinas (cf. Ordenações Afonsinas, II, VII) o seu ensino não era efectuado na Universidade; isto, que por um lado criava um abismo entre a escola e o foro, acentuava, por outro, o desuso do direito nacional nos tribunais do Reino. Para pôr fim a este estado de coisas, dispõem os Estatutos que &#x27;se ensine também, e muito mais principalmente o Direito Civil Patrio; assim Particular como Publico&#x27;.”</p></blockquote>
+      <footer><span>António Manuel Hespanha · A História do Direito na História Social (citando os Estatutos de 1772)</span><span class="loc">pp. 105–106 (Aula 11)</span></footer>
+    </aside>
+
+    <div class="rp-block">
+      <h4>1. Contexto histórico, doutrinário e personagens</h4>
+      <p>Uma das tensões mais fecundas da história jurídica luso-brasileira no Antigo Regime — e ponto central da Aula 11 de Hespanha — é o abismo entre a hierarquia <em>formal</em> das fontes estabelecida nas Ordenações do Reino e a formação <em>real</em> dos juristas em Coimbra.</p>
+<p>Ponto de atenção: o distrator (b) confunde a codificação oitocentista com o reconhecimento secular do direito português; a resposta exata é (d). Desde as Ordenações Afonsinas (1446–1447), passando pelas Manuelinas (1512/1521) e pelas Filipinas (1603), o direito régio português (&#x27;direito pátrio&#x27;) ocupava formalmente o primeiro lugar na ordem das fontes. Contudo, os professores da Faculdade de Leis e Cânones de Coimbra ensinavam apenas o direito romano (Corpus Juris Civilis) e o canônico, deixando o direito pátrio fora das salas de aula até 1772.</p>
+    </div>
+
+    <div class="rp-block rp-correct">
+      <h4>2. Por que a alternativa d) está correta</h4>
+      <p>A alternativa d reproduz diretamente a explicação de Hespanha nas pp. 105–106: durante mais de três séculos — desde as Ordenações Afonsinas até os Estatutos pombalinos da Universidade de Coimbra de 1772 — o direito pátrio português não era ensinado na universidade. Esse divórcio entre escola (que só formava romanistas e canonistas no estilo do direito comum) e foro (que deveria aplicar as Ordenações régias) levava os juízes formados em Coimbra a submeter ou ignorar a lei nacional em favor do sistema doutrinário de Bártolo e Acúrsio.</p>
+<p>Por isso os Estatutos de 1772 determinam pela primeira vez o ensino sistemático e principal do Direito Civil Pátrio (público e particular), fechando a aliança com a Lei da Boa Razão de 1769.</p>
+    </div>
+
+    <div class="rp-block">
+      <h4>3. Anatomia das alternativas incorretas</h4>
+      <ul class="rp-wrong">
+        <li><span class="rp-opt-tag">Alternativa a)</span> Incorreta. No início do Antigo Regime, Portugal aplicava o direito romano e o canônico (ius commune) em chave bartolista e depois doutrina castelhana (hispanização, P1-Q10) — não &#x27;as leis da França&#x27;. O prestígio do direito francês viria muito depois, nos séculos XVIII–XIX.</li>
+<li><span class="rp-opt-tag">Alternativa b)</span> Incorreta (distrator mais tentador!). O Código Civil português de 1867 (Código de Seabra) é o primeiro <em>código civil moderno</em> de Portugal, mas contradiz o próprio enunciado dizer que só então houve reconhecimento de um direito português: o enunciado acabou de afirmar que o direito pátrio já era o direito principal desde 1446–1447 (Ordenações Afonsinas), sem falar nas Manuelinas e Filipinas.</li>
+<li><span class="rp-opt-tag">Alternativa c)</span> Incorreta. A promulgação das Ordenações Manuelinas (1512–1521) respondeu a exigências administrativas e tipográficas de atualização das Afonsinas no Reino (como a difusão pela imprensa), e não a uma invenção de direito português motivada especificamente pela aplicação no Brasil.</li>
+      </ul>
+    </div>
+
+    <div class="rp-block rp-essay">
+      <h4>4. Roteiro para dissertação na recuperação (1+ página)</h4>
+      <ol class="rp-steps">
+        <li>1º parágrafo (tese do abismo entre lei formal e ensino): Apresente o diagnóstico de Hespanha (1978, pp. 105–106) sobre a contradição do Antigo Regime português: formalmente principal desde as Ordenações Afonsinas (Liv. II, tít. VII, de 1446–1447), o direito pátrio permaneceu ausente da Universidade.</li>
+<li>2º parágrafo (consequências práticas no foro): Explique como os juristas, treinados exclusivamente em direito romano, canônico, glosas de Acúrsio e comentários de Bártolo, submetiam a lei régia à racionalidade corporativa e casuística do ius commune — gerando o &#x27;desuso&#x27; ou neutralização interpretativa do direito nacional nos tribunais.</li>
+<li>3º parágrafo (a dobradinha 1769–1772): Mostre como o reformismo pombalino ataca o problema pelos dois lados: primeiro pela Lei da Boa Razão (1769), impondo a primazia efetiva da lei régia e expulsando Acúrsio/Bártolo; depois pelos Estatutos de Coimbra (1772), instituindo pela primeira vez o ensino prioritário do Direito Civil Pátrio (público e particular) ao lado de uma História do Direito Nacional.</li>
+<li>4º parágrafo (efeito sobre o direito brasileiro): Conecte esse marco à formação da geração de juristas luso-brasileiros ilustrados (como Mello Freire, Corrêa Telles e os fundadores do ensino jurídico brasileiro em 1825–1827, P2-Q6).</li>
+      </ol>
+      <p class="rp-back"><a href="aula-11.html">Abrir a Aula 11 (Reforma pombalina dos estudos jurídicos e Iluminismo) →</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="rp-item" id="p2-q10" aria-labelledby="p2-q10-h">
+  <header class="rp-item-head">
+    <div class="rp-item-meta">
+      <span class="rp-badge">P2 · Questão 10</span>
+      <span class="rp-src">TAU ANZOÁTEGUI, Víctor (2025, seção 6) · Casuísmo e governo</span>
+    </div>
+    <a class="rp-aula-link" href="aula-08.html">Aula 08 · A progressão do casuísmo indiano ↗</a>
+  </header>
+  <h3 class="rp-topic" id="p2-q10-h">O casuísmo nos negócios de governo das Índias e o incipiente Direito público</h3>
+
+  <article class="xq" id="p2-q10-quiz" data-key="d">
+    <p class="xq-src">Enunciado original de prova · Gabarito oficial ao responder</p>
+    <p class="xq-q">Sobre o casuísmo nos negócios de governo, explica Víctor Tau que:</p>
+    <ol class="xq-opts"><li><button type="button" data-opt="a"><span class="l">a)</span><span>caracteriza a concepção liberal do governo espanhol na era Habsburgo, ao chamar de “negócios” os atos de governo.</span></button></li><li><button type="button" data-opt="b"><span class="l">b)</span><span>era inexistente, uma vez que o casuísmo era uma característica da gestão da justiça, dos Conselhos e dos juízes.</span></button></li><li><button type="button" data-opt="c"><span class="l">c)</span><span>a arbitrariedade de governantes originários da Península Ibérica na América, base da corrupção colonial, era o casuísmo.</span></button></li><li><button type="button" data-opt="d"><span class="l">d)</span><span>é característico na nova matéria, um incipiente Direito público, porque assim demandava o governo nas Índias.</span></button></li></ol>
+    <div class="xq-ground"><div><p class="xq-verdict" aria-live="polite"></p><h4>Gabarito comentado · letra D</h4><p>Na seção 6 de Tau Anzoátegui (2025, Aula 08), os negócios de governo constituíam &#x27;essa nova matéria, um incipiente Direito público&#x27;, na qual os traços casuísticos já consolidados na esfera de justiça não só se mantiveram, como foram &#x27;incorporados e até realçados&#x27; diante das exigências inéditas das Índias.</p></div></div>
+  </article>
+
+  <div class="rp-dossier">
+    <aside class="fonte rp-fonte">
+      <blockquote><p>“Nosso objetivo é apenas esclarecer o campo para mostrar como essa nova matéria, um incipiente Direito público, incorporava e até realçava os traços casuísticos que caracterizavam o consolidado Direito comum, que dominava o âmbito dos negócios de justiça.”</p></blockquote>
+      <footer><span>Víctor Tau Anzoátegui · A progressão do casuísmo através da peculiaridade &#x27;indiana&#x27;</span><span class="loc">Seção 6, pp. 38–40 (Aula 08)</span></footer>
+    </aside>
+
+    <div class="rp-block">
+      <h4>1. Contexto histórico, doutrinário e personagens</h4>
+      <p>No artigo estudado na Aula 08 (&#x27;A progressão do casuísmo através da peculiaridade &quot;indiana&quot;&#x27;, REJUR, v. 9, n. 17, 2025), Víctor Tau Anzoátegui mostra como a herança casuística castelhana ganhou nova escala e intensidade ao ser transplantada para o mundo hispano-americano (&#x27;as Índias Ocidentais&#x27;). Três elementos diferenciavam a América da península: outra linguagem e diversidade humana, mutabilidade acelerada (&#x27;as coisas das Índias não permanecem muito tempo no mesmo estado&#x27;) e distância imensa da metrópole (&#x27;não pode ser governada de longe&#x27;).</p>
+<p>Na seção 6 (&#x27;O casuísmo nos negócios de governo&#x27;), Tau mobiliza uma distinção institucional fundamental do Antigo Regime espanhol (citando García-Gallo, Solórzano Pereira, as Ordenanças do Conselho das Índias de 1571 e queixas da Audiencia de Quito em 1574 contra o vice-rei Toledo): a diferença entre &#x27;negócios de justiça&#x27; (litígios entre partes sujeitos a rito processual estrito) e &#x27;negócios de governo / governança&#x27; (decisões administrativas, policiais, militares e políticas dos vice-reis e autoridades locais).</p>
+    </div>
+
+    <div class="rp-block rp-correct">
+      <h4>2. Por que a alternativa d) está correta</h4>
+      <p>A alternativa d condensa rigorosamente a tese de Tau na seção 6: longe de o casuísmo restringir-se aos processos judiciais privados entre particulares, ele penetrou e se intensificou exatamente nessa nova esfera institucional dos &#x27;negócios de governo&#x27; — um incipiente Direito público em formação nas Índias.</p>
+<p>Como as Ordenanças de 1571 e os testemunhos de Quito e do Chile (Juan de Herrera) demonstravam, a secretaria de &#x27;gobernación&#x27; atuava com muito maior liberdade decisória que a de justiça, porque a novidade, mutabilidade e instabilidade territorial americana tornavam impossível governar de longe por normas gerais e abstratas rígidas.</p>
+    </div>
+
+    <div class="rp-block">
+      <h4>3. Anatomia das alternativas incorretas</h4>
+      <ul class="rp-wrong">
+        <li><span class="rp-opt-tag">Alternativa a)</span> Incorreta. Anacronismo conceitual duplo: a era dos Habsburgo na Espanha (sécs. XVI–XVII) nada tem de &#x27;concepção liberal&#x27; (conceito do séc. XIX); além disso, o vocábulo &#x27;negócios&#x27; (&#x27;negocios de gobierno y justicia&#x27;) significava simplesmente assuntos ou matérias públicas na língua castelhana da época.</li>
+<li><span class="rp-opt-tag">Alternativa b)</span> Incorreta. Nega literalmente o título e a tese inteira da seção 6 de Tau (&#x27;O casuísmo nos negócios de governo&#x27;): Tau demonstra que o casuísmo era ainda <em>mais livre e acentuado</em> no governo do que na justiça processual regulada por leis.</li>
+<li><span class="rp-opt-tag">Alternativa c)</span> Incorreta. Reproduz uma visão moralista simplificadora que equipara o casuísmo governativo à &#x27;corrupção&#x27; e à arbitrariedade ilegítima. Para Tau, o casuísmo de governo era uma técnica jurídica e prudencial reconhecida pelo próprio Conselho das Índias e por autores como Solórzano Pereira para resolver realidades cambiantes no Novo Mundo.</li>
+      </ul>
+    </div>
+
+    <div class="rp-block rp-essay">
+      <h4>4. Roteiro para dissertação na recuperação (1+ página)</h4>
+      <ol class="rp-steps">
+        <li>1º parágrafo (progressão do casuísmo na América): Comece explicando o argumento geral da Aula 08 em Tau (2025): ao cruzar o Atlântico, o casuísmo castelhano intensifica-se em razão de três noções diferenciadoras das Índias — diversidade, mutabilidade rápida e grande distância da Corte.</li>
+<li>2º parágrafo (justiça vs. governo): Distinga claramente as duas categorias da arquitetura institucional hispânica do século XVI: <em>negocios de justicia</em> (litígios entre partes conduzidos por rito forense ajustado às leis e ao ius commune) versus <em>negocios de gobierno/gobernación</em> (decisões dinâmicas voltadas ao bem comum, pacificação, fazenda e ordem local).</li>
+<li>3º parágrafo (nascimento casuístico do Direito público indiano): Demonstre, com os exemplos de Tau (Ordenanças do Conselho das Índias de 1571, García-Gallo, Solórzano V, XV, Audiencia de Quito em 1574 contra Toledo, e Juan de Herrera no Chile), que esse &#x27;incipiente Direito público&#x27; nasceu intensamente casuístico porque governar terras novas e distantes exigia discrição prudencial conforme as circunstâncias concretas.</li>
+<li>4º parágrafo (fechamento com a P1-Q4 e Aula 09): Articule essa resposta à P1-Q4 (Zevallos: a arte de governar segundo o tempo e os casos) e contraponha essa flexibilidade administrativa à crítica sistemática setecentista (Aula 09–10), que tentará submeter tanto o governo quanto a justiça à uniformidade da lei e do sistema.</li>
+      </ol>
+      <p class="rp-back"><a href="aula-08.html">Abrir a Aula 08 (A progressão do casuísmo indiano) →</a></p>
+    </div>
+  </div>
+</section>
+  </section>
+
+  <nav class="endnav" aria-label="Navegação do curso">
+    <a href="index.html"><span>← Índice do curso</span>Metodologia Jurídica (15 aulas)</a>
+    <a href="exames-palestras.html" style="text-align:right"><span>Material complementar →</span>Palestras indicadas no Moodle</a>
+  </nav>
+</main>
+
+<script>
+(() => {
+  const btn = document.getElementById('rp-reveal-all');
+  if (!btn) return;
+  let shown = false;
+  btn.addEventListener('click', () => {
+    shown = !shown;
+    document.querySelectorAll('.rp-item .xq').forEach(q => {
+      const key = q.getAttribute('data-key');
+      const opts = q.querySelectorAll('.xq-opts button[data-opt]');
+      const verdict = q.querySelector('.xq-verdict');
+      if (shown) {
+        q.classList.add('open', 'done');
+        opts.forEach(o => {
+          const isKey = o.getAttribute('data-opt') === key;
+          o.classList.toggle('key', isKey);
+          o.classList.remove('miss');
+          o.setAttribute('aria-pressed', String(isKey));
+        });
+        if (verdict) verdict.textContent = 'Gabarito oficial: ' + key + '.';
+      } else {
+        q.classList.remove('open', 'done');
+        opts.forEach(o => {
+          o.classList.remove('key', 'miss');
+          o.setAttribute('aria-pressed', 'false');
+        });
+        if (verdict) verdict.textContent = '';
+      }
+    });
+    btn.textContent = shown ? 'Ocultar todos os gabaritos nos testes' : 'Mostrar todos os gabaritos nos testes';
+  });
+})();
+</script>
+<script src="../../assets/offline.js" defer></script>
+<script src="../../assets/highlight.js" defer></script>
+<script src="../../assets/highlight-panel.js" defer></script>
+</body>
+</html>

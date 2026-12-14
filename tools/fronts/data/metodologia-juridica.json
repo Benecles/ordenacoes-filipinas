@@ -7,8 +7,8 @@
   "title": "Metodologia Jurídica",
   "deck": "Como os juristas passaram de textos herdados e casos concretos à construção de sistemas jurídicos?",
   "deck_flag": false,
-  "exam_html": "<aside class=\"exam-card\" aria-labelledby=\"exam-title\">\n    <h2 id=\"exam-title\">Por onde começar</h2>\n    <p>Compare passagens de aulas diferentes e teste sua explicação com as questões de revisão.</p>\n    <a href=\"exames.html#roteiros\"><span>Revisar por tema e por aula</span><span aria-hidden=\"true\">→</span></a><a href=\"cartoes.html\"><span>Revisar com os cartões</span><span aria-hidden=\"true\">→</span></a><a href=\"aula-01.html\"><span>Começar pela Aula 01</span><span aria-hidden=\"true\">→</span></a>\n  </aside>",
-  "review_href": "cartoes.html",
+  "exam_html": "<aside class=\"exam-card\" aria-labelledby=\"exam-title\">\n    <h2 id=\"exam-title\">Revisão das provas (P1 e P2)</h2>\n    <p>Todas as 20 questões originais aplicadas no semestre — com enunciado, alternativas a–d, gabarito oficial e análise discursiva para a recuperação.</p>\n    <a href=\"revisao-provas.html\"><span>Revisar as 20 questões de P1 e P2</span><span aria-hidden=\"true\">→</span></a>\n  </aside>",
+  "review_href": "revisao-provas.html",
   "units": [
     {
       "label": "Unidade I · Aulas 01–06",
@@ -209,36 +209,12 @@
   "endnote_html": "<p class=\"endnote\">Metodologia Jurídica (DIR03044) · UFRGS · 2026/2.</p>",
   "excluded_pages": [
     {
-      "page": "cartoes.html",
-      "reason": "Página de revisão com cartões; mantida como destino do link de revisão."
-    },
-    {
       "page": "index.html",
       "reason": "Front page; the shared renderer regenerates this file."
     },
     {
-      "page": "exames.html",
-      "reason": "Material complementar de preparação para as provas, fora do índice das 15 aulas."
-    },
-    {
-      "page": "exames-1.html",
-      "reason": "Material complementar de preparação para as provas, fora do índice das 15 aulas."
-    },
-    {
-      "page": "exames-2.html",
-      "reason": "Material complementar de preparação para as provas, fora do índice das 15 aulas."
-    },
-    {
-      "page": "exames-3.html",
-      "reason": "Material complementar de preparação para as provas, fora do índice das 15 aulas."
-    },
-    {
       "page": "exames-palestras.html",
-      "reason": "Material complementar de preparação para as provas, fora do índice das 15 aulas."
-    },
-    {
-      "page": "exames-bibliografia.html",
-      "reason": "Material complementar de preparação para as provas, fora do índice das 15 aulas."
+      "reason": "Síntese das palestras indicadas no Moodle; mantida por vínculos nas Aulas 05 e 14."
     }
   ],
   "reg": {
