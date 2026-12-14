@@ -8,7 +8,7 @@
   "deck": "Difuso e concentrado: vias, ações e efeitos do controle.",
   "deck_flag": false,
   "exam_html": "",
-  "review_href": null,
+  "review_href": "revisao-adi-adc.html",
   "units": [
     {
       "label": "I · Fundamentos do controle",
@@ -425,6 +425,10 @@
     {
       "page": "index.html",
       "reason": "frente do curso; será renderizada pelo padrão D1"
+    },
+    {
+      "page": "revisao-adi-adc.html",
+      "reason": "roteiro de recuperação, fora da grade de aulas do front"
     }
   ],
   "drawing": {
