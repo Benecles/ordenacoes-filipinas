@@ -1,6 +1,6 @@
 {
-"version":"0a2e286e23b3",
-"bytes":79596179,
+"version":"48e6ae16f4b8",
+"bytes":79596174,
 "reader":296,
 "files":[
 "assets/backstage-egg.js",
@@ -1718,8 +1718,8 @@
 "courses/teoria-do-delito/catalogue.json":"1720f570f3",
 "courses/teoria-do-delito/editorial.html":"55f776946c",
 "courses/teoria-do-delito/guia-de-estudo.html":"12c049eeed",
-"courses/teoria-do-delito/index.html":"1bb2a23961",
-"courses/teoria-do-delito/":"1bb2a23961",
+"courses/teoria-do-delito/index.html":"ffcd3495b5",
+"courses/teoria-do-delito/":"ffcd3495b5",
 "courses/teoria-do-delito/mapa-do-curso.html":"885106840c",
 "courses/teoria-do-delito/provenance.json":"6a3806d5a5",
 "courses/teoria-do-delito/revisao-p1.html":"915f701da5",
