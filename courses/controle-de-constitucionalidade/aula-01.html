@@ -2,7 +2,135 @@
 <script src="../../assets/turn.js"></script>
 <script>(function(){var k='ordenacoes-theme',r=document.documentElement;try{if(localStorage.getItem(k)==='dark')r.dataset.theme='dark'}catch(e){}document.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.theme-toggle');if(!b)return;function sync(){var d=r.dataset.theme==='dark';b.setAttribute('aria-pressed',d)}sync();b.addEventListener('click',function(){var d=r.dataset.theme!=='dark';if(d)r.dataset.theme='dark';else delete r.dataset.theme;try{localStorage.setItem(k,d?'dark':'light')}catch(e){}sync()})})})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Conceito · Controle de Constitucionalidade</title><meta name="description" content="Aula 1 · Conceito: Controle de constitucionalidade: parâmetro, objeto e compatibilidade."><link rel="stylesheet" href="../../assets/casa.css">
 <link rel="stylesheet" href="assets/controle.css?v=65abbf042f">
-<link rel="stylesheet" href="assets/regua.css?v=bdeebde9e5"></head><body>
+<link rel="stylesheet" href="assets/regua.css?v=bdeebde9e5">
+  <style>
+    .press-hero h1 { max-width: 15ch; font-size: clamp(2.65rem, 7vw, 6.15rem); }
+    .press-hero .deck { max-width: 47ch; }
+    .press-chapter + .wide > .prosa { text-wrap: pretty; }
+    @media (min-width: 1100px) {
+      body .press-chapter:has(+ .wide > .prosa) > *,
+      body .press-chapter + .wide > .prosa {
+        width: min(100%, 76ch);
+        margin-inline: auto;
+      }
+    }
+    .press-docket {
+      margin: 2rem 0 0;
+      border-block: 1px solid var(--ink);
+      background: var(--paper);
+    }
+    .press-docket figcaption {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .35rem 1rem;
+      padding: .65rem 1rem;
+      border-bottom: 1px solid var(--rule);
+      font: 500 .72rem/1.5 var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .press-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 1.3rem;
+      min-inline-size: 0;
+      margin: 0;
+      padding: .2rem 1rem;
+      border: 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .press-options legend {
+      float: left;
+      margin: 0 .2rem 0 0;
+      padding: .84rem 0;
+      color: var(--ink-2);
+    }
+    .press-options label {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      min-height: 44px;
+      cursor: pointer;
+      font: 600 .9rem/1.35 var(--sans);
+    }
+    .press-options input { margin: 0; accent-color: var(--dif); }
+    .press-options label:has(:checked) { color: var(--dif); }
+    .press-spread { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+    .press-chamber {
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      min-height: 19rem;
+      margin: 0;
+      padding: 1rem;
+      border-right: 1px solid var(--rule);
+      background-color: var(--paper-2);
+      background-image: radial-gradient(var(--grid-major) .8px, transparent .8px);
+      background-size: 14px 14px;
+    }
+    .press-chamber svg { width: min(100%, 400px); height: auto; }
+    .press-chamber text {
+      fill: var(--ink-2);
+      font: 11px var(--mono);
+      letter-spacing: .055em;
+    }
+    .press-seats circle { fill: var(--dif); stroke: var(--dif); stroke-width: 2; }
+    .press-seats .contested { fill: var(--paper); stroke-dasharray: 2 3; }
+    .press-docket:has(#press-demand:checked) .contested { fill: transparent; opacity: .45; }
+    .press-docket:has(#press-decision:checked) .contested { fill: var(--dif); stroke-dasharray: none; }
+    .press-inspection { padding: clamp(1.2rem, 3vw, 2.3rem); align-self: center; }
+    .press-inspection h2 {
+      margin: .45rem 0 .65rem;
+      font: 750 clamp(1.55rem, 3vw, 2.45rem)/1.05 var(--sans);
+      letter-spacing: -.03em;
+      text-wrap: balance;
+    }
+    .press-inspection p { margin: .5rem 0; font-size: 1.04rem; line-height: 1.55; }
+    .press-inspection .press-count { color: var(--dif); }
+    @supports selector(:has(*)) {
+      .press-inspection > section { display: none; }
+      .press-docket:has(#press-object:checked) #press-local,
+      .press-docket:has(#press-demand:checked) #press-claim,
+      .press-docket:has(#press-decision:checked) #press-order { display: block; }
+    }
+    .press-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem 1.4rem;
+      margin: 1rem 0 0;
+      font: 600 .9rem/1.7 var(--sans);
+    }
+    .press-votes { margin: 1.6rem 0 0; padding: 0; border-block: 1px solid var(--ink); }
+    .press-votes figcaption { padding: .65rem 0; }
+    .press-votes table { border-collapse: collapse; width: 100%; font-size: 1rem; background: var(--paper); }
+    .press-votes th, .press-votes td { padding: .65rem .8rem; border-top: 1px solid var(--rule); text-align: left; }
+    .press-votes thead th { font: 650 .86rem/1.4 var(--sans); }
+    .press-votes tbody th { font-weight: 600; }
+    .press-votes .press-denominator {
+      display: block;
+      height: .55rem;
+      width: min(100%, 16rem);
+      margin: .45rem 0 .15rem;
+      background: var(--paper-2);
+      border: 1px solid var(--dif);
+    }
+    .press-denominator::before { content: ''; display: block; width: 60%; height: 100%; background: var(--dif); }
+    .press-reading { max-width: 72ch; padding: 1rem 0 0; }
+    .press-reading dt { font: 700 1.04rem/1.5 var(--sans); margin-top: 1.1rem; }
+    .press-reading dd { margin: .12rem 0 0; }
+    .press-source-list { padding-left: 1.2rem; }
+    @media (max-width: 670px) and (orientation:portrait) {
+      .press-spread { grid-template-columns: minmax(0, 1fr); }
+      .press-chamber { min-height: auto; border-right: 0; border-bottom: 1px solid var(--rule); }
+      .press-chamber svg { width: min(100%, 310px); }
+      .press-options { column-gap: .8rem; }
+      .press-options legend { float: none; width: 100%; padding: .4rem 0 0; }
+      .press-votes th, .press-votes td { padding: .55rem .4rem; }
+    }
+  </style>
+</head>
+<body>
 <!-- REF · THE REFERENCE LESSON (Controle, Aula 01). Read every REF note before you blueprint or write any lesson, in any course.
   It is the house bar: one sitting (3.1k words, about 20 min), one thread, real carriers, figures as instruments, nothing backstage on the page.
   The plan behind it is work/pipeline/controle-de-constitucionalidade/compendium/aula-01/blueprint.md (workshop repo). Read both: the blueprint shows the thinking, this page shows the result.
@@ -32,11 +160,11 @@ DENSITY, the numbers to imitate
 WHAT WE WOULD STILL IMPROVE (honest list, so you do not copy the weak parts)
   Fig. 1 still leaves the lower right empty: the object strip is short by nature. A better composition would put the verdict or Lei B there.
   Hero labels render small at phone width. Lesson 00 is a course overview because this is Aula 01: other lessons must not have one. -->
-<nav class="topbar"><a href="index.html">← Controle de Constitucionalidade</a><span>Aula 1 de 36</span><button class="theme-toggle" type="button" aria-pressed="false" title="Alternar modo noite"><span class="tt-track" aria-hidden="true"><span class="tt-knob"></span></span><span class="tt-label">Modo noite</span></button></nav>
+<nav class="topbar"><a href="index.html">← Controle de Constitucionalidade</a><span>Aula 1 de 21</span><button class="theme-toggle" type="button" aria-pressed="false" title="Alternar modo noite"><span class="tt-track" aria-hidden="true"><span class="tt-knob"></span></span><span class="tt-label">Modo noite</span></button></nav>
 <!-- REF · COPY  Hero. The h1 is a 2 to 4 word image of the lesson move ("A Constituição como régua"); the syllabus label lives in the kicker and the title tag, not in the h1.
 REF · COPY  The deck is ONE sentence that says what the concept DOES (mandate 2: function, not description). Test: it starts with a verb or a "X é fazer Y" frame.
 REF · WHY   The hero drawing is the thread: the same ruler comes back in Figs. 1 to 3, so the reader learns the instrument once and then only reads new data on it. -->
-<header class="hero"><div class="kicker label"><span>Programa · I.1 · Fundamentos do controle</span><span>Prof. Marcelo Schenk Duque</span><span>UFRGS · DIR03027 · 2026/2</span></div><h1><span class="split">A Constituição como régua</span></h1><p class="deck">Controlar a constitucionalidade começa por medir um ato do poder público pela norma superior. Depois vem a pergunta prática: quem pode tirar uma consequência dessa comparação, e para quem ela vale?</p><figure class="controle-medida" data-genre="instrumento" data-does="medir · o leitor muda a exigência da lei → a régua marca o limite constitucional e explica o resultado">
+<header class="hero"><div class="kicker label"><span>Programa · I.1–I.4 · Fundamentos, pressupostos e guarda da Constituição</span><span>Prof. Marcelo Schenk Duque</span><span>UFRGS · DIR03027 · 2026/2</span></div><h1><span class="split">A Constituição como régua</span></h1><p class="deck">Controlar a constitucionalidade começa por medir um ato do poder público pela norma superior. Depois vem a pergunta prática: quem pode tirar uma consequência dessa comparação, e para quem ela vale?</p><figure class="controle-medida" data-genre="instrumento" data-does="medir · o leitor muda a exigência da lei → a régua marca o limite constitucional e explica o resultado">
  <fieldset>
   <legend>O que a lei pode exigir de uma reunião?</legend>
   <div class="regua-options">
@@ -94,7 +222,8 @@ REF · WHY   The hero drawing is the thread: the same ruler comes back in Figs. 
  </fieldset>
 </figure>
 <!-- REF · COPY  "Leitura" equals the course front clock (front.py _minutes: words / WPM, rounded to 5). After a rewrite, run check_all and copy the clock it regenerates (F-013). -->
-<div class="titleblock label" role="list"><div role="listitem">Leitura<b>≈ 20 min</b></div><div role="listitem">Antes<b>Início do curso</b></div><div role="listitem">Depois<b>Pressupostos do controle</b></div></div></header>
+<div class="titleblock label" role="list"><div role="listitem">Leitura<b>≈ 50 min</b></div><div role="listitem">Antes<b>Início do curso</b></div><div role="listitem">Depois<b>Aula 2 · Bloco de constitucionalidade e tratados</b></div></div></header>
+
 <!-- REF · VARY  Section 00 frames the whole course because this is Aula 01. Every other lesson opens on its concrete problem in the first sentence. Do not paste a course overview into Aula 14.
 REF · COPY  The roteiro is an ordered list because it is a real sequence (C9). Reasoning stays in prose.
 REF · DONT  No "Nesta aula veremos" (D3) and no paragraph listing what other lessons cover. The blueprint scope fence is a planning tool and never reaches the page (F-020). -->
@@ -129,7 +258,7 @@ REF · WHY   Leis A and B are hypotheticals built as variations of the REAL text
 <p>O objeto típico é a lei, mas a lista é maior. Medidas provisórias, decretos e outros atos normativos do Executivo e regimentos internos de tribunais também disciplinam condutas de modo geral e abstrato e podem ser confrontados com a Constituição. Em sentido amplo, atos administrativos concretos e decisões judiciais também passam pelo teste: a decisão que contraria a Constituição comporta recurso por esse fundamento. O curso se concentra nas normas porque é a invalidação de uma norma que gera os problemas difíceis de efeito e de procedimento.</p>
 
 <!-- REF · COPY  Order inside a section: concrete case, then the abstract rule, then the boundary (B3). Boundaries come last and are short. -->
-<p>Duas fronteiras completam o conceito. A omissão também pode ser inconstitucional, quando o poder público deixa de editar um ato que a Constituição exige; a <a href="aula-06.html">Aula 06</a> trata dela. E a violação da Constituição por um particular, embora relevante para o direito constitucional, tradicionalmente fica fora do conceito: constitucionalidade e inconstitucionalidade qualificam atos e omissões dos Poderes Públicos, os primeiros destinatários dos comandos da Constituição.</p>
+<p>Duas fronteiras completam o conceito. A omissão também pode ser inconstitucional, quando o poder público deixa de editar um ato que a Constituição exige; a <a href="aula-06.html#c1">Aula 3</a> trata dela. E a violação da Constituição por um particular, embora relevante para o direito constitucional, tradicionalmente fica fora do conceito: constitucionalidade e inconstitucionalidade qualificam atos e omissões dos Poderes Públicos, os primeiros destinatários dos comandos da Constituição.</p>
 </div></div>
 
 <!-- REF · COPY  One-panel scrolly: figure holding svg.panel.fig.on.figkit with a viewBox cropped to the drawing (F-015, F-016). The card is label + h3 + at most two short paragraphs.
@@ -147,7 +276,7 @@ REF · COPY  Article numbers go at the END of the sentence, in parentheses (B4 s
 <p>A Constituição de 1988 é rígida. Uma emenda precisa ser discutida e votada em cada Casa do Congresso, em dois turnos, e só é aprovada com três quintos dos votos dos membros em ambos (art. 60, § 2º); algumas matérias nem por emenda podem ser abolidas (art. 60, § 4º). Uma lei ordinária passa por maioria simples. Essa diferença de caminho faz do conflito entre a Lei B e o art. 5º, XVI, um vício da lei, e não uma revogação da Constituição.</p>
 
 <!-- REF · COPY  A one-sentence hand-off when the next lesson owns the topic in depth. One sentence, with the link, and nothing about what you are leaving out. -->
-<p>Supremacia, rigidez e um órgão competente para controlar são os pressupostos que a <a href="aula-02.html">Aula 02</a> examina um a um, com os casos em que algum deles falta.</p>
+<p>Supremacia, rigidez e um órgão competente para controlar são os pressupostos examinados um a um <a href="#c7">adiante nesta aula</a>, com os casos em que algum deles falta.</p>
 </div></div>
 
 
@@ -222,7 +351,7 @@ aria-label="Os três sentidos de inconstitucional segundo Dicey">
 <!-- REF · WHY   Two rulers, one law: the figure IS the argument (the same CC art. 652 passes one parameter and fails the other). When a distinction is "same object, different measure", draw both measures side by side. -->
 <div class="scrolly"><div class="stage" aria-hidden="true"><figure data-mobile="redraw"><div class="d-only"><svg id="p-parametro" class="panel fig figkit on" viewBox="14 26 572 520" role="img" aria-label="Qual é o parâmetro?"><defs><pattern id="f301-h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill:var(--conc-wash)"/><path d="M0 0V7" style="stroke:var(--conc);stroke-width:1.1;opacity:.55"/></pattern><pattern id="f302-h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill:var(--conc-wash)"/><path d="M0 0V7" style="stroke:var(--conc);stroke-width:1.1;opacity:.55"/></pattern></defs><text x="30" y="52" style="font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;fill:var(--ink-2)">CONSTITUCIONALIDADE</text><g><rect x="30" y="70" width="540" height="74" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"/><rect x="385.333" y="90" width="184.667" height="54" style="fill:url(#f301-h);stroke:none"/><path d="M30 90L570 90" style="fill:none;stroke:var(--ink);stroke-width:1"/><text x="40" y="84" style="font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;fill:var(--ink-2)">QUEM PODE SER PRESO POR DÍVIDA?</text><text x="560" y="84" text-anchor="end" style="font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">CF · ART. 5º, LXVII</text><path d="M44 144L44 129" style="fill:none;stroke:var(--ink);stroke-width:1.3"/><path d="M78.1333 144L78.1333 138" style="fill:none;stroke:var(--ink);stroke-width:0.8"/><path d="M112.267 144L112.267 138" style="fill:none;stroke:var(--ink);stroke-width:0.8"/><path d="M146.4 144L146.4 138" style="fill:none;stroke:var(--ink);stroke-width:0.8"/><path d="M180.533 144L180.533 138" style="fill:none;stroke:var(--ink);stroke-width:0.8"/><path d="M214.667 144L214.667 129" style="fill:none;stroke:var(--ink);stroke-width:1.3"/><path d="M248.8 144L248.8 138" style="fill:none;stroke:var(--ink);stroke-width:0.8"/><path d="M282.933 144L282.933 138" style="fill:none;stroke:var(--ink);stroke-width:0.8"/><path d="M317.067 144L317.067 138" style="fill:none;stroke:var(--ink);stroke-width:0.8"/><path d="M351.2 144L351.2 138" style="fill:none;stroke:var(--ink);stroke-width:0.8"/><path d="M385.333 144L385.333 129" style="fill:none;stroke:var(--ink);stroke-width:1.3"/><path d="M419.467 144L419.467 138" style="fill:none;stroke:var(--ink);stroke-width:0.8"/><path d="M453.6 144L453.6 138" style="fill:none;stroke:var(--ink);stroke-width:0.8"/><path d="M487.733 144L487.733 138" style="fill:none;stroke:var(--ink);stroke-width:0.8"/><path d="M521.867 144L521.867 138" style="fill:none;stroke:var(--ink);stroke-width:0.8"/><path d="M556 144L556 129" style="fill:none;stroke:var(--ink);stroke-width:1.3"/><text x="40" y="116" style="font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;fill:var(--ink)">ninguém</text><text x="214.667" y="108" text-anchor="middle" style="font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;fill:var(--ink)">devedor de</text><text x="214.667" y="122" text-anchor="middle" style="font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;fill:var(--ink)">alimentos</text><text x="378.333" y="108" text-anchor="end" style="font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;fill:var(--ink)">depositário</text><text x="378.333" y="122" text-anchor="end" style="font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;fill:var(--ink)">infiel</text><text x="560" y="108" text-anchor="end" style="font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;fill:var(--ink)">qualquer</text><text x="560" y="122" text-anchor="end" style="font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;fill:var(--ink)">devedor</text></g><text x="44" y="192" style="font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">CC, ART. 652</text><text x="44" y="206" style="font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;fill:var(--ink)">prende o depositário</text><rect x="44" y="214" width="341.333" height="14" style="fill:var(--dif-wash);stroke:var(--dif);stroke-width:1.3"/><path d="M385.333 210V144" style="fill:none;stroke:var(--dif);stroke-width:1.2;stroke-dasharray:3 3"/><circle cx="385.333" cy="144" r="3.2" style="fill:var(--dif)"/><circle cx="407.333" cy="221" r="11" style="fill:var(--paper);stroke:var(--dif);stroke-width:1.6"/><path d="M402.3333333333333 221l3.6 4 6.4-8" style="fill:none;stroke:var(--dif);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/><text x="44" y="244" style="font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.08em;fill:var(--ink)">cabe na Constituição</text><text x="30" y="300" style="font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;fill:var(--ink-2)">CONVENCIONALIDADE · TRATADO SUPRALEGAL</text><g><rect x="30" y="350" width="540" height="74" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"/><rect x="214.667" y="370" width="355.333" height="54" style="fill:url(#f302-h);stroke:none"/><path d="M30 370L570 370" style="fill:none;stroke:var(--ink);stroke-width:1"/><text x="40" y="364" style="font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;fill:var(--ink-2)">QUEM PODE SER PRESO POR DÍVIDA?</text><text x="560" y="364" text-anchor="end" style="font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">PACTO DE SAN JOSÉ · 7.7</text><path d="M44 424L44 409" style="fill:none;stroke:var(--ink);stroke-width:1.3"/><path d="M78.1333 424L78.1333 418" style="fill:none;stroke:var(--ink);stroke-width:0.8"/><path d="M112.267 424L112.267 418" style="fill:none;stroke:var(--ink);stroke-width:0.8"/><path d="M146.4 424L146.4 418" style="fill:none;stroke:var(--ink);stroke-width:0.8"/><path d="M180.533 424L180.533 418" style="fill:none;stroke:var(--ink);stroke-width:0.8"/><path d="M214.667 424L214.667 409" style="fill:none;stroke:var(--ink);stroke-width:1.3"/><path d="M248.8 424L248.8 418" style="fill:none;stroke:var(--ink);stroke-width:0.8"/><path d="M282.933 424L282.933 418" style="fill:none;stroke:var(--ink);stroke-width:0.8"/><path d="M317.067 424L317.067 418" style="fill:none;stroke:var(--ink);stroke-width:0.8"/><path d="M351.2 424L351.2 418" style="fill:none;stroke:var(--ink);stroke-width:0.8"/><path d="M385.333 424L385.333 409" style="fill:none;stroke:var(--ink);stroke-width:1.3"/><path d="M419.467 424L419.467 418" style="fill:none;stroke:var(--ink);stroke-width:0.8"/><path d="M453.6 424L453.6 418" style="fill:none;stroke:var(--ink);stroke-width:0.8"/><path d="M487.733 424L487.733 418" style="fill:none;stroke:var(--ink);stroke-width:0.8"/><path d="M521.867 424L521.867 418" style="fill:none;stroke:var(--ink);stroke-width:0.8"/><path d="M556 424L556 409" style="fill:none;stroke:var(--ink);stroke-width:1.3"/><text x="40" y="396" style="font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;fill:var(--ink)">ninguém</text><text x="207.667" y="388" text-anchor="end" style="font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;fill:var(--ink)">devedor de</text><text x="207.667" y="402" text-anchor="end" style="font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;fill:var(--ink)">alimentos</text><text x="385.333" y="388" text-anchor="middle" style="font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;fill:var(--ink)">depositário</text><text x="385.333" y="402" text-anchor="middle" style="font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;fill:var(--ink)">infiel</text><text x="560" y="388" text-anchor="end" style="font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;fill:var(--ink)">qualquer</text><text x="560" y="402" text-anchor="end" style="font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;fill:var(--ink)">devedor</text></g><text x="44" y="472" style="font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">CC, ART. 652</text><text x="44" y="486" style="font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;fill:var(--ink)">prende o depositário</text><rect x="44" y="494" width="341.333" height="14" style="fill:var(--conc-wash);stroke:var(--conc);stroke-width:1.3"/><rect x="214.667" y="494" width="170.667" height="14" style="fill:var(--conc);stroke:var(--conc);stroke-width:1.3"/><path d="M385.333 490V424" style="fill:none;stroke:var(--conc);stroke-width:1.2;stroke-dasharray:3 3"/><circle cx="385.333" cy="424" r="3.2" style="fill:var(--conc)"/><circle cx="407.333" cy="501" r="11" style="fill:var(--paper);stroke:var(--conc);stroke-width:1.6"/><path d="M402.8333333333333 496.5l9 9m0-9l-9 9" style="fill:none;stroke:var(--conc);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/><text x="44" y="524" style="font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.08em;fill:var(--ink)">não cabe no tratado</text><path d="M214.667 334L214.667 350" style="fill:none;stroke:var(--conc);stroke-width:2.2"/><path class="grow" d="M214.667 370L214.667 520" style="fill:none;stroke:var(--conc);stroke-width:2.2;--d:1s"/><path d="M208.667 334H220.667" style="stroke:var(--conc);stroke-width:2.2"/><text x="223.667" y="330" style="font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">LIMITE</text><text x="223.667" y="343" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink)">só alimentos</text></svg></div><div class="m-only"><svg viewBox="0 0 350 614" role="img" aria-label="CONSTITUCIONALIDADE"><path d="M20,56 V552" fill="none" stroke="var(--dif)" stroke-width="1.8"/><text x="12" y="22" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink-2)" letter-spacing="0.06em">CONSTITUCIONALIDADE</text><path d="M12,36 H338" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="40" y="60" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">QUEM PODE SER PRESO POR</text><text x="40" y="80" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">DÍVIDA?</text><text x="40" y="100" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">CF · ART. 5º, LXVII</text><path d="M40,118 H338" fill="none" stroke="var(--grid-major)" stroke-width="0.9"/><text x="40" y="132" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">NINGUÉM</text><text x="40" y="152" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">devedor de · alimentos</text><path d="M40,170 H338" fill="none" stroke="var(--grid-major)" stroke-width="0.9"/><text x="40" y="184" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">DEPOSITÁRIO</text><text x="40" y="204" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">infiel · qualquer</text><path d="M40,222 H338" fill="none" stroke="var(--grid-major)" stroke-width="0.9"/><text x="40" y="236" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">DEVEDOR</text><text x="40" y="256" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">CC, ART. 652 · prende o</text><text x="40" y="276" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">depositário</text><path d="M40,294 H338" fill="none" stroke="var(--grid-major)" stroke-width="0.9"/><text x="40" y="308" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">CABE NA CONSTITUIÇÃO</text><text x="40" y="328" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">CONVENCIONALIDADE · TRATADO</text><text x="40" y="348" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">SUPRALEGAL · QUEM PODE SER</text><text x="40" y="368" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">PRESO POR DÍVIDA?</text><path d="M40,386 H338" fill="none" stroke="var(--grid-major)" stroke-width="0.9"/><text x="40" y="400" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">PACTO DE SAN JOSÉ · 7.7</text><text x="40" y="420" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">ninguém · devedor de</text><path d="M40,438 H338" fill="none" stroke="var(--grid-major)" stroke-width="0.9"/><text x="40" y="452" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">ALIMENTOS</text><text x="40" y="472" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">depositário · infiel</text><path d="M40,490 H338" fill="none" stroke="var(--grid-major)" stroke-width="0.9"/><text x="40" y="504" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">QUALQUER</text><text x="40" y="524" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">devedor · CC, ART. 652</text><path d="M40,542 H338" fill="none" stroke="var(--grid-major)" stroke-width="0.9"/><text x="40" y="556" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">PRENDE O DEPOSITÁRIO</text><text x="40" y="576" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">não cabe no tratado · LIMITE</text><circle cx="20" cy="56" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/><circle cx="20" cy="128" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/><circle cx="20" cy="180" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/><circle cx="20" cy="232" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/><circle cx="20" cy="304" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/><circle cx="20" cy="396" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/><circle cx="20" cy="448" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/><circle cx="20" cy="500" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/><circle cx="20" cy="552" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/></svg></div><figcaption><span>Fig. 3 · Duas réguas para a mesma lei</span></figcaption></figure></div><div class="steps"><div class="step" data-panel="p-parametro" data-slides="Slides 6–7"><div class="card"><span class="label">Duas réguas</span><h3>O depositário infiel</h3><p>O art. 5º, LXVII, proíbe a prisão civil por dívida, salvo a do devedor de alimentos e a do depositário infiel. O art. 652 do Código Civil manda prender o depositário que não restitui o bem. Medida pela Constituição, a regra cabe na exceção.</p><p>O Pacto de San José (art. 7.7) só ressalva a obrigação alimentar e, como tratado supralegal, está acima do Código. Medida por ele, a prisão do depositário fica fora do limite. Foi por essa segunda régua que o RE 466.343 afastou a prisão do depositário infiel.</p></div></div></div></div>
 <div class="wide"><div class="prosa">
-<p>A escolha da régua muda a resposta numa prova. Se a alegação é que a lei contraria a Constituição, ou um tratado aprovado pelo rito do § 3º, o parâmetro tem hierarquia constitucional. Se a lei contraria um tratado supralegal, o vício é de convencionalidade, e a norma interna deixa de poder ser aplicada sem que a Constituição tenha sido violada. As Aulas <a href="aula-04.html">04</a> e <a href="aula-05.html">05</a> tratam do bloco de constitucionalidade e da hierarquia dos tratados.</p>
+<p>A escolha da régua muda a resposta numa prova. Se a alegação é que a lei contraria a Constituição, ou um tratado aprovado pelo rito do § 3º, o parâmetro tem hierarquia constitucional. Se a lei contraria um tratado supralegal, o vício é de convencionalidade, e a norma interna deixa de poder ser aplicada sem que a Constituição tenha sido violada. A <a href="aula-04.html">Aula 2</a> trata do bloco de constitucionalidade e da hierarquia dos tratados.</p>
 </div></div>
 
 <section class="chapter" aria-labelledby="c6"><span class="num" aria-hidden="true">06</span><h2 id="c6">Um caso do começo ao fim</h2><p class="lede">O roteiro aplicado a uma lei municipal, peça por peça.</p></section>
@@ -239,24 +368,469 @@ REF · WHY   The case adds one twist the sections did not spell out (a municipal
 <p><strong>Resultado.</strong> No mandado de segurança, a decisão resolve a passeata do sindicato e a lei continua no ordenamento para os demais casos. Como uma decisão desse tipo pode ganhar alcance geral é assunto das aulas sobre o modelo difuso.</p>
 </div></div>
 
-<section class="chapter" aria-labelledby="recap"><span class="num" aria-hidden="true">↺</span><h2 id="recap">Recapitulação</h2><p class="lede">Responda antes de abrir cada resposta.</p></section>
+
+<section class="chapter" aria-labelledby="c7"><span class="num" aria-hidden="true">07</span><h2 id="c7">Três condições para controlar</h2><p class="lede">Uma cidade elegeu onze vereadores. O Ministério Público pediu nove. Para entender por que o Supremo pôde decidir a disputa, comece pelas três condições do controle.</p></section>
+<div class="wide"><figure class="press-docket">
+      <figcaption>
+        <span>Mira Estrela, São Paulo</span>
+        <a href="https://portal.stf.jus.br/jurisprudencia/obterInteiroTeor.asp?classe=RE&amp;numero=197917">STF · RE 197.917 · Inteiro teor ↗</a>
+      </figcaption>
+      <fieldset class="press-options">
+        <legend class="label">Leia o processo</legend>
+        <label><input type="radio" name="press-case" id="press-object" checked> Lei municipal</label>
+        <label><input type="radio" name="press-case" id="press-demand"> Pedido do MP</label>
+        <label><input type="radio" name="press-case" id="press-decision"> Decisão do STF</label>
+      </fieldset>
+      <div class="press-spread">
+        <div class="press-chamber" aria-hidden="true">
+          <svg viewBox="0 0 360 174" focusable="false">
+            <g fill="none" stroke="var(--grid-major)">
+              <path d="M17 143a163 117 0 0 1 326 0M70 143a110 77 0 0 1 220 0"/>
+              <path d="M19 146h322M180 21v122" stroke-dasharray="2 4"/>
+              <path d="M151 143v-21h58v21"/>
+            </g>
+            <g class="press-seats">
+              <circle class="contested" cx="37" cy="110" r="11"/>
+              <circle cx="62" cy="73" r="11"/>
+              <circle cx="111" cy="45" r="11"/>
+              <circle cx="180" cy="35" r="11"/>
+              <circle cx="249" cy="45" r="11"/>
+              <circle cx="298" cy="73" r="11"/>
+              <circle class="contested" cx="323" cy="110" r="11"/>
+              <circle cx="93" cy="118" r="11"/>
+              <circle cx="143" cy="87" r="11"/>
+              <circle cx="217" cy="87" r="11"/>
+              <circle cx="267" cy="118" r="11"/>
+            </g>
+            <text x="180" y="166" text-anchor="middle">CÂMARA MUNICIPAL · CADA PONTO É UMA CADEIRA</text>
+          </svg>
+        </div>
+        <div class="press-inspection" aria-live="polite">
+          <section id="press-local">
+            <span class="label press-count">11 cadeiras na Lei Orgânica</span>
+            <h2>A norma sob exame</h2>
+            <p>O Município fixou a composição da Câmara no art. 6º, parágrafo único, da Lei Orgânica nº 226/1990. A disposição local é o <strong>objeto</strong> do controle.</p>
+          </section>
+          <section id="press-claim">
+            <span class="label press-count">9 cadeiras na composição pedida</span>
+            <h2>O parâmetro da contestação</h2>
+            <p>O Ministério Público invocou a proporcionalidade exigida pelo art. 29, IV, da Constituição então vigente. Pediu em ação civil pública a redução de 11 para 9 cadeiras.</p>
+          </section>
+          <section id="press-order">
+            <span class="label press-count">9 na nova composição · mandatos em curso preservados</span>
+            <h2>Validade e efeitos têm respostas próprias</h2>
+            <p>O Plenário do STF declarou a disposição inconstitucional no recurso extraordinário. Determinou a adequação depois do trânsito em julgado e preservou os mandatos em curso.</p>
+          </section>
+        </div>
+      </div>
+    </figure></div>
+
+
+  <section class="chapter press-chapter" aria-labelledby="c8"><span class="num" aria-hidden="true">08</span><h2 id="c8">Qual norma serve de medida?</h2>
+    <p class="lede">A supremacia dá à Constituição posição superior e força vinculante para os poderes públicos.</p>
+  </section>
+  <div class="wide"><div class="prosa">
+    <p>A <strong>supremacia constitucional</strong> organiza as normas em níveis. Na <a href="#c1">primeira parte da aula</a>, separamos a norma em exame da norma que serve de medida. A supremacia explica por que a segunda pode condicionar a validade da primeira. A Constituição estabelece a estrutura do Estado e os limites para a produção dos demais atos normativos. Uma lei só conserva validade se for compatível com o parâmetro constitucional que lhe dá fundamento.</p>
+    <p>Mira Estrela oferece um exemplo brasileiro dessa comparação. A Lei Orgânica municipal nº 226, de 1990, fixou em 11 o número de vereadores. A redação original do art. 29, IV, da Constituição vinculava a composição das câmaras municipais à população. A controvérsia confrontava uma regra local com esse parâmetro federal.</p>
+    <p>O objeto era o parágrafo único do art. 6º da Lei Orgânica; o parâmetro, o art. 29, IV, na redação aplicável à época. O parâmetro não era a Constituição inteira em abstrato, mas a regra então relacionada à composição das câmaras municipais. Separar esses dois pontos evita chamar de inconstitucional qualquer desacordo entre textos: a análise depende de uma norma inferior comparada com uma regra constitucional pertinente.</p>
+    <p>Uma lei municipal pode disciplinar assuntos locais, mas continua subordinada à Constituição Federal. A autonomia municipal opera dentro da ordem constitucional, que distribui poderes entre União, Estados, Distrito Federal e Municípios. No caso de Mira Estrela, a regra federal sobre o número de vereadores oferecia uma medida pertinente para examinar a disposição da Lei Orgânica.</p>
+    <p>Essa comparação não transforma todo desacordo em inconstitucionalidade. Primeiro se identifica uma norma constitucional pertinente ao assunto; depois se examina se o ato inferior pode conviver com ela. Um conflito entre duas leis ordinárias pode exigir critérios de competência ou de hierarquia legal. O controle constitucional tem outra estrutura: uma das normas invocadas pertence à Constituição e condiciona a validade do ato comparado.</p>
+    <p>A hierarquia também não depende do prestígio político de quem produziu cada texto. A Constituição organiza as competências normativas e estabelece limites para seu exercício. O Município exerce autonomia local, mas sua lei orgânica permanece um ato subordinado à ordem constitucional federal.</p>
+    <p>Supremacia responde qual norma condiciona as demais. Ela ainda não descreve como o próprio texto constitucional pode mudar nem quem recebeu poder para resolver a controvérsia. A posição hierárquica define a direção da comparação; o procedimento e a competência completam a estrutura do controle.</p>
+  </div></div>
+
+  <section class="chapter press-chapter" aria-labelledby="c9"><span class="num" aria-hidden="true">09</span><h2 id="c9">Como se altera a norma superior?</h2>
+    <p class="lede">A rigidez distingue a reforma constitucional do processo legislativo usado para produzir normas inferiores.</p>
+  </section>
+  <div class="wide"><div class="prosa">
+    <p>A <strong>rigidez constitucional</strong> reserva a reforma a um procedimento mais exigente que o processo legislativo ordinário. Essa diferença formal conserva a Constituição como medida de validade das leis. Se a norma superior pudesse ser alterada pelo mesmo procedimento da lei comum, a separação entre o parâmetro e o ato examinado perderia estabilidade.</p>
+    <p>Supremacia e rigidez respondem a perguntas diferentes. A primeira situa a Constituição acima das normas que dela retiram validade; a segunda reserva sua reforma a um caminho formal distinto. Se ambos os textos pudessem ser produzidos pelo mesmo procedimento, uma incompatibilidade poderia ser tratada apenas como revogação da regra anterior pela posterior. A distinção formal permite examinar a lei diante do parâmetro constitucional, em vez de resolver o conflito só pela ordem de edição.</p>
+    <p>O art. 60, § 2º, da Constituição exige que uma proposta de emenda seja discutida e votada em cada Casa do Congresso, em dois turnos. A aprovação depende de três quintos dos votos dos respectivos membros em ambos os turnos. São quatro votações qualificadas ao todo: duas na Câmara e duas no Senado. O quórum incide em cada uma delas, não apenas no resultado final da tramitação.</p>
+    <p>“Em cada Casa” importa para a contagem. Cada uma das quatro deliberações precisa alcançar três quintos do total de membros da respectiva Casa. Com a composição de 513 deputados e 81 senadores, isso exige pelo menos 308 e 49 votos, respectivamente. A contagem é feita sobre os membros de cada Casa, mesmo quando há ausências. O texto permite verificar as etapas sem reduzir o procedimento a uma referência genérica a “maioria qualificada”.</p>
+    <p>O art. 65, caput, descreve a revisão, pela outra Casa, de um projeto de lei aprovado. Essa etapa ocorre em um turno. Se a revisora aprovar o texto, o projeto segue para sanção ou promulgação, conforme o caso. Se emendar o texto, ele volta à Casa iniciadora. Já a emenda aprovada é promulgada pelas Mesas da Câmara e do Senado, nos termos do art. 60, § 3º. Por isso a emenda segue um percurso próprio até o fim, inclusive depois das votações.</p>
+    <p>O art. 60 também limita o poder de reforma pelo conteúdo. O § 4º impede deliberação de proposta tendente a abolir a forma federativa, o voto direto, secreto, universal e periódico, a separação dos Poderes ou os direitos e garantias individuais. A maioria qualificada satisfaz uma exigência de votação; não remove esses limites materiais. Assim, o controle pode examinar tanto o respeito ao rito de emenda quanto a compatibilidade da proposta com as barreiras que a Constituição estabeleceu.</p>
+    <p>A expressão “tendente a abolir” delimita essa proteção: não é qualquer alteração de uma regra sobre esses temas que o § 4º proíbe. O exame recai sobre o efeito da proposta em relação aos núcleos que o dispositivo enumera. O quórum e os turnos respondem se o rito foi observado; a análise do conteúdo pergunta se o poder de reforma ultrapassou os limites que recebeu.</p>
+    <p>Rigidez não significa imutabilidade. A Constituição admite reformas feitas pelo procedimento próprio, mas o poder derivado permanece condicionado pelos requisitos formais e materiais do art. 60. A rigidez preserva a diferença entre reforma constitucional e legislação comum sem congelar todo o texto.</p>
+  </div></div>
+
+  <div class="wide">
+    <figure class="press-votes">
+      <figcaption class="label">Quatro deliberações independentes · Art. 60, § 2º</figcaption>
+      <table>
+        <thead><tr><td></td><th scope="col">Primeiro turno</th><th scope="col">Segundo turno</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Câmara</th><td>308 de 513<span class="press-denominator" aria-hidden="true"></span></td><td>308 de 513<span class="press-denominator" aria-hidden="true"></span></td></tr>
+          <tr><th scope="row">Senado</th><td>49 de 81<span class="press-denominator" aria-hidden="true"></span></td><td>49 de 81<span class="press-denominator" aria-hidden="true"></span></td></tr>
+        </tbody>
+      </table>
+    </figure>
+  </div>
+
+  <section class="chapter press-chapter" aria-labelledby="c10"><span class="num" aria-hidden="true">10</span><h2 id="c10">Quem pode decidir o conflito?</h2>
+    <p class="lede">A Constituição precisa atribuir a algum órgão o poder de examinar a compatibilidade de uma norma inferior com o parâmetro constitucional.</p>
+  </section>
+  <div class="wide"><div class="prosa">
+    <p>A <strong>competência</strong> identifica quem recebeu poder jurídico para examinar a questão. O órgão competente depende do sistema de controle. Há controle político, exercido por autoridades que não integram o Judiciário, e controle jurisdicional, feito por órgãos judiciais ou por uma Corte Constitucional. O veto presidencial por inconstitucionalidade, previsto no art. 66, § 1º, é um exemplo de controle político preventivo: o Presidente examina um projeto antes da promulgação e pode vetá-lo por entender que contraria a Constituição. A revisão ocorre no Executivo durante a formação da lei; o caso de Mira Estrela, por sua vez, chegou ao Judiciário depois que a regra municipal já era aplicada.</p>
+    <p>Essas duas formas não devem ser confundidas com as categorias difuso e concentrado. “Político” e “jurisdicional” identificam a natureza do órgão que examina a questão. “Difuso” e “concentrado” indicam como a competência judicial se distribui: no modelo difuso, vários órgãos judiciais podem examinar a norma nos processos que conduzem; no concentrado, determinadas ações constitucionais são reservadas a uma Corte. O Brasil combina os dois desenhos jurisdicionais.</p>
+    <p>Também há uma distinção entre a posição da questão no processo e a forma como a competência se distribui. A questão é incidental quando a validade da norma aparece como etapa necessária para resolver outra pretensão, como numa ação civil pública. É principal quando a ação tem por objeto discutir a própria compatibilidade da norma com a Constituição. Assim, “incidental” não quer dizer “difuso” por definição, embora o caso concreto seja uma via típica de controle difuso.</p>
+    <p>No controle difuso, o juiz de primeiro grau pode examinar a questão no caso que julga. Quando a declaração cabe a um tribunal, o art. 97 reserva a declaração de inconstitucionalidade à maioria absoluta de seus membros ou dos membros do órgão especial. A <a href="https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26&amp;sumula=1216">Súmula Vinculante 10</a> alcança também a decisão do órgão fracionário que afasta a incidência da norma por fundamento constitucional sem declarar a inconstitucionalidade expressamente. O art. 949, parágrafo único, do CPC dispensa a remessa ao plenário ou ao órgão especial quando esses órgãos do próprio tribunal ou o Plenário do STF já se pronunciaram sobre a questão. A regra sobre quem julga e a regra sobre como o tribunal delibera operam juntas.</p>
+    <p>O art. 102 atribui precipuamente ao STF a guarda da Constituição. O mesmo Tribunal pode examinar a validade de uma norma como questão surgida em recurso extraordinário e julgar, em processo de sua competência originária, uma ação direta. Para entender a decisão, observe como a controvérsia chegou ao órgão e qual providência foi pedida. A <a href="#c12">seção seguinte</a> aprofunda o que significa conferir a guarda da Constituição a um tribunal.</p>
+    <p>O pressuposto trata da atribuição jurídica de poder, não do prestígio ou da posição política do órgão. Um sistema pode confiar questões constitucionais a juízes comuns, a uma Corte especializada ou a ambos. O importante é que a ordem jurídica indique quem pode examinar o conflito e por qual via a questão chega a esse órgão.</p>
+    <p>Jurisdição constitucional nomeia a atuação judicial em questões constitucionais; controle de constitucionalidade é uma operação mais específica, que confronta uma norma inferior com o parâmetro constitucional e decide sobre sua validade. Um juiz pode aplicar diretamente um direito constitucional sem afastar outra norma. Nesse caso, resolve questão constitucional, mas não realiza necessariamente controle de validade.</p>
+  </div></div>
+
+  <section class="chapter press-chapter" aria-labelledby="c11"><span class="num" aria-hidden="true">11</span><h2 id="c11">O que o Supremo precisou decidir</h2>
+    <p class="lede">O caso mostra como uma norma municipal chega ao exame judicial de compatibilidade com a Constituição.</p>
+  </section>
+  <div class="wide"><div class="prosa">
+    <p>Na redação original do art. 29, IV, a Constituição exigia proporcionalidade à população e indicava faixas com números mínimos e máximos de vereadores. Mira Estrela tinha 2.651 habitantes, segundo o voto do relator. Onze cadeiras cabiam na faixa numérica em que o Município se encontrava. A divergência era sobre o efeito jurídico da exigência de proporcionalidade dentro dessa faixa.</p>
+    <dl class="press-reading">
+      <dt>Primeiro, identifique o que o Ministério Público pediu.</dt>
+      <dd>Na ação civil pública, o Ministério Público de São Paulo buscou a redução da Câmara de onze para nove vereadores e formulou também pedido de restituição de subsídios. A aplicação da regra local determinava a composição da Câmara. Examinar sua validade era um passo necessário para apreciar essas pretensões.</dd>
+      <dt>Em seguida, separe as duas leituras do art. 29, IV.</dt>
+      <dd>O juízo de primeiro grau acolheu em parte o pedido. O Tribunal de Justiça de São Paulo reformou a sentença. No Supremo, a controvérsia foi se a autonomia local permitia escolher o número dentro da faixa ou se a proporcionalidade era um comando exigível mesmo dentro daqueles limites. A maioria deu força própria à proporcionalidade e concluiu que, para aquela população, cabiam nove cadeiras.</dd>
+      <dt>Por fim, leia o dispositivo e observe quando a decisão produz efeito.</dt>
+      <dd>O Plenário deu provimento parcial ao recurso extraordinário e declarou a inconstitucionalidade incidental do dispositivo municipal. O acórdão determinou a adequação após o trânsito em julgado e preservou os mandatos em exercício. Portanto, a conclusão sobre validade e o destino dos mandatos exigiram decisões distintas. A <a href="aula-08.html">Aula 4</a> retoma essa diferença.</dd>
+    </dl>
+    <p>Os três pressupostos permitem formular e decidir a controvérsia. A supremacia dá força à regra federal, a rigidez impede que a Lei Orgânica altere o parâmetro e a jurisdição permite decidir o recurso. A conclusão de que onze cadeiras feriam a Constituição exigiu ainda interpretar o art. 29 e aplicá-lo à população do Município. O texto desse artigo mudou depois do julgamento. Para acompanhar o acórdão, use a redação histórica.</p>
+  </div></div>
+
+  
+
+  <div class="wide"><div class="prosa">
+    <h2>Fontes para voltar ao texto</h2>
+    <ul class="press-source-list">
+      <li>Marcelo Schenk Duque, <em>Controle de Constitucionalidade (Pressupostos)</em>, slides 2–8, e plano de ensino de DIR03027, unidade I.2.</li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm">Constituição Federal</a>, arts. 29, 60, 65, 66, 97 e 102. A redação do art. 29 usada na aula consta do acórdão.</li>
+      <li><a href="https://portal.stf.jus.br/jurisprudencia/obterInteiroTeor.asp?classe=RE&amp;numero=197917">STF, RE 197.917/SP</a>, rel. Min. Maurício Corrêa, Plenário, j. 24 mar. 2004. Compare a ementa e o dispositivo com o relatório e o voto do relator.</li>
+    </ul>
+  </div></div>
+<section class="chapter" aria-labelledby="c12"><span class="num" aria-hidden="true">12</span><h2 id="c12">Quem guarda a Constituição?</h2><p class="lede">A jurisdição constitucional exige uma escolha institucional: quem deve guardar a Constituição? Kelsen defendia um tribunal independente; Schmitt rejeitava essa solução. O debate entre Kelsen e Schmitt ajuda a compreender as razões e os limites da jurisdição constitucional no Brasil.</p></section>
+
+
+<!-- ============ 01 · O TRIBUNAL NO TOPO ============ -->
+<section class="chapter" aria-labelledby="c13">
+  <span class="num" aria-hidden="true">13</span>
+  <h2 id="c13">O Tribunal Constitucional no topo</h2>
+  <p class="lede">Dos três pressupostos do controle (supremacia, rigidez e jurisdição constitucional), este tema examina a organização institucional da guarda da Constituição e a posição do STF no sistema brasileiro.</p>
+</section>
+
+<div class="scrolly">
+  <div class="stage" aria-hidden="true">
+    <figure style="aspect-ratio:600/420" data-mobile="redraw"><div class="d-only"><style>@media(max-width:860px) and (orientation:portrait){#p-piramide-guarda text{font-size:20px!important}#p-guarda text{font-size:20px!important}#p-anuncio text{font-size:20px!important}#p-confronto text{font-size:20px!important}#p-r1 text{font-size:20px!important}#p-r2 text{font-size:20px!important}#p-r3 text{font-size:20px!important}#p-r4 text{font-size:20px!important}#p-r5 text{font-size:20px!important}#p-r6 text{font-size:20px!important}#p-r7 text{font-size:20px!important}}</style>
+      <svg id="p-piramide-guarda" class="panel fig figkit on" viewBox="0 0 600 420" role="img" aria-label="A estrutura judiciária com o STF no topo, jurisdição constitucional, e as demais instâncias abaixo, jurisdição ordinária, como funções predominantes"><text x="40" y="44" style="font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.12em;fill:var(--ink)">O STF NO TOPO</text><rect x="180" y="80" width="100" height="30" style="fill:var(--ink)"/><text x="230" y="100" text-anchor="middle" style="font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.08em;fill:var(--paper)">STF</text><circle cx="194" cy="150" r="7" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><circle cx="218" cy="150" r="7" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><circle cx="242" cy="150" r="7" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><circle cx="266" cy="150" r="7" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><text x="560" y="154" text-anchor="end" style="font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">TRIBUNAIS SUPERIORES</text><circle cx="146" cy="200" r="7" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><circle cx="170" cy="200" r="7" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><circle cx="194" cy="200" r="7" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><circle cx="218" cy="200" r="7" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><circle cx="242" cy="200" r="7" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><circle cx="266" cy="200" r="7" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><circle cx="290" cy="200" r="7" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><circle cx="314" cy="200" r="7" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><text x="560" y="204" text-anchor="end" style="font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">TRIBUNAIS · 2ª INSTÂNCIA</text><circle cx="86" cy="250" r="7" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><circle cx="110" cy="250" r="7" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><circle cx="134" cy="250" r="7" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><circle cx="158" cy="250" r="7" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><circle cx="182" cy="250" r="7" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><circle cx="206" cy="250" r="7" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><circle cx="230" cy="250" r="7" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><circle cx="254" cy="250" r="7" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><circle cx="278" cy="250" r="7" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><circle cx="302" cy="250" r="7" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><circle cx="326" cy="250" r="7" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><circle cx="350" cy="250" r="7" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><circle cx="374" cy="250" r="7" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><text x="560" y="254" text-anchor="end" style="font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">1ª INSTÂNCIA</text><text data-color-role="decided" x="560" y="100" text-anchor="end" style="font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;fill:var(--dif)">JURISDIÇÃO CONSTITUCIONAL</text><text x="40" y="300" style="font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">JURISDIÇÃO ORDINÁRIA</text><text x="40" y="370" style="font-family:var(--serif,serif);font-size:17px;fill:var(--ink)">Funções predominantes, não exclusividade:</text><text x="40" y="396" style="font-family:var(--serif,serif);font-size:17px;fill:var(--ink-2)">os tribunais superiores também aplicam a Constituição.</text></svg>
+      <svg id="p-guarda" class="panel fig figkit" viewBox="0 0 600 420" role="img" aria-label="O texto do art. 102: ao STF compete precipuamente a guarda da Constituição; três funções: controlar, última palavra, legislador negativo"><text x="40" y="44" style="font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.12em;fill:var(--ink)">CF · ART. 102, CAPUT</text><rect x="40" y="66" width="520" height="96" style="fill:var(--paper-2)"/><rect x="40" y="66" width="3" height="96" style="fill:var(--dif)"/><text x="58" y="104" style="font-family:var(--serif,serif);font-size:17px;fill:var(--ink)">Compete ao Supremo Tribunal Federal, precipuamente,</text><text x="58" y="132" style="font-family:var(--serif,serif);font-size:17px;fill:var(--ink)">a guarda da Constituição, cabendo-lhe (...)</text><rect x="40" y="210" width="168" height="86" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.2"/><text x="50" y="242" style="font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">CONTROLAR</text><text x="50" y="274" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink)">a constitucionalidade</text><rect x="216" y="210" width="168" height="86" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.2"/><text x="226" y="242" style="font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">ÚLTIMA PALAVRA</text><text x="226" y="274" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink)">na Constituição</text><rect x="392" y="210" width="168" height="86" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.2"/><text data-color-role="limit" x="402" y="242" style="font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;fill:var(--conc)">LEGISLADOR NEGATIVO</text><text x="402" y="274" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink)">invalida, não cria</text><text x="40" y="360" style="font-family:var(--serif,serif);font-size:17px;fill:var(--ink-2)">O controle difuso dos juízes continua.</text></svg>
+      </div><div class="m-only"><svg viewBox="0 0 350 302" role="img" aria-label="O STF NO TOPO"><path d="M20,56 V200" fill="none" stroke="var(--dif)" stroke-width="1.8"/><text x="12" y="22" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink-2)" letter-spacing="0.06em">O STF NO TOPO</text><path d="M12,36 H338" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="40" y="60" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">STF</text><text x="40" y="80" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">TRIBUNAIS SUPERIORES ·</text><text x="40" y="100" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">TRIBUNAIS · 2ª INSTÂNCIA</text><path d="M40,118 H338" fill="none" stroke="var(--grid-major)" stroke-width="0.9"/><text x="40" y="132" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">1ª INSTÂNCIA</text><text x="40" y="152" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">JURISDIÇÃO CONSTITUCIONAL ·</text><text x="40" y="172" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">JURISDIÇÃO ORDINÁRIA</text><path d="M40,190 H338" fill="none" stroke="var(--grid-major)" stroke-width="0.9"/><text x="40" y="204" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">FUNÇÕES PREDOMINANTES, NÃO</text><text x="40" y="224" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">EXCLUSIVIDADE:</text><text x="40" y="244" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">os tribunais superiores também</text><text x="40" y="264" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">aplicam a Constituição.</text><circle cx="20" cy="56" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/><circle cx="20" cy="128" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/><circle cx="20" cy="200" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/></svg></div><figcaption><span>Fig. 1 · O Tribunal e a guarda</span></figcaption>
+    </figure>
+  </div>
+  <div class="steps">
+    <div class="step" data-panel="p-piramide-guarda" data-slides="Slides 2–3"><div class="card">
+      <span class="label">Ponte com a seção anterior</span>
+      <h3>A função de guarda no Brasil</h3>
+      <p>Sem <strong>supremacia da Constituição</strong>, <strong>rigidez constitucional</strong> e <strong>jurisdição constitucional</strong>, não há falar em controle de constitucionalidade; a jurisdição constitucional torna operativa a supremacia e permite controlar atos estatais incompatíveis com a Constituição.</p>
+      <p>Na estrutura judiciária brasileira, o <strong>STF</strong> ocupa o topo. O esquema separa duas funções: a <strong>jurisdição constitucional</strong>, própria do STF, e a <strong>jurisdição ordinária</strong>, dos <strong>Tribunais Superiores</strong> e das <strong>1ª e 2ª instâncias</strong>. Os Tribunais Superiores também exercem competências constitucionais, conforme a matéria e a via processual; a distinção do esquema indica funções predominantes, não uma exclusividade absoluta do STF.</p>
+      <span class="src" hidden data-src="Slides 2–3"></span>
+    </div></div>
+    <div class="step" data-panel="p-guarda" data-slides="Slide 4"><div class="card">
+      <span class="label">Base normativa</span>
+      <h3>Art. 102 da CF: a guarda da Constituição</h3>
+      <blockquote class="law"><cite>CF, art. 102, caput</cite>Compete ao Supremo Tribunal Federal, precipuamente, a <strong>guarda da Constituição</strong>, cabendo-lhe <em>(...)</em></blockquote>
+      <p>Essa norma atribui ao STF a guarda da Constituição, sem eliminar o controle difuso realizado por juízes e tribunais.</p>
+      <span class="src" hidden data-src="Slide 4"></span>
+    </div></div>
+    <div class="step" data-panel="p-guarda" data-slides="Slide 5"><div class="card">
+      <span class="label">Na prática</span>
+      <h3>Controlar, ter a última palavra, não criar normas</h3>
+      <p>O que significa, na prática, ser o guarda da Constituição? A função reúne a competência para realizar o <strong>controle de constitucionalidade</strong>; deter a <strong>última palavra</strong> em assuntos constitucionais; e exercer a função de <strong>“legislador negativo”</strong>: ideia associada a Hans Kelsen. O tribunal invalida normas incompatíveis com a Constituição; não cria normas novas.</p>
+      <span class="src" hidden data-src="Slide 5"></span>
+    </div></div>
+  </div>
+</div>
+
+<!-- ============ 02 · O DEBATE ============ -->
+<section class="chapter" aria-labelledby="c14">
+  <span class="num" aria-hidden="true">14</span>
+  <h2 id="c14">O debate Kelsen × Schmitt</h2>
+  <p class="lede">A pergunta “quem deve guardar a Constituição” não é nova. Envolve dois grandes constitucionalistas de língua alemã, na metade do século XX: <strong class="conc">Hans Kelsen</strong>, favorável a um Tribunal Constitucional, e <strong class="dif">Carl Schmitt</strong>, contrário. No quadro, cada rodada entra na coluna de quem fala.</p>
+</section>
+
+<div class="scrolly">
+  <div class="stage" aria-hidden="true">
+    <figure style="aspect-ratio:600/232" data-mobile="redraw"><div class="d-only"><style>@media(max-width:860px) and (orientation:portrait){#p-piramide-guarda text{font-size:20px!important}#p-guarda text{font-size:20px!important}#p-anuncio text{font-size:20px!important}#p-confronto text{font-size:20px!important}#p-r1 text{font-size:20px!important}#p-r2 text{font-size:20px!important}#p-r3 text{font-size:20px!important}#p-r4 text{font-size:20px!important}#p-r5 text{font-size:20px!important}#p-r6 text{font-size:20px!important}#p-r7 text{font-size:20px!important}}</style>
+      <svg id="p-anuncio" class="panel fig figkit on" viewBox="0 0 600 232" role="img" aria-label="Duas colunas vazias, Kelsen e Schmitt: a mesma pergunta, quem deve guardar a Constituição"><text x="40" y="46" style="font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.12em;fill:var(--ink)">O DEBATE · SÉCULO XX</text><text x="40" y="100" style="font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">HANS KELSEN</text><text x="332" y="100" style="font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">CARL SCHMITT</text><line x1="40" y1="112" x2="560" y2="112" style="stroke:var(--ink);stroke-width:1.5"/><line x1="300" y1="86" x2="300" y2="140" style="stroke:var(--ink-2);stroke-width:1"/><text x="40" y="180" style="font-family:var(--serif,serif);font-size:20px;fill:var(--ink)">Quem deve ser o guarda da Constituição?</text></svg>
+      <svg id="p-confronto" class="panel fig figkit" viewBox="0 0 600 232" role="img" aria-label="Kelsen a favor de um tribunal constitucional, Schmitt contra"><text x="40" y="46" style="font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.12em;fill:var(--ink)">TRIBUNAL CONSTITUCIONAL?</text><text x="40" y="100" style="font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">HANS KELSEN</text><text x="332" y="100" style="font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">CARL SCHMITT</text><line x1="40" y1="112" x2="560" y2="112" style="stroke:var(--ink);stroke-width:1.5"/><line x1="300" y1="86" x2="300" y2="214" style="stroke:var(--ink-2);stroke-width:1"/><text x="40" y="160" style="font-family:var(--serif,serif);font-size:20px;fill:var(--ink)">Um tribunal.</text><text x="332" y="160" style="font-family:var(--serif,serif);font-size:20px;fill:var(--ink)">Não um tribunal.</text></svg>
+      </div><div class="m-only"><svg viewBox="0 0 350 138" role="img" aria-label="O DEBATE · SÉCULO XX"><text x="12" y="22" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink-2)" letter-spacing="0.06em">O DEBATE · SÉCULO XX</text><path d="M12,36 H338" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="40" y="60" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">HANS KELSEN</text><text x="40" y="80" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">CARL SCHMITT · Quem deve ser o</text><text x="40" y="100" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">guarda da Constituição?</text><circle cx="20" cy="56" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/></svg></div><figcaption><span>Fig. 2 · Kelsen contra Schmitt</span></figcaption>
+    </figure>
+  </div>
+  <div class="steps">
+    <div class="step" data-panel="p-anuncio" data-slides="Slide 6"><div class="card">
+      <span class="label">Um debate histórico</span>
+      <h3>Kelsen e Schmitt entram em cena</h3>
+      <p>O debate em torno de quem deve ser o guarda da Constituição não remonta aos dias atuais. Envolve o pensamento de <strong class="conc">Hans Kelsen</strong> e <strong class="dif">Carl Schmitt</strong>, dois grandes constitucionalistas de língua alemã da metade do século XX.</p>
+      <span class="src" hidden data-src="Slide 6"></span>
+    </div></div>
+    <div class="step" data-panel="p-confronto" data-slides="Slide 7"><div class="card">
+      <span class="label">Retratos e oposição</span>
+      <h3>Um a favor, outro contra</h3>
+      <p><strong class="conc">Kelsen</strong> é o <strong>defensor do Tribunal Constitucional</strong>. <strong class="dif">Schmitt</strong> é <strong>contrário à ideia de um Tribunal Constitucional</strong>. É a oposição básica do debate: tribunal constitucional independente ou chefe de Estado como guardião.</p>
+      <span class="src" hidden data-src="Slide 7"></span>
+    </div></div>
+  </div>
+</div>
+
+<!-- ============ 03 · KELSEN ABRE ============ -->
+<section class="chapter" aria-labelledby="c15"><span class="num" aria-hidden="true">15</span><span class="num conc" aria-hidden="true">03</span>
+  <h2 id="c15"><span class="conc">Kelsen abre:</span> por que precisa ser um tribunal</h2>
+  <p class="lede">As teses se respondem em sequência: Kelsen justifica a independência do controlador; Schmitt questiona se a decisão sobre normas abertas pode ser jurisdicional; cada autor então contesta a solução proposta pelo outro.</p>
+</section>
+
+<div class="scrolly">
+  <div class="stage" aria-hidden="true">
+    <figure data-mobile="redraw"><div class="d-only"><style>@media(max-width:860px) and (orientation:portrait){#p-piramide-guarda text{font-size:20px!important}#p-guarda text{font-size:20px!important}#p-anuncio text{font-size:20px!important}#p-confronto text{font-size:20px!important}#p-r1 text{font-size:20px!important}#p-r2 text{font-size:20px!important}#p-r3 text{font-size:20px!important}#p-r4 text{font-size:20px!important}#p-r5 text{font-size:20px!important}#p-r6 text{font-size:20px!important}#p-r7 text{font-size:20px!important}}</style>
+      <svg id="p-r1" class="panel fig figkit on" viewBox="0 0 600 600" role="img" aria-label="O debate até a rodada 1: Kelsen diz que ninguém fiscaliza a si mesmo: o controle cabe a um órgão independente."><text x="40" y="46" style="font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.12em;fill:var(--ink)">RODADA 1 · KELSEN</text><text x="40" y="100" style="font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">HANS KELSEN</text><text x="332" y="100" style="font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">CARL SCHMITT</text><line x1="40" y1="112" x2="560" y2="112" style="stroke:var(--ink);stroke-width:1.5"/><line x1="300" y1="86" x2="300" y2="577" style="stroke:var(--ink-2);stroke-width:1"/><rect x="32" y="134" width="236" height="61" style="fill:var(--paper-2);stroke:var(--ink);stroke-width:1.3"/><text x="40" y="151" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink)">Ninguém fiscaliza a si mesmo:</text><text x="40" y="168" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink)">o controle cabe a um órgão</text><text x="40" y="185" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink)">independente.</text><text x="292" y="152" text-anchor="end" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">1</text></svg>
+      <svg id="p-r2" class="panel fig figkit" viewBox="0 0 600 600" role="img" aria-label="O debate até a rodada 2: Schmitt diz que jurisdição não é isso: definir normas abertas é função política."><text x="40" y="46" style="font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.12em;fill:var(--ink)">RODADA 2 · SCHMITT</text><text x="40" y="100" style="font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">HANS KELSEN</text><text x="332" y="100" style="font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">CARL SCHMITT</text><line x1="40" y1="112" x2="560" y2="112" style="stroke:var(--ink);stroke-width:1.5"/><line x1="300" y1="86" x2="300" y2="577" style="stroke:var(--ink-2);stroke-width:1"/><text x="40" y="151" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">Ninguém fiscaliza a si mesmo:</text><text x="40" y="168" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">o controle cabe a um órgão</text><text x="40" y="185" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">independente.</text><text x="292" y="152" text-anchor="end" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">1</text><rect x="324" y="197" width="236" height="61" style="fill:var(--paper-2);stroke:var(--ink);stroke-width:1.3"/><text x="332" y="214" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink)">Jurisdição não é isso: definir</text><text x="332" y="231" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink)">normas abertas é função</text><text x="332" y="248" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink)">política.</text><text x="308" y="215" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">2</text></svg>
+      <svg id="p-r3" class="panel fig figkit" viewBox="0 0 600 600" role="img" aria-label="O debate até a rodada 3: Kelsen diz que entre legislar e julgar há diferença de grau, não de natureza."><text x="40" y="46" style="font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.12em;fill:var(--ink)">RODADA 3 · KELSEN</text><text x="40" y="100" style="font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">HANS KELSEN</text><text x="332" y="100" style="font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">CARL SCHMITT</text><line x1="40" y1="112" x2="560" y2="112" style="stroke:var(--ink);stroke-width:1.5"/><line x1="300" y1="86" x2="300" y2="577" style="stroke:var(--ink-2);stroke-width:1"/><text x="40" y="151" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">Ninguém fiscaliza a si mesmo:</text><text x="40" y="168" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">o controle cabe a um órgão</text><text x="40" y="185" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">independente.</text><text x="292" y="152" text-anchor="end" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">1</text><text x="332" y="214" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">Jurisdição não é isso: definir</text><text x="332" y="231" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">normas abertas é função</text><text x="332" y="248" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">política.</text><text x="308" y="215" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">2</text><rect x="32" y="260" width="236" height="61" style="fill:var(--paper-2);stroke:var(--ink);stroke-width:1.3"/><text x="40" y="277" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink)">Entre legislar e julgar há</text><text x="40" y="294" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink)">diferença de grau, não de</text><text x="40" y="311" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink)">natureza.</text><text x="292" y="278" text-anchor="end" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">3</text></svg>
+      <svg id="p-r4" class="panel fig figkit" viewBox="0 0 600 600" role="img" aria-label="O debate até a rodada 4: Schmitt diz que guarda da constituição, sim, mas do chefe de estado."><text x="40" y="46" style="font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.12em;fill:var(--ink)">RODADA 4 · SCHMITT</text><text x="40" y="100" style="font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">HANS KELSEN</text><text x="332" y="100" style="font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">CARL SCHMITT</text><line x1="40" y1="112" x2="560" y2="112" style="stroke:var(--ink);stroke-width:1.5"/><line x1="300" y1="86" x2="300" y2="577" style="stroke:var(--ink-2);stroke-width:1"/><text x="40" y="151" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">Ninguém fiscaliza a si mesmo:</text><text x="40" y="168" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">o controle cabe a um órgão</text><text x="40" y="185" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">independente.</text><text x="292" y="152" text-anchor="end" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">1</text><text x="332" y="214" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">Jurisdição não é isso: definir</text><text x="332" y="231" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">normas abertas é função</text><text x="332" y="248" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">política.</text><text x="308" y="215" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">2</text><text x="40" y="277" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">Entre legislar e julgar há</text><text x="40" y="294" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">diferença de grau, não de</text><text x="40" y="311" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">natureza.</text><text x="292" y="278" text-anchor="end" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">3</text><rect x="324" y="323" width="236" height="44" style="fill:var(--paper-2);stroke:var(--ink);stroke-width:1.3"/><text x="332" y="340" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink)">Guarda da Constituição, sim,</text><text x="332" y="357" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink)">mas do chefe de Estado.</text><text x="308" y="341" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">4</text></svg>
+      </div><div class="m-only"><svg viewBox="0 0 350 190" role="img" aria-label="RODADA 1 · KELSEN"><path d="M20,56 V128" fill="none" stroke="var(--dif)" stroke-width="1.8"/><text x="12" y="22" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink-2)" letter-spacing="0.06em">RODADA 1 · KELSEN</text><path d="M12,36 H338" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="40" y="60" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">HANS KELSEN</text><text x="40" y="80" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">CARL SCHMITT · Ninguém</text><text x="40" y="100" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">fiscaliza a si mesmo:</text><path d="M40,118 H338" fill="none" stroke="var(--grid-major)" stroke-width="0.9"/><text x="40" y="132" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">O CONTROLE CABE A UM ÓRGÃO</text><text x="40" y="152" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">independente.</text><circle cx="20" cy="56" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/><circle cx="20" cy="128" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/></svg></div><figcaption><span>Fig. 3 · Ida e volta, primeiras rodadas</span></figcaption>
+    </figure>
+  </div>
+  <div class="steps">
+    <div class="step" data-panel="p-r1" data-slides="Slides 8–9"><div class="card">
+      <span class="label conc">Kelsen · Independência do controlador</span>
+      <h3>Ninguém fiscaliza a si mesmo</h3>
+      <p>Para dar efetividade à Constituição (isto é, controlar o comportamento dos órgãos que lhe são subordinados, como o parlamento e o governo, de modo a coibir inconstitucionalidades) <strong>não cabe confiar essa função de controle a um dos órgãos cujos atos devem ser controlados</strong>.</p>
+      <p>Para Kelsen, a Constituição só conserva força obrigatória se houver um mecanismo que anule os atos incompatíveis com ela: responsabilizar quem editou a norma, sem retirá-la do ordenamento, não é suficiente.</p>
+      <p>Com essa mesma lógica, Kelsen <strong>combatia</strong> a teoria constitucional do século XIX que defendia a tese do <strong>monarca como guardião da Constituição</strong>. Ele dá a essa tentativa o nome de <strong>“princípio monárquico”</strong>: manter o poder do rei em medida máxima, com o enfraquecimento dos demais órgãos, resistência à perda de poder trazida pela substituição do absolutismo pelas monarquias constitucionais. É a doutrina do <strong>“poder neutro do monarca”</strong>, uma terceira instância sobreposta a parlamento e governo, típica <strong>função de Chefe de Estado</strong>.</p>
+      <span class="src" hidden data-src="Slides 8–9"></span>
+    </div></div>
+    <div class="step" data-panel="p-r2" data-slides="Slides 10–11"><div class="card">
+      <span class="label dif">Schmitt · Limites da jurisdição</span>
+      <h3>Jurisdição não é isso</h3>
+      <p>Schmitt <strong>ataca a ideia de jurisdição constitucional</strong>: a guarda jurídica da Constituição por um tribunal independente. Para ele, essa não seria uma jurisdição autêntica: tratar-se-ia de uma <strong>função eminentemente política</strong>, que um tribunal não poderia desempenhar. Há uma <strong>contradição de fundo</strong> entre funções jurisdicionais e funções políticas.</p>
+      <p>A razão técnica: “jurisdição” remete a normas cujo conteúdo <strong>não seja duvidoso nem polêmico</strong>, de modo que um fato possa ser subsumido a partir delas. Como a jurisdição constitucional envolveria a <strong>definição do conteúdo de normas</strong> constitucionais, não a subsunção de um fato a uma norma clara, ela não poderia ser entendida como jurisdição. Para Schmitt, “jurisdição” cessa no momento em que o conteúdo da norma não possa mais ser extraído de modo claro ou inequívoco. É uma questão legítima: a dos <strong>limites da jurisdição constitucional</strong>.</p>
+      <span class="src" hidden data-src="Slides 10–11"></span>
+    </div></div>
+    <div class="step" data-panel="p-r3" data-slides="Slide 12"><div class="card">
+      <span class="label conc">Kelsen · Réplica</span>
+      <h3>Diferença de grau, não de natureza</h3>
+      <p>Kelsen reconhecia que existe apenas uma diferença <strong>quantitativa, e não qualitativa</strong>, entre o caráter político da legislação e o da jurisdição. Para ele, todo conflito jurídico é, em última análise, um conflito de interesses ou de poder, logo, <strong>toda controvérsia jurídica é simultaneamente uma controvérsia política</strong>. Isso não seria suficiente para retirar do Tribunal Constitucional a guarda da Constituição.</p>
+      <span class="src" hidden data-src="Slide 12"></span>
+    </div></div>
+    <div class="step" data-panel="p-r4" data-slides="Slide 13"><div class="card">
+      <span class="label dif">Schmitt · Alternativa institucional</span>
+      <h3>Guarda da Constituição, sim, mas do chefe de Estado</h3>
+      <p>Schmitt defende que a jurisdição constitucional é uma <strong>expressão do pluralismo</strong>: possibilita a defesa de direitos subjetivos em face do poder estatal, sob o critério da Constituição. O pluralismo é marcado pelo conjunto das forças sociais não estatais que dominam a vontade do Estado: os partidos políticos, em primeira linha.</p>
+      <p>Por isso, defende que a função de <strong>guarda da Constituição deve ser atribuída ao chefe de Estado</strong>: na sua condição de neutralidade, ele representa a unidade estatal para além dos antagonismos tipicamente pluralistas. A <strong>Chefia de Estado</strong> seria o único órgão estatal apto a defender o povo em sua totalidade.</p>
+      <span class="src" hidden data-src="Slide 13"></span>
+    </div></div>
+  </div>
+</div>
+
+<!-- ============ 04 · DECISIONISMO E FECHAMENTO ============ -->
+<section class="chapter" aria-labelledby="c16"><span class="num" aria-hidden="true">16</span><span class="num dif" aria-hidden="true">04</span>
+  <h2 id="c16">Decisionismo, e a resposta final de Kelsen</h2>
+  <p class="lede">Schmitt radicaliza a crítica com um conceito que segue atual, decisionismo, antes de Kelsen fechar o debate teórico com um último golpe: a neutralidade não é monopólio do chefe de Estado.</p>
+</section>
+
+<div class="scrolly">
+  <div class="stage" aria-hidden="true">
+    <figure data-mobile="redraw"><div class="d-only"><style>@media(max-width:860px) and (orientation:portrait){#p-piramide-guarda text{font-size:20px!important}#p-guarda text{font-size:20px!important}#p-anuncio text{font-size:20px!important}#p-confronto text{font-size:20px!important}#p-r1 text{font-size:20px!important}#p-r2 text{font-size:20px!important}#p-r3 text{font-size:20px!important}#p-r4 text{font-size:20px!important}#p-r5 text{font-size:20px!important}#p-r6 text{font-size:20px!important}#p-r7 text{font-size:20px!important}}</style>
+      <svg id="p-r5" class="panel fig figkit on" viewBox="0 0 600 600" role="img" aria-label="O debate até a rodada 5: Schmitt diz que decisionismo: o tribunal decidiria sem controle o que vale."><text x="40" y="46" style="font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.12em;fill:var(--ink)">RODADA 5 · SCHMITT</text><text x="40" y="100" style="font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">HANS KELSEN</text><text x="332" y="100" style="font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">CARL SCHMITT</text><line x1="40" y1="112" x2="560" y2="112" style="stroke:var(--ink);stroke-width:1.5"/><line x1="300" y1="86" x2="300" y2="577" style="stroke:var(--ink-2);stroke-width:1"/><text x="40" y="151" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">Ninguém fiscaliza a si mesmo:</text><text x="40" y="168" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">o controle cabe a um órgão</text><text x="40" y="185" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">independente.</text><text x="292" y="152" text-anchor="end" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">1</text><text x="332" y="214" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">Jurisdição não é isso: definir</text><text x="332" y="231" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">normas abertas é função</text><text x="332" y="248" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">política.</text><text x="308" y="215" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">2</text><text x="40" y="277" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">Entre legislar e julgar há</text><text x="40" y="294" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">diferença de grau, não de</text><text x="40" y="311" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">natureza.</text><text x="292" y="278" text-anchor="end" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">3</text><text x="332" y="340" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">Guarda da Constituição, sim,</text><text x="332" y="357" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">mas do chefe de Estado.</text><text x="308" y="341" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">4</text><rect x="324" y="386" width="236" height="61" style="fill:var(--paper-2);stroke:var(--ink);stroke-width:1.3"/><text x="332" y="403" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink)">Decisionismo: o tribunal</text><text x="332" y="420" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink)">decidiria sem controle o que</text><text x="332" y="437" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink)">vale.</text><text x="308" y="404" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">5</text></svg>
+      <svg id="p-r6" class="panel fig figkit" viewBox="0 0 600 600" role="img" aria-label="O debate até a rodada 6: Kelsen diz que o chefe de estado não é mais neutro que um tribunal."><text x="40" y="46" style="font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.12em;fill:var(--ink)">RODADA 6 · KELSEN</text><text x="40" y="100" style="font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">HANS KELSEN</text><text x="332" y="100" style="font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">CARL SCHMITT</text><line x1="40" y1="112" x2="560" y2="112" style="stroke:var(--ink);stroke-width:1.5"/><line x1="300" y1="86" x2="300" y2="577" style="stroke:var(--ink-2);stroke-width:1"/><text x="40" y="151" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">Ninguém fiscaliza a si mesmo:</text><text x="40" y="168" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">o controle cabe a um órgão</text><text x="40" y="185" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">independente.</text><text x="292" y="152" text-anchor="end" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">1</text><text x="332" y="214" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">Jurisdição não é isso: definir</text><text x="332" y="231" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">normas abertas é função</text><text x="332" y="248" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">política.</text><text x="308" y="215" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">2</text><text x="40" y="277" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">Entre legislar e julgar há</text><text x="40" y="294" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">diferença de grau, não de</text><text x="40" y="311" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">natureza.</text><text x="292" y="278" text-anchor="end" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">3</text><text x="332" y="340" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">Guarda da Constituição, sim,</text><text x="332" y="357" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">mas do chefe de Estado.</text><text x="308" y="341" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">4</text><text x="332" y="403" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">Decisionismo: o tribunal</text><text x="332" y="420" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">decidiria sem controle o que</text><text x="332" y="437" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">vale.</text><text x="308" y="404" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">5</text><rect x="32" y="449" width="236" height="44" style="fill:var(--paper-2);stroke:var(--ink);stroke-width:1.3"/><text x="40" y="466" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink)">O chefe de Estado não é mais</text><text x="40" y="483" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink)">neutro que um tribunal.</text><text x="292" y="467" text-anchor="end" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">6</text></svg>
+      <svg id="p-r7" class="panel fig figkit" viewBox="0 0 600 600" role="img" aria-label="O debate até a rodada 7: Schmitt diz que juízes não eleitos: uma “aristocracia de toga”. quem nomeia?"><text x="40" y="46" style="font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.12em;fill:var(--ink)">RODADA 7 · SCHMITT</text><text x="40" y="100" style="font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">HANS KELSEN</text><text x="332" y="100" style="font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">CARL SCHMITT</text><line x1="40" y1="112" x2="560" y2="112" style="stroke:var(--ink);stroke-width:1.5"/><line x1="300" y1="86" x2="300" y2="577" style="stroke:var(--ink-2);stroke-width:1"/><text x="40" y="151" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">Ninguém fiscaliza a si mesmo:</text><text x="40" y="168" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">o controle cabe a um órgão</text><text x="40" y="185" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">independente.</text><text x="292" y="152" text-anchor="end" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">1</text><text x="332" y="214" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">Jurisdição não é isso: definir</text><text x="332" y="231" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">normas abertas é função</text><text x="332" y="248" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">política.</text><text x="308" y="215" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">2</text><text x="40" y="277" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">Entre legislar e julgar há</text><text x="40" y="294" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">diferença de grau, não de</text><text x="40" y="311" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">natureza.</text><text x="292" y="278" text-anchor="end" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">3</text><text x="332" y="340" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">Guarda da Constituição, sim,</text><text x="332" y="357" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">mas do chefe de Estado.</text><text x="308" y="341" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">4</text><text x="332" y="403" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">Decisionismo: o tribunal</text><text x="332" y="420" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">decidiria sem controle o que</text><text x="332" y="437" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">vale.</text><text x="308" y="404" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">5</text><text x="40" y="466" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">O chefe de Estado não é mais</text><text x="40" y="483" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink-2)">neutro que um tribunal.</text><text x="292" y="467" text-anchor="end" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">6</text><rect x="324" y="512" width="236" height="61" style="fill:var(--paper-2);stroke:var(--ink);stroke-width:1.3"/><text x="332" y="529" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink)">Juízes não eleitos: uma</text><text x="332" y="546" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink)">“aristocracia de toga”. Quem</text><text x="332" y="563" style="font-family:var(--serif,serif);font-size:14px;fill:var(--ink)">nomeia?</text><text x="308" y="530" style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;fill:var(--ink-2)">7</text></svg>
+      </div><div class="m-only"><svg viewBox="0 0 350 458" role="img" aria-label="RODADA 5 · SCHMITT"><path d="M20,56 V416" fill="none" stroke="var(--dif)" stroke-width="1.8"/><text x="12" y="22" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink-2)" letter-spacing="0.06em">RODADA 5 · SCHMITT</text><path d="M12,36 H338" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="40" y="60" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">HANS KELSEN</text><text x="40" y="80" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">CARL SCHMITT · Ninguém</text><text x="40" y="100" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">fiscaliza a si mesmo:</text><path d="M40,118 H338" fill="none" stroke="var(--grid-major)" stroke-width="0.9"/><text x="40" y="132" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">O CONTROLE CABE A UM ÓRGÃO</text><text x="40" y="152" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">independente. · Jurisdição não</text><text x="40" y="172" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">é isso: definir</text><path d="M40,190 H338" fill="none" stroke="var(--grid-major)" stroke-width="0.9"/><text x="40" y="204" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">NORMAS ABERTAS É FUNÇÃO</text><text x="40" y="224" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">política. · Entre legislar e</text><text x="40" y="244" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">julgar há</text><path d="M40,262 H338" fill="none" stroke="var(--grid-major)" stroke-width="0.9"/><text x="40" y="276" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">DIFERENÇA DE GRAU, NÃO DE</text><text x="40" y="296" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">natureza. · Guarda da</text><text x="40" y="316" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">Constituição, sim,</text><path d="M40,334 H338" fill="none" stroke="var(--grid-major)" stroke-width="0.9"/><text x="40" y="348" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">MAS DO CHEFE DE ESTADO.</text><text x="40" y="368" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">Decisionismo: o tribunal ·</text><text x="40" y="388" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">decidiria sem controle o que</text><path d="M40,406 H338" fill="none" stroke="var(--grid-major)" stroke-width="0.9"/><text x="40" y="420" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">VALE.</text><circle cx="20" cy="56" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/><circle cx="20" cy="128" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/><circle cx="20" cy="200" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/><circle cx="20" cy="272" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/><circle cx="20" cy="344" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/><circle cx="20" cy="416" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/></svg></div><figcaption><span>Fig. 4 · Decisionismo e a transição para o Brasil</span></figcaption>
+    </figure>
+  </div>
+  <div class="steps">
+    <div class="step" data-panel="p-r5" data-slides="Slides 14–15"><div class="card">
+      <span class="label dif">Schmitt · Decisionismo</span>
+      <h3>Decisionismo</h3>
+      <p>Schmitt sustenta que todas as ordens de um tribunal contêm um elemento de decisão que não pode ser imediatamente extraído do conteúdo da norma, o que ele chama de <strong>“decisionismo”</strong>. Por isso <strong>nega</strong>, com veemência, a função do tribunal constitucional como guarda da Constituição: um tribunal constitucional teria um <strong>poder decisionista, incontrolável</strong>, para decidir o que vale e o que não vale, <strong>sem que possua legitimidade democrática</strong> para tanto. É um tema atualíssimo, em torno da prática do ativismo judicial.</p>
+      <p>Definição mais técnica: decisionismo é um <strong>“modelo de decisão”</strong> segundo o qual a preferência de um princípio sobre outro é decidida <strong>apenas com base nas inclinações subjetivas de quem tem o poder de decidir</strong>, um procedimento <strong>puramente volitivo</strong>, alheio a qualquer racionalidade. Esse modelo é combatido pelo modelo de <strong>“fundamentação”</strong>, de <strong>Robert Alexy</strong>: a obrigação de quem decide de fornecer argumentos racionais que demonstrem por que uma ponderação foi decidida de um modo e não de outro.</p>
+      <span class="src" hidden data-src="Slides 14–15"></span>
+    </div></div>
+    <div class="step" data-panel="p-r5" data-slides="Slide 16"><div class="card">
+      <span class="label dif">Conceito derivado</span>
+      <h3>Ativismo judicial</h3>
+      <p>Ocorre quando uma conduta <strong>proativa</strong> do Poder Judiciário acaba por <strong>interferir nas opções políticas</strong> de outros poderes. O Poder Judiciário <strong>não possui legitimidade democrática</strong> para elaborar as leis, pois seus membros não são eleitos pelo povo: a mesma objeção schmittiana, aplicada a um problema jurídico contemporâneo.</p>
+      <span class="src" hidden data-src="Slide 16"></span>
+    </div></div>
+    <div class="step" data-panel="p-r6" data-slides="Slide 17"><div class="card">
+      <span class="label conc">Kelsen · Réplica</span>
+      <h3>O erro de Schmitt sobre o chefe de Estado</h3>
+      <p>Kelsen entende que Schmitt, nesse ponto, incorre em grave erro: ele compreende a função do chefe de Estado, que apenas <strong>simboliza</strong> a unidade política do Estado, pela produção de uma unidade <strong>real</strong>, no sentido sociológico. O <strong>chefe de Estado não poderia funcionar</strong> como <strong>poder árbitro</strong> capaz de superar todos os conflitos entre correntes político-partidárias e entre os grupos sociais que nelas se expressam.</p>
+      <p>Para Kelsen, não há razão alguma para recusar a um tribunal independente a função de guarda da Constituição: <strong>não existem motivos para que a neutralidade seja mais pronunciada no chefe de Estado que em um tribunal constitucional</strong>.</p>
+      <span class="src" hidden data-src="Slide 17"></span>
+    </div></div>
+    <div class="step" data-panel="p-r7" data-slides="Slides 18–19"><div class="card">
+      <span class="label dif">Schmitt · Democracia e guarda</span>
+      <h3>Contrapeso, aristocracia de toga, e a pergunta que abre o Brasil</h3>
+      <p>Schmitt empenha-se ao máximo em negar que uma violação à Constituição possa partir justamente do chefe de Estado. Para ele, a função política de guarda da Constituição não seria nada além de um <strong>contrapeso ao parlamento</strong>. Pesa o fato de que juízes <strong>não são eleitos democraticamente</strong>.</p>
+      <p>Schmitt critica o <strong>caráter antidemocrático</strong> da jurisdição constitucional: entregar a guarda a juristas de carreira equivaleria a instituir uma <strong>“aristocracia de toga”</strong>. Contra isso, Kelsen defende que um tribunal constitucional pode, em tese, ser tão democrático quanto qualquer outro órgão: nada impede que seus membros sejam eleitos diretamente. Surge, então, a questão que fecha o debate teórico e abre o modelo prático: o <strong>critério de nomeação</strong> dos membros do Tribunal Constitucional. <strong>Quem escolhe? Duração dos mandatos?</strong></p>
+      <span class="src" hidden data-src="Slides 18–19"></span>
+    </div></div>
+  </div>
+</div>
+
+<!-- ============ 05 · O MODELO BRASILEIRO ============ -->
+<section class="chapter" aria-labelledby="c17">
+  <span class="num" aria-hidden="true">17</span>
+  <h2 id="c17">O Brasil responde: como se nomeia o STF</h2>
+  <p class="lede">Às perguntas de Schmitt (quem escolhe, por quanto tempo) o direito positivo brasileiro dá uma resposta concreta.</p>
+</section>
+<div class="wide">
+  <ol class="fluxo">
+    <li class="dif"><b>Indicação presidencial</b>Os membros do STF são indicados por <strong>decisão exclusiva do Presidente</strong> da República.</li>
+    <li class="dif"><b>Sabatina no Senado</b>São nomeados após aprovados em <strong>sabatina</strong> perante o Senado Federal, por <strong>maioria absoluta</strong>.</li>
+    <li><b>Ato administrativo complexo</b>Depende da conjugação de vontades de dois órgãos: Presidente e Senado.</li>
+    <li><b>Vitaliciedade</b>O cargo de Ministro do STF é <strong>vitalício</strong>: não há prazo de duração para o mandato. O que existe é a <strong>aposentadoria compulsória aos 75 anos</strong>.</li>
+  </ol>
+  <blockquote class="law"><cite>CF, art. 101 (redação original)</cite>O Supremo Tribunal Federal compõe-se de <strong>onze Ministros</strong>, escolhidos dentre cidadãos com <strong>mais de trinta e cinco e menos de sessenta e cinco anos</strong> de idade, de <strong>notável saber jurídico e reputação ilibada</strong>.<br><strong>Parágrafo único.</strong> Os Ministros do Supremo Tribunal Federal serão <strong>nomeados pelo Presidente da República</strong>, depois de aprovada a escolha pela <strong>maioria absoluta do Senado Federal</strong>.</blockquote>
+  <p class="note">O art. 101 da Constituição, em sua redação original, fixava a idade entre 35 e 65 anos. A EC 122/2022 elevou o limite máximo para 70 anos; por isso, o texto histórico citado acima difere da regra atualmente vigente.</p>
+
+</div>
+
+<!-- ============ 06 · SÍNTESE ============ -->
+<section class="chapter" aria-labelledby="c18">
+  <span class="num" aria-hidden="true">18</span>
+  <h2 id="c18">No fundo, é sempre a mesma pergunta</h2>
+  <p class="lede">As diferentes teses convergem para uma pergunta institucional: quem deve guardar a Constituição?</p>
+</section>
+<div class="wide">
+  <figure style="margin:0 auto 20px;max-width:820px;background:var(--paper);border:1.5px solid var(--ink);box-shadow:6px 6px 0 var(--grid-major)" data-mobile="redraw"><div class="d-only"><style>@media(max-width:860px) and (orientation:portrait){svg[aria-labelledby="sint-title"] text{font-size:34px!important}}</style>
+    <svg viewBox="0 0 900 560" role="img" aria-labelledby="sint-title" style="display:block;width:100%;height:auto"><style>text{fill:var(--ink)}@media(max-width:860px) and (orientation:portrait){text{font-size:32px!important}}</style>
+<path d="M450 88L700 188V360Q700 450 450 505Q200 450 200 360V188z" style="fill:var(--paper-2);stroke:var(--ink);stroke-width:3"/>
+
+<text x="450" y="172" text-anchor="middle" class="t-big">CONSTITUIÇÃO</text><text x="450" y="272" text-anchor="middle" class="t-mid">A JUSTIÇA</text><text x="450" y="345" text-anchor="middle" class="t-mid">O ESCUDO</text><text x="450" y="416" text-anchor="middle" class="t-mid">SOB AMEAÇA</text><style>@media(max-width:860px) and (orientation:portrait){text{font-size:34px!important}.t-small{font-size:34px!important}.t-mid{font-size:38px!important}.t-big{font-size:42px!important}}</style><style>@media(max-width:860px) and (orientation:portrait){text{font-size:34px!important}.t-small{font-size:34px!important}.t-mid{font-size:38px!important}.t-big{font-size:42px!important}}</style></svg>
+    </div><div class="m-only"><svg viewBox="0 0 350 118" role="img" aria-label="CONSTITUIÇÃO"><text x="12" y="22" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink-2)" letter-spacing="0.06em">CONSTITUIÇÃO</text><path d="M12,36 H338" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="40" y="60" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">A JUSTIÇA</text><text x="40" y="80" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">O ESCUDO · SOB AMEAÇA</text><circle cx="20" cy="56" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/></svg></div><figcaption style="position:static;border-top:1.5px solid var(--ink);display:flex;justify-content:space-between;gap:10px;padding:8px 12px;background:var(--paper);font:10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)"><span>Fig. 5 · Justiça, escudo, Constituição</span></figcaption>
+  </figure>
+  <div class="chave"><span class="label">Pergunta do debate</span>Quem deve ser o guarda da Constituição?</div>
+
+</div>
+
+<!-- ============ 07 · CONTRAMAJORITÁRIO ============ -->
+<section class="chapter" aria-labelledby="c19">
+  <span class="num" aria-hidden="true">19</span>
+  <h2 id="c19">Uma justificativa contemporânea: contramajoritário</h2>
+  <p class="lede">Uma justificativa contemporânea para a jurisdição constitucional é sua função contramajoritária.</p>
+</section>
+<div class="wide">
+  <p class="prosa">A ideia é criar uma instância capaz de <strong>proteger as minorias</strong> contra a “tirania” das maiorias, daí o rótulo <strong>contramajoritário</strong>. É função primordial de proteção aos direitos fundamentais, seja de grupos majoritários, seja minoritários. O legislador constituinte elege os valores supremos do ordenamento jurídico; o Tribunal Constitucional atualiza esses valores.</p>
+
+</div>
+
+<!-- ============ 08 · QUEM GUARDA O GUARDA ============ -->
+<section class="chapter" aria-labelledby="c20">
+  <span class="num" aria-hidden="true">20</span>
+  <h2 id="c20">Quem guarda o guarda?</h2>
+  <p class="lede">A provocação final de Schmitt a Kelsen fecha a aula sem resposta institucional definitiva.</p>
+</section>
+<div class="wide">
+  <figure style="margin:0 auto 20px;max-width:460px;background:var(--paper);border:1.5px solid var(--ink);box-shadow:6px 6px 0 var(--grid-major)" data-mobile="redraw"><div class="d-only"><style>@media(max-width:860px) and (orientation:portrait){svg[aria-labelledby="reg-title"] text{font-size:20px!important}}</style>
+    <svg viewBox="0 0 600 600" role="img" aria-labelledby="reg-title" style="display:block;width:100%;height:auto"><style>text{fill:var(--ink)}.node{fill:var(--paper-2);stroke:var(--ink);stroke-width:2}.loop{fill:none;stroke:var(--conc);stroke-width:3}</style>
+<text x="300" y="50" text-anchor="middle" class="t-mid tc-muted">REGRESSÃO INFINITA</text>
+<path d="M300 92L430 150L300 208L170 150z" style="fill:var(--dif-wash);stroke:var(--ink);stroke-width:2"/><text x="300" y="155" text-anchor="middle" class="t-mid">1 · Tribunal guarda</text>
+<path d="M300 209V270" class="c-conc" stroke-width="3" marker-end="url(#regarr)"/>
+<path d="M300 278L440 338L300 398L160 338z" style="fill:var(--conc-wash);stroke:var(--ink);stroke-width:2"/><text x="300" y="344" text-anchor="middle" class="t-mid">2 · Quem guarda?</text>
+<path d="M300 400V448" class="c-conc" stroke-width="3" marker-end="url(#regarr)"/><rect x="185" y="456" width="230" height="54" class="node"/><text x="300" y="490" text-anchor="middle" class="t-mid">3 · E se errar?</text>
+<path d="M420 484C535 484 545 150 440 150" class="loop"/><text x="450" y="110" class="t-small tc-conc">VOLTA</text>
+<defs><marker id="regarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="w-conc"/></marker></defs><style>@media(max-width:860px) and (orientation:portrait){text{font-size:20px!important}.t-small{font-size:20px!important}.t-mid{font-size:24px!important}.t-big{font-size:28px!important}}</style></svg>
+    </div><div class="m-only"><svg viewBox="0 0 350 170" role="img" aria-label="REGRESSÃO INFINITA"><path d="M20,56 V128" fill="none" stroke="var(--dif)" stroke-width="1.8"/><text x="12" y="22" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink-2)" letter-spacing="0.06em">REGRESSÃO INFINITA</text><path d="M12,36 H338" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text x="40" y="60" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">1 · TRIBUNAL GUARDA</text><text x="40" y="80" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">2 · Quem guarda? · 3 · E se</text><text x="40" y="100" font-size="15.5" font-family="var(--serif, &#x27;Spectral&#x27;, Georgia, serif)" fill="var(--ink-2)" font-style="italic">errar?</text><path d="M40,118 H338" fill="none" stroke="var(--grid-major)" stroke-width="0.9"/><text x="40" y="132" font-size="15.5" font-family="var(--sans, &#x27;Archivo&#x27;, system-ui, sans-serif)" font-weight="600" fill="var(--ink)" letter-spacing="0.06em">VOLTA</text><circle cx="20" cy="56" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/><circle cx="20" cy="128" r="5" fill="var(--paper)" stroke="var(--dif)" stroke-width="1.8"/></svg></div><figcaption style="position:static;border-top:1.5px solid var(--ink);display:flex;justify-content:space-between;gap:10px;padding:8px 12px;background:var(--paper);font:10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)"><span>Fig. 6 · Regressão infinita</span></figcaption>
+  </figure>
+  <p class="prosa">A objeção final é sobre a <strong>guarda da Constituição</strong>: <strong>quem deverá ser o guarda do guarda?</strong> E se o <strong>guarda do guarda errar</strong>, quem será o guarda do guarda do guarda? E assim por diante.</p>
+  <p class="prosa">Cada instância de fiscalização pode suscitar outra pergunta: quem controla o próprio controlador? A regressão evidencia que nenhum desenho institucional elimina o risco de erro; a resposta depende das competências, dos procedimentos e dos mecanismos de responsabilização.</p>
+  <p class="prosa">A questão institucional permanece: quem deve ser encarregado de <strong>dar a última palavra</strong> em assuntos constitucionais? Que diga o que pode e o que não pode? Ao fim e ao cabo, está-se decidindo <strong>quem pode errar por último</strong>...</p>
+  <div class="chave"><span class="label">Sem solução institucional definitiva</span>A escolha institucional distribui o risco de erro: qual órgão pode encerrar a controvérsia, sob quais regras e com que formas de controle democrático?</div>
+
+</div>
+
+<!-- ============ 09 · RESUMO ============ -->
+<section class="chapter" aria-labelledby="c21">
+  <span class="num" aria-hidden="true">21</span>
+  <h2 id="c21">Resumo: duas teses lado a lado</h2>
+  <p class="lede">O debate inteiro, reduzido a seis linhas comparáveis.</p>
+</section>
+<div class="wide">
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Quadro comparativo Kelsen x Schmitt">
+  <table class="compare">
+    <thead><tr><th scope="col"><span class="label">Critério</span></th><th scope="col" class="conc">Kelsen</th><th scope="col" class="dif">Schmitt</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Quem deve guardar</th><td>Um Tribunal Constitucional independente</td><td>O chefe de Estado</td></tr>
+      <tr><th scope="row">Conceito de jurisdição</th><td>Toda jurisdição tem componente político, diferença de grau</td><td>Jurisdição exige norma clara; conteúdo controverso não é jurisdição</td></tr>
+      <tr><th scope="row">Argumento-chave</th><td>Nenhum órgão fiscaliza a si mesmo</td><td>“Decisionismo”: decisão sem fundamento racional é vontade, não direito</td></tr>
+      <tr><th scope="row">Sobre a neutralidade</th><td>Um tribunal pode ser tão neutro quanto o chefe de Estado</td><td>Só o chefe de Estado está acima do antagonismo pluralista</td></tr>
+      <tr><th scope="row">Sobre a legitimidade democrática</th><td>Nada impede um tribunal democraticamente estruturado</td><td>“Aristocracia de toga”: juízes não são eleitos</td></tr>
+      <tr><th scope="row">Alvo da crítica</th><td>O “princípio monárquico” / poder neutro do monarca</td><td>A jurisdição constitucional como contradição em termos</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <dl class="termos">
+    <dt>Legislador negativo</dt><dd>Função do Tribunal Constitucional segundo Kelsen: invalida normas incompatíveis com a Constituição, mas não cria normas novas. </dd>
+    <dt>Princípio monárquico</dt><dd>Nome que Kelsen dá à tentativa, na monarquia constitucional, de manter o poder do rei ao máximo: a doutrina do “poder neutro do monarca”. </dd>
+    <dt>Decisionismo</dt><dd>Para Schmitt, modelo de decisão baseado apenas nas inclinações subjetivas de quem decide: puramente volitivo, alheio à racionalidade. </dd>
+    <dt>Fundamentação (Alexy)</dt><dd>Modelo que combate o decisionismo: obrigação de quem decide de fornecer argumentos racionais para a ponderação. </dd>
+    <dt>Aristocracia de toga</dt><dd>Crítica de Schmitt: entregar a guarda da Constituição a juristas de carreira não eleitos. </dd>
+    <dt>Ato administrativo complexo</dt><dd>Nomeação dos Ministros do STF: indicação do Presidente + sabatina e aprovação por maioria absoluta do Senado. </dd>
+    <dt>Contramajoritário</dt><dd>Justificativa contemporânea para o tribunal constitucional: proteger minorias contra a “tirania” das maiorias. </dd>
+  </dl>
+</div>
+
+<!-- ============ 10 · TESTE ============ -->
+<section class="chapter" aria-labelledby="recap"><span class="num" aria-hidden="true">↺</span><h2 id="recap">Recupere sem olhar</h2><p class="lede">Responda antes de abrir cada resposta.</p></section>
 <div class="wide">
 <!-- REF · COPY  Recap: the chave is the roteiro in one breath. The quiz holds the reader brief traps, one item each; every answer starts Sim or Não and gives the reason in one or two sentences.
 REF · DONT  No "Prática autoral", no "Critério de treino", no score thresholds, no prose summary of the lesson (F-019, F-021). -->
-<div class="chave"><span class="label">O roteiro</span>Objeto, parâmetro, vínculo, controlador e via. A inconstitucionalidade é uma relação normativa entre o ato e a norma que o mede, e traz uma sanção para o ato incompatível.</div><div class="quiz">
+<p class="label">Fundamentos do controle</p>
+<div class="chave"><span class="label">O roteiro</span>Objeto, parâmetro, vínculo, controlador e via. A inconstitucionalidade é uma relação normativa entre o ato e a norma que o mede, e traz uma sanção para o ato incompatível.</div>
+<div class="quiz">
 <details><summary>Numa Constituição alterável por maioria simples, uma lei ordinária posterior contraria uma norma constitucional. Há inconstitucionalidade?</summary><p>Não. Sem rigidez não há distinção formal entre a norma que mede e a norma medida: a lei posterior revoga a norma anterior naquilo em que a contradiz.</p></details>
 <details><summary>Num município sem lei sobre reuniões, o juiz garante uma passeata aplicando diretamente o art. 5º, XVI. Isso é controle de constitucionalidade?</summary><p>Não. É jurisdição constitucional direta: a Constituição resolve sozinha a situação. Haveria controle se o juiz precisasse afastar uma lei para chegar ao mesmo resultado.</p></details>
 <details><summary>Uma lei é compatível com a Constituição, mas contraria tratado de direitos humanos aprovado sem o rito do art. 5º, § 3º. Que controle orienta a análise?</summary><p>O controle de convencionalidade. Pelo RE 466.343, esse tratado é supralegal: está acima da lei e abaixo da Constituição, e a lei que o contraria deixa de poder ser aplicada.</p></details>
 <details><summary>A lei contrariada é municipal. Cabe ação direta de inconstitucionalidade no STF?</summary><p>Não. O art. 102, I, <em>a</em>, só admite a ação contra lei ou ato normativo federal ou estadual. A lei municipal pode ser afastada por qualquer juiz no caso concreto, ou atacada em tese no Tribunal de Justiça, com a Constituição Estadual como parâmetro (art. 125, § 2º).</p></details>
-</div></div>
+</div>
+<p class="label">Pressupostos do controle</p>
+<div class="chave"><span class="label">Roteiro</span>Qual norma está em exame? Qual texto constitucional serve de parâmetro? Qual é o procedimento próprio de reforma? Que órgão pode decidir a questão?</div>
+<div class="quiz">
+<details><summary>Uma Constituição é superior às leis, mas sua reforma segue o mesmo procedimento da legislação comum. Qual pressuposto do controle falta?</summary><p>Falta rigidez. Supremacia define a posição hierárquica; rigidez exige um procedimento próprio e mais exigente para reformar a Constituição.</p></details>
+<details><summary>Uma Constituição rígida pode ser alterada por emenda ou é imutável?</summary><p>Pode ser alterada pelo procedimento do art. 60, respeitados seus requisitos e limites. Rigidez não significa imutabilidade.</p></details>
+<details><summary>Juízes ordinários podem examinar leis em casos concretos e o STF recebe ações concentradas. Só o STF pode controlar?</summary><p>Não. O sistema brasileiro combina o controle difuso nos processos judiciais com ações concentradas de competência do STF.</p></details>
+<details><summary>No RE 197.917, qual era o objeto e qual era o parâmetro? A presença dos três pressupostos, por si só, prova que a norma municipal era inconstitucional?</summary><p>O objeto era o parágrafo único do art. 6º da Lei Orgânica nº 226/1990; o parâmetro era o art. 29, IV, da Constituição em sua redação original. Os pressupostos indicam que o controle pode ocorrer. A incompatibilidade depende do exame da norma diante do parâmetro, como decidiu o STF no caso.</p></details>
+</div>
+<p class="label">Guarda da Constituição</p>
+<div class="quiz">
+<details><summary>Como distinguir a guarda atribuída ao STF do controle difuso?</summary><p>O art. 102 atribui ao <strong>STF</strong> a guarda precípua da Constituição; isso não elimina o controle difuso por juízes e tribunais, que podem afastar a aplicação de norma inconstitucional em casos concretos.</p></details>
+<details><summary>Por que Kelsen rejeitava o monarca como guardião da Constituição?</summary><p>O controlador não deve ser um dos órgãos cujos atos deve controlar. Kelsen rejeitava o princípio monárquico do poder neutro porque a posição do chefe de Estado não o tornava efetivamente independente dos conflitos políticos.</p></details>
+<details><summary>Por que Schmitt nega que a jurisdição constitucional seja jurisdição “autêntica”?</summary><p>Para Schmitt, jurisdição exige normas de conteúdo suficientemente claro para subsumir fatos. A jurisdição constitucional envolveria escolher o sentido de normas controvertidas, atividade que ele considerava política.</p></details>
+<details><summary>Como Kelsen responde à objeção de que jurisdição constitucional é “política demais”?</summary><p>A diferença entre o caráter político da legislação e da jurisdição é apenas <strong>quantitativa</strong>. Toda controvérsia jurídica possui também uma dimensão política; isso, por si só, não descaracteriza a jurisdição.</p></details>
+<details><summary>O que é “decisionismo” para Schmitt, e o que o combate?</summary><p>Um modelo de decisão pela vontade subjetiva de quem decide, sem racionalidade. É combatido pelo modelo de <strong>“fundamentação”</strong> de Robert Alexy: decidir com razões públicas e argumentos racionalmente demonstráveis.</p></details>
+<details><summary>No Brasil, quem nomeia os Ministros do STF, e por quanto tempo eles ficam no cargo?</summary><p>Indicação exclusiva do <strong>Presidente da República</strong>, após <strong>sabatina e aprovação por maioria absoluta do Senado</strong>: um ato administrativo complexo. O cargo é <strong>vitalício</strong>, sujeito à aposentadoria compulsória aos 75 anos.</p></details>
+</div>
+</div>
 
-<nav class="endnav" aria-label="Aulas vizinhas"><a href="index.html"><span>← Aula anterior</span>Início do curso</a><a href="aula-02.html" style="text-align:right"><span>Aula seguinte →</span>Pressupostos do controle</a></nav><script src="assets/controle.js?v=f3b058afd3"></script>
+<nav class="endnav" aria-label="Aulas vizinhas">
+  <a href="index.html"><span>← Aula anterior</span>Início do curso</a>
+  <a href="aula-04.html" style="text-align:right"><span>Aula 2 →</span>Bloco de constitucionalidade e tratados</a>
+</nav><script src="assets/controle.js?v=f3b058afd3"></script>
 
 <!-- REF · COPY  Sourcing lives here (hidden) and in the private ledger, never on the page (E3). Keep the data-src spans in step with the data-slides attributes on the steps. -->
 <div hidden aria-hidden="true" class="source-archive"><span class="src" hidden data-src="Slides 2–3"></span>
 <span class="src" hidden data-src="Slides 4–5"></span>
 <span class="src" hidden data-src="Slides 6–7"></span>
 <details class="provenance" hidden><summary>Fontes e limites desta página</summary><p>Base: digesto visual dos slides do Prof. Dr. Marcelo Schenk Duque para DIR03027, UFRGS, 2026/2. Os números de slides indicam a origem das ideias e elementos visuais. Os diagramas são reconstruções editoriais próprias, criadas a partir das descrições do digesto; não reproduzem as imagens originais.</p><p>As explicações que extrapolam o texto literal são identificadas como leitura ou interpretação. Esta página não substitui a consulta aos slides integrais ou à bibliografia da disciplina.</p></details></div>
+<div hidden aria-hidden="true" class="source-archive">
+    <span class="src" hidden data-src="Slides 2–8"></span>
+    <span class="src" hidden data-src="Lenza, Direito Constitucional Esquematizado, § 6.1.1 e § 6.1.4.2"></span>
+    <span class="src" hidden data-src="Luís Roberto Barroso, O Controle de Constitucionalidade no Direito Brasileiro, cap. I, PDF pp. 20–21"></span>
+    <span class="src" hidden data-src="Mendes e Branco, Curso de Direito Constitucional, PDF 1860–1867"></span>
+    <span class="src" hidden data-src="Constituição Federal de 1988, arts. 29, IV (redação original), 60, §§ 2º e 4º, 65, caput, e 66, § 1º"></span>
+    <span class="src" hidden data-src="STF, RE 197.917/SP, processo 1631538, relatório e dispositivo: https://portal.stf.jus.br/processos/detalhe.asp?incidente=1631538"></span>
+    <details class="provenance" hidden><summary>Fontes e limites desta página</summary><p>As afirmações sobre supremacia, rigidez, modelos de controle e o caso de Mira Estrela foram conferidas nas leituras da aula, nos dispositivos constitucionais citados e no registro oficial do RE 197.917/SP.</p></details>
+  </div>
+<details class="provenance" hidden lang="pt-BR"><summary>Fontes e limites desta página</summary>
+  <p>Base de conteúdo: digest visual da aula sobre Natureza do Tribunal Constitucional, slides 2–26. Os rótulos internos associados a cada bloco identificam o recorte temático que sustenta a exposição. A pirâmide, os retratos esquemáticos, as rodadas Kelsen–Schmitt e as figuras finais são reconstruções editoriais; não reproduzem as imagens originais.</p>
+  <p>Qualificação doutrinária acrescentada: em Kelsen, a força vinculante da Constituição depende de mecanismo capaz de anular os atos incompatíveis; punir o agente sem retirar o ato do ordenamento não basta.</p>
+</details>
 <script src="../../assets/offline.js" defer></script>
 <script src="../../assets/highlight.js" defer></script>
 <script src="../../assets/highlight-panel.js" defer></script>
