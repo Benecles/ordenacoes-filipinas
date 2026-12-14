@@ -1,6 +1,6 @@
 {
-"version":"049bbd385620",
-"bytes":79596128,
+"version":"7f020a971062",
+"bytes":79597342,
 "reader":296,
 "files":[
 "assets/backstage-egg.js",
@@ -1524,7 +1524,7 @@
 "assets/offline.js":"d0c763a9eb",
 "assets/plate.css":"b064b71b4f",
 "assets/search-index.json":"18dfa90a59",
-"assets/search-prose.json":"f5c7742ad0",
+"assets/search-prose.json":"df4c4f835f",
 "assets/study-deck.js":"880f4ec2bf",
 "assets/theme-toggle.js":"4a98d3aa29",
 "assets/turn.js":"7819d1d228",
@@ -1738,7 +1738,7 @@
 "courses/teoria-do-delito/unidade-03.html":"0a8f51b072",
 "courses/teoria-do-delito/unidade-04-aplicacoes.html":"4a3c690851",
 "courses/teoria-do-delito/unidade-04-dolo.html":"220a552bae",
-"courses/teoria-do-delito/unidade-04.html":"391251b6c9",
+"courses/teoria-do-delito/unidade-04.html":"2fd402d23d",
 "courses/teoria-do-delito/unidade-05-fronteiras.html":"6418e7f802",
 "courses/teoria-do-delito/unidade-05.html":"1eaf87f565",
 "courses/teoria-do-delito/unidade-06-omissao.html":"a23956f962",
