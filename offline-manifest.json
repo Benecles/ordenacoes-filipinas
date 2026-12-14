@@ -1,6 +1,6 @@
 {
-"version":"54b5bdf895ba",
-"bytes":79586267,
+"version":"6474b8dc6df7",
+"bytes":79596263,
 "reader":296,
 "files":[
 "assets/backstage-egg.js",
@@ -1523,8 +1523,8 @@
 "assets/motion.js":"81dbcb664c",
 "assets/offline.js":"d0c763a9eb",
 "assets/plate.css":"b064b71b4f",
-"assets/search-index.json":"01fd71555a",
-"assets/search-prose.json":"054ff86bf0",
+"assets/search-index.json":"c5c4aa60e0",
+"assets/search-prose.json":"98d545df42",
 "assets/study-deck.js":"880f4ec2bf",
 "assets/theme-toggle.js":"4a98d3aa29",
 "assets/turn.js":"7819d1d228",
@@ -1701,7 +1701,7 @@
 "courses/processo-civil-i/aula-12.html":"bb6465b79e",
 "courses/processo-civil-i/aula-13.html":"7ceda6acae",
 "courses/processo-civil-i/aula-14.html":"caf657208e",
-"courses/processo-civil-i/aula-15.html":"a6af20c6bf",
+"courses/processo-civil-i/aula-15.html":"726352ab3e",
 "courses/processo-civil-i/aula-16.html":"46694dd8c8",
 "courses/processo-civil-i/aula-17.html":"99d730929e",
 "courses/processo-civil-i/aula-18.html":"9a764c9e41",
