@@ -5,65 +5,270 @@
 <script>(function(){var k='ordenacoes-theme',r=document.documentElement;try{if(localStorage.getItem(k)==='dark')r.dataset.theme='dark'}catch(e){}document.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.theme-toggle');if(!b)return;function sync(){var d=r.dataset.theme==='dark';b.setAttribute('aria-pressed',d)}sync();b.addEventListener('click',function(){var d=r.dataset.theme!=='dark';if(d)r.dataset.theme='dark';else delete r.dataset.theme;try{localStorage.setItem(k,d?'dark':'light')}catch(e){}sync()})})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quando cabe ADPF? · Controle de Constitucionalidade</title>
+<title>Quando cabe uma ADPF? · Controle de Constitucionalidade</title>
 <meta name="description" content="Aula 32 · ADPF: proteção de preceitos fundamentais, subsidiariedade, procedimento e efeitos em situações que não cabem nas demais ações diretas.">
 <link rel="stylesheet" href="assets/controle.css?v=65abbf042f">
+<style>
+/* Aula 32 · o alcance de cada decisão */
+.autos-adpf {margin:34px 0 0}
+.autos-adpf fieldset {min-inline-size:0;border:0;padding:0;margin:0}
+.autos-adpf legend,.plenario-adpf figcaption {font:700 21px/1.25 var(--sans);padding:0;margin:0 0 13px}
+.autos-adpf input {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.autos-adpf label {display:inline-flex;align-items:center;gap:9px;font:600 15px/1.2 var(--sans);padding:10px 14px 10px 0;margin:0 12px 0 0;cursor:pointer;border-bottom:2px solid var(--grid-major)}
+.autos-adpf label::before {content:"";width:11px;height:11px;border:1.5px solid currentColor;border-radius:50%;box-sizing:border-box}
+.autos-adpf input:checked+label {color:var(--dif);border-color:currentColor}
+#pc-arguicao:checked+label {color:var(--conc)}
+.autos-adpf input:checked+label::before {background:currentColor;box-shadow:inset 0 0 0 2px var(--paper)}
+.autos-adpf input:focus-visible+label,.adpf-leitura .term:focus-visible,.prosa .term:focus-visible {outline:2px solid var(--ink);outline-offset:4px}
+.pc-cena {display:grid;grid-template-columns:minmax(0,1.86fr) minmax(235px,1fr);align-items:center;gap:clamp(24px,4vw,60px);margin:6px 0 0}
+.pc-cena svg {display:block;width:100%;height:auto}
+.pc-cena text {fill:var(--ink)}
+.pc-mono {font:500 12px var(--mono);letter-spacing:.06em}
+.pc-serif {font:italic 19px var(--serif)}
+.pc-art {font:650 17px var(--sans)}
+.pc-ilumina {fill:transparent}
+.pc-grampo {stroke:var(--ink-2)}
+.pc-fio {stroke:none}
+#pc-cobranca:checked~.pc-cena .f0 .pc-ilumina {fill:var(--dif-wash)}
+#pc-cobranca:checked~.pc-cena .f0 :is(.pc-grampo,.pc-fio) {stroke:var(--dif)}
+#pc-cobranca:checked~.pc-cena :is(.f1,.f2) {opacity:.62}
+#pc-arguicao:checked~.pc-cena .pc-ilumina {fill:var(--conc-wash)}
+#pc-arguicao:checked~.pc-cena :is(.pc-grampo,.pc-fio) {stroke:var(--conc)}
+@media(prefers-reduced-motion:no-preference){.pc-cena .folha,.pc-ilumina,.pc-grampo,.pc-fio{transition:fill .18s,stroke .18s,opacity .18s}}
+.pc-estados {display:grid}
+.pc-estados>div {grid-area:1/1;align-self:center}
+.pc-estados h2 {font:710 clamp(22px,2.15vw,31px)/1.12 var(--sans);letter-spacing:-.02em;margin:0 0 11px;color:var(--dif)}
+.pc-estados .pc-adpf h2 {color:var(--conc)}
+.pc-estados p {font-size:18px;line-height:1.5;margin:0;max-width:39ch}
+#pc-cobranca:checked~.pc-cena .pc-adpf,#pc-arguicao:checked~.pc-cena .pc-cob {visibility:hidden}
+.autos-adpf figcaption {font:400 14px/1.5 var(--sans);color:var(--ink-2);max-width:74ch;margin:0}
+.adpf-leitura {display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);gap:clamp(32px,6vw,92px);align-items:start}
+.adpf-leitura .prosa {width:100%;min-width:0;margin-inline:0}
+.adpf-leitura+.prosa {max-width:67ch}
+.adpf-margem,.plenario-adpf {font:400 16px/1.5 var(--sans);border-top:2px solid var(--ink);color:var(--ink-2);padding:13px 0 0;margin:5px 0 20px}
+.adpf-margem .label,.plenario-adpf figcaption {color:var(--ink)}
+.adpf-margem p,.plenario-adpf p {margin:9px 0 12px}
+.adpf-margem a {color:var(--conc);text-underline-offset:.19em}
+.prosa a,.fluxo a,.julgado a {text-decoration-thickness:1px;text-underline-offset:.2em}
+.adpf-leitura .prosa:last-child{max-width:none}
+.prosa .term,.fluxo .term {text-decoration:underline dotted var(--ink-2) 1.5px;text-underline-offset:.22em;cursor:help;position:relative}
+:is(.prosa,.fluxo) .term:is(:hover,:focus,.open):not(.fechado)::after {content:attr(data-def);position:absolute;left:0;top:calc(100% + 8px);z-index:5;width:max-content;max-width:29ch;padding:10px 12px;background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--grid-major);font:400 16px/1.45 var(--serif);letter-spacing:0;white-space:normal}
+.plenario-adpf dl,.plenario-adpf dd {margin:0}
+.plenario-adpf dl>div {padding:14px 0;border-top:1px solid var(--grid-major)}
+.plenario-adpf dt {font:650 15px/1.35 var(--sans);color:var(--ink)}
+.plenario-adpf dd {font-size:15px}
+.plenario-adpf small {display:inline-block;font:12px var(--mono);margin-left:4px}
+.bancada {display:flex;gap:4px;margin:10px 0;max-width:290px}
+.bancada i {height:19px;flex:1;border:1.3px solid var(--ink-2);border-radius:40% 40% 2px 2px;position:relative}
+.bancada i::after {content:"";position:absolute;left:1px;right:1px;bottom:3px;border-bottom:1px solid var(--grid-major)}
+.votos i:nth-child(-n+6),.oito i:nth-child(-n+8) {background:var(--conc);border-color:var(--conc)}
+.presenca i:nth-child(-n+8) {background:repeating-linear-gradient(135deg,var(--ink-2) 0 1.3px,transparent 1.3px 4px);border-color:var(--ink)}
+@media(max-width:800px) and (orientation:portrait){.pc-cena,.adpf-leitura{display:block}.pc-cena svg{max-width:630px}.pc-estados{margin:8px 0 14px}.adpf-margem,.plenario-adpf{margin:18px 0 27px;max-width:52ch}.autos-adpf label{padding-right:4px;margin-right:8px}.prosa .term:is(:hover,:focus,.open):not(.fechado)::after,.fluxo .term:is(:hover,:focus,.open):not(.fechado)::after{position:fixed;left:16px;right:16px;top:auto;bottom:16px;max-width:none;width:auto}}
+@media print{.autos-adpf label{display:none}.pc-estados{display:block}.pc-estados>div{visibility:visible!important;margin-bottom:10px}.adpf-leitura .term::after{display:none}.julgado,.plenario-adpf{break-inside:avoid}}
+
+.hero .titleblock {color:var(--ink)}
+</style>
 </head>
 <body>
 <nav class="topbar"><a href="index.html">← Controle de Constitucionalidade</a><span>Aula 32 de 36</span><button class="theme-toggle" type="button" aria-pressed="false" title="Alternar modo noite"><span class="tt-track" aria-hidden="true"><span class="tt-knob"></span></span><span class="tt-label">Modo noite</span></button></nav>
 <header class="hero">
   <div class="kicker label"><span>Programa · VI.4 Arguição de descumprimento de preceito fundamental</span><span>UFRGS · DIR03027 · 2026/2</span></div>
-  <h1><span class="split">Quando a Constituição</span><span class="split">precisa de uma via residual?</span></h1>
-  <p class="deck">A ADPF protege preceitos fundamentais contra atos do poder público. Sua amplitude alcança situações que outras ações diretas não resolvem, mas a subsidiariedade exige verificar se existe outro meio capaz de encerrar a controvérsia constitucional.</p>
-  <svg class="hero-fork figkit" viewBox="0 0 1080 150" role="img" aria-label="Três caixas marcadas, ato do poder público, lesão a preceito fundamental e nenhum outro meio eficaz, e o carimbo ADPF"><rect x="20" y="69" width="20" height="20" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><path d="M24 79 l5 6 l10 -14" style="fill:none;stroke:var(--ink);stroke-width:2.2"/><text x="52" y="84" style="font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;fill:var(--ink)">ato do poder público</text><rect x="320" y="69" width="20" height="20" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><path d="M324 79 l5 6 l10 -14" style="fill:none;stroke:var(--ink);stroke-width:2.2"/><text x="352" y="84" style="font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;fill:var(--ink)">lesão a preceito fundamental</text><rect x="620" y="69" width="20" height="20" style="fill:none;stroke:var(--ink);stroke-width:1.4"/><path d="M624 79 l5 6 l10 -14" style="fill:none;stroke:var(--ink);stroke-width:2.2"/><text x="652" y="84" style="font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;fill:var(--ink)">nenhum outro meio eficaz</text><g transform="rotate(-5 990 80)"><rect x="956.8" y="62" width="66.4" height="34" rx="3" style="fill:none;stroke:var(--dif);stroke-width:2"/><text x="990" y="86" text-anchor="middle" style="font-family:var(--mono);font-size:15px;font-weight:700;letter-spacing:.1em;fill:var(--dif)">ADPF</text></g><text x="20" y="130" style="font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.08em;fill:var(--conc)">SUBSIDIARIEDADE: FALTA QUALQUER CAIXA, A VIA É OUTRA</text></svg>
+  <h1><span class="split">Quando cabe</span> <span class="split">uma ADPF?</span></h1>
+  <p class="deck">No Pará, uma regra de reajuste de salários reaparecia em muitas ações. O que a arguição de descumprimento de preceito fundamental podia resolver de uma só vez?</p>
+  <figure class="autos-adpf" data-genre="instrumento" data-does="alternar · o leitor compara o alcance de uma cobrança com o da decisão sobre o regulamento comum">
+    <fieldset>
+      <legend>O que se decide em cada processo?</legend>
+      <input type="radio" name="alcance" id="pc-cobranca" checked><label for="pc-cobranca">Uma cobrança</label>
+      <input type="radio" name="alcance" id="pc-arguicao"><label for="pc-arguicao">A ADPF 33</label>
+      <div class="pc-cena">
+        <svg viewBox="0 0 660 268" role="img" aria-label="Três processos de cobrança citam o mesmo artigo do regulamento do Idesp. A seleção muda o destaque de uma folha para a regra comum às três.">
+          <g transform="translate(16 39) rotate(-3 95 99)" class="folha f0">
+        <path d="M2 12Q1 5 9 5H70L79 14H188L195 20V212H2Z" fill="var(--paper-2)" stroke="var(--ink-2)" stroke-width="1.25"/>
+        <path d="M9 8L165 8L187 31V205H9Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
+        <path d="M164 9V32H186" stroke="var(--ink)" fill="var(--paper-2)" stroke-width="1.2"/>
+        <path d="M22 10v194M32 48H165M32 181H165" stroke="var(--grid-major)" fill="none"/>
+        <circle cx="16" cy="68" r="2.5" fill="var(--ink-2)"/><circle cx="16" cy="150" r="2.5" fill="var(--ink-2)"/>
+        <text x="33" y="33" class="pc-mono">COBRANÇA A</text>
+        <text x="33" y="72" class="pc-serif">Vencimentos</text>
+        <path d="M33 84h114m-114 8h94M33 139h108m-108 9h86" stroke="var(--ink-2)" stroke-width="1.15"/>
+        <path class="pc-ilumina" d="M29 103l144 -2v26l-144 1z"/>
+        <text x="34" y="121" class="pc-art">Idesp · art. 34</text>
+        <path d="M85 179q23 -27 16 -10t12 3q15 -17 8 0t20 -3l23 -1" stroke="var(--ink-2)" stroke-width="1.45" fill="none"/>
+        <path class="pc-fio" d="M31 130Q92 127 171 128" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path class="pc-grampo" d="M47 17V5q0 -10 -7 -10q-7 0 -7 10v17q0 10 6 10q5 0 5 -8V6" stroke-width="3.1" fill="none" stroke-linecap="round" transform="translate(63 -3) scale(.76)"/>
+    </g><g transform="translate(231 24) rotate(1.4 95 99)" class="folha f1">
+        <path d="M2 12Q1 5 9 5H70L79 14H188L195 20V212H2Z" fill="var(--paper-2)" stroke="var(--ink-2)" stroke-width="1.25"/>
+        <path d="M9 8L165 8L187 31V205H9Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
+        <path d="M164 9V32H186" stroke="var(--ink)" fill="var(--paper-2)" stroke-width="1.2"/>
+        <path d="M22 10v194M32 48H165M32 181H165" stroke="var(--grid-major)" fill="none"/>
+        <circle cx="16" cy="68" r="2.5" fill="var(--ink-2)"/><circle cx="16" cy="150" r="2.5" fill="var(--ink-2)"/>
+        <text x="33" y="33" class="pc-mono">COBRANÇA B</text>
+        <text x="33" y="72" class="pc-serif">Vencimentos</text>
+        <path d="M33 84h114m-114 8h108M33 139h108m-108 9h104" stroke="var(--ink-2)" stroke-width="1.15"/>
+        <path class="pc-ilumina" d="M29 103l144 -2v26l-144 1z"/>
+        <text x="34" y="121" class="pc-art">Idesp · art. 34</text>
+        <path d="M85 179q23 -27 16 -10t12 3q15 -17 8 0t20 -3l23 -1" stroke="var(--ink-2)" stroke-width="1.45" fill="none"/>
+        <path class="pc-fio" d="M31 130Q92 127 171 128" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path class="pc-grampo" d="M47 17V5q0 -10 -7 -10q-7 0 -7 10v17q0 10 6 10q5 0 5 -8V6" stroke-width="3.1" fill="none" stroke-linecap="round" transform="translate(63 -3) scale(.76)"/>
+    </g><g transform="translate(446 36) rotate(3 95 99)" class="folha f2">
+        <path d="M2 12Q1 5 9 5H70L79 14H188L195 20V212H2Z" fill="var(--paper-2)" stroke="var(--ink-2)" stroke-width="1.25"/>
+        <path d="M9 8L165 8L187 31V205H9Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
+        <path d="M164 9V32H186" stroke="var(--ink)" fill="var(--paper-2)" stroke-width="1.2"/>
+        <path d="M22 10v194M32 48H165M32 181H165" stroke="var(--grid-major)" fill="none"/>
+        <circle cx="16" cy="68" r="2.5" fill="var(--ink-2)"/><circle cx="16" cy="150" r="2.5" fill="var(--ink-2)"/>
+        <text x="33" y="33" class="pc-mono">COBRANÇA C</text>
+        <text x="33" y="72" class="pc-serif">Vencimentos</text>
+        <path d="M33 84h114m-114 8h72M33 139h108m-108 9h97" stroke="var(--ink-2)" stroke-width="1.15"/>
+        <path class="pc-ilumina" d="M29 103l144 -2v26l-144 1z"/>
+        <text x="34" y="121" class="pc-art">Idesp · art. 34</text>
+        <path d="M85 179q23 -27 16 -10t12 3q15 -17 8 0t20 -3l23 -1" stroke="var(--ink-2)" stroke-width="1.45" fill="none"/>
+        <path class="pc-fio" d="M31 130Q92 127 171 128" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path class="pc-grampo" d="M47 17V5q0 -10 -7 -10q-7 0 -7 10v17q0 10 6 10q5 0 5 -8V6" stroke-width="3.1" fill="none" stroke-linecap="round" transform="translate(63 -3) scale(.76)"/>
+    </g>
+        </svg>
+        <div class="pc-estados" aria-live="polite">
+          <div class="pc-cob"><h2>As parcelas de um servidor</h2><p>O juiz apura o período trabalhado e decide se aquele servidor tem diferenças a receber. Os demais processos seguem seus próprios caminhos.</p></div>
+          <div class="pc-adpf"><h2>A regra usada em todas as cobranças</h2><p>O Supremo decide se o reajuste do art. 34 subsiste depois de 1988. Cada juiz aplica essa resposta às parcelas discutidas em seus autos.</p></div>
+        </div>
+      </div>
+    </fieldset>
+    <figcaption>As três folhas representam cobranças distintas fundadas no mesmo regulamento de pessoal.</figcaption>
+  </figure>
   <div class="titleblock label" role="list">
-    <div role="listitem">Leitura<b>≈ 9 min</b></div>
+    <div role="listitem">Leitura<b>≈ 15 min</b></div>
     <div role="listitem">Antes<b>Aula 31 · ADO e MI</b></div>
     <div role="listitem">Depois<b>Aula 33 · Intervenção</b></div>
     <div role="listitem">Questão<b>Há outra via eficaz?</b></div>
   </div>
 </header>
 
-<section class="chapter" aria-labelledby="c1"><span class="num" aria-hidden="true">01</span><h2 id="c1">O que a ADPF protege, e contra o quê</h2><p class="lede">O nome da ação reúne seu foco e sua finalidade: evitar ou reparar lesão a um preceito fundamental provocada por ato do poder público.</p></section>
+<section class="chapter" aria-labelledby="c1"><span class="num" aria-hidden="true">01</span><h2 id="c1">O regulamento de uma autarquia extinta</h2><p class="lede">Em 1999, o Pará extinguiu um instituto de pesquisa. Anos depois, ainda se discutia quanto o Estado devia pagar aos antigos servidores.</p></section>
 <div class="wide">
-  <div class="chave"><span class="label">Pergunta de cabimento</span>Há ato do poder público, lesão ou ameaça direta a um preceito fundamental e falta de outro meio eficaz para resolver a controvérsia? Se algum desses elementos faltar, a ADPF não funciona como ação direta genérica.</div>
+  <div class="adpf-leitura">
+    <div class="prosa">
+      <p>Em 1986, o Instituto de Desenvolvimento Econômico-Social do Pará (Idesp), uma <span class="term" tabindex="0" data-def="Entidade de direito público com personalidade própria, criada por lei para exercer uma função administrativa." aria-description="Entidade de direito público com personalidade própria, criada por lei para exercer uma função administrativa.">autarquia</span> estadual, adotou uma regra de reajuste para os salários de seus servidores. O art. 34 de seu regulamento de pessoal, aprovado pelo Decreto estadual nº 4.307, vinculava a remuneração ao <span class="term" tabindex="0" data-def="Piso nacional de remuneração do trabalho. O caso discute seu uso como medida para reajustar outros salários." aria-description="Piso nacional de remuneração do trabalho. O caso discute seu uso como medida para reajustar outros salários.">salário mínimo</span>. Quando o piso nacional subia, o cálculo dos vencimentos acompanhava a alta.</p>
+      <p>Treze anos depois, a lei que extinguiu o instituto transferiu seus direitos e obrigações ao Estado. Nas <span class="term" tabindex="0" data-def="Processos em que se pede ao juiz que reconheça e imponha o pagamento de uma dívida." aria-description="Processos em que se pede ao juiz que reconheça e imponha o pagamento de uma dívida.">ações de cobrança</span>, o Tribunal de Justiça do Pará continuava a aplicar a regra de 1986. Para o governador, cada reajuste decidido em âmbito federal acabava por definir uma parcela da despesa estadual. Ele levou o problema ao Supremo Tribunal Federal (STF) em uma <strong>arguição de descumprimento de preceito fundamental</strong>, a ADPF 33.</p>
+      <p>Qual era a lesão constitucional? O governador invocou a autonomia dos entes da Federação e a proibição de usar o salário mínimo como índice de reajuste, prevista no art. 7º, IV, da Constituição. A garantia de um piso nacional para o trabalhador e a utilização desse piso para corrigir automaticamente outros salários têm funções distintas. Era essa segunda operação que o regulamento paraense fazia.</p>
+    </div>
+    <aside class="adpf-margem">
+      <span class="label">Nos autos</span>
+      <p>O Estado sucedeu ao Idesp por força da Lei paraense nº 6.211, de 28 de abril de 1999. A sucessão explica por que o governador ainda tinha interesse na questão.</p>
+      <a href="https://portal.stf.jus.br/jurisprudencia/obterInteiroTeor.asp?classe=ADPF&amp;numero=33#page=3">ADPF 33/PA · relatório de Gilmar Mendes</a>
+    </aside>
+  </div>
+  <div class="prosa">
+    <p>O <a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art102">art. 102, § 1º, da Constituição</a> atribui ao Supremo o julgamento da arguição e remete à lei a disciplina do processo. O art. 1º da <a href="https://www.planalto.gov.br/ccivil_03/leis/l9882.htm">Lei nº 9.882/1999</a> permite prevenir uma lesão ou reparar a que já ocorreu. Para saber se o caso cabe nessa via, é preciso separar a conduta estatal que produz a lesão do comando constitucional que a conduta atinge.</p>
+  </div>
   <div class="par">
-    <div class="regra"><span class="label conc">Preceito fundamental</span><p>A Constituição não oferece uma lista fechada. O conceito alcança comandos estruturantes cuja proteção é indispensável à ordem constitucional, como princípios fundamentais, direitos e garantias, repartição federativa e regras de organização dos Poderes. Nem toda divergência sobre qualquer dispositivo constitucional, por si só, vira questão de ADPF: é preciso explicar por que o parâmetro invocado tem essa estatura e como o ato o atinge.</p></div>
-    <div class="excecao"><span class="label">Ato do poder público</span><p>A ação pode alcançar atos normativos e atos concretos, administrativos ou judiciais, quando a controvérsia constitucional se ajusta à sua função. A lei também admite controvérsia relevante sobre lei ou ato normativo federal, estadual ou municipal, inclusive anterior à Constituição de 1988.</p><p>A ADPF não é instrumento para rever qualquer decisão judicial: deve haver lesão constitucional direta e a via precisa superar o filtro da subsidiariedade.</p></div>
+    <div class="regra"><span class="label conc">O ato questionado</span>O governador identificou o dispositivo que regia os vencimentos. As decisões judiciais mostravam que seus efeitos persistiam. Ao pedir uma resposta sobre a regra comum a todos os processos, o Estado pôde formular um pedido que ultrapassava a conta de um servidor.</div>
+    <div class="excecao"><span class="label">O preceito de referência</span>Uma regra tão precisa quanto a do art. 7º, IV, pode exprimir uma escolha fundamental da Constituição. No caso, a vinculação dos salários também comprometia a autonomia estadual. A explicação de como isso ocorria dava sentido à invocação do princípio federativo.</div>
+  </div>
+  <div class="adpf-leitura">
+    <div class="prosa">
+      <p>Por que a lei usa a palavra <em>preceito</em>? Se só coubessem princípios de formulação ampla, ficaria de fora a regra específica pela qual a Constituição os realiza. Gilmar Mendes e Paulo Gonet Branco chamam a atenção para a relação entre o princípio e as disposições que lhe dão conteúdo. Luís Roberto Barroso inclui nesse núcleo os fundamentos e objetivos da República, os direitos fundamentais, as cláusulas pétreas e as normas que delas decorrem diretamente. A enumeração orienta a análise. Em cada processo, o autor ainda precisa mostrar a função do preceito invocado e a maneira pela qual o poder público o atingiu.</p>
+    </div>
+    <aside class="adpf-margem">
+      <span class="label">Leituras da disciplina</span>
+      <p>Luís Roberto Barroso, <cite>O controle de constitucionalidade no direito brasileiro</cite> (2012), capítulo sobre a ADPF, item 3.1.1.</p>
+      <p>Gilmar Mendes e Paulo Gonet Branco, <cite>Curso de direito constitucional</cite> (2023), cap. 10, IX, item 4.1.</p>
+    </aside>
   </div>
 </div>
 
-<section class="chapter" aria-labelledby="c2"><span class="num conc" aria-hidden="true">02</span><h2 id="c2">O teste de subsidiariedade</h2><p class="lede">A existência de outro processo não encerra a análise. O que importa é saber se há um meio capaz de produzir, com alcance e tempo adequados, a solução constitucional necessária.</p></section>
+<section class="chapter" aria-labelledby="c2"><span class="num conc" aria-hidden="true">02</span><h2 id="c2">Por que os recursos em curso não bastavam?</h2><p class="lede">Já havia juízes examinando os vencimentos. Uma vitória do Estado em um deles alcançaria os demais?</p></section>
 <div class="wide">
-  <ol class="fluxo">
-    <li class="conc"><b>Identifique o ato e o preceito</b>Descreva a conduta estatal, o comando ameaçado ou violado e o vínculo direto entre os dois. A inicial deve formular pedido claro e trazer elementos que sustentem a alegação.</li>
-    <li><b>Confira se outra ação direta cobre o caso</b>Lei federal ou estadual posterior a 1988 pode, conforme o pedido e o parâmetro, ser questionada em ADI. Lei municipal não é objeto de ADI no STF diretamente perante a Constituição Federal; norma anterior a 1988 é examinada sob a questão de recepção, não como inconstitucionalidade superveniente.</li>
-    <li class="dif"><b>Meça a eficácia da alternativa</b>Pergunte se outro meio consegue resolver a controvérsia constitucional relevante de modo amplo, geral e imediato. A mera existência de ações individuais, recursos ou instrumentos em tese não barra automaticamente a ADPF; mas uma via alternativa apta a entregar a solução necessária impede seu uso residual.</li>
-    <li class="conc"><b>Confirme a legitimidade</b>Podem propor ADPF os mesmos legitimados do art. 103 da Constituição, observada, para os legitimados especiais, a relação temática exigida. A pessoa diretamente atingida não ajuíza ADPF individualmente; pode apresentar pedido ao Procurador-Geral da República, que avalia se o leva ao STF.</li>
-  </ol>
-  <p class="note">O teste é se há outro instrumento eficaz para resolver esta controvérsia constitucional com a abrangência necessária, e não a mera existência de algum processo. A ADPF pode funcionar como rota residual, sem se tornar substituto universal das ações ordinárias ou dos recursos.</p>
-</div>
-
-<section class="chapter" aria-labelledby="c3"><span class="num mix" aria-hidden="true">03</span><h2 id="c3">Do pedido à decisão</h2><p class="lede">A ADPF segue o processo objetivo, mas a lei permite que a Corte proteja a situação enquanto prepara a resposta final.</p></section>
-<div class="wide">
-  <ol class="fluxo">
-    <li class="conc"><b>Formule o pedido e a controvérsia</b>A petição identifica o preceito, o ato questionado, a lesão ou ameaça, os elementos de prova e a providência buscada. Na modalidade incidental, deve demonstrar também a controvérsia constitucional relevante perante o Judiciário.</li>
-    <li><b>O relator instrui o processo</b>O STF pode requisitar informações e dados, ouvir interessados, admitir manifestação de terceiros, convocar audiência pública ou solicitar perícia quando isso ajudar a esclarecer a questão constitucional.</li>
-    <li class="dif"><b>Se necessário, peça medida cautelar</b>Em regra, a cautelar depende de decisão da maioria absoluta. Diante de extrema urgência, perigo de lesão grave ou recesso, o relator pode concedê-la ad referendum do Plenário. A medida pode suspender processos ou efeitos de decisões relacionados ao tema, ressalvada a coisa julgada.</li>
-    <li class="conc"><b>O STF decide com alcance geral</b>O julgamento exige presença de pelo menos dois terços dos ministros. A decisão de mérito produz eficácia contra todos e efeito vinculante para os demais órgãos do poder público. Por maioria de dois terços, o Tribunal pode modular seus efeitos por segurança jurídica ou excepcional interesse social.</li>
-  </ol>
-  <p class="note">A liminar é proteção provisória; não antecipa automaticamente o resultado final. A decisão final é irrecorrível, ressalvados embargos de declaração, e não pode ser desfeita por ação rescisória.</p>
-</div>
-
-<section class="chapter" aria-labelledby="c4"><span class="num" aria-hidden="true">04</span><h2 id="c4">Exemplo-limite: uma lei municipal de 1987</h2><p class="lede">Uma norma local antiga e uma lesão a direito fundamental parecem apontar para a ADPF. Ainda falta verificar se ela é necessária.</p></section>
-<div class="wide">
-  <div class="caso"><span class="label">Aplicação</span>Uma lei municipal de 1987 exige autorização prévia para qualquer reunião pacífica em praça pública. A análise começa pela liberdade de reunião e pelo vínculo direto entre a exigência e esse direito. Como a norma é anterior a 1988, a questão é se foi recebida pela nova Constituição, não se nasceu inconstitucional perante ela. A lei municipal não pode ser objeto de ADI no STF usando diretamente a Constituição Federal; pode existir controle perante a Constituição estadual. Resta saber se essa via estadual, ou outro meio, consegue resolver a controvérsia constitucional com alcance e rapidez suficientes. Se sim, a subsidiariedade afasta a ADPF. Se não, um legitimado do art. 103 pode pedir ao STF que examine a lesão pela via residual. O morador atingido não pode ajuizá-la em nome próprio, embora possa provocar o PGR.</div>
-  <div class="par">
-    <div class="regra"><span class="label conc">Por que pode caber</span><p>O ato municipal e pré-constitucional não se ajusta aos objetos típicos da ADI federal; a ADPF pode preencher essa lacuna quando a controvérsia atinge preceito fundamental e não há alternativa eficaz.</p></div>
-    <div class="excecao"><span class="label">Por que pode não caber</span><p>Se outra ação puder resolver a lesão de modo suficiente, a ADPF deixa de ser necessária. A subsidiariedade é um filtro de adequação, não uma formalidade automática.</p></div>
+  <div class="prosa">
+    <p>O § 1º do art. 4º da Lei nº 9.882/1999 afasta a ADPF quando houver outro meio eficaz de sanar a lesão. Daí o nome <strong>subsidiariedade</strong>. O adjetivo <em>eficaz</em> obriga a perguntar o que cada alternativa consegue entregar, a quem e em quanto tempo.</p>
+    <p>Considere primeiro uma <span class="term" tabindex="0" data-def="Ação que permite obter uma decisão sobre a validade constitucional de uma norma em si, sem depender de uma cobrança individual." aria-description="Ação que permite obter uma decisão sobre a validade constitucional de uma norma em si, sem depender de uma cobrança individual.">ação direta de inconstitucionalidade</span> (ADI). O art. 102, I, <em>a</em>, da Constituição permite ao STF examinar por essa via leis e atos normativos federais ou estaduais. O decreto era estadual. Havia, porém, um intervalo de dois anos entre sua edição e a Constituição que se pretendia usar como parâmetro.</p>
+    <p>Uma norma de 1986 podia ser válida quando nasceu e perder a força em 1988. Chama-se <strong>recepção</strong> à continuidade, sob a nova Constituição, do direito anterior materialmente compatível com ela. O governador queria saber se a Constituição de 1988 permitia continuar aplicando aquele índice de reajuste. A ADI perante o STF não resolve a questão de recepção. A lei da ADPF a contempla expressamente ao incluir atos normativos anteriores à Constituição, inclusive os municipais (art. 1º, parágrafo único, I).</p>
+  </div>
+  <div class="adpf-leitura">
+    <div class="prosa">
+      <p>Restavam as ações de cada servidor. Em cada uma, a sentença resolveria se determinada pessoa tinha direito às diferenças reclamadas. A multiplicidade de julgados do tribunal paraense, em sentido contrário à orientação do Supremo sobre a vinculação salarial, revelou a dimensão da controvérsia.</p>
+      <p>É nesse ponto que Mendes e Branco mudam a escala da análise. O processo é <em>objetivo</em> porque toma por objeto a compatibilidade do ato com a ordem constitucional. A alternativa precisa ter condições de resolver o conflito constitucional com alcance geral e em tempo útil. Por isso, a pergunta sobre os <span class="term" tabindex="0" data-def="Recursos que levam ao STF uma questão constitucional decidida em última ou única instância, nas hipóteses do art. 102, III." aria-description="Recursos que levam ao STF uma questão constitucional decidida em última ou única instância, nas hipóteses do art. 102, III.">recursos extraordinários</span> naquele caso era concreta. Ainda que o Estado ganhasse um deles, que garantia haveria de que todos os demais juízes deixariam de aplicar o regulamento?</p>
+    </div>
+    <aside class="adpf-margem">
+      <span class="label">O critério de comparação</span>
+      <p>Mendes e Branco, cap. 10, IX, item 2.4. Na <a href="https://portal.stf.jus.br/jurisprudencia/obterInteiroTeor.asp?classe=ADPF&amp;numero=33#page=2">ementa da ADPF 33, itens 13 e 14</a>, o STF aplica esse critério aos processos ordinários e aos recursos extraordinários.</p>
+    </aside>
+  </div>
+  <div class="prosa">
+    <p>Barroso mostra o que se perde em cada interpretação extrema. Se bastasse imaginar um recurso possível, quase sempre haveria algum caminho a percorrer antes da ADPF. Enquanto isso, decisões contraditórias continuariam a produzir efeitos. No extremo oposto, admitir a arguição sempre que faltasse outra ação direta levaria ao Supremo disputas que a Justiça comum pode resolver satisfatoriamente.</p>
+    <p>O próprio esgotamento dos recursos ilustra o problema. Uma parte pode ter recorrido até a última instância e continuar a pedir apenas a revisão de sua sentença. O fato de a parte ter perdido a última oportunidade de recorrer não transforma sua pretensão em defesa objetiva de um preceito fundamental (Barroso, item 3.1.2).</p>
   </div>
 </div>
 
+<section class="chapter" aria-labelledby="c3"><span class="num mix" aria-hidden="true">03</span><h2 id="c3">O que chega ao Supremo e o que volta aos processos</h2><p class="lede">As ações dos servidores deram ao governador prova da divergência. A arguição teve autor, pedido e julgamento próprios.</p></section>
+<div class="wide">
+  <div class="prosa">
+    <p>A doutrina chama de <strong>autônoma</strong> a arguição em que se pede diretamente a prevenção ou reparação da lesão causada por ato público. O objeto pode ser uma norma geral ou um ato concreto, inclusive uma decisão administrativa ou judicial. Nos dois casos, a lesão ao preceito deve decorrer diretamente do ato impugnado. Fala-se em arguição <strong>incidental</strong> quando uma controvérsia relevante sobre uma lei ou ato normativo, surgida em outros processos, é levada ao STF para uma solução comum. A distinção acompanha o art. 1º da lei, em seu <em><span class="term" tabindex="0" data-def="Parte inicial do artigo, antes de seus parágrafos e incisos." aria-description="Parte inicial do artigo, antes de seus parágrafos e incisos.">caput</span></em> e no parágrafo único, I (Barroso, item 2).</p>
+    <p>Há aqui duas iniciativas diferentes. Quem ajuíza uma cobrança pede ao juiz competente que decida sobre o seu crédito. Quem instaura a arguição leva ao Supremo a questão constitucional que se repete nas cobranças. Se o servidor decidisse dirigir pessoalmente essa segunda pretensão ao STF, encontraria um limite de legitimidade. A lei reserva a iniciativa aos legitimados para a ADI, enumerados no art. 103 da Constituição. O interessado pode representar ao procurador-geral da República, a quem cabe decidir se leva a questão ao Supremo (art. 2º, § 1º).</p>
+    <p>No caso do Idesp, a iniciativa coube ao governador, um dos legitimados do art. 103, V. Para os chamados legitimados especiais, entre eles os governadores, exige-se <strong>pertinência temática</strong>. O objeto impugnado precisa guardar relação com os interesses institucionais que defendem. O Pará havia assumido as obrigações da autarquia e respondia pelos vencimentos em disputa.</p>
+  </div>
+  <ol class="fluxo">
+    <li class="conc"><b>O pedido delimita o que será julgado</b>A petição identifica o ato, o preceito, as provas da violação e a providência pretendida. Quando o pedido se apoia numa controvérsia judicial relevante, é preciso demonstrá-la (art. 3º, I a V). No Pará, as decisões do tribunal estadual cumpriam essa função. O governador pediu que o Supremo declarasse, para todos, a não recepção da regra de reajuste.</li>
+    <li><b>A cautelar protege a utilidade do julgamento</b>O governador pediu também a suspensão dos processos e dos efeitos das decisões que aplicavam o regulamento. O relator concedeu a liminar e o Plenário a confirmou. A lei permite essa suspensão, preservada a <span class="term" tabindex="0" data-def="Estabilidade da decisão de mérito que já não pode ser modificada por recurso." aria-description="Estabilidade da decisão de mérito que já não pode ser modificada por recurso.">coisa julgada</span>. Em regra, a liminar depende da maioria absoluta dos ministros. Em caso de extrema urgência, perigo de lesão grave ou recesso, o relator pode agir primeiro e submeter sua decisão ao Plenário (art. 5º).</li>
+    <li><b>A instrução reúne elementos de processos distintos</b>Depois de apreciar a liminar, o relator pede informações às autoridades responsáveis pelo ato, que têm dez dias para responder. Pode ouvir as partes dos processos de origem, designar peritos ou convocar audiência pública. Assim, mesmo quem não poderia propor a ação pode contribuir para esclarecer os efeitos concretos da norma (art. 6º).</li>
+  </ol>
+  <article class="julgado">
+    <header><b>ADPF 33/PA</b><span>Plenário · 7 de dezembro de 2005</span></header>
+    <div class="corpo">
+      <p>Por maioria, o Tribunal conheceu da arguição, isto é, aceitou examiná-la. Superada a questão do cabimento, houve unanimidade sobre o mérito. A vinculação contrariava a autonomia federativa e a vedação do art. 7º, IV.</p>
+      <p>O dispositivo marcou uma data decisiva. O regulamento perdeu eficácia com a Constituição de 1988. O STF deixou em aberto o período anterior. Assim, quem julga uma cobrança precisa localizar no tempo as parcelas pedidas para saber até onde a decisão alcança o caso.</p>
+    </div>
+    <div class="tese"><a href="https://portal.stf.jus.br/jurisprudencia/obterInteiroTeor.asp?classe=ADPF&amp;numero=33#page=2">Acórdão da ADPF 33/PA</a> · A não recepção resolve a aplicação da regra a partir da mudança constitucional.</div>
+  </article>
+  <div class="adpf-leitura">
+    <div class="prosa">
+      <p>O art. 10 da Lei da ADPF determina que se comunique às autoridades responsáveis como interpretar e aplicar o preceito. A decisão vale para todos e vincula os demais órgãos do poder público. O juiz de cada cobrança recebe uma resposta sobre a regra de reajuste. Continuam a seu cargo a prova dos fatos individuais, a identificação do período e o cálculo de eventuais diferenças.</p>
+      <p>O ano de 1988 tampouco foi uma data que os ministros escolheram por conveniência. A mudança de Constituição é que impunha perguntar se o regulamento sobrevivera. Uma operação diferente ocorre na <strong>modulação de efeitos</strong>. Por segurança jurídica ou excepcional interesse social, o Tribunal pode restringir as consequências de uma declaração de inconstitucionalidade ou escolher outro momento para que produza efeitos. Para isso, o art. 11 exige que dois terços dos ministros votem pela medida. Já a fração de dois terços no art. 8º se refere a quantos ministros devem estar presentes para deliberar.</p>
+      <p>A decisão de mérito é irrecorrível e não admite <span class="term" tabindex="0" data-def="Ação autônoma destinada a desfazer uma decisão transitada em julgado nas hipóteses previstas em lei." aria-description="Ação autônoma destinada a desfazer uma decisão transitada em julgado nas hipóteses previstas em lei.">ação rescisória</span> (art. 12). Os embargos de declaração permitem esclarecer uma passagem obscura, eliminar uma contradição, suprir uma omissão ou corrigir um erro material no próprio julgado (Código de Processo Civil, art. 1.022). Se uma autoridade descumprir o que o Tribunal decidiu, cabe <span class="term" tabindex="0" data-def="Instrumento que permite pedir ao tribunal que faça respeitar a autoridade de sua decisão." aria-description="Instrumento que permite pedir ao tribunal que faça respeitar a autoridade de sua decisão.">reclamação</span> ao STF (art. 13).</p>
+    </div>
+<figure class="plenario-adpf" data-genre="comparação" data-does="comparar · o leitor distingue presença em sessão e votos para cada providência entre onze ministros">
+      <figcaption>O que se conta no Plenário?</figcaption>
+      <p>O STF tem onze ministros (Constituição, art. 101).</p>
+      <dl>
+        <div><dt>Conceder a liminar</dt><dd class="votos"><span class="bancada" aria-hidden="true"><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i></span><strong>6 votos</strong> no colegiado <small>Art. 5º</small></dd></div>
+        <div><dt>Abrir a deliberação sobre a arguição</dt><dd class="presenca"><span class="bancada" aria-hidden="true"><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i></span><strong>8 presentes</strong> na sessão <small>Art. 8º</small></dd></div>
+        <div><dt>Modular os efeitos</dt><dd class="oito"><span class="bancada" aria-hidden="true"><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i></span><strong>8 votos</strong> pela modulação <small>Art. 11</small></dd></div>
+      </dl>
+    </figure>
+  </div>
+</div>
+
+<section class="chapter" aria-labelledby="c4"><span class="num" aria-hidden="true">04</span><h2 id="c4">Uma reunião na praça</h2><p class="lede">Uma lei municipal de 1987 exige licença da prefeitura para toda reunião pacífica em praça pública. O que muda quando se aplica o raciocínio do caso paraense?</p></section>
+<div class="wide">
+  <div class="adpf-leitura">
+    <div class="prosa">
+      <p>Imagine que os moradores de um bairro anunciem um encontro pacífico na praça e a prefeitura o proíba por falta de licença. <em>Avisar</em> permite à autoridade saber quando e onde as pessoas se reunirão. <em>Pedir autorização</em> deixa à prefeitura a decisão de permitir ou impedir o encontro. O art. 5º, XVI, da Constituição garante a reunião pacífica, sem armas, em locais abertos ao público, independentemente de autorização. Exige aviso prévio e protege a reunião anteriormente convocada para o mesmo local.</p>
+      <p>O Supremo tratou do aviso no RE 806.339, julgado com <span class="term" tabindex="0" data-def="Relevância da questão constitucional que ultrapassa o interesse das partes de um recurso extraordinário." aria-description="Relevância da questão constitucional que ultrapassa o interesse das partes de um recurso extraordinário.">repercussão geral</span>. Segundo a tese fixada, a divulgação do encontro satisfaz a exigência quando permite ao poder público assegurar a realização pacífica da reunião e preservar a que já tiver sido convocada para o mesmo local. A finalidade da comunicação explica por que ela não se confunde com uma licença.</p>
+    </div>
+    <aside class="adpf-margem">
+      <span class="label">O caso e a hipótese</span>
+      <p>A lei municipal de 1987 é um exemplo didático. O <a href="https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&amp;incidente=4555912&amp;numeroProcesso=806339&amp;numeroTema=855">Tema 855 do STF</a> resolve o alcance do aviso prévio. O cabimento de uma ADPF sobre a lei imaginada exige análise própria.</p>
+    </aside>
+  </div>
+  <div class="prosa">
+    <p>Há duas razões independentes para afastar a ADI no STF. A lei é municipal e antecede a Constituição. Se o município tivesse editado o mesmo texto em 2020, a questão passaria a ser de inconstitucionalidade desde a origem. Permaneceria, contudo, o limite relativo à origem municipal do ato.</p>
+    <p>Isso ainda deixa uma pergunta prática. Os organizadores precisam realizar a reunião marcada para amanhã ou existe uma controvérsia persistente sobre a validade da licença, que se repete a cada convocação? A primeira pretensão pode obter proteção adequada numa ação concreta. A segunda exige comparar o alcance dessa proteção com o de uma decisão que retire da administração a possibilidade de exigir a licença de todos os grupos.</p>
+    <p>Também é preciso verificar se o tribunal de justiça dispõe de uma via de controle em face da Constituição estadual apta a resolver o problema (art. 125, § 2º). O resultado depende do parâmetro disponível e da possibilidade de examinar uma norma anterior a ele. Assim como na disputa sobre os salários do Idesp, identificar o direito atingido explica o que merece proteção. Saber qual decisão daria essa proteção é o que permite escolher a via.</p>
+  </div>
+</div>
+
+<script>
+/* A definição acompanha o termo durante o foco, inclusive com o ponteiro fora da página. */
+for (const term of document.querySelectorAll('.term[data-def]')) {
+  term.addEventListener('focus', () => {
+    term.classList.remove('fechado');
+    term.classList.add('open');
+  });
+  term.addEventListener('blur', () => term.classList.remove('open', 'fechado'));
+  term.addEventListener('pointerenter', () => term.classList.remove('fechado'));
+  term.addEventListener('keydown', e => {
+    if (e.key === 'Escape') term.classList.add('fechado');
+  });
+}
+</script>
 <section class="chapter" aria-labelledby="c5"><span class="num" aria-hidden="true">05</span><h2 id="c5">Recupere sem olhar</h2><p class="lede">Responda primeiro; depois abra a resposta.</p></section>
 <div class="wide"><div class="quiz">
   <details><summary>A ADPF pode discutir lei municipal e norma anterior a 1988?</summary><p>Sim. A lei inclui controvérsia relevante sobre normas municipais e pré-constitucionais. No caso anterior a 1988, a questão é recepção ou não recepção pela Constituição vigente.</p></details>
