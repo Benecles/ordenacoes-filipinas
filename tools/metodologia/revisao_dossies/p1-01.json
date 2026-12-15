@@ -1,0 +1,76 @@
+{
+ "id": "p1-01",
+ "key": "b",
+ "title": "A vida política como condição da ação pastoral",
+ "thesis": "Flores mostra que a Igreja só podia levar sua disciplina sacramental às comunidades indígenas por meio de uma organização material da vida coletiva. Essa ligação entre comunidade política, povoado e paróquia ajuda a entender a alternativa mais defensável, desde que se leia ‘ordenado’ como situado numa ordem colonial compartilhada e se evite projetar sobre ela a cidadania secular moderna.",
+ "context": [
+  {
+   "head": "O sacramento e a vida concreta",
+   "paragraphs": [
+    "A pergunta parte de um caso-limite: o Terceiro Concílio Provincial de Lima, reunido em 1582–1583 sob a presidência do arcebispo Toribio de Mogrovejo, mandou que indígenas e negros próximos da morte pudessem receber o viático se demonstrassem fé em Cristo e arrependimento segundo sua capacidade. O texto citado por Flores enfrenta uma prática que negava a comunhão eucarística aos condenados à morte, mesmo quando eles a pediam. A norma conciliar insistia que a condição de condenado não apagava, por si só, a possibilidade de reconciliação e assistência espiritual.",
+    "O viático é a Eucaristia dada a quem está perto de morrer. No caso examinado, oferecer esse sacramento exigia que párocos conhecessem as pessoas e pudessem chegar até elas; a evangelização, portanto, não acontecia num espaço abstrato. Flores abre sua análise dizendo que a interpretação religiosa precisava de um sustentáculo material, a ordenação da vida individual e comunitária indígena. O argumento passa deliberadamente do sacramento às formas de habitar, reunir-se e governar uma comunidade."
+   ]
+  },
+  {
+   "head": "República e pueblo no vocabulário colonial",
+   "paragraphs": [
+    "Flores não usa ‘república’ no sentido de um Estado moderno escolhido por cidadãos iguais. No vocabulário político dos séculos XVI e XVII, a palavra podia designar uma comunidade política ou sociedade organizada. A expressão ‘república de índios’ era aplicada a comunidades muito diversas, frequentemente enquadradas em formas municipais de origem hispânica, e se distinguia por analogia da ‘república de espanhóis’. Essa linguagem reconhecia que havia comunidades com autoridades e vida coletiva, mas também as inseria numa ordem jurídico-institucional comum, subordinada à Coroa de Castela. A categoria abrangente não eliminava a diversidade entre os povos indígenas nem tornava igual a posição das duas ‘repúblicas’.",
+    "‘Pueblo’ também é uma palavra móvel. Nos textos eclesiásticos, um pueblo de indios podia ser considerado a partir de sua comunidade política e, ao mesmo tempo, como paróquia ou espaço de atendimento pastoral. Flores observa que os documentos conciliares misturam termos seculares e religiosos porque o trabalho dos prelados se realizava dentro dessa ordem institucional e porque representantes do governo, às vezes o próprio vice-rei, participavam das assembleias. Uma redução era uma forma de reunir ou reorganizar populações em povoamentos, com efeitos pastorais e políticos; não era simplesmente sinônimo de toda comunidade indígena nem uma instituição exclusivamente religiosa.",
+    "Essa organização tinha um mecanismo prático. O Terceiro Concílio discutiu quantos indígenas poderiam estar a cargo de um pároco e determinou que se estabelecesse atendimento em cada pueblo que reunisse certo número de pessoas, prevendo que o prelado cuidasse da reunião quando o número fosse menor. O cânone citado por Flores torna visível por que a forma municipal e a assistência espiritual se tocavam: para haver ministros, paróquias e sacramentos, era preciso organizar lugares, distâncias e comunidades. Isso permite falar de uma função eclesial relacionada à vida política sem imaginar uma Igreja isolada da administração colonial."
+   ]
+  },
+  {
+   "head": "O que a tese inclui e o que não autoriza",
+   "paragraphs": [
+    "A alternativa que associa a ordenação do indígena à vida política municipal capta esse nexo, mas pede precisão. ‘Ordenar’ aqui significa organizar a vida individual e comunitária, não ordenar alguém ao sacerdócio. A comunidade política era uma condição concreta da ação pastoral, e não prova de que os indígenas gozassem de cidadania moderna ou de autonomia fora do domínio castelhano. A própria linguagem de república combinava autoridades locais e alguma margem de vida comunitária com sujeição à Coroa e ao direito das Índias.",
+    "Também é necessário não reduzir o projeto eclesial a uma administração neutra. Flores situa a evangelização dentro do governo colonial e registra tanto a intenção pastoral de reconhecer padrões culturais e linguísticos quanto a finalidade de conversão e sujeição às leis. O Concílio recomendou instrução em idiomas indígenas, mas isso era uma escolha missionária e disciplinar feita por autoridades eclesiásticas dentro de uma estrutura colonial. Seu argumento permite compreender a mediação institucional; não basta, sozinho, para medir como cada comunidade viveu, negociou ou resistiu a essas normas."
+   ]
+  }
+ ],
+ "options": {
+  "a": {
+   "focus": "Caridade e competência eclesial",
+   "text": "A assistência a pobres, viúvas e órfãos pode fazer parecer plausível definir a Igreja colonial como uma entidade de caridade, deixando o governo da população a cargo do Estado. Essa descrição, porém, encolhe o campo de ação eclesial que Flores documenta. Os concílios tratavam de comunidades, párocos, catequese e acesso aos sacramentos. Ao mesmo tempo, a Igreja tampouco substituía o poder civil: Coroa, vice-rei e autoridades locais ajudavam a estruturar o território. O quadro é de competências em contato, com interesses que por vezes se sobrepunham, não de uma Igreja reduzida à assistência nem de um Estado que agisse sozinho.",
+   "wrong": true
+  },
+  "b": {
+   "focus": "Vida política e ação pastoral",
+   "text": "Esta formulação identifica que o trabalho eclesial dependia da organização da vida coletiva em comunidades e povoados. Um ministro precisava de uma comunidade alcançável; a disciplina conciliar ligava o atendimento paroquial à organização dos pueblos. É importante entender o sentido histórico de ‘regime municipal’: eram formas locais enquadradas na ordem colonial, não um sistema de sufrágio e cidadania igualitária. A expressão sugere uma ligação funcional entre política comunitária e Igreja, não uma separação entre esfera religiosa e secular.",
+   "wrong": false
+  },
+  "c": {
+   "focus": "Igreja, Coroa e prática efetiva",
+   "text": "O peso da Igreja nas assembleias e na disciplina sacramental poderia levar alguém a imaginar que ela organizava tudo por conta própria. Mas ‘totalmente’ e ‘utópico’ não correspondem à análise. Flores descreve práticas e instituições efetivas no Vice-Reino, com participação de representantes governamentais, legislação da Coroa e interlocução entre hierarquia e autoridades civis. A Igreja tinha iniciativa própria e influência profunda, mas sua ação pastoral estava entrelaçada com o governo espanhol e com as condições materiais das comunidades.",
+   "wrong": true
+  },
+  "d": {
+   "focus": "Cidadania e pertencimento religioso",
+   "text": "A presença de magistrados e autoridades locais nas comunidades pode dar a impressão de que a questão se resume à participação política individual. A alternativa, contudo, separa essa participação da religião oficial e importa uma imagem moderna do cidadão laico. Flores analisa a pertença coletiva em categorias coloniais, em que a organização dos pueblos e a evangelização eram articuladas. Isso não permite concluir que a identidade política indígena se reduzisse à religião, mas impede descrevê-la como uma cidadania secular independente da ordem católica e castelhana.",
+   "wrong": true
+  }
+ },
+ "prompt": "Como a organização política dos pueblos indígenas tornou possível e condicionou a ação pastoral no Vice-Reino do Peru?",
+ "essay": [
+  "O Terceiro Concílio Provincial de Lima, presidido por Toribio de Mogrovejo em 1582 e 1583, abordou uma questão que ligava a prática sacramental à vida social: a possibilidade de dar o viático a indígenas e negros condenados à morte. A norma citada por Alfredo de J. Flores manda oferecer a Eucaristia aos que, no fim da vida, manifestassem fé em Cristo e arrependimento conforme sua capacidade. Essa orientação era uma tomada de posição pastoral concreta. O condenado continuava a ser visto como alguém capaz de receber cuidado espiritual, e o pároco tinha uma obrigação diante dele.",
+  "A possibilidade de cumprir essa obrigação dependia de condições materiais. O ministro precisava alcançar a população, conhecer suas necessidades e atuar num território organizado. Por isso Flores passa do viático à ordenação da vida individual e comunitária. A comunidade não aparece como cenário decorativo do sacramento: suas formas de povoamento e governo dão condições para a presença regular de párocos, a catequese e a administração dos demais sacramentos. A regra conciliar que prevê atendimento paroquial de acordo com o número de indígenas em cada pueblo torna essa relação particularmente clara.",
+  "O vocabulário político da época permite compreender essa organização sem confundi-la com a república moderna. ‘República de índios’ podia nomear comunidades indígenas enquadradas em formas municipais hispânicas, e ‘pueblo’ podia designar tanto uma unidade comunitária quanto, sob um enfoque eclesiástico, um espaço semelhante a uma paróquia. Flores enfatiza que esses sentidos eram flexíveis e que os documentos conciliares podiam misturar linguagem secular e religiosa. As comunidades mantinham autoridades locais e diferenças próprias, mas compartilhavam com a república de espanhóis uma ordem superior subordinada à Coroa de Castela.",
+  "A relação entre governo e Igreja não era simplesmente uma divisão de tarefas. A Coroa e o vice-rei participavam do ordenamento do território e do povoamento; a hierarquia eclesiástica formulava regras pastorais e sacramentais; e as decisões conciliares podiam contar com representantes governamentais. O objetivo de evangelizar era central, mas se realizava através das instituições políticas do domínio colonial. Assim, a organização municipal dava suporte à ação eclesial e também sujeitava os indígenas a mecanismos de administração e conversão.",
+  "A atenção conciliar às línguas indígenas mostra uma forma de adaptação que não deve ser tomada como ausência de poder. Para ensinar a doutrina cristã com maior compreensão e uniformidade, o Concílio promoveu textos em línguas gerais. Havia reconhecimento prático de diferenças linguísticas, junto a uma intenção explícita de instrução católica. Do mesmo modo, a ordem para oferecer o viático reconhecia que a compreensão e a expressão de arrependimento não precisavam assumir a forma ideal de um conhecedor perfeito da doutrina. Em ambos os casos, a Igreja adaptava seus meios para ampliar a presença apostólica.",
+  "A tese de Flores ajuda a ver, portanto, como instituições políticas e pastorais se sustentavam mutuamente. Isso não significa que o indígena fosse um cidadão independente no sentido atual, nem que todas as comunidades fossem homogêneas ou acolhessem do mesmo modo a disciplina conciliar. Significa que sua vida coletiva foi organizada em formas locais enquadradas pela monarquia e que a Igreja atuou dentro delas, procurando transformar as condições de povoamento em condições de catequese e sacramentos. O caso do viático torna visível essa engrenagem precisamente quando ela se dirige a pessoas situadas no limite da vida e da ordem penal."
+ ],
+ "variation": "Se um povoado indígena estivesse disperso em vez de concentrado, o que mudaria na capacidade de atendimento pastoral?",
+ "turn": "A dispersão tornaria mais difícil manter presença paroquial e alcançar fiéis no momento de doença ou morte. O raciocínio de Flores indica por que autoridades eclesiásticas e civis associavam o povoamento à evangelização: comunidades reunidas facilitavam o ensino e o acesso aos sacramentos. Essa justificativa precisa ser lida junto à coerção e à sujeição que podiam acompanhar as políticas de concentração. A mudança no formato do assentamento alteraria as condições práticas da Igreja, mas não basta para inferir que a população dispersa estivesse fora de qualquer vínculo cristão ou que toda reunião produzisse aceitação religiosa.",
+ "sources": [
+  "Alfredo de J. Flores, ‘Que á los condenados á muerte se les dé la Eucaristia’, pp. 157–160, 167–172."
+ ],
+ "links": [
+  {
+   "href": "aula-04.html#magisterio-eucaristia",
+   "label": "O viático e o Terceiro Concílio de Lima"
+  },
+  {
+   "href": "aula-04.html#metodo-republica-padroado",
+   "label": "República de índios e ordem colonial"
+  }
+ ]
+}
