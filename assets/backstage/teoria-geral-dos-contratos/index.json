@@ -2,434 +2,1299 @@
  "aula-01": [
   {
    "file": "aula-01-f1.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "1fc2a09cac40",
-   "caption": "Fig. 1 · Os fatos jurídicos1 / 4"
+   "w": 1083,
+   "ht": 320,
+   "h": "90266c19704d",
+   "caption": "STJ, REsp 1.176.019, material local, p. 4. Táxi é hipótese com uma categoria alterada; não é uma quarta parte do processo."
   },
   {
    "file": "aula-01-f2.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "467db504a3e1",
-   "caption": "Fig. 2 · Três leituras do contrato1 / 3"
+   "w": 987,
+   "ht": 650,
+   "h": "16e75380967e",
+   "caption": "Venosa, p. 2; Caio Mário, p. 7. Cada malha é um critério, não uma etapa no tempo; a promessa de recompensa fica na terceira, onde a doação passa."
   },
   {
    "file": "aula-01-f3.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "229650bcb57a",
-   "caption": "Fig. 3 · Destinação final1 / 3"
+   "w": 987,
+   "ht": 503,
+   "h": "b7f7deb4f677",
+   "caption": "Gaio e Caio Mário, pp. 9–18; Venosa, pp. 3–4. A largura das aberturas indica quanta forma a lei pede, sem escala."
+  },
+  {
+   "file": "aula-01-f4.jpg",
+   "w": 987,
+   "ht": 622,
+   "h": "0aa654927be1",
+   "caption": "Martins-Costa, pp. 30–39. A sobreposição indica coincidência, não área."
+  },
+  {
+   "file": "aula-01-f5.jpg",
+   "w": 987,
+   "ht": 505,
+   "h": "4be93d7bc668",
+   "caption": "Venosa, pp. 17–18; Martins-Costa. A posição não é escala."
+  },
+  {
+   "file": "aula-01-f6.jpg",
+   "w": 472,
+   "ht": 435,
+   "h": "093f24c5204f",
+   "caption": "Venosa, p. 51; Pereira, pp. 28–33. Planos analíticos do mesmo negócio, sem escala de duração."
+  },
+  {
+   "file": "aula-01-f7.jpg",
+   "w": 870,
+   "ht": 431,
+   "h": "5c29519ae8fd",
+   "caption": "TJSP, Apelação 0001424-29.2012.8.26.0464, 15 maio 2015."
+  },
+  {
+   "file": "aula-01-f8.jpg",
+   "w": 987,
+   "ht": 467,
+   "h": "80f0ae1ea4fe",
+   "caption": "CDC, art. 6º, I, III, IV, VI, VII, VIII, XI e XII. Os incisos aparecem na ordem legal."
+  },
+  {
+   "file": "aula-01-f9.jpg",
+   "w": 987,
+   "ht": 514,
+   "h": "4b08e8b5a2c1",
+   "caption": "CDC, arts. 2º, 17 e 29; Venosa, p. 7. A posição é a fase da relação, não sua duração."
+  },
+  {
+   "file": "aula-01-f10.jpg",
+   "w": 987,
+   "ht": 571,
+   "h": "e5fdb9afc66d",
+   "caption": "TJSP, Ap 0116694-34.2009.8.26.0100; Ap 0001.035-25.2011.8.26.0223; Ap 4009674-20.2013.8.26.0602."
+  },
+  {
+   "file": "aula-01-f11.jpg",
+   "w": 987,
+   "ht": 542,
+   "h": "8266afe7613a",
+   "caption": "STJ, material local, pp. 1–4; distinção de correntes: Cláudia Lima Marques. O campo ordena critérios qualitativos, sem medir vulnerabilidade."
+  },
+  {
+   "file": "aula-01-f12.jpg",
+   "w": 987,
+   "ht": 212,
+   "h": "6306ac448e36",
+   "caption": ""
+  }
+ ],
+ "aula-01-consumo": [
+  {
+   "file": "aula-01-consumo-f1.jpg",
+   "w": 1083,
+   "ht": 260,
+   "h": "49aa32f6acfe",
+   "caption": "Pasqualotto, pp. 2–3 e 12; STJ, material local, pp. 1–4. As posições ordenam percursos, sem medir."
+  }
+ ],
+ "aula-01-elementos": [
+  {
+   "file": "aula-01-elementos-f1.jpg",
+   "w": 1083,
+   "ht": 260,
+   "h": "671f93a298ca",
+   "caption": "Venosa, pp. 51–56; Pereira, pp. 28–33. As posições ordenam requisitos, sem medir."
   }
  ],
  "aula-02": [
   {
    "file": "aula-02-f1.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "33d8e22a6208",
-   "caption": "Fig. 1 · Liberdade e seus limites1 / 3"
+   "w": 1084,
+   "ht": 356,
+   "h": "4fc87d92104c",
+   "caption": ""
   },
   {
    "file": "aula-02-f2.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "75919b9ed0bf",
-   "caption": "Fig. 2 · O vínculo1 / 2"
+   "w": 1084,
+   "ht": 120,
+   "h": "21dc2d5f7cc1",
+   "caption": ""
   },
   {
    "file": "aula-02-f3.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "a72e462a87b7",
-   "caption": "Fig. 3 · Dentro e fora do contrato1 / 3"
+   "w": 1084,
+   "ht": 466,
+   "h": "082c424a016d",
+   "caption": ""
+  },
+  {
+   "file": "aula-02-f4.jpg",
+   "w": 1084,
+   "ht": 120,
+   "h": "5f49990adb4a",
+   "caption": ""
+  },
+  {
+   "file": "aula-02-f5.jpg",
+   "w": 520,
+   "ht": 500,
+   "h": "8833f923e16e",
+   "caption": "O preço posterior mais alto não desfaz a segurança recíproca que a venda antecipada assegurou. REsp 803.481/GO."
+  },
+  {
+   "file": "aula-02-f6.jpg",
+   "w": 1084,
+   "ht": 414,
+   "h": "1b1781d5e09b",
+   "caption": "A prestação só se solta pelos limites que o direito admite, não pela vantagem de outro negócio."
+  },
+  {
+   "file": "aula-02-f7.jpg",
+   "w": 1084,
+   "ht": 120,
+   "h": "850d4489ef09",
+   "caption": ""
+  },
+  {
+   "file": "aula-02-f8.jpg",
+   "w": 524,
+   "ht": 376,
+   "h": "ad134c55c0bc",
+   "caption": "O terceiro responde por sua interferência ilícita. A vigência do vínculo delimita o aliciamento no caso. REsp 1.316.149/SP."
+  },
+  {
+   "file": "aula-02-f9.jpg",
+   "w": 1084,
+   "ht": 444,
+   "h": "d2938fc48463",
+   "caption": "A parte se define por ocupar o vínculo; o terceiro permanece fora dele, mas dentro do dever de respeitá-lo."
+  },
+  {
+   "file": "aula-02-f10.jpg",
+   "w": 1084,
+   "ht": 120,
+   "h": "6b9b3d44e911",
+   "caption": ""
+  },
+  {
+   "file": "aula-02-f11.jpg",
+   "w": 1084,
+   "ht": 407,
+   "h": "8cdf44f36b76",
+   "caption": ""
+  },
+  {
+   "file": "aula-02-f12.jpg",
+   "w": 1084,
+   "ht": 444,
+   "h": "183cdd653358",
+   "caption": "A função social preserva a troca útil; quando a revisão é negada, o risco já estava no contrato."
+  },
+  {
+   "file": "aula-02-f13.jpg",
+   "w": 1084,
+   "ht": 120,
+   "h": "5987569df195",
+   "caption": ""
+  },
+  {
+   "file": "aula-02-f14.jpg",
+   "w": 520,
+   "ht": 478,
+   "h": "9ccd47092580",
+   "caption": "Compensação moral restabelecida pelo STJ; os lucros cessantes seguem para liquidação. REsp 1.316.149/SP."
+  },
+  {
+   "file": "aula-02-f15.jpg",
+   "w": 1084,
+   "ht": 434,
+   "h": "1272f93de3a9",
+   "caption": "O dano moral foi fixado; os lucros cessantes dependem de liquidação."
+  },
+  {
+   "file": "aula-02-f16.jpg",
+   "w": 880,
+   "ht": 146,
+   "h": "5034cdec8bae",
+   "caption": ""
   }
  ],
  "aula-03": [
   {
    "file": "aula-03-f1.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "7f6eae65ae17",
-   "caption": "Fig. 1 · Função social1 / 4"
+   "w": 1000,
+   "ht": 300,
+   "h": "d557bf9f4be1",
+   "caption": ""
   },
   {
    "file": "aula-03-f2.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "107d37fcdac0",
-   "caption": "Fig. 2 · Boa-fé objetiva1 / 5"
+   "w": 987,
+   "ht": 151,
+   "h": "b537292b636e",
+   "caption": ""
   },
   {
    "file": "aula-03-f3.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "ac41c1ad0f4c",
-   "caption": "Fig. 3 · Equilíbrio1 / 2"
+   "w": 580,
+   "ht": 425,
+   "h": "3feca3012a11",
+   "caption": "TJRS, RI 71001586668: pagamentos calculados pela administradora e cobrança adicional ao fim do grupo."
+  },
+  {
+   "file": "aula-03-f4.jpg",
+   "w": 987,
+   "ht": 430,
+   "h": "0ab75e20ed4b",
+   "caption": "A mesma cláusula geral cobre três tarefas, e a situação indica qual consequência decorre da conduta."
+  },
+  {
+   "file": "aula-03-f5.jpg",
+   "w": 987,
+   "ht": 151,
+   "h": "41e4039fce14",
+   "caption": ""
+  },
+  {
+   "file": "aula-03-f6.jpg",
+   "w": 475,
+   "ht": 363,
+   "h": "d66cd51b8360",
+   "caption": "Zanetti, Os três tempos: as aplicações da boa-fé objetiva antecedem a cláusula geral do Código de 2002."
+  },
+  {
+   "file": "aula-03-f7.jpg",
+   "w": 987,
+   "ht": 151,
+   "h": "e3e8a255d2e4",
+   "caption": ""
+  },
+  {
+   "file": "aula-03-f8.jpg",
+   "w": 475,
+   "ht": 363,
+   "h": "c3c945cf9834",
+   "caption": "STJ, REsp 1.367.955/SP: contatos, preparativos e ruptura injustificada. A quantidade de folhas é esquemática."
+  },
+  {
+   "file": "aula-03-f9.jpg",
+   "w": 987,
+   "ht": 404,
+   "h": "933839abc50c",
+   "caption": "A ruptura obriga quando falta justa causa, e a indenização alcança a confiança frustrada, não o lucro esperado."
+  },
+  {
+   "file": "aula-03-f10.jpg",
+   "w": 987,
+   "ht": 151,
+   "h": "7ff254683a60",
+   "caption": ""
+  },
+  {
+   "file": "aula-03-f11.jpg",
+   "w": 580,
+   "ht": 425,
+   "h": "12f303826389",
+   "caption": "REsp 1.505.002/RJ: o escrito deve permitir reconhecer os termos essenciais da oferta. As linhas representam lacunas de determinação, sem transcrever o manuscrit"
+  },
+  {
+   "file": "aula-03-f12.jpg",
+   "w": 987,
+   "ht": 404,
+   "h": "334e406cd241",
+   "caption": "A natureza do anúncio depende dos requisitos que ele encerra e da precisão do que promete."
+  },
+  {
+   "file": "aula-03-f13.jpg",
+   "w": 987,
+   "ht": 151,
+   "h": "65c324b6c4fa",
+   "caption": ""
+  },
+  {
+   "file": "aula-03-f14.jpg",
+   "w": 987,
+   "ht": 341,
+   "h": "479644c78cde",
+   "caption": "CC 428, I–III; Pereira, pp.39–40. Relógios sem escala horária: nenhum setor fixa uma duração legal."
+  },
+  {
+   "file": "aula-03-f15.jpg",
+   "w": 987,
+   "ht": 311,
+   "h": "039bf0232f13",
+   "caption": ""
+  },
+  {
+   "file": "aula-03-f16.jpg",
+   "w": 987,
+   "ht": 415,
+   "h": "d3631dea7167",
+   "caption": "A resposta só conclui o contrato quando encontra a oferta vigente e chega na ordem que o Código exige."
+  },
+  {
+   "file": "aula-03-f17.jpg",
+   "w": 987,
+   "ht": 151,
+   "h": "751a03cbbfff",
+   "caption": ""
+  },
+  {
+   "file": "aula-03-f18.jpg",
+   "w": 987,
+   "ht": 306,
+   "h": "2a9458e95479",
+   "caption": ""
+  },
+  {
+   "file": "aula-03-f19.jpg",
+   "w": 987,
+   "ht": 664,
+   "h": "d48373d76345",
+   "caption": "CC 433–435; Pereira, pp.43–45. Cidades esquemáticas, sem escala ou localização real. A ordem de chegada não altera o lugar da proposta."
+  },
+  {
+   "file": "aula-03-f20.jpg",
+   "w": 987,
+   "ht": 200,
+   "h": "ec60331c4007",
+   "caption": ""
+  }
+ ],
+ "aula-03-continuidade": [
+  {
+   "file": "aula-03-continuidade-f1.jpg",
+   "w": 1083,
+   "ht": 341,
+   "h": "78714ca44492",
+   "caption": ""
+  },
+  {
+   "file": "aula-03-continuidade-f2.jpg",
+   "w": 580,
+   "ht": 409,
+   "h": "55524bf49ee3",
+   "caption": "Zanetti, p. 6: exclusão autônoma e compreensível dos danos morais."
+  },
+  {
+   "file": "aula-03-continuidade-f3.jpg",
+   "w": 580,
+   "ht": 409,
+   "h": "5ed26a6fee89",
+   "caption": "Zanetti, p. 7: a documentação da prestadora era necessária para receber a remessa."
+  },
+  {
+   "file": "aula-03-continuidade-f4.jpg",
+   "w": 580,
+   "ht": 425,
+   "h": "6b89b3036a5c",
+   "caption": "Zanetti, pp. 9–11: cobrança reiterada e confiança na manutenção do preço; folhas sem escala quantitativa."
+  }
+ ],
+ "aula-03-informacao": [
+  {
+   "file": "aula-03-informacao-f1.jpg",
+   "w": 1083,
+   "ht": 341,
+   "h": "3988ecd8b41a",
+   "caption": ""
+  },
+  {
+   "file": "aula-03-informacao-f2.jpg",
+   "w": 580,
+   "ht": 409,
+   "h": "92872d5c443f",
+   "caption": "Versiani, p. 4: tijolos entregues no fundo do poço e utilidade da prestação."
+  },
+  {
+   "file": "aula-03-informacao-f3.jpg",
+   "w": 580,
+   "ht": 409,
+   "h": "ff0f10701e9a",
+   "caption": "Versiani: a informação instrumental acompanha a utilização da máquina."
+  },
+  {
+   "file": "aula-03-informacao-f4.jpg",
+   "w": 580,
+   "ht": 409,
+   "h": "bf0ddc35683a",
+   "caption": "Versiani: irmãos, fazenda e mineradora; divisão esquemática, sem proporção territorial."
+  }
+ ],
+ "aula-03-silencio": [
+  {
+   "file": "aula-03-silencio-f1.jpg",
+   "w": 1083,
+   "ht": 341,
+   "h": "26c67821adaa",
+   "caption": ""
+  },
+  {
+   "file": "aula-03-silencio-f2.jpg",
+   "w": 580,
+   "ht": 409,
+   "h": "fa3a9bf455f8",
+   "caption": "Benetti: a divulgação da marca pelo clube não estabeleceu o patrocínio pretendido."
+  },
+  {
+   "file": "aula-03-silencio-f3.jpg",
+   "w": 580,
+   "ht": 425,
+   "h": "203fdd8144e7",
+   "caption": "CISG, art. 18(2): regra da recepção, com a hipótese de execução do art. 18(3) tratada no texto."
+  },
+  {
+   "file": "aula-03-silencio-f4.jpg",
+   "w": 580,
+   "ht": 425,
+   "h": "51b3b062aadc",
+   "caption": "Benetti: em VLM Food Trading, o silêncio sobre faturas posteriores não incorporou a nova obrigação."
   }
  ],
  "aula-04": [
   {
    "file": "aula-04-f1.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "980b41ee77db",
-   "caption": "Fig. 1 · O contrato como processo1 / 4"
+   "w": 1084,
+   "ht": 364,
+   "h": "f59025456ddf",
+   "caption": "Todos partem do acordo já formado; cada incidente desloca um só elemento dele."
   },
   {
    "file": "aula-04-f2.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "057945a82738",
-   "caption": "Fig. 2 · Quando a ruptura gera responsabilidade1 / 3"
+   "w": 1084,
+   "ht": 120,
+   "h": "a1f8825a09ac",
+   "caption": ""
+  },
+  {
+   "file": "aula-04-f3.jpg",
+   "w": 520,
+   "ht": 315,
+   "h": "a04522ee0f2d",
+   "caption": "O direito à prestação alcança o beneficiário; o acordo continua sendo formado entre estipulante e promitente."
+  },
+  {
+   "file": "aula-04-f4.jpg",
+   "w": 1084,
+   "ht": 455,
+   "h": "cabd2411df71",
+   "caption": "A prestação segue o que o beneficiário faz e o que o estipulante reservou."
+  },
+  {
+   "file": "aula-04-f5.jpg",
+   "w": 1084,
+   "ht": 120,
+   "h": "35d75c4045ec",
+   "caption": ""
+  },
+  {
+   "file": "aula-04-f6.jpg",
+   "w": 520,
+   "ht": 359,
+   "h": "967aabbb7cc5",
+   "caption": "A anuência satisfaz o compromisso de obter a vinculação. As assinaturas esquematizam o consentimento, sem exigir forma escrita."
+  },
+  {
+   "file": "aula-04-f7.jpg",
+   "w": 1084,
+   "ht": 120,
+   "h": "26ed012b55ca",
+   "caption": ""
+  },
+  {
+   "file": "aula-04-f8.jpg",
+   "w": 520,
+   "ht": 406,
+   "h": "f29a99cd44ca",
+   "caption": "A nomeação eficaz substitui o titular dos direitos e das obrigações desde a celebração."
+  },
+  {
+   "file": "aula-04-f9.jpg",
+   "w": 1084,
+   "ht": 455,
+   "h": "2f01c232c004",
+   "caption": "A nomeação só desloca a posição quando indicada, aceita na forma e capaz de assumir."
+  },
+  {
+   "file": "aula-04-f10.jpg",
+   "w": 1084,
+   "ht": 120,
+   "h": "3940732c216d",
+   "caption": ""
+  },
+  {
+   "file": "aula-04-f11.jpg",
+   "w": 1084,
+   "ht": 150,
+   "h": "45acfad2a053",
+   "caption": ""
+  },
+  {
+   "file": "aula-04-f12.jpg",
+   "w": 1084,
+   "ht": 383,
+   "h": "546b8e1b4d5b",
+   "caption": "O prazo organiza a liberdade de quem pode escolher e a liberação de quem aguarda."
+  },
+  {
+   "file": "aula-04-f13.jpg",
+   "w": 1084,
+   "ht": 455,
+   "h": "12d288fd5849",
+   "caption": "A adjudicação compulsória não espera o registro; o direito real, sim."
+  },
+  {
+   "file": "aula-04-f14.jpg",
+   "w": 1084,
+   "ht": 120,
+   "h": "3b741add3715",
+   "caption": ""
+  },
+  {
+   "file": "aula-04-f15.jpg",
+   "w": 1084,
+   "ht": 455,
+   "h": "804bba878889",
+   "caption": "O art. 419 trata o sinal como piso; o art. 420 o transforma em teto."
+  },
+  {
+   "file": "aula-04-f16.jpg",
+   "w": 1084,
+   "ht": 290,
+   "h": "568c7d6c76ba",
+   "caption": "A entrega constitui as arras; a estipulação de arrependimento determina o limite do art. 420."
+  },
+  {
+   "file": "aula-04-f17.jpg",
+   "w": 1084,
+   "ht": 170,
+   "h": "965540cd86f8",
+   "caption": ""
+  }
+ ],
+ "aula-04-fundamentos": [
+  {
+   "file": "aula-04-fundamentos-f1.jpg",
+   "w": 1084,
+   "ht": 340,
+   "h": "ebcbb0f91888",
+   "caption": ""
+  },
+  {
+   "file": "aula-04-fundamentos-f2.jpg",
+   "w": 1084,
+   "ht": 475,
+   "h": "a532faac92da",
+   "caption": "Pereira, p. 89 · O anel e o vintém confirmam o consenso; o valor modesto do objeto não comprava o arrependimento."
   }
  ],
  "aula-05": [
   {
    "file": "aula-05-f1.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "6d4189757df1",
-   "caption": "Fig. 1 · A proposta1 / 4"
+   "w": 1027,
+   "ht": 361,
+   "h": "3868b2f3266c",
+   "caption": ""
   },
   {
    "file": "aula-05-f2.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "16dc00389841",
-   "caption": "Fig. 2 · A aceitação1 / 5"
+   "w": 650,
+   "ht": 295,
+   "h": "42e4ea1c0c8e",
+   "caption": ""
+  },
+  {
+   "file": "aula-05-f3.jpg",
+   "w": 447,
+   "ht": 498,
+   "h": "e6eede1ba141",
+   "caption": "A obrigação de pagar depende do risco delimitado no contrato. CC, arts. 458–459; Venosa, p. 34."
+  },
+  {
+   "file": "aula-05-f4.jpg",
+   "w": 931,
+   "ht": 193,
+   "h": "a6d44c32e6aa",
+   "caption": ""
+  },
+  {
+   "file": "aula-05-f5.jpg",
+   "w": 931,
+   "ht": 390,
+   "h": "1f40dc6020bf",
+   "caption": "CC, art. 445; CDC, art. 26."
+  },
+  {
+   "file": "aula-05-f6.jpg",
+   "w": 931,
+   "ht": 321,
+   "h": "06d32260c6bd",
+   "caption": ""
+  },
+  {
+   "file": "aula-05-f7.jpg",
+   "w": 931,
+   "ht": 232,
+   "h": "5e330c4e2602",
+   "caption": ""
+  },
+  {
+   "file": "aula-05-f8.jpg",
+   "w": 931,
+   "ht": 431,
+   "h": "92f3c7e4bdc7",
+   "caption": ""
+  },
+  {
+   "file": "aula-05-f9.jpg",
+   "w": 931,
+   "ht": 466,
+   "h": "eab67f4e51df",
+   "caption": ""
+  },
+  {
+   "file": "aula-05-f10.jpg",
+   "w": 931,
+   "ht": 795,
+   "h": "9fdb5864bd37",
+   "caption": ""
+  },
+  {
+   "file": "aula-05-f11.jpg",
+   "w": 931,
+   "ht": 408,
+   "h": "4334120f3e0e",
+   "caption": ""
+  },
+  {
+   "file": "aula-05-f12.jpg",
+   "w": 650,
+   "ht": 390,
+   "h": "3e9bd568da41",
+   "caption": ""
+  },
+  {
+   "file": "aula-05-f13.jpg",
+   "w": 931,
+   "ht": 360,
+   "h": "86fbf69fb6b7",
+   "caption": ""
+  },
+  {
+   "file": "aula-05-f14.jpg",
+   "w": 931,
+   "ht": 139,
+   "h": "d170098015ef",
+   "caption": ""
+  }
+ ],
+ "aula-05-garantias": [
+  {
+   "file": "aula-05-garantias-f1.jpg",
+   "w": 1027,
+   "ht": 331,
+   "h": "fbda3b9c4cec",
+   "caption": ""
+  },
+  {
+   "file": "aula-05-garantias-f2.jpg",
+   "w": 650,
+   "ht": 585,
+   "h": "253f00eb52a5",
+   "caption": ""
+  },
+  {
+   "file": "aula-05-garantias-f3.jpg",
+   "w": 931,
+   "ht": 359,
+   "h": "0a40f997e0f0",
+   "caption": ""
+  },
+  {
+   "file": "aula-05-garantias-f4.jpg",
+   "w": 931,
+   "ht": 321,
+   "h": "f43c24eca834",
+   "caption": ""
   }
  ],
  "aula-06": [
   {
    "file": "aula-06-f1.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "40eca298842d",
-   "caption": "Fig. 1 · O terceiro no contrato1 / 3"
+   "w": 1084,
+   "ht": 367,
+   "h": "aa5d41ed1e47",
+   "caption": ""
   },
   {
    "file": "aula-06-f2.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "cfe83940dd9b",
-   "caption": "Fig. 2 · A estipulação1 / 2"
+   "w": 988,
+   "ht": 306,
+   "h": "fd595d14a0ea",
+   "caption": ""
   },
   {
    "file": "aula-06-f3.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "4f9e3f2e89c0",
-   "caption": "Fig. 3 · Quem responde pela promessa1 / 2"
+   "w": 474,
+   "ht": 467,
+   "h": "4ff7b4607b2c",
+   "caption": "A entrega da loja não satisfaz a exclusividade prometida; a defesa conserva a obrigação de pagar. Esquema, sem planta arquitetônica. STJ, REsp 764.901/RJ, pp. 7"
   },
   {
    "file": "aula-06-f4.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "53846534201c",
-   "caption": "Fig. 4 · A nomeação1 / 1"
+   "w": 988,
+   "ht": 382,
+   "h": "34f6f5417106",
+   "caption": ""
   },
   {
    "file": "aula-06-f5.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "e333eb0c7232",
-   "caption": "Fig. 5 · Do preliminar ao definitivo1 / 2"
+   "w": 988,
+   "ht": 448,
+   "h": "ee59f4e8aa94",
+   "caption": ""
   },
   {
    "file": "aula-06-f6.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "6fd58cf877cd",
-   "caption": "Fig. 6 · O destino do sinal1 / 2"
+   "w": 988,
+   "ht": 539,
+   "h": "7285dc9e4ee5",
+   "caption": "Uma pequena área de ajuste particular pode coexistir com condições gerais rígidas. O preenchimento do formulário não demonstra poder de negociar o conjunto. Zan"
+  },
+  {
+   "file": "aula-06-f7.jpg",
+   "w": 930,
+   "ht": 360,
+   "h": "44bef36964bb",
+   "caption": ""
+  },
+  {
+   "file": "aula-06-f8.jpg",
+   "w": 930,
+   "ht": 292,
+   "h": "8a71568a0948",
+   "caption": ""
+  },
+  {
+   "file": "aula-06-f9.jpg",
+   "w": 988,
+   "ht": 450,
+   "h": "fd174b7bc5f9",
+   "caption": "Compra e exclusividade pertencem ao caso Graciela; reserva e locação, ao precedente citado no voto. A ligação comercial preserva a identidade de cada vínculo. S"
+  },
+  {
+   "file": "aula-06-f10.jpg",
+   "w": 1180,
+   "ht": 221,
+   "h": "344925bd839d",
+   "caption": ""
   }
  ],
  "aula-07": [
   {
    "file": "aula-07-f1.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "df310abd42b9",
-   "caption": "Fig. 1 · A grade de classificação1 / 3"
+   "w": 1084,
+   "ht": 333,
+   "h": "48f776570712",
+   "caption": ""
   },
   {
    "file": "aula-07-f2.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "c8daf6583480",
-   "caption": "Fig. 2 · As defesas do contrato bilateral1 / 3"
+   "w": 1084,
+   "ht": 120,
+   "h": "4739e0f2e8fc",
+   "caption": ""
   },
   {
    "file": "aula-07-f3.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "4a6b7aaf5f59",
-   "caption": "Fig. 3 · Onerosidade e evicção1 / 3"
+   "w": 650,
+   "ht": 472,
+   "h": "cb9329ad9c00",
+   "caption": "REsp 1.013.976/SP, p. 1. Esquema, sem reprodução do documento: a coobrigação decorre do teor da avença."
   },
   {
    "file": "aula-07-f4.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "eb486171c0d8",
-   "caption": "Fig. 4 · As três figuras do contrato aleatório1 / 3"
+   "w": 1084,
+   "ht": 120,
+   "h": "2aca97195d01",
+   "caption": ""
   },
   {
    "file": "aula-07-f5.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "be23750a9751",
-   "caption": "Fig. 5 · O defeito oculto1 / 2"
+   "w": 1084,
+   "ht": 448,
+   "h": "c5a6428ccf0b",
+   "caption": "TJSP · AC 1000680-03.2021.8.26.0108, pp. 14–16. Cada ponto registra um tipo de ato, sem atribuir peso à prova."
+  },
+  {
+   "file": "aula-07-f6.jpg",
+   "w": 1084,
+   "ht": 409,
+   "h": "343867522d34",
+   "caption": "STJ · REsp 1.938.997/MS. Esquema da sequência de documentos, sem reprodução dos autos."
+  },
+  {
+   "file": "aula-07-f7.jpg",
+   "w": 1084,
+   "ht": 120,
+   "h": "32e47cf2dfea",
+   "caption": ""
+  },
+  {
+   "file": "aula-07-f8.jpg",
+   "w": 1084,
+   "ht": 290,
+   "h": "87ab01063cc2",
+   "caption": ""
+  },
+  {
+   "file": "aula-07-f9.jpg",
+   "w": 650,
+   "ht": 467,
+   "h": "91e64cbd5a52",
+   "caption": "Venosa, pp. 63–64. Desenho esquemático de inclusão, sem representar a quantidade de animais de uma venda."
+  },
+  {
+   "file": "aula-07-f10.jpg",
+   "w": 1084,
+   "ht": 440,
+   "h": "1c012f5bd1a4",
+   "caption": "Orlando Gomes e Venosa, pp. 64–65. Cada quadrado é uma unidade ilustrativa; a inclinação mostra quem é poupado, não um valor medido."
+  },
+  {
+   "file": "aula-07-f11.jpg",
+   "w": 1084,
+   "ht": 120,
+   "h": "6c09bbed8aa3",
+   "caption": ""
+  },
+  {
+   "file": "aula-07-f12.jpg",
+   "w": 1084,
+   "ht": 674,
+   "h": "cbb083fc7f1e",
+   "caption": "REsp 15.339/RJ. Cada marca representa um ponto percentual da participação em cada empresa; a finalidade do pacto governa sua qualificação."
+  },
+  {
+   "file": "aula-07-f13.jpg",
+   "w": 1084,
+   "ht": 120,
+   "h": "f42e4ffdefc5",
+   "caption": ""
+  },
+  {
+   "file": "aula-07-f14.jpg",
+   "w": 420,
+   "ht": 423,
+   "h": "ad51e060aada",
+   "caption": "Venosa, p. 65. A inserção recompõe o conteúdo declarado; o contorno externo representa efeitos derivados de outras fontes."
+  },
+  {
+   "file": "aula-07-f15.jpg",
+   "w": 1084,
+   "ht": 120,
+   "h": "0f3f8811bf64",
+   "caption": ""
+  },
+  {
+   "file": "aula-07-f16.jpg",
+   "w": 1084,
+   "ht": 535,
+   "h": "467a40c66561",
+   "caption": "Seis julgados, seis fundamentos de leitura. As posições aproximam critérios; não representam votos nem uma escala de força."
+  },
+  {
+   "file": "aula-07-f17.jpg",
+   "w": 1084,
+   "ht": 175,
+   "h": "139394391794",
+   "caption": ""
   }
  ],
  "aula-08": [
   {
    "file": "aula-08-f1.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "ee0d10f7931f",
-   "caption": "Fig. 1 · Como o contrato se forma1 / 3"
+   "w": 1004,
+   "ht": 333,
+   "h": "7b2e4846e925",
+   "caption": "Luis Renato Ferreira da Silva, pp. 397–398. A concordância de quem permanece permite transmitir a posição como unidade."
   },
   {
    "file": "aula-08-f2.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "eeab4bc33bc0",
-   "caption": "Fig. 2 · Execução1 / 4"
+   "w": 1084,
+   "ht": 120,
+   "h": "1e558aaa8b9a",
+   "caption": ""
   },
   {
    "file": "aula-08-f3.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "37d17d32a9c9",
-   "caption": "Fig. 3 · Quem define as cláusulas1 / 2"
+   "w": 524,
+   "ht": 362,
+   "h": "f536b12078a4",
+   "caption": "Luis Renato Ferreira da Silva, PDF pp. 3–4 e 6–7. O cedido consente com a substituição; o cessionário recebe a posição como unidade."
   },
   {
    "file": "aula-08-f4.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "d6e62864e684",
-   "caption": "Fig. 4 · A estrutura do vínculo1 / 3"
+   "w": 1084,
+   "ht": 120,
+   "h": "d1f702a2dab3",
+   "caption": ""
   },
   {
    "file": "aula-08-f5.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "78401eadf53e",
-   "caption": "Fig. 5 · Relação e função1 / 2"
+   "w": 900,
+   "ht": 469,
+   "h": "7036677926d1",
+   "caption": "O comprador tem três contactos com o vendedor; a transferência escolhida decide em qual deles a linha muda de titular."
+  },
+  {
+   "file": "aula-08-f6.jpg",
+   "w": 900,
+   "ht": 432,
+   "h": "24dc4c631150",
+   "caption": "Luis Renato, pp. 398–400; Venosa, pp. 46–47. O conjunto da posição inclui também poderes e deveres secundários."
+  },
+  {
+   "file": "aula-08-f7.jpg",
+   "w": 900,
+   "ht": 450,
+   "h": "a37b7b0372d6",
+   "caption": ""
+  },
+  {
+   "file": "aula-08-f8.jpg",
+   "w": 1084,
+   "ht": 120,
+   "h": "e01a3a7b9de4",
+   "caption": ""
+  },
+  {
+   "file": "aula-08-f9.jpg",
+   "w": 900,
+   "ht": 348,
+   "h": "00001068153c",
+   "caption": ""
+  },
+  {
+   "file": "aula-08-f10.jpg",
+   "w": 900,
+   "ht": 350,
+   "h": "9ea08ff8a19a",
+   "caption": ""
+  },
+  {
+   "file": "aula-08-f11.jpg",
+   "w": 1084,
+   "ht": 120,
+   "h": "50854239e0dd",
+   "caption": ""
+  },
+  {
+   "file": "aula-08-f12.jpg",
+   "w": 900,
+   "ht": 546,
+   "h": "651594d82fcd",
+   "caption": "Luis Renato, p. 7. Cumpridas as prestações principais, um dever remanescente que obriga a agir mantém a cessão como de posição; um crédito isolado circula como "
+  },
+  {
+   "file": "aula-08-f13.jpg",
+   "w": 1084,
+   "ht": 120,
+   "h": "9620e26347c6",
+   "caption": ""
+  },
+  {
+   "file": "aula-08-f14.jpg",
+   "w": 900,
+   "ht": 434,
+   "h": "7757756d391c",
+   "caption": "Luis Renato, pp. 9–10."
+  },
+  {
+   "file": "aula-08-f15.jpg",
+   "w": 1084,
+   "ht": 120,
+   "h": "a0ba0b2fa515",
+   "caption": ""
+  },
+  {
+   "file": "aula-08-f16.jpg",
+   "w": 1084,
+   "ht": 240,
+   "h": "1009247f15a6",
+   "caption": ""
+  },
+  {
+   "file": "aula-08-f17.jpg",
+   "w": 900,
+   "ht": 537,
+   "h": "7e63d957e49b",
+   "caption": "STJ, REsp 356.383/SP, nota 3 de Luis Renato, pp. 395–396. No ajuste examinado, a transferência abrangeu também créditos apurados depois, relativos a pagamentos "
+  },
+  {
+   "file": "aula-08-f18.jpg",
+   "w": 1084,
+   "ht": 180,
+   "h": "6b1758ea9c96",
+   "caption": ""
   }
  ],
  "aula-09": [
   {
    "file": "aula-09-f1.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "d0bf951fd42c",
-   "caption": "Fig. 1 · Ler em camadas1 / 4"
+   "w": 1084,
+   "ht": 369,
+   "h": "f5f3013b9835",
+   "caption": ""
   },
   {
    "file": "aula-09-f2.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "9a7695809067",
-   "caption": "Fig. 2 · Dois casos1 / 2"
+   "w": 1084,
+   "ht": 120,
+   "h": "6ff2a65a26dd",
+   "caption": ""
   },
   {
    "file": "aula-09-f3.jpg",
-   "w": 536,
+   "w": 1084,
+   "ht": 492,
+   "h": "a966ade5588a",
+   "caption": "Venosa, pp. 68–70 e 73; Luis Renato, pp. 13 e 29–30. O momento da causa separa os regimes de intervenção."
+  },
+  {
+   "file": "aula-09-f4.jpg",
+   "w": 1084,
+   "ht": 555,
+   "h": "5dd91199c0a9",
+   "caption": "CDC, art. 51, IV e §§1º–2º; art. 39, IV; CC, art. 184; Venosa, p. 58; Luis Renato, p. 13."
+  },
+  {
+   "file": "aula-09-f5.jpg",
+   "w": 1084,
+   "ht": 120,
+   "h": "edea2d385ae7",
+   "caption": ""
+  },
+  {
+   "file": "aula-09-f6.jpg",
+   "w": 1084,
+   "ht": 461,
+   "h": "38941dac14f4",
+   "caption": "CC, art. 157, §1º; Venosa, p.70. Contraste qualitativo entre o caso e a hipótese com um fato alterado; distância sem escala de valores."
+  },
+  {
+   "file": "aula-09-f7.jpg",
+   "w": 1084,
+   "ht": 120,
+   "h": "6cb8c602f178",
+   "caption": ""
+  },
+  {
+   "file": "aula-09-f8.jpg",
+   "w": 1084,
+   "ht": 513,
+   "h": "93874553fd10",
+   "caption": "Genealogia de critérios, sem escala cronológica. Dias, pp.331–333; Luis Renato, pp.29–30. O parentesco conceitual não implica influência direta entre todos os n"
+  },
+  {
+   "file": "aula-09-f9.jpg",
+   "w": 1084,
+   "ht": 120,
+   "h": "3d2823c8067c",
+   "caption": ""
+  },
+  {
+   "file": "aula-09-f10.jpg",
+   "w": 1084,
+   "ht": 466,
+   "h": "5f1d93e01633",
+   "caption": "CC, art. 478; STJ, REsp 860.277, 3-8-2010; TJSP, Ap 0022991-41.2008.8.26.0114 e Ap 0067544-93.2009.8.26.0000; Venosa, pp. 74–76."
+  },
+  {
+   "file": "aula-09-f11.jpg",
+   "w": 1084,
+   "ht": 120,
+   "h": "fc3b89e01142",
+   "caption": ""
+  },
+  {
+   "file": "aula-09-f12.jpg",
+   "w": 520,
+   "ht": 448,
+   "h": "6ecab34de815",
+   "caption": "CC, arts. 478–480. Posições indicam o titular de cada remédio, sem escala quantitativa."
+  },
+  {
+   "file": "aula-09-f13.jpg",
+   "w": 1084,
+   "ht": 561,
+   "h": "6468f0922755",
+   "caption": "CC, arts. 478–480 e 317; Pereira, p. 150; Luis Renato, p. 27; Venosa, p. 71."
+  },
+  {
+   "file": "aula-09-f14.jpg",
+   "w": 1084,
+   "ht": 120,
+   "h": "f6c91f9b4607",
+   "caption": ""
+  },
+  {
+   "file": "aula-09-f15.jpg",
+   "w": 1084,
+   "ht": 446,
+   "h": "9ff8923293f2",
+   "caption": "Metáfora da base objetiva, não estrutura de engenharia. Luis Renato, pp.28–30; Dias, p.332. Na frustração do fim, cumprir pode continuar possível."
+  },
+  {
+   "file": "aula-09-f16.jpg",
+   "w": 1084,
    "ht": 536,
-   "h": "f194aae48805",
-   "caption": "Fig. 3 · Os critérios do § 1º1 / 7"
+   "h": "072835c7fc41",
+   "caption": "Luis Renato, pp. 24 e 29–30; CC, art. 166, III; CDC, art. 6º, V; Enunciado 166."
+  },
+  {
+   "file": "aula-09-f17.jpg",
+   "w": 1084,
+   "ht": 226,
+   "h": "d25bf4a9bf60",
+   "caption": ""
   }
  ],
  "aula-10": [
   {
    "file": "aula-10-f1.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "21dc9a2566d5",
-   "caption": "Fig. 1 · Qual regra especial incide1 / 4"
+   "w": 1084,
+   "ht": 306,
+   "h": "93d163e0001a",
+   "caption": ""
   },
   {
    "file": "aula-10-f2.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "96acad6cbb78",
-   "caption": "Fig. 2 · O ponto omitido1 / 2"
+   "w": 1003,
+   "ht": 664,
+   "h": "77fbcd29f625",
+   "caption": "Campos da quitação regular, sem preenchimento. CC 319–320; Venosa, p. 93."
+  },
+  {
+   "file": "aula-10-f3.jpg",
+   "w": 1003,
+   "ht": 458,
+   "h": "85a7bab0d37f",
+   "caption": "A escolha pertence ao credor, e não ao devedor, ainda se não culpado. Pontes de Miranda, Tratado, t. XXV, p. 401."
+  },
+  {
+   "file": "aula-10-f4.jpg",
+   "w": 1003,
+   "ht": 198,
+   "h": "2ba00d8a4c16",
+   "caption": ""
+  },
+  {
+   "file": "aula-10-f5.jpg",
+   "w": 1003,
+   "ht": 524,
+   "h": "731d2dbd82de",
+   "caption": "O distrato ajusta a devolução de parte do pago e encerra o prazo por correr; seus efeitos valem, em regra, para o futuro. REsp 1.040.606; Caio Mário, p. 136."
+  },
+  {
+   "file": "aula-10-f6.jpg",
+   "w": 1003,
+   "ht": 423,
+   "h": "d2cedd013360",
+   "caption": ""
+  },
+  {
+   "file": "aula-10-f7.jpg",
+   "w": 1003,
+   "ht": 389,
+   "h": "f63e3a8c4acd",
+   "caption": "Respeitado o prazo convencionado, a não renovação não gera direito a lucros cessantes. REsp 1.112.796/PR, p. 30."
+  },
+  {
+   "file": "aula-10-f8.jpg",
+   "w": 1003,
+   "ht": 409,
+   "h": "0b0cac70bf09",
+   "caption": ""
+  },
+  {
+   "file": "aula-10-f9.jpg",
+   "w": 1003,
+   "ht": 256,
+   "h": "046943a5d88b",
+   "caption": ""
+  },
+  {
+   "file": "aula-10-f10.jpg",
+   "w": 1003,
+   "ht": 676,
+   "h": "e238e1a4f2ff",
+   "caption": "A cláusula expressa e o inadimplemento definitivo abrem a via; quem a percorre é o credor, que declara, ou o juiz, que constitui. CC 474; Terra e Nanni, pp. 157"
+  },
+  {
+   "file": "aula-10-f11.jpg",
+   "w": 1003,
+   "ht": 436,
+   "h": "05bde47a2c16",
+   "caption": ""
+  },
+  {
+   "file": "aula-10-f12.jpg",
+   "w": 457,
+   "ht": 478,
+   "h": "d6cdd0c11562",
+   "caption": "A resolução liquida a troca; o uso já consumido é preservado. Venosa, p. 95; Caio Mário, p. 142."
+  },
+  {
+   "file": "aula-10-f13.jpg",
+   "w": 650,
+   "ht": 459,
+   "h": "6ee0090992ba",
+   "caption": "Tânia: devolução definida no distrato. Na resolução da compra e venda, imóvel e quantias retornam, e o uso pode ser compensado como aluguel. REsp 1.040.606; Ven"
+  },
+  {
+   "file": "aula-10-f14.jpg",
+   "w": 1003,
+   "ht": 194,
+   "h": "2f50a4b5c7aa",
+   "caption": ""
   }
  ],
- "aula-11": [
+ "aula-10-fundamentos": [
   {
-   "file": "aula-11-f1.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "320b0043bcb1",
-   "caption": "Fig. 1 · Onde está o defeito1 / 5"
+   "file": "aula-10-fundamentos-f1.jpg",
+   "w": 1084,
+   "ht": 301,
+   "h": "a51b401d5e20",
+   "caption": ""
   },
   {
-   "file": "aula-11-f2.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "160e1c525646",
-   "caption": "Fig. 2 · A balança do distrato1 / 1"
+   "file": "aula-10-fundamentos-f2.jpg",
+   "w": 650,
+   "ht": 437,
+   "h": "699357f5fc5c",
+   "caption": "A interdependência permite liquidar a troca, respeitada a fruição passada. Caio Mário, p. 142."
+  },
+  {
+   "file": "aula-10-fundamentos-f3.jpg",
+   "w": 650,
+   "ht": 531,
+   "h": "354d0a52bd5a",
+   "caption": "A hipótese previamente individualizada permite ao credor declarar a resolução. Terra e Nanni, pp. 157–160."
+  },
+  {
+   "file": "aula-10-fundamentos-f4.jpg",
+   "w": 650,
+   "ht": 796,
+   "h": "adb08ae36cab",
+   "caption": "Distinções qualitativas, sem escala para redução do aluguel. Martins-Costa, pp. 38–39."
   }
  ],
- "aula-12": [
+ "index": [
   {
-   "file": "aula-12-f1.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "016e0a992b4b",
-   "caption": "Fig. 1 · Comece pelo risco1 / 3"
-  },
-  {
-   "file": "aula-12-f2.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "79d5b71bc9b1",
-   "caption": "Fig. 2 · Qual porta abrir1 / 4"
-  }
- ],
- "aula-13": [
-  {
-   "file": "aula-13-f1.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "faca5a6f31d4",
-   "caption": "Fig. 1 · Da pressuposição à base1 / 7"
-  },
-  {
-   "file": "aula-13-f2.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "ca5eab21df89",
-   "caption": "Fig. 2 · Quatro caminhos1 / 4"
-  },
-  {
-   "file": "aula-13-f3.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "588750335458",
-   "caption": "Fig. 3 · Leasing e câmbio1 / 2"
-  },
-  {
-   "file": "aula-13-f4.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "2a866f8ba913",
-   "caption": "Fig. 4 · Três leituras de um fechamento1 / 3"
-  },
-  {
-   "file": "aula-13-f5.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "deedf9045853",
-   "caption": "Fig. 5 · Três cláusulas de adaptação1 / 3"
-  }
- ],
- "aula-14": [
-  {
-   "file": "aula-14-f1.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "6f21a4cd3176",
-   "caption": "Fig. 1 · A posição muda de mãos1 / 5"
-  },
-  {
-   "file": "aula-14-f2.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "cd4f6e24c62a",
-   "caption": "Fig. 2 · Crédito, dívida ou posição1 / 3"
-  },
-  {
-   "file": "aula-14-f3.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "c926f89b7cdf",
-   "caption": "Fig. 3 · O alcance da cessão1 / 1"
-  }
- ],
- "aula-15": [
-  {
-   "file": "aula-15-f1.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "5a67802fdf98",
-   "caption": "Fig. 1 · O evento escolhe a regra1 / 6"
-  },
-  {
-   "file": "aula-15-f2.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "ea2274b9a546",
-   "caption": "Fig. 2 · Impossibilidade superveniente1 / 3"
-  },
-  {
-   "file": "aula-15-f3.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "117746ccea84",
-   "caption": "Fig. 3 · Duas prestações, duas análises1 / 3"
-  }
- ],
- "aula-16": [
-  {
-   "file": "aula-16-f1.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "ef884fb17ea8",
-   "caption": "Fig. 1 · Duas formas de sair1 / 2"
-  },
-  {
-   "file": "aula-16-f2.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "d981235203a4",
-   "caption": "Fig. 2 · O distrato que não foi assinado1 / 1"
-  },
-  {
-   "file": "aula-16-f3.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "6b38ed0b108a",
-   "caption": "Fig. 3 · Art. 473, parágrafo único1 / 2"
-  },
-  {
-   "file": "aula-16-f4.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "63be1130d89c",
-   "caption": "Fig. 4 · Maioria e voto vencido1 / 2"
-  }
- ],
- "aula-17": [
-  {
-   "file": "aula-17-f1.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "26e5da38c6f3",
-   "caption": "Fig. 1 · Mora ou inadimplemento definitivo1 / 3"
-  },
-  {
-   "file": "aula-17-f2.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "eaf225d0af08",
-   "caption": "Fig. 2 · Duas rotas para resolver1 / 2"
-  },
-  {
-   "file": "aula-17-f3.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "0761c971ce57",
-   "caption": "Fig. 3 · A escolha do art. 4751 / 1"
-  },
-  {
-   "file": "aula-17-f4.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "6cb64577e477",
-   "caption": "Fig. 4 · Efeitos da resolução1 / 2"
+   "file": "index-f1.jpg",
+   "w": 1178,
+   "ht": 544,
+   "h": "afcee9f8428d",
+   "caption": ""
   }
  ]
 }

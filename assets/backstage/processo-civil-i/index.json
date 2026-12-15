@@ -11,14 +11,14 @@
    "file": "aula-01-f2.jpg",
    "w": 330,
    "ht": 579,
-   "h": "b3a6c6d73d62",
+   "h": "f95c728ea139",
    "caption": "Marinoni, Arenhart e Mitidiero, pp. 142–144."
   },
   {
    "file": "aula-01-f3.jpg",
    "w": 518,
    "ht": 389,
-   "h": "fdf08a66dffd",
+   "h": "396398731755",
    "caption": ""
   },
   {
@@ -32,14 +32,14 @@
    "file": "aula-01-f5.jpg",
    "w": 409,
    "ht": 692,
-   "h": "5fe7af234fd7",
+   "h": "e3b5136dfa48",
    "caption": "Barbosa Moreira, pp. 38–42, §§ 5–7 e notas 12–14; Marinoni, Arenhart e Mitidiero, p. 141."
   },
   {
    "file": "aula-01-f6.jpg",
    "w": 441,
    "ht": 294,
-   "h": "1669c33a4811",
+   "h": "33a416dc76f4",
    "caption": ""
   },
   {
@@ -53,7 +53,7 @@
    "file": "aula-01-f8.jpg",
    "w": 330,
    "ht": 431,
-   "h": "08a6a2a7061f",
+   "h": "dda1c08a9ee2",
    "caption": "Didier, pp. 622–625; Marinoni, Arenhart e Mitidiero, pp. 151–155."
   },
   {
@@ -74,7 +74,7 @@
    "file": "aula-01-f11.jpg",
    "w": 330,
    "ht": 424,
-   "h": "d277b4938ae4",
+   "h": "84bea1c1a764",
    "caption": "Marinoni, Arenhart e Mitidiero, pp. 155–159."
   },
   {
@@ -95,7 +95,7 @@
    "file": "aula-01-f14.jpg",
    "w": 330,
    "ht": 443,
-   "h": "bab44c519daa",
+   "h": "9a3540fe6cad",
    "caption": "CPC, arts. 219 e 321; Didier, pp. 629–630."
   },
   {
@@ -118,6 +118,120 @@
    "ht": 542,
    "h": "2d6da15cb992",
    "caption": ""
+  }
+ ],
+ "aula-01-pedidos": [
+  {
+   "file": "aula-01-pedidos-f1.jpg",
+   "w": 1084,
+   "ht": 455,
+   "h": "d3adbdca265a",
+   "caption": ""
+  },
+  {
+   "file": "aula-01-pedidos-f2.jpg",
+   "w": 1084,
+   "ht": 418,
+   "h": "50a7bd93d6a5",
+   "caption": ""
+  },
+  {
+   "file": "aula-01-pedidos-f3.jpg",
+   "w": 386,
+   "ht": 376,
+   "h": "52ef2cdcf763",
+   "caption": "Didier, p. 658, § 6.7.2."
+  },
+  {
+   "file": "aula-01-pedidos-f4.jpg",
+   "w": 386,
+   "ht": 353,
+   "h": "46501185933a",
+   "caption": ""
+  },
+  {
+   "file": "aula-01-pedidos-f5.jpg",
+   "w": 518,
+   "ht": 420,
+   "h": "9e4316cb1ec8",
+   "caption": "Didier, pp. 640–645; Marinoni, Arenhart e Mitidiero, pp. 161–163."
+  },
+  {
+   "file": "aula-01-pedidos-f6.jpg",
+   "w": 518,
+   "ht": 356,
+   "h": "b788f01b2ea3",
+   "caption": ""
+  },
+  {
+   "file": "aula-01-pedidos-f7.jpg",
+   "w": 1084,
+   "ht": 374,
+   "h": "3ccaf7720f0d",
+   "caption": ""
+  },
+  {
+   "file": "aula-01-pedidos-f8.jpg",
+   "w": 1084,
+   "ht": 434,
+   "h": "812fb314c4e1",
+   "caption": ""
+  },
+  {
+   "file": "aula-01-pedidos-f9.jpg",
+   "w": 386,
+   "ht": 364,
+   "h": "988ebde0edd6",
+   "caption": ""
+  },
+  {
+   "file": "aula-01-pedidos-f10.jpg",
+   "w": 518,
+   "ht": 463,
+   "h": "0b33d315bfca",
+   "caption": "O exemplo é de Mitidiero, pp. 173–174. Os nomes identificam as obras pedidas, sem intercâmbio entre objetos."
+  },
+  {
+   "file": "aula-01-pedidos-f11.jpg",
+   "w": 1084,
+   "ht": 372,
+   "h": "eac2f47f5e52",
+   "caption": ""
+  },
+  {
+   "file": "aula-01-pedidos-f12.jpg",
+   "w": 518,
+   "ht": 441,
+   "h": "322ca55a6a3e",
+   "caption": "Didier, pp. 629–634; CPC, arts. 139, 321, 331 e 354."
+  },
+  {
+   "file": "aula-01-pedidos-f13.jpg",
+   "w": 518,
+   "ht": 381,
+   "h": "4e91eb1630c2",
+   "caption": ""
+  },
+  {
+   "file": "aula-01-pedidos-f14.jpg",
+   "w": 1084,
+   "ht": 360,
+   "h": "6b362b58e9e7",
+   "caption": ""
+  },
+  {
+   "file": "aula-01-pedidos-f15.jpg",
+   "w": 1084,
+   "ht": 308,
+   "h": "6c55d30ea917",
+   "caption": ""
+  },
+  {
+   "file": "aula-01-pedidos-f16.jpg",
+   "w": 518,
+   "ht": 503,
+   "h": "f91444ebaba1",
+   "caption": "Mitidiero, p. 153 e notas 21–27, p. 156."
   }
  ],
  "aula-02": [
@@ -536,9 +650,9 @@
   {
    "file": "aula-15-f2.jpg",
    "w": 760,
-   "ht": 437,
-   "h": "475299d538cb",
-   "caption": "O documento demonstra que a alegação foi escrita; a testemunha não repete fato já documentado."
+   "ht": 480,
+   "h": "fa409f6d74b0",
+   "caption": "Cada linha pergunta o que um meio demonstra sobre um fato. A impugnação prova que a frase foi escrita, não que as tentativas ocorreram. A testemunha não repete "
   }
  ],
  "aula-16": [
@@ -615,6 +729,15 @@
    "ht": 316,
    "h": "b09bcd55b0ab",
    "caption": "Instrumento · localize se a decisão examina a possibilidade do meio, a necessidade da diligência ou o resultado da prova. Antes da produção · o meio pode entrar"
+  }
+ ],
+ "index": [
+  {
+   "file": "index-f1.jpg",
+   "w": 1178,
+   "ht": 562,
+   "h": "f6ee3b6ff0cc",
+   "caption": ""
   }
  ]
 }
