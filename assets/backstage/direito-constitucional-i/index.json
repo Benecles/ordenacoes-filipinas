@@ -1,17 +1,47 @@
 {
+ "atlas-constitucional": [
+  {
+   "file": "atlas-constitucional-f1.jpg",
+   "w": 685,
+   "ht": 500,
+   "h": "0d9a93a7d766",
+   "caption": "Lugares dos documentos. Costas atuais, Natural Earth."
+  },
+  {
+   "file": "atlas-constitucional-f2.jpg",
+   "w": 688,
+   "ht": 502,
+   "h": "1951f4d084aa",
+   "caption": "Lisboa e Rio de Janeiro concentram atos diferentes. O contorno atual do Brasil serve de referência geográfica."
+  },
+  {
+   "file": "atlas-constitucional-f3.jpg",
+   "w": 685,
+   "ht": 500,
+   "h": "61c70de13761",
+   "caption": "O Rio e Brasília localizam a sede do poder nas datas escolhidas. Contorno atual do Brasil."
+  },
+  {
+   "file": "atlas-constitucional-f4.jpg",
+   "w": 685,
+   "ht": 500,
+   "h": "3380b123a396",
+   "caption": "Sedes dos órgãos e das decisões. Costas atuais, Natural Earth."
+  }
+ ],
  "aula-01": [
   {
    "file": "aula-01-f1.jpg",
    "w": 1004,
    "ht": 423,
-   "h": "d1ce3ed2ce71",
-   "caption": "Pressione a estante: cada capa revela um limite distinto ao poder."
+   "h": "8b9476dc6446",
+   "caption": "Toque em uma capa para revelar o limite ao poder que ela enuncia."
   },
   {
    "file": "aula-01-f2.jpg",
    "w": 536,
    "ht": 536,
-   "h": "48a21e82a53a",
+   "h": "9888789782e2",
    "caption": "Fig. 1 · Da limitação do poder à Constituição escrita1 / 3"
   }
  ],
@@ -149,6 +179,20 @@
    "ht": 345,
    "h": "61e5cb3b4441",
    "caption": ""
+  },
+  {
+   "file": "aula-08-f2.jpg",
+   "w": 1084,
+   "ht": 466,
+   "h": "7e25475d3940",
+   "caption": "Figura 1 · Entre Hidra e Hércules. Na articulação proposta por Marcelo Neves, princípios abrem o sistema à complexidade e as regras garantem consistência e prev"
+  },
+  {
+   "file": "aula-08-f3.jpg",
+   "w": 1084,
+   "ht": 485,
+   "h": "502679d9da14",
+   "caption": "Figura 2 · Divisão metodológica no HC 82.424/RS. Tanto o voto vencedor de Gilmar Mendes quanto o voto vencido de Marco Aurélio invocaram a ponderação e a propor"
   }
  ],
  "aula-09": [
@@ -226,8 +270,22 @@
    "file": "aula-15-casos-f1.jpg",
    "w": 900,
    "ht": 497,
-   "h": "e7d415b2ef96",
+   "h": "7b8bd6684818",
    "caption": "Acórdão · selecione o dispositivo; os fundamentos não foram idênticos."
+  },
+  {
+   "file": "aula-15-casos-f2.jpg",
+   "w": 1080,
+   "ht": 401,
+   "h": "3d545b060207",
+   "caption": "Um avanço estadual no regime previdenciário não eliminava as recusas em outras áreas. Esse descompasso explica por que o pedido ao STF era mais amplo. Fonte: vo"
+  },
+  {
+   "file": "aula-15-casos-f3.jpg",
+   "w": 1080,
+   "ht": 610,
+   "h": "81998cd40953",
+   "caption": "Ayres Britto e Celso de Mello trataram o texto constitucional como inclusivo. Lewandowski e Peluso recorreram à analogia, com formulações distintas; Gilmar Mend"
   }
  ],
  "aula-16": [
@@ -251,8 +309,15 @@
    "file": "aula-16-casos-f1.jpg",
    "w": 1080,
    "ht": 475,
-   "h": "eec0155071d0",
+   "h": "8c7264609a5c",
    "caption": "CALENDÁRIO DO PERÍODO CONCEDIDO NO CASO · PRESSIONE PARA VIRAR A FOLHA"
+  },
+  {
+   "file": "aula-16-casos-f2.jpg",
+   "w": 1080,
+   "ht": 328,
+   "h": "56b1cb0755a3",
+   "caption": "DUAS COMPARAÇÕES: A ESCALA DAS REGRAS E A CONTA DO REMÉDIO JUDICIAL · LEI 8.112/1990, ART. 210; ACÓRDÃO, PP. 3–6"
   }
  ],
  "aula-17": [
@@ -264,10 +329,22 @@
    "caption": "A trilha termina no art. 15, IV, quando a pessoa também recusa a prestação alternativa."
   }
  ],
- "aula-18": [],
- "aula-18-casos": [],
- "aula-18-limites": [],
- "aula-19": [],
+ "aula-18-casos": [
+  {
+   "file": "aula-18-casos-f1.jpg",
+   "w": 1100,
+   "ht": 343,
+   "h": "2d1918bf1122",
+   "caption": "Figura 1. O julgamento distingue o bloqueio que antecede a circulação da tutela que vem depois. A linha do tempo não garante a resposta nem fixa indenização: mo"
+  },
+  {
+   "file": "aula-18-casos-f2.jpg",
+   "w": 1100,
+   "ht": 524,
+   "h": "2575c5b048fe",
+   "caption": "Figura 2. As divergências não foram uma disputa simples entre liberdade e censura. Os votos que ficaram vencidos tentavam preservar proteção contra preconceito "
+  }
+ ],
  "aula-19-casos": [
   {
    "file": "aula-19-casos-f1.jpg",
@@ -293,7 +370,6 @@
    "caption": ""
   }
  ],
- "aula-21": [],
  "aula-21-casos": [
   {
    "file": "aula-21-casos-f1.jpg",
@@ -360,6 +436,15 @@
    "ht": 434,
    "h": "d04a8467dff7",
    "caption": "Mapa hipotético · percurso de uso tradicional"
+  }
+ ],
+ "index": [
+  {
+   "file": "index-f1.jpg",
+   "w": 1178,
+   "ht": 562,
+   "h": "e9cd9f94d219",
+   "caption": ""
   }
  ]
 }

@@ -2,76 +2,86 @@
  "aula-01": [
   {
    "file": "aula-01-f1.jpg",
-   "w": 536,
-   "ht": 333,
-   "h": "23f446eb32e5",
-   "caption": "Fig. 1 · Parâmetro e objeto"
+   "w": 1050,
+   "ht": 485,
+   "h": "c536c3d5deb5",
+   "caption": ""
   },
   {
    "file": "aula-01-f2.jpg",
    "w": 536,
-   "ht": 376,
-   "h": "3bd085957fc0",
-   "caption": "Fig. 2 · Conformidade ou vício"
+   "ht": 333,
+   "h": "208cb12c18ad",
+   "caption": "Fig. 1 · Parâmetro e objeto"
   },
   {
    "file": "aula-01-f3.jpg",
    "w": 536,
-   "ht": 488,
-   "h": "0bae619403f7",
-   "caption": "Fig. 3 · Duas réguas para a mesma lei"
-  }
- ],
- "aula-02": [
+   "ht": 376,
+   "h": "a2f8fdcb6697",
+   "caption": "Fig. 2 · Conformidade ou vício"
+  },
   {
-   "file": "aula-02-f1.jpg",
+   "file": "aula-01-f4.jpg",
    "w": 536,
-   "ht": 420,
-   "h": "f071917493fa",
-   "caption": "Fig. 1 · Dois procedimentos constitucionais"
-  }
- ],
- "aula-03": [
+   "ht": 488,
+   "h": "503aeeae1335",
+   "caption": "Fig. 3 · Duas réguas para a mesma lei"
+  },
   {
-   "file": "aula-03-f1.jpg",
+   "file": "aula-01-f5.jpg",
+   "w": 1084,
+   "ht": 397,
+   "h": "82869149a44c",
+   "caption": "Mira Estrela, São Paulo STF · RE 197.917 · Inteiro teor ↗"
+  },
+  {
+   "file": "aula-01-f6.jpg",
+   "w": 1084,
+   "ht": 214,
+   "h": "5e1050556e24",
+   "caption": "Quatro deliberações independentes · Art. 60, § 2º"
+  },
+  {
+   "file": "aula-01-f7.jpg",
    "w": 536,
    "ht": 375,
-   "h": "1cd5d3a8ec70",
+   "h": "be5fe30b4b02",
    "caption": "Fig. 1 · O Tribunal e a guarda"
   },
   {
-   "file": "aula-03-f2.jpg",
+   "file": "aula-01-f8.jpg",
    "w": 536,
    "ht": 207,
-   "h": "d574d1eef36f",
+   "h": "749836169b54",
    "caption": "Fig. 2 · Kelsen contra Schmitt"
   },
   {
-   "file": "aula-03-f3.jpg",
+   "file": "aula-01-f9.jpg",
    "w": 536,
    "ht": 536,
-   "h": "39428b2bec24",
+   "h": "47fc7dbf4ad0",
    "caption": "Fig. 3 · Ida e volta, primeiras rodadas"
   },
   {
-   "file": "aula-03-f4.jpg",
+   "file": "aula-01-f10.jpg",
    "w": 536,
    "ht": 536,
-   "h": "163a99cf3ddc",
+   "h": "d99d6fb72afe",
    "caption": "Fig. 4 · Decisionismo e a transição para o Brasil"
   },
   {
-   "file": "aula-03-f5.jpg",
+   "file": "aula-01-f11.jpg",
    "w": 820,
    "ht": 542,
-   "h": "e68721417f5d",
+   "h": "d654443ca6e3",
    "caption": "Fig. 5 · Justiça, escudo, Constituição"
   },
   {
-   "file": "aula-03-f6.jpg",
+   "file": "aula-01-f12.jpg",
    "w": 460,
    "ht": 491,
-   "h": "e0b913138136",
+   "h": "0f2c02d77371",
    "caption": "Fig. 6 · Regressão infinita"
   }
  ],
@@ -80,16 +90,14 @@
    "file": "aula-04-f1.jpg",
    "w": 486,
    "ht": 707,
-   "h": "10c3b584c25c",
+   "h": "a41012afe80f",
    "caption": "Fig. 1 · Ficha de classificação do parâmetro"
-  }
- ],
- "aula-05": [
+  },
   {
-   "file": "aula-05-f1.jpg",
+   "file": "aula-04-f2.jpg",
    "w": 536,
    "ht": 327,
-   "h": "49de5afa772e",
+   "h": "bd40d92a9d77",
    "caption": "Fig. 1 · Classificar pelo tema e pelo rito"
   }
  ],
@@ -98,32 +106,38 @@
    "file": "aula-06-f1.jpg",
    "w": 536,
    "ht": 536,
-   "h": "9d61cc03624b",
+   "h": "bd2944e01343",
    "caption": "Fig. 1 · Quanto à conduta"
   },
   {
    "file": "aula-06-f2.jpg",
    "w": 536,
    "ht": 536,
-   "h": "aeae1d377591",
+   "h": "22e4448a4bac",
    "caption": "Fig. 2 · Formal × material: o caminho e o conteúdo"
   },
   {
    "file": "aula-06-f3.jpg",
    "w": 536,
    "ht": 536,
-   "h": "9d13b19b9841",
+   "h": "c099fddb81b4",
    "caption": "Fig. 3 · Três subespécies do vício formal"
   }
  ],
- "aula-07": [],
  "aula-08": [
   {
    "file": "aula-08-f1.jpg",
    "w": 536,
+   "ht": 385,
+   "h": "f4f66cb05e7e",
+   "caption": "Fig. 1 · Linha do tempo da modulação (art. 27 da Lei 9.868/1999)"
+  },
+  {
+   "file": "aula-08-f2.jpg",
+   "w": 536,
    "ht": 488,
-   "h": "84b3827b73df",
-   "caption": "Fig. 1 · Registro legislativo de Mira Estrela"
+   "h": "5c3851267115",
+   "caption": "Fig. 2 · Registro legislativo de Mira Estrela (RE 197.917/SP)"
   }
  ],
  "aula-09": [
@@ -131,21 +145,21 @@
    "file": "aula-09-f1.jpg",
    "w": 536,
    "ht": 536,
-   "h": "ce19b652b834",
+   "h": "3f1effe3fda2",
    "caption": "Fig. 1 · Dois momentos"
   },
   {
    "file": "aula-09-f2.jpg",
    "w": 536,
    "ht": 536,
-   "h": "f68f1dbc66fe",
+   "h": "2001ea2afc1f",
    "caption": "Fig. 2 · A regra: Legislativo e Executivo"
   },
   {
    "file": "aula-09-f3.jpg",
    "w": 536,
    "ht": 536,
-   "h": "82a567311a60",
+   "h": "c6f467782935",
    "caption": "Fig. 3 · A exceção pelo Judiciário"
   }
  ],
@@ -154,35 +168,35 @@
    "file": "aula-10-f1.jpg",
    "w": 536,
    "ht": 536,
-   "h": "d653ce7ba722",
+   "h": "046ca5729b28",
    "caption": "Fig. 1 · Definição e marco temporal"
   },
   {
    "file": "aula-10-f2.jpg",
    "w": 536,
    "ht": 536,
-   "h": "7989ac4ccbf2",
+   "h": "b19ecb5707b2",
    "caption": "Fig. 2 · A regra e sua única exceção interna"
   },
   {
    "file": "aula-10-f3.jpg",
    "w": 536,
    "ht": 536,
-   "h": "6810eb7703aa",
+   "h": "b9b56760758c",
    "caption": "Fig. 3 · A exceção pelo Legislativo"
   },
   {
    "file": "aula-10-f4.jpg",
    "w": 536,
    "ht": 536,
-   "h": "ac7c81c72346",
+   "h": "44adce812b0c",
    "caption": "Fig. 4 · Detalhamento e regulamentação"
   },
   {
    "file": "aula-10-f5.jpg",
    "w": 536,
    "ht": 536,
-   "h": "76a308b234bd",
+   "h": "37ec40f12569",
    "caption": "Fig. 5 · A matriz Constituição–Lei–Decreto"
   }
  ],
@@ -191,72 +205,70 @@
    "file": "aula-11-f1.jpg",
    "w": 536,
    "ht": 536,
-   "h": "6c53ba7a5462",
+   "h": "c095b9c00298",
    "caption": "Fig. 1 · OrigensSlides 2–3"
   },
   {
    "file": "aula-11-f2.jpg",
    "w": 536,
    "ht": 536,
-   "h": "485ab78d6450",
+   "h": "e35393454b3e",
    "caption": "Fig. 2 · VocabulárioSlide 8"
   },
   {
    "file": "aula-11-f3.jpg",
    "w": 536,
    "ht": 536,
-   "h": "2bbee2b3ac10",
+   "h": "89b5f8fb4762",
    "caption": "Fig. 3 · Exame em abstratoSlide 10"
   },
   {
    "file": "aula-11-f4.jpg",
    "w": 536,
    "ht": 536,
-   "h": "ad206424d897",
+   "h": "1ca8abef7f2c",
    "caption": "Fig. 4 · Exame em concretoSlide 14"
   },
   {
    "file": "aula-11-f5.jpg",
    "w": 536,
    "ht": 536,
-   "h": "98361f40773a",
+   "h": "a4f56231e28c",
    "caption": "Fig. 5 · Antes e depois do STFSlide 18"
-  }
- ],
- "aula-12": [
+  },
   {
-   "file": "aula-12-f1.jpg",
+   "file": "aula-11-f6.jpg",
    "w": 536,
    "ht": 536,
-   "h": "f5266f83a759",
+   "h": "647b01c150e3",
    "caption": "Fig. 1 · Separação × cumulaçãoSlides 1–2"
   },
   {
-   "file": "aula-12-f2.jpg",
+   "file": "aula-11-f7.jpg",
    "w": 536,
    "ht": 536,
-   "h": "6e76b9889d4e",
+   "h": "c448931cda36",
    "caption": "Fig. 2 · A cumulação em números e em um caso realSlides 9–10"
   },
   {
-   "file": "aula-12-f3.jpg",
+   "file": "aula-11-f8.jpg",
    "w": 536,
    "ht": 536,
-   "h": "8d25d91c4e01",
+   "h": "741c355e5aea",
    "caption": "Fig. 3 · Constituição sintética e carga seletivaSlides 16–18"
   },
   {
-   "file": "aula-12-f4.jpg",
+   "file": "aula-11-f9.jpg",
    "w": 536,
    "ht": 536,
-   "h": "2d953e575b87",
+   "h": "1797cc71ebe3",
    "caption": "Fig. 4 · O volume decisório do STFSlides 22–23"
   },
   {
-   "file": "aula-12-f5.jpg",
+   "file": "aula-11-f10.jpg",
    "w": 536,
    "ht": 536,
-   "h": "a7dcf97be035",
+   "h": "6e2c735a565e",
    "caption": "Fig. 5 · Concepção mais segura × menos seguraSlide 31"
   }
  ],
@@ -265,31 +277,29 @@
    "file": "aula-13-f1.jpg",
    "w": 536,
    "ht": 536,
-   "h": "af96ec0ca7a9",
+   "h": "dbe2f188e884",
    "caption": "Fig. 1 · De onde vem o instituto"
   },
   {
    "file": "aula-13-f2.jpg",
    "w": 536,
    "ht": 536,
-   "h": "b88a6bda26fc",
+   "h": "a8d95e5618fc",
    "caption": "Fig. 2 · O que configura, o que desencadeia"
   },
   {
    "file": "aula-13-f3.jpg",
    "w": 536,
    "ht": 536,
-   "h": "c29201e8a5b9",
+   "h": "9c5c00db316b",
    "caption": "Fig. 3 · A lógica do ECI se espalha"
-  }
- ],
- "aula-14": [
+  },
   {
-   "file": "aula-14-f1.jpg",
+   "file": "aula-13-f4.jpg",
    "w": 536,
    "ht": 536,
-   "h": "4ed999117a6c",
-   "caption": "Fig. 1 · A extensão acompanha a dependência"
+   "h": "e74000e019fb",
+   "caption": "Fig. 4 · A extensão acompanha a dependência"
   }
  ],
  "aula-15": [
@@ -297,53 +307,49 @@
    "file": "aula-15-f1.jpg",
    "w": 536,
    "ht": 536,
-   "h": "98c65abf1075",
+   "h": "8cfa07b93ac3",
    "caption": "Fig. 1 · O que sobra da norma"
   },
   {
    "file": "aula-15-f2.jpg",
    "w": 536,
    "ht": 536,
-   "h": "badeeb8f0f11",
+   "h": "5d898a785a64",
    "caption": "Fig. 2 · Última palavra e espaço de apreciação"
-  }
- ],
- "aula-16": [
+  },
   {
-   "file": "aula-16-f1.jpg",
+   "file": "aula-15-f3.jpg",
    "w": 536,
    "ht": 536,
-   "h": "9b0dc59692ba",
+   "h": "820ece7e727c",
    "caption": "Fig. 1 · A norma “ainda constitucional”"
   },
   {
-   "file": "aula-16-f2.jpg",
+   "file": "aula-15-f4.jpg",
    "w": 536,
    "ht": 536,
-   "h": "dfe8ab7d9c8d",
+   "h": "ee4b19b416d9",
    "caption": "Fig. 2 · O paradoxo e o exemplo da pandemia"
   },
   {
-   "file": "aula-16-f3.jpg",
+   "file": "aula-15-f5.jpg",
    "w": 536,
    "ht": 536,
-   "h": "4ab9f2ce5eb5",
+   "h": "aafa924dc575",
    "caption": "Fig. 3 · A crítica e as alternativas"
-  }
- ],
- "aula-17": [
+  },
   {
-   "file": "aula-17-f1.jpg",
+   "file": "aula-15-f6.jpg",
    "w": 536,
    "ht": 536,
-   "h": "619805b2c9b5",
+   "h": "1a9ef5d46e79",
    "caption": "Fig. 1 · Da forma ao efeito"
   },
   {
-   "file": "aula-17-f2.jpg",
+   "file": "aula-15-f7.jpg",
    "w": 505,
    "ht": 522,
-   "h": "e7f9e31d9424",
+   "h": "6af4d59ee455",
    "caption": "Fig. 2 · O texto não mostra todo o funcionamento"
   }
  ],
@@ -352,45 +358,43 @@
    "file": "aula-18-f1.jpg",
    "w": 536,
    "ht": 536,
-   "h": "e2cf0a83a6ef",
+   "h": "8bad81244dd0",
    "caption": "Fig. 1 · O texto fixo e o sentido em movimento"
   },
   {
    "file": "aula-18-f2.jpg",
    "w": 536,
    "ht": 536,
-   "h": "827924b8d8fe",
+   "h": "246fccefa282",
    "caption": "Fig. 2 · O limite da mutação"
   },
   {
    "file": "aula-18-f3.jpg",
    "w": 536,
    "ht": 536,
-   "h": "d22ac6a186f7",
+   "h": "8f8080d0ee55",
    "caption": "Fig. 3 · Reação, não veredito"
-  }
- ],
- "aula-19": [
-  {
-   "file": "aula-19-f1.jpg",
-   "w": 536,
-   "ht": 536,
-   "h": "c715e7d91eff",
-   "caption": "Fig. 1 · Duas vias de reação, dois testes"
   },
   {
-   "file": "aula-19-f2.jpg",
+   "file": "aula-18-f4.jpg",
+   "w": 536,
+   "ht": 536,
+   "h": "bff11c5ec70f",
+   "caption": "Fig. 4 · Duas vias de reação, dois testes"
+  },
+  {
+   "file": "aula-18-f5.jpg",
    "w": 1084,
-   "ht": 190,
-   "h": "eae2a8cc7d64",
-   "caption": "Fig. 2 · Decisão, emenda e mudança do parâmetro"
+   "ht": 165,
+   "h": "7093b4b761bd",
+   "caption": "Fig. 5 · Decisão, emenda e mudança do parâmetro"
   },
   {
-   "file": "aula-19-f3.jpg",
+   "file": "aula-18-f6.jpg",
    "w": 536,
    "ht": 536,
-   "h": "4c7c6fc1c9ec",
-   "caption": "Fig. 3 · Poderes em diálogo e a crítica juriscêntrica"
+   "h": "00df81c4d0d9",
+   "caption": "Fig. 6 · Poderes em diálogo e a crítica juriscêntrica"
   }
  ],
  "aula-20": [
@@ -398,14 +402,14 @@
    "file": "aula-20-f1.jpg",
    "w": 536,
    "ht": 536,
-   "h": "ede72df561ee",
+   "h": "41a09b58ba34",
    "caption": "Fig. 1 · O funil do cabimento"
   },
   {
    "file": "aula-20-f2.jpg",
    "w": 536,
    "ht": 536,
-   "h": "b1b8d8e02849",
+   "h": "f0dd1b6bc81d",
    "caption": "Fig. 2 · Constituição, Lei, Decreto"
   },
   {
@@ -419,23 +423,21 @@
    "file": "aula-20-f4.jpg",
    "w": 536,
    "ht": 536,
-   "h": "5f787de88be4",
+   "h": "2e0f8c92be43",
    "caption": "Fig. 4 · Marco temporal e quatro cenários"
-  }
- ],
- "aula-21": [
+  },
   {
-   "file": "aula-21-f1.jpg",
+   "file": "aula-20-f5.jpg",
    "w": 536,
    "ht": 536,
-   "h": "1080ada5868f",
+   "h": "9520c0622854",
    "caption": "Fig. 1 · Processamento da ADI/ADC"
   },
   {
-   "file": "aula-21-f2.jpg",
+   "file": "aula-20-f6.jpg",
    "w": 536,
    "ht": 536,
-   "h": "1fa5df0f4b0c",
+   "h": "3b464ba9c146",
    "caption": "Fig. 2 · Parâmetro aberto, objeto fechado"
   }
  ],
@@ -444,51 +446,49 @@
    "file": "aula-22-f1.jpg",
    "w": 536,
    "ht": 536,
-   "h": "5cea9011c1f5",
+   "h": "be82d3fb6bf7",
    "caption": "Fig. 1 · Brasil x Alemanha"
   },
   {
    "file": "aula-22-f2.jpg",
    "w": 536,
    "ht": 536,
-   "h": "290fedb0dac1",
+   "h": "944c5308fc9e",
    "caption": "Fig. 2 · Capacidade postulatória"
   },
   {
    "file": "aula-22-f3.jpg",
    "w": 1084,
    "ht": 337,
-   "h": "c78ce33b4b47",
-   "caption": "Fig. 3 · Universais x especiais, art. 103 da CF · (a divisão universal/especial e a pertinência temática são antecipadas aqui e desenvolvidas na Aula 23)"
-  }
- ],
- "aula-23": [
+   "h": "b7848b08a440",
+   "caption": "Fig. 3 · Universais x especiais, art. 103 da CF · (a divisão universal/especial e a pertinência temática são antecipadas aqui e desenvolvidas adiante nesta aula"
+  },
   {
-   "file": "aula-23-f1.jpg",
+   "file": "aula-22-f4.jpg",
    "w": 536,
    "ht": 536,
-   "h": "e26ceb3a9726",
+   "h": "6258e0a589ca",
    "caption": "Fig. 1 · Duas portas do art. 103"
   },
   {
-   "file": "aula-23-f2.jpg",
+   "file": "aula-22-f5.jpg",
    "w": 536,
    "ht": 536,
-   "h": "792d28b569c5",
+   "h": "ce51769f07ed",
    "caption": "Fig. 2 · Os cinco condicionantes"
   },
   {
-   "file": "aula-23-f3.jpg",
+   "file": "aula-22-f6.jpg",
    "w": 536,
    "ht": 536,
-   "h": "8197971f79e4",
+   "h": "6a483ddb49d5",
    "caption": "Fig. 3 · Da leitura tradicional à leitura funcional"
   },
   {
-   "file": "aula-23-f4.jpg",
+   "file": "aula-22-f7.jpg",
    "w": 536,
    "ht": 536,
-   "h": "0ffcc17764bb",
+   "h": "67d6f6b98228",
    "caption": "Resultados dos julgamentos"
   }
  ],
@@ -497,60 +497,56 @@
    "file": "aula-24-f1.jpg",
    "w": 536,
    "ht": 536,
-   "h": "5d37d7721d01",
+   "h": "13932e78130d",
    "caption": "Fig. 1 · Rito ordinário e rito abreviado"
   },
   {
    "file": "aula-24-f2.jpg",
    "w": 536,
    "ht": 536,
-   "h": "a453c977c035",
+   "h": "b9452ce1e188",
    "caption": "Fig. 2 · A porta fechada e a exceção do amicus curiae"
   },
   {
    "file": "aula-24-f3.jpg",
    "w": 536,
    "ht": 536,
-   "h": "ec04d088a9d7",
+   "h": "93a73633cbff",
    "caption": "Fig. 3 · Da regra ao contraste com fatos"
-  }
- ],
- "aula-25": [
+  },
   {
-   "file": "aula-25-f1.jpg",
+   "file": "aula-24-f4.jpg",
    "w": 536,
    "ht": 536,
-   "h": "f5fa8195ab4c",
+   "h": "4d23c37cabbe",
    "caption": "Fig. 1 · Fundamento e requisitos"
   },
   {
-   "file": "aula-25-f2.jpg",
+   "file": "aula-24-f5.jpg",
    "w": 536,
    "ht": 536,
-   "h": "95da6a2c71ca",
+   "h": "d61dcfa17caa",
    "caption": "Fig. 2 · Fluxo da ADI/ADC"
   },
   {
-   "file": "aula-25-f3.jpg",
+   "file": "aula-24-f6.jpg",
    "w": 536,
    "ht": 536,
-   "h": "485ae0d2f322",
+   "h": "fdc36971692d",
    "caption": "Fig. 3 · Os dois quóruns"
   },
   {
-   "file": "aula-25-f4.jpg",
+   "file": "aula-24-f7.jpg",
    "w": 536,
    "ht": 536,
-   "h": "af3532232a18",
+   "h": "b4dd4b494276",
    "caption": "Fig. 4 · Efeitos: concessão e indeferimento"
-  }
- ],
- "aula-26": [
+  },
   {
-   "file": "aula-26-f1.jpg",
+   "file": "aula-24-f8.jpg",
    "w": 536,
    "ht": 536,
-   "h": "71fd68d693c7",
+   "h": "59520b1e4fc6",
    "caption": "Fig. 1 · Repristinação e efeito repristinatório da cautelar"
   }
  ],
@@ -559,75 +555,199 @@
    "file": "aula-27-f1.jpg",
    "w": 536,
    "ht": 536,
-   "h": "06ecbd6cdf9d",
+   "h": "0dc005b47fd2",
    "caption": "Fig. 1 · O sistema e suas características"
   },
   {
    "file": "aula-27-f2.jpg",
    "w": 536,
    "ht": 536,
-   "h": "968e127462d2",
+   "h": "ecabf565d4b3",
    "caption": "Fig. 2 · Abertura, votos, vista e destaque"
   },
   {
    "file": "aula-27-f3.jpg",
    "w": 536,
    "ht": 536,
-   "h": "b06f71409532",
+   "h": "a2c1dbc9b933",
    "caption": "Fig. 3 · Quem destaca e o que acontece com os votos"
   },
   {
    "file": "aula-27-f4.jpg",
    "w": 536,
    "ht": 536,
-   "h": "6802b0e7cd35",
+   "h": "7675f8ec6d94",
    "caption": "Fig. 4 · Retrato histórico da votação na ADI 6200"
   },
   {
    "file": "aula-27-f5.jpg",
    "w": 1084,
    "ht": 1084,
-   "h": "236b29e7d3ac",
+   "h": "309932683666",
    "caption": ""
-  }
- ],
- "aula-28": [
+  },
   {
-   "file": "aula-28-f1.jpg",
+   "file": "aula-27-f6.jpg",
    "w": 536,
    "ht": 536,
-   "h": "aa0f0191fe0d",
+   "h": "75a0e5da831a",
    "caption": "Fig. 1 · Art. 27 da Lei 9.868/1999"
   },
   {
-   "file": "aula-28-f2.jpg",
+   "file": "aula-27-f7.jpg",
    "w": 536,
    "ht": 536,
-   "h": "b2b5b4096e5e",
+   "h": "692ffb4d6a9e",
    "caption": "Fig. 2 · Regra e exceção no tempo"
-  }
- ],
- "aula-29": [
+  },
   {
-   "file": "aula-29-f1.jpg",
+   "file": "aula-27-f8.jpg",
    "w": 536,
    "ht": 536,
-   "h": "b72296c752f8",
+   "h": "91d8d6070153",
    "caption": "Fig. 1 · Dispositivo e fundamentos"
   },
   {
-   "file": "aula-29-f2.jpg",
+   "file": "aula-27-f9.jpg",
    "w": 536,
    "ht": 536,
-   "h": "409a2a4c33ae",
+   "h": "ed41da456ccd",
    "caption": "Fig. 2 · Transcendência dos motivos determinantes"
   }
  ],
- "aula-30": [],
- "aula-31": [],
- "aula-32": [],
- "aula-33": [],
- "aula-34": [],
- "aula-35": [],
- "aula-36": []
+ "aula-30": [
+  {
+   "file": "aula-30-f1.jpg",
+   "w": 1084,
+   "ht": 420,
+   "h": "ea5cc295f98a",
+   "caption": "Na ADC, a presunção relativa de que a lei vale dá lugar a uma declaração definitiva com eficácia contra todos."
+  },
+  {
+   "file": "aula-30-f2.jpg",
+   "w": 1084,
+   "ht": 462,
+   "h": "a34bc79f6e94",
+   "caption": "ADI × ADC ajuizadas no STF (2021–2025)"
+  },
+  {
+   "file": "aula-30-f3.jpg",
+   "w": 336,
+   "ht": 447,
+   "h": "0e220523d070",
+   "caption": "Quóruns no Plenário do STF"
+  }
+ ],
+ "aula-31": [
+  {
+   "file": "aula-31-f1.jpg",
+   "w": 1084,
+   "ht": 410,
+   "h": "c28115d6a5c0",
+   "caption": "Diante da mesma lacuna constitucional, a ADO e o mandado de injunção respondem a perguntas diferentes."
+  },
+  {
+   "file": "aula-31-f2.jpg",
+   "w": 1084,
+   "ht": 454,
+   "h": "2be17b20a1ae",
+   "caption": "A virada jurisprudencial no mandado de injunção (1989–2016)"
+  }
+ ],
+ "aula-32": [
+  {
+   "file": "aula-32-f1.jpg",
+   "w": 1084,
+   "ht": 379,
+   "h": "72353e7ea366",
+   "caption": "As três folhas representam cobranças distintas fundadas no mesmo regulamento de pessoal."
+  },
+  {
+   "file": "aula-32-f2.jpg",
+   "w": 336,
+   "ht": 447,
+   "h": "01aac81b7868",
+   "caption": "O que se conta no Plenário?"
+  }
+ ],
+ "aula-33": [
+  {
+   "file": "aula-33-f1.jpg",
+   "w": 536,
+   "ht": 376,
+   "h": "8ec2784ed6bd",
+   "caption": "Fig. 1 · Escalonamento da representação interventiva (CF, art. 36)"
+  }
+ ],
+ "aula-34": [
+  {
+   "file": "aula-34-f1.jpg",
+   "w": 1084,
+   "ht": 292,
+   "h": "22b6d94d3b43",
+   "caption": "Reconstituição do cálculo previsto no art. 2º da Lei nº 8.039/1990. A decisão sobre a lei veio em 1992."
+  },
+  {
+   "file": "aula-34-f2.jpg",
+   "w": 1084,
+   "ht": 340,
+   "h": "5da11d114fb4",
+   "caption": "Dois julgamentos de 2007Por que 24 meses?"
+  },
+  {
+   "file": "aula-34-f3.jpg",
+   "w": 1084,
+   "ht": 476,
+   "h": "c9d81315099e",
+   "caption": "Três hipóteses · o mesmo casalO que o juiz fez com a ADI 4.277?"
+  }
+ ],
+ "aula-35": [
+  {
+   "file": "aula-35-f1.jpg",
+   "w": 1084,
+   "ht": 326,
+   "h": "c57f25495189",
+   "caption": "O primeiro pedido corresponde ao processo da Reclamação 383. Os outros dois são variações para distinguir os caminhos possíveis."
+  },
+  {
+   "file": "aula-35-f2.jpg",
+   "w": 1084,
+   "ht": 406,
+   "h": "eccfdf36d52a",
+   "caption": "O que resta para o outro tribunal?"
+  }
+ ],
+ "aula-36": [
+  {
+   "file": "aula-36-f1.jpg",
+   "w": 1084,
+   "ht": 487,
+   "h": "f31143b37783",
+   "caption": "A cisão distribui a competência: questão constitucional no plenário ou órgão especial; pedido da causa no órgão fracionário. Se já houver pronunciamento pertine"
+  },
+  {
+   "file": "aula-36-f2.jpg",
+   "w": 1084,
+   "ht": 422,
+   "h": "00bedd85e711",
+   "caption": "O paradigma é um caso que permite ao STF decidir uma questão repetida com argumentos amplos; sua seleção suspende processos semelhantes, mas não transforma cada"
+  },
+  {
+   "file": "aula-36-f3.jpg",
+   "w": 1084,
+   "ht": 531,
+   "h": "9135a6207e45",
+   "caption": "A publicação é o marco: a súmula vinculante passa a alcançar outros órgãos do Judiciário e a Administração direta e indireta federal, estadual e municipal. A re"
+  }
+ ],
+ "index": [
+  {
+   "file": "index-f1.jpg",
+   "w": 1178,
+   "ht": 544,
+   "h": "93bc80b2884c",
+   "caption": ""
+  }
+ ]
 }
