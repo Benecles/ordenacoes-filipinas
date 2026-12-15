@@ -72,7 +72,7 @@ jobs:
           export PLAYWRIGHT_MODULE="$RUNNER_TEMP/pw/node_modules/playwright-core" CHROME="$(command -v google-chrome)"
           export NO_THUMBS=1 DATA="$GITHUB_WORKSPACE/_ws"
           cp -a . "$RUNNER_TEMP/bs" && rm -rf "$RUNNER_TEMP/bs/_site" "$RUNNER_TEMP/bs/_ws"
-          bash _ws/work/backstage/build.sh "$RUNNER_TEMP/bs"
+          LM_SITE="$RUNNER_TEMP/bs" bash _ws/work/backstage/build.sh "$RUNNER_TEMP/bs"
           rsync -a --delete "$RUNNER_TEMP/bs/backstage/" _site/backstage/
           rsync -a "$RUNNER_TEMP/bs/assets/backstage/" _site/assets/backstage/
           echo "backstage rebuilt from workshop $(git -C _ws rev-parse --short HEAD)"
