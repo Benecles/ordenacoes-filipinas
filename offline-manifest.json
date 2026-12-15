@@ -1,6 +1,6 @@
 {
-"version":"8011a905b871",
-"bytes":80765560,
+"version":"b011af6a4f18",
+"bytes":80786186,
 "reader":290,
 "files":[
 "assets/backstage-egg.js",
@@ -1518,7 +1518,7 @@
 "assets/offline.js":"d0c763a9eb",
 "assets/plate.css":"b064b71b4f",
 "assets/search-index.json":"37a2e38c9a",
-"assets/search-prose.json":"0fe52eb2e3",
+"assets/search-prose.json":"fa87fd4c68",
 "assets/study-deck.js":"880f4ec2bf",
 "assets/theme-toggle.js":"4a98d3aa29",
 "assets/turn.js":"7819d1d228",
@@ -1621,7 +1621,7 @@
 "courses/direito-latino-americano/aula-01.html":"540a253ba5",
 "courses/direito-latino-americano/aula-02.html":"bbb378a0f6",
 "courses/direito-latino-americano/aula-03.html":"0b861ccf83",
-"courses/direito-latino-americano/aula-04.html":"edd8d11058",
+"courses/direito-latino-americano/aula-04.html":"9a75b2d49c",
 "courses/direito-latino-americano/aula-05.html":"50de56161a",
 "courses/direito-latino-americano/aula-06.html":"d0ce200f0e",
 "courses/direito-latino-americano/aula-07.html":"8b9d053536",
