@@ -426,7 +426,7 @@ def main() -> None:
 <header class="hero rp-hero">
   <div class="kicker label"><span>UFRGS · DIR03044</span><span>Turma A · 2026/2</span><span>Prof. Alfredo de J. Flores</span></div>
   <h1>Revisão das provas (P1 e P2)</h1>
-  <p class="deck">Todas as 20 questões originais aplicadas no semestre, com enunciado e alternativas a–d para testar sua resposta e um dossiê completo por questão — citações literais das leituras do Moodle 2026/2, contexto histórico e personagens, exame das quatro alternativas, dissertação modelo e variações para a recuperação. Para memorizar em cerca de uma hora, use a <a href="revisao-rapida.html">revisão rápida</a> (resposta curta e três pontos por questão).</p>
+  <p class="deck">Todas as 20 questões originais aplicadas no semestre, com enunciado e alternativas a–d para testar sua resposta e um dossiê completo por questão — citações literais das leituras do Moodle 2026/2, contexto histórico e personagens, exame das quatro alternativas, dissertação modelo e variações para a recuperação. Para revisar só enunciado, alternativas e resposta discursiva modelo, use a <a href="revisao-rapida.html">revisão rápida</a>.</p>
   <div class="titleblock label" role="list">
     <div role="listitem">Provas cobertas<b>P1 (22/09/2026) · P2 (08/12/2026)</b></div>
     <div role="listitem">Questões<b>20 oficiais comentadas</b></div>
