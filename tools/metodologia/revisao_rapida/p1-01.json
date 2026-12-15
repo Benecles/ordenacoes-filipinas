@@ -1,0 +1,37 @@
+{
+  "id": "p1-01",
+  "resposta": [
+    "A alternativa correta é a (b). Segundo Flores, nos textos de Toribio de Mogrovejo a ordenação do indígena parte da vida política no regime municipal, porque ela sustentava a função eclesial e a ação da Igreja na América.",
+    "A Igreja só levava sacramentos e catequese a comunidades organizadas em pueblos e repúblicas de índios, dentro da ordem da Coroa de Castela. Ordenar significa organizar a vida individual e comunitária, não conceder cidadania moderna. Fonte e limite: Flores trata de conciliação entre autonomia cultural e conversão, não de cidadania."
+  ],
+  "pontos": [
+    {
+      "rotulo": "Contexto: Concílio de Lima",
+      "itens": [
+        "Terceiro Concílio Provincial de Lima, 1582–1583, presidido por Toribio de Mogrovejo.",
+        "Caso-limite: viático (Eucaristia) a indígenas e negros condenados à morte.",
+        "Vice-reinado do Peru; vice-rei e representantes do governo participavam das assembleias.",
+        "Terceiro Concílio: viático ao condenado com fé em Cristo e arrependimento segundo sua capacidade."
+      ]
+    },
+    {
+      "rotulo": "Mecanismo: pueblo e república",
+      "itens": [
+        "República de índios: comunidade com autoridades locais, em forma municipal hispânica.",
+        "Pueblo: unidade política e, pastoralmente, quase paróquia.",
+        "Cânone: atendimento paroquial conforme o número de indígenas por pueblo."
+      ]
+    },
+    {
+      "rotulo": "Tese de Flores",
+      "itens": [
+        "Organização material da vida coletiva era condição da ação pastoral.",
+        "Igreja e Coroa entrelaçadas; evangelização também sujeitava os indígenas.",
+        "Concílio recomendou instrução em línguas indígenas: adaptação missionária, não ausência de poder.",
+        "Ordenar a vida indígena não é ordenar ao sacerdócio."
+      ]
+    }
+  ],
+  "armadilha": "Estado exclusivo, Igreja utópica e cidadão laico ignoram que pastoral e governo colonial estavam entrelaçados; cidadania secular moderna é anacronismo.",
+  "fonte": "FLORES, Alfredo de J., Que á los condenados á muerte se les dé la Eucaristia, in Violência e Poder, 2017, pp. 157–160, 167–172."
+}

@@ -1,0 +1,37 @@
+{
+  "id": "p1-07",
+  "resposta": [
+    "A alternativa correta é a (c). Para Flores e Risso, Solórzano elogia a justiça como virtude dos monarcas, mas não a usa para justificar o domínio político. Na Política Indiana, defende juridicamente o título espanhol e enfrenta diretamente as alegações estrangeiras.",
+    "Ele separa virtude do governante e justo título, e fundamenta o domínio em argumentos do ius commune aceitáveis a juristas de outras confissões. Admite abusos, mas sustenta que não viciam os títulos da Coroa. Resta o limite: o tratado representa a Coroa, e a legitimidade que prova segue disputada (p. 94)."
+  ],
+  "pontos": [
+    {
+      "rotulo": "Contexto: domínio contestado",
+      "itens": [
+        "Juan de Solórzano Pereira (1575–1655), Política Indiana, 1647, Livro I.",
+        "Ataques de juristas ingleses, franceses e holandeses à legitimidade espanhola.",
+        "Debate secular sobre o título da Coroa sobre as Índias.",
+        "Livro I retoma discussão de mais de um século sobre o título espanhol."
+      ]
+    },
+    {
+      "rotulo": "Mecanismo: planos separados",
+      "itens": [
+        "Deus poderia transferir domínios, mas isso não se prova racionalmente.",
+        "Títulos jurídicos: descoberta e ocupação de terras tidas por desabitadas; guerras justas.",
+        "Justiça como virtude régia não substitui justo título.",
+        "Cobiça por metais: intenções de alguns não anulam o zelo oficial dos reis, segundo ele."
+      ]
+    },
+    {
+      "rotulo": "Limite crítico",
+      "itens": [
+        "Admite maus-tratos e guerras menos justificadas; excessos devem ser punidos.",
+        "Abusos de particulares não invalidam o título da Coroa.",
+        "Tratado é voz imperial; experiência dos povos submetidos não está representada."
+      ]
+    }
+  ],
+  "armadilha": "Solórzano não se omite diante dos estrangeiros, não faz mera teologia e não trata as atrocidades como prova de que a justiça seria utopia.",
+  "fonte": "FLORES, Alfredo de J.; RISSO, Estéfano E., Juan de Solórzano Pereira e a Política Indiana, Rev. História do Direito, v. 3, n. 5, 2022, pp. 89–95."
+}

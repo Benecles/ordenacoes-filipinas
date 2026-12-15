@@ -1,0 +1,35 @@
+{
+  "id": "p2-04",
+  "resposta": [
+    "A alternativa correta é a (c): os primeiros glosadores tinham de recorrer diretamente às fontes, que eram seu verdadeiro objeto de estudo; Bártolo já tinha diante de si as glosas, que se tornaram o objeto imediato, camada intermediária entre juristas e fontes. Por isso, diz Savigny (p. 207), a escola de Bártolo é, em certa medida, inferior.",
+    "O argumento é de método, não de talento: o estado da ciência jurídica depende do objeto em que ela se forma. Savigny usa a analogia contra o código, que, como a glosa, afastaria o jurista da raiz histórica do direito."
+  ],
+  "pontos": [
+    {
+      "rotulo": "Contexto: crítica ao código",
+      "itens": [
+        "Obra de 1814 sobre a vocação do nosso tempo para a legislação; polêmica com Thibaut.",
+        "Trata dos códigos existentes: Landrecht prussiano, código austríaco, Código Napoleônico.",
+        "Paris: Blondeau ensina direito romano pelo Código, em círculo vicioso."
+      ]
+    },
+    {
+      "rotulo": "Mecanismo: a camada intermediária",
+      "itens": [
+        "Regra: a ciência fica abaixo do objeto em que de fato se forma.",
+        "Glosadores (séculos XII e XIII): texto de Justiniano era objeto direto.",
+        "Bártolo (1313–1357), pós-glosador: estuda as glosas, não as fontes."
+      ]
+    },
+    {
+      "rotulo": "Tese: voltar à raiz",
+      "itens": [
+        "Rastrear toda matéria jurídica até a raiz: método histórico.",
+        "Código faz o papel da glosa: derruba a ponte que levou ao patamar.",
+        "Cuidado: uma das principais razões e em certa medida; não condenação total."
+      ]
+    }
+  ],
+  "armadilha": "(a) projeta o Código francês sobre Bártolo, quatro séculos antes; (b) inverte a figura: glosadores eram analíticos, não filosóficos; (d) trata de duração da escola, assunto estranho ao argumento de método.",
+  "fonte": "Savigny, Sobre a vocação do nosso tempo (Círculo Jurídico, 2026), pp. 204–207; Hespanha, História das instituições (1982), pp. 458–465"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "p1-05",
+  "resposta": [
+    "A alternativa correta é a (d). Para Hespanha, a passagem dos glosadores aos comentadores decorre de uma ruptura epistemológica no discurso dos juristas, originada pela modificação do quadro de fontes de direito tratadas, e não por outra identidade dos mestres ou cidade de ensino.",
+    "Ao direito justinianeu somaram-se normas canônicas, feudais e estatutos urbanos. O jurista passou a precisar de conceitos, critérios e argumentos para ordenar o conjunto, sem declarar que alterava a lei. A ruptura é intelectual no efeito, mas explicada por condições concretas de trabalho (p. 463)."
+  ],
+  "pontos": [
+    {
+      "rotulo": "Contexto: duas escolas",
+      "itens": [
+        "Glosadores (Irnério a Acúrsio): texto de Justiniano quase sagrado, análise texto a texto.",
+        "Comentadores (Cino, Bártolo, Baldo): cidades comerciais com estatutos próprios.",
+        "Em ambas, a ordem positiva era dado indiscutível: atualizar era interpretar.",
+        "Escola mais teórica que prática, nos glosadores; Hespanha adverte que síntese não vale para todo autor."
+      ]
+    },
+    {
+      "rotulo": "Mecanismo: novas fontes, nova lógica",
+      "itens": [
+        "Ius proprium urbano pressiona o ius commune.",
+        "Lógica aristotélica (Tópicos, Elencos Sofísticos); letra contra espírito; interpretação lógica.",
+        "Dogmática: conceitos e modelos de raciocínio próprios."
+      ]
+    },
+    {
+      "rotulo": "Consequência: teoria estatutária",
+      "itens": [
+        "Justiniano não resolvia conflitos entre estatutos.",
+        "Imóveis: lugar da coisa; crime: lugar do delito; pessoas: naturalidade; móveis: estatuto do dono.",
+        "Contratos e processo: lugar da conclusão ou foro (p. 465).",
+        "Comentadores corrigem territorialidade estrita: critérios variam conforme a matéria."
+      ]
+    }
+  ],
+  "armadilha": "Não houve negação renascentista do saber medieval, nem mero postulado retórico; o abstrato e teórico caracteriza mais os glosadores, e a causa é a mudança das fontes.",
+  "fonte": "HESPANHA, António Manuel, História das instituições, 1982, §14.3.3, pp. 460–466, esp. 463 e 465."
+}

@@ -1,0 +1,36 @@
+{
+  "id": "p1-10",
+  "resposta": [
+    "A alternativa correta é a (c). Para Hespanha, hispanização designa a primeira fase da recepção do direito comum em Portugal, em que as soluções chegam pela literatura jurídica castelhana, obras doutrinais e legislativas de grande prestígio, depois pesando sobre o direito nacional ou valendo como direito subsidiário.",
+    "O processo é medieval, anterior à União Ibérica e ao século XX, e não revogou o direito português: as fontes subsidiárias só valiam onde o direito nacional deixava lacunas. A influência foi profunda sem apagar as fontes e instituições do reino."
+  ],
+  "pontos": [
+    {
+      "rotulo": "Contexto: primeira fase",
+      "itens": [
+        "Recepção hispanizada do direito comum, desde o fim do século XIII.",
+        "Mediação castelhana, em vernáculo, antes do ensino universitário direto.",
+        "Não é perda de autonomia política de Portugal."
+      ]
+    },
+    {
+      "rotulo": "Mecanismo: obras castelhanas",
+      "itens": [
+        "Siete Partidas: conhecidas, traduzidas e aplicadas em Portugal desde o fim do século XIII.",
+        "Fuero Real traduzido; Jácome Ruiz: Flores de derecho e obras processuais.",
+        "Em Castela, Partidas subsidiárias em 1348; disputa de 1361 em Portugal."
+      ]
+    },
+    {
+      "rotulo": "Consequência (p. 494)",
+      "itens": [
+        "Soluções orientaram legislação régia: reformas processuais de D. Dinis e D. Afonso III.",
+        "Valeram como direito subsidiário nas matérias não reguladas.",
+        "Coexistiram com direitos locais, costumes, foros e legislação do reino.",
+        "Força concreta dependia da matéria, da posição da fonte e de quem decidia."
+      ]
+    }
+  ],
+  "armadilha": "Hispanização não é União Ibérica, nem Salazar e Franco, nem revogação total do direito português; é mediação medieval de prestígio castelhano.",
+  "fonte": "HESPANHA, António Manuel, História das instituições, Coimbra, 1982, pp. 491–494."
+}

@@ -1,0 +1,37 @@
+{
+  "id": "p1-06",
+  "resposta": [
+    "A alternativa correta é a (a). Para Duve, o que marca os impérios ibéricos é que a necessidade de atualizar o conhecimento normativo e responder a problemas concretos abriu os regimes jurídicos ao saber de outros campos, regiões e corpos regulatórios.",
+    "A diferenciação entre Igrejas e ordens foi real, mas não isolou os regimes: a prática legitimada no Panamá podia ser invocada em Lima. Houve criação local de normas, e a Cúria padronizou sem eliminar a produção local. Daí a imagem do império policêntrico: muitos centros de produção normativa, nenhum dispensando os outros."
+  ],
+  "pontos": [
+    {
+      "rotulo": "Contexto: impérios policêntricos",
+      "itens": [
+        "Coroas ibéricas reuniram territórios distantes; Igreja distribuída por continentes.",
+        "Terceiro Concílio de Lima, 1582–1583; Terceiro Concílio Mexicano, 1585.",
+        "Textos locais: manuais de confissão e catecismos.",
+        "Teologia moral desenvolvida para o foro da consciência, ligada à confissão."
+      ]
+    },
+    {
+      "rotulo": "Mecanismo: abertura",
+      "itens": [
+        "Solução de um lugar vale como argumento em outro: Panamá em Lima.",
+        "Teologia moral: confessor como juiz das almas; respostas valiam como jurídicas.",
+        "Fluxo de cédulas, provisões, bulas e breves: cerca de 15 mil documentos.",
+        "Panamá em Lima é argumento, não regra de hierarquia."
+      ]
+    },
+    {
+      "rotulo": "Tese de Duve (p. 11)",
+      "itens": [
+        "Diversidade jurídica e circulação de soluções andavam juntas.",
+        "Cúria Romana tentou padronizar catequese e decretos sinodais.",
+        "Padronização foi contrapeso, sem anular os regimes."
+      ]
+    }
+  ],
+  "armadilha": "Direito alemão (Usus modernus), mera adoção da legislação metropolitana e sacrifício pela Cúria romana não correspondem ao texto: houve abertura e criação local.",
+  "fonte": "DUVE, Thomas, Literatura normativa pragmática, Rev. Fac. Dir. UFRGS, n. 42, 2020, pp. 10–12, 14, 19–20."
+}

@@ -1,0 +1,37 @@
+{
+  "id": "p1-04",
+  "resposta": [
+    "A alternativa correta é a (b). Tau cita Zevallos: a arte de governar deve ser exercitada segundo o tempo e os casos, porque até as repúblicas mais bem governadas precisam de novas reformas. Assim, o casuísmo permitia ao governo uma saudável ação reformadora, frente à suposta rigidez das regras universais.",
+    "A regra continua relevante, mas é aplicada às ocasiões concretas; a experiência corrige os planos e justifica reformar. Isso não explica a decadência colonial nem significa arbítrio. O argumento exige prudência e critérios, não arbitrariedade (Tau, p. 49)."
+  ],
+  "pontos": [
+    {
+      "rotulo": "Contexto: pensamento casuísta",
+      "itens": [
+        "Autores dos séculos XVI–XVII: regras gerais não preveem todos os acontecimentos.",
+        "Prudência: examinar tempo, lugar, pessoas e fatos antes de aplicar a norma.",
+        "Gracián: governar e discorrer devem ser feitos no caso.",
+        "Medicina, guerra e política enfrentam ocorrências que instruções antecipadas não cobrem."
+      ]
+    },
+    {
+      "rotulo": "Mecanismo: tempo e casos",
+      "itens": [
+        "Gerónimo de Zevallos, Arte real para el buen gobierno, 1623.",
+        "Joaquín Setanti, aforismos de 1614: governar é aplicar regras às ocasiões.",
+        "Experiência confronta o discurso; ajuste da ação gera reforma."
+      ]
+    },
+    {
+      "rotulo": "Tese de Tau (p. 49)",
+      "itens": [
+        "Casuísmo dá imagem dinâmica do governo, contra a rigidez de regras universais.",
+        "Casos anteriores orientam casos novos, observando semelhanças e diferenças.",
+        "Não prova reforma bem-sucedida nem explica decadência dos impérios.",
+        "Sem critérios, atenção às circunstâncias viraria arbitrariedade."
+      ]
+    }
+  ],
+  "armadilha": "As demais alternativas desviam do aforismo de Zevallos: nada de costumes indígenas dominantes, volume de argumentação processual ou comparação com a França para explicar decadência.",
+  "fonte": "TAU ANZOÁTEGUI, Víctor, Casuísmo e sistema: o caso, Rev. Fac. Dir. UFRGS, n. 56, 2024, pp. 48–49."
+}

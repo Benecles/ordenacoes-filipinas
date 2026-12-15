@@ -1,0 +1,35 @@
+{
+  "id": "p2-05",
+  "resposta": [
+    "A alternativa correta é a (b): em Roma havia o modelo do Codex, base de compilações posteriores, e o das Institutas, que foi base do sistema moderno. Para Tau Anzoátegui (2025, p. 71), a ideia de sistema em sentido amplo liga-se às tentativas de fixar o direito até Justiniano, no século VI.",
+    "O legado romano é bifronte: o Codex reuniu e deu autoridade a leis imperiais; as Institutas, moldadas sobre as de Gaio, ofereceram exposição didática por conceitos e divisões, retomada pelos juristas a partir do século XVI."
+  ],
+  "pontos": [
+    {
+      "rotulo": "Contexto: casuísmo e ordenação",
+      "itens": [
+        "Jurisprudência clássica casuísta, mas com fixações: Edictum Perpetuum, Gregório e Hermogeniano (fim do século III), Teodósio II (438).",
+        "Sistema em sentido amplo: reduzir fontes anteriores a um corpo único.",
+        "Corrente sistemática do século I a.C.: Sérvio Sulpício Rufo, Quinto Múcio Scevola, impulso de Cícero."
+      ]
+    },
+    {
+      "rotulo": "Dois modelos em Justiniano (século VI)",
+      "itens": [
+        "Codex: reúne constituições imperiais; critério legalista; modelo das compilações europeias e hispânicas até o século XIX.",
+        "Digesto: fragmentos da jurisprudência clássica.",
+        "Institutas: moldadas sobre Gaio (século II d.C.), fins didáticos; quatro livros, pessoas, coisas e ações."
+      ]
+    },
+    {
+      "rotulo": "Tese: legado bifronte",
+      "itens": [
+        "Institutas: do geral ao particular, por definições, partições e divisões.",
+        "Humanismo, a partir do século XVI, retoma esse modelo; mais próximo do sistema moderno que o Codex.",
+        "Coing: Gaio funde racionalismo grego e empirismo romano."
+      ]
+    }
+  ],
+  "armadilha": "(a) nega toda ordenação em Roma; (c) troca filosofia grega do século I a.C. por matemática nos códigos do século III; (d) importa utopia revolucionária de outros trechos de Tau.",
+  "fonte": "Tau Anzoátegui, O sistema, ideia racional em progresso, Rev. Fac. Direito UFRGS, n. 59 (2025), pp. 71–73"
+}
