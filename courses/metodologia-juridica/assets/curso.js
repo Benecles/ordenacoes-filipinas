@@ -222,17 +222,21 @@
   (mq.addEventListener ? mq.addEventListener('change', mark) : mq.addListener(mark));
 })();
 
-// A lesson opens its own section in the course's exam preparation.
+// The review follows exam order. Aula 10 has no question of its own.
 (() => {
   const match = /\/aula-(\d{2})\.html$/.exec(location.pathname);
   const hero = document.querySelector("header.hero");
   if (!match || !hero) return;
   const lesson = Number(match[1]);
   if (lesson < 1 || lesson > 15) return;
-  const unit = lesson <= 6 ? 1 : lesson <= 10 ? 2 : 3;
+  const target = [
+    "p1-q05", "p1-q02", "p1-q04", "p1-q01", "p1-q03", "p1-q07",
+    "p2-q01", "p2-q10", "p2-q05", "sec-p2", "p2-q02", "p2-q03",
+    "p2-q04", "p2-q06", "p2-q07"
+  ][lesson - 1];
   const link = document.createElement("a");
   link.className = "mj-exam-link";
-  link.href = "exames-" + unit + ".html#aula-" + match[1];
+  link.href = "revisao-provas.html#" + target;
   link.textContent = "Aprofundar e praticar para a prova →";
   hero.append(link);
 })();

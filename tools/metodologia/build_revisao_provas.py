@@ -17,6 +17,11 @@ def esc(text: str) -> str:
 
 def rich(text: str) -> str:
     escaped = esc(text)
+    escaped = re.sub(
+        r"\[\[([^\[\]|\n]+)\|([^\[\]|\n]+)\]\]",
+        r'<span class="term" tabindex="0" data-def="\2" aria-description="\2">\1</span>',
+        escaped,
+    )
     return re.sub(r"\*([^*\n]+)\*", r"<em>\1</em>", escaped)
 
 
@@ -121,7 +126,7 @@ def render_question(q: dict) -> str:
   <h3 class="rp-topic" id="{qid}-h">{esc(q["title"])}</h3>
 
   <article class="xq" id="{qid}-quiz" data-key="{q["key"]}">
-    <p class="xq-src">Enunciado original de prova · Gabarito oficial ao responder</p>
+    <p class="xq-src">Enunciado original de prova · Gabarito da prova corrigida ao responder</p>
     <p class="xq-q">{esc(q["enunciado"])}</p>
     <ol class="xq-opts">{opts_html}</ol>
     <div class="xq-ground"><div><p class="xq-verdict" aria-live="polite"></p><h4>Gabarito comentado · letra {q["key"].upper()}</h4><p>{rich(q["ground"])}</p></div></div>
@@ -387,7 +392,7 @@ def main() -> None:
           o.classList.remove('miss');
           o.setAttribute('aria-pressed', String(isKey));
         }});
-        if (verdict) verdict.textContent = 'Gabarito oficial: ' + key + '.';
+        if (verdict) verdict.textContent = 'Gabarito da prova corrigida: ' + key + '.';
       }} else {{
         q.classList.remove('open', 'done');
         opts.forEach(o => {{
