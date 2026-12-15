@@ -1,0 +1,35 @@
+{
+  "id": "p2-03",
+  "resposta": [
+    "A alternativa correta é a (a): a recepção da Lei da Boa Razão no Brasil não foi como em Portugal, por diferenças no sistema de fontes, nos estudos jurídicos e em aspectos como a distância. Para Flores e Sliwka (2020), a lei de 18 de agosto de 1769 chegou ao Brasil e foi muito citada, mas num ambiente tão diverso que o programa pombalino não teve o mesmo sentido nem o mesmo efeito.",
+    "Os autores corrigem Hespanha: o Brasil não recusou a lei, ela foi inapropriada ao contexto brasileiro. Os manuais do século XIX a usam para justificar fontes já adotadas, sobretudo os costumes."
+  ],
+  "pontos": [
+    {
+      "rotulo": "Contexto: a lei de 1769",
+      "itens": [
+        "Lei de 18 de agosto de 1769, de D. José; apelido Boa Razão vem de Corrêa Telles.",
+        "Alvo: o fazer dos juristas (Acúrsio, Bártolo, opinião comum dos doutores).",
+        "Costume vale se tiver mais de cem anos e boa razão; assentos da Casa da Suplicação."
+      ]
+    },
+    {
+      "rotulo": "Por que o Brasil diferia",
+      "itens": [
+        "Sistema de fontes plural, de tipo ius commune, sem hierarquia clara; costumes pesavam.",
+        "Relações da Bahia e do Rio absorviam os recursos; Casa da Suplicação distante inviabilizava assentos.",
+        "Poucos letrados; muitos rábulas e escrivães; sem universidade colonial; faltavam bibliotecas."
+      ]
+    },
+    {
+      "rotulo": "Tese: inapropriada, não recusada",
+      "itens": [
+        "Lei de 20/10/1823 manteve leis portuguesas de 25/4/1821; vigor até 1916.",
+        "Manuais (Baptista, Moraes Carvalho, Ribas, Teixeira de Freitas) a citam sobretudo sobre costumes.",
+        "Ensino jurídico brasileiro fundado em 1827, moldado pelos Estatutos de Coimbra de 1772."
+      ]
+    }
+  ],
+  "armadilha": "(b) ignora o contexto local; (c) é falsa: houve recepção, e a falta de universidade foi só um fator; (d) confunde a lei de 1823, que manteve a vigência, com a origem da lei.",
+  "fonte": "Flores e Sliwka, A recepção da Lei da Boa Razão na prática jurídica brasileira (2020), pp. 543–551"
+}
