@@ -1,6 +1,6 @@
 {
-"version":"eaf9bb815040",
-"bytes":80324620,
+"version":"e2654156010e",
+"bytes":80322654,
 "reader":290,
 "files":[
 "assets/backstage-egg.js",
@@ -1517,8 +1517,8 @@
 "assets/motion.js":"81dbcb664c",
 "assets/offline.js":"d0c763a9eb",
 "assets/plate.css":"b064b71b4f",
-"assets/search-index.json":"b25ddcb68b",
-"assets/search-prose.json":"420881686d",
+"assets/search-index.json":"b1137017c1",
+"assets/search-prose.json":"0f4bbb9043",
 "assets/study-deck.js":"880f4ec2bf",
 "assets/theme-toggle.js":"4a98d3aa29",
 "assets/turn.js":"7819d1d228",
@@ -1563,7 +1563,7 @@
 "courses/controle-de-constitucionalidade/aula-30.html":"701292ebb8",
 "courses/controle-de-constitucionalidade/aula-31.html":"0458f6c98d",
 "courses/controle-de-constitucionalidade/aula-32.html":"42e9ccc9ee",
-"courses/controle-de-constitucionalidade/aula-33.html":"0368e711e2",
+"courses/controle-de-constitucionalidade/aula-33.html":"6cee8be7c7",
 "courses/controle-de-constitucionalidade/aula-34.html":"98aa3bb340",
 "courses/controle-de-constitucionalidade/aula-35.html":"5eba60bf07",
 "courses/controle-de-constitucionalidade/aula-36.html":"214720553d",
