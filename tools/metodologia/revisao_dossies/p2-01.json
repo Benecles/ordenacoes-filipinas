@@ -1,0 +1,72 @@
+{
+ "id": "p2-01",
+ "key": "b",
+ "title": "Gény e o costume feito pelos juristas",
+ "thesis": "Tau apresenta Gény como uma abertura importante, porém cuidadosamente limitada, do direito privado francês ao costume. Em vez de restaurar a antiga pluralidade de fontes ou permitir que práticas locais contrariem o Código, Gény atribui aos juristas a tarefa de reconhecer usos, completar a legislação e precisar seu alcance, com apoio da jurisprudência e da doutrina. A fonte ganha lugar formal atrás da lei, mas sua força prática continua estreita.",
+ "context": [
+  {
+   "head": "O Código e o silêncio sobre o costume",
+   "paragraphs": [
+    "Para compreender a intervenção de François Gény, é preciso imaginar a França posterior ao Código Civil de 1804. A codificação queria apresentar o direito privado como um conjunto geral, escrito e ordenado. A interpretação exegética, que Tau associa a esse cenário, dirigia a atenção do jurista principalmente às disposições do Código e à vontade legislativa que nelas se exprimia. O costume, ligado a práticas locais e particulares, parecia difícil de acomodar nesse ideal de unidade. Tau observa que o Código napoleônico e boa parte da literatura jurídica francesa deixavam o costume em silêncio e que muitos autores franceses negavam que ele fosse fonte jurídica direta. A ciência jurídica alemã oferecia um contraste: sob influência da Escola Histórica, mostrava-se mais favorável a reconhecê-lo como fonte.",
+    "O ponto de partida não é uma investigação sobre a ascendência étnica de cada uso francês. A pergunta é institucional: em que condições uma prática social pode contar como direito numa ordem que atribui centralidade à lei escrita? Essa distinção explica por que uma hipótese sobre uma origem celta ou romana não responde ao problema que Tau encontra em Gény. Uma genealogia cultural pode ser objeto de pesquisa histórica; o estatuto de fonte pergunta como uma prática participa da criação ou aplicação de normas jurídicas."
+   ]
+  },
+  {
+   "head": "Uma volta transformada",
+   "paragraphs": [
+    "Tau chama atenção para a ambivalência da palavra retorno. A ordem jurídica antiga era plural, concreta e aberta a costumes que se formavam na vida social. A ordem moderna, marcada por generalidade, abstração e centralização, não poderia simplesmente reincorporar aquele costume em suas antigas condições sem abalar o sistema novo. Por isso, o que reaparece na dogmática é um costume diferente, moldado pelo trabalho dos juristas. A teoria tenta explicar como um fato reiterado se transforma em regra jurídica dentro de uma concepção fechada do direito, na qual se tende a negar que um fato, sozinho, crie direito.",
+    "Essa mediação cria uma tensão. Se o costume só se torna juridicamente eficaz quando um juiz o acolhe, pode parecer que é o juiz quem cria a norma. Tau registra a crítica de que raciocínio semelhante poderia ser aplicado à lei, o que poria em causa a hierarquia legal que a dogmática queria preservar. A solução oferece reconhecimento ao costume e, simultaneamente, preserva a organização moderna centrada em fontes oficiais. Isso ajuda a entender por que Tau descreve o novo lugar do costume como limitado e por que a discussão teórica se torna muito mais ampla que sua presença efetiva na prática."
+   ]
+  },
+  {
+   "head": "A proposta de Gény e seus limites",
+   "paragraphs": [
+    "Publicado em 1899, o Método de interpretação e fontes no direito privado positivo foi, na avaliação de Tau, uma reação sólida ao método exegético e teve difusão rápida, inclusive em países de tradição hispânica. Gény dedica parte expressiva da obra ao costume, tema que o Código e a literatura francesa haviam tratado pouco. Tau valoriza esse gesto como abertura de uma etapa nova, mas insiste nas ressalvas do autor. Para Gény, a lei deve prevalecer politicamente e socialmente; um costume contrário à lei deve ser rejeitado. A centralização estatal seria capaz de conter o risco de costumes particulares, formados sobretudo sobre questões secundárias.",
+    "Há, contudo, situações menores em que o legislador não revisa nem atualiza o direito positivo. Tau explica que Gény atribui então um papel à jurisprudência. Com apoio dos julgados e da doutrina, o costume pode completar uma disciplina legal insuficiente ou precisar o alcance de uma disposição escrita. Imagine uma lei que regula uma relação econômica sem esclarecer um detalhe recorrente da prática: a repetição de uma conduta, interpretada em decisões e organizada pela doutrina, pode oferecer um critério para resolver os casos. Se a lei já proíbe expressamente aquela conduta, porém, o uso não recebe por isso licença para afastá-la. Completar, precisar e contrariar são operações distintas.",
+    "É nesse sentido delimitado que Tau fala de um costume elaborado pelos juristas para completar a legislação e orientar soluções futuras. A prática fornece material; a jurisprudência e a doutrina ajudam a torná-lo reconhecível e utilizável na interpretação. O costume volta a ser considerado fonte formal, ainda atrás da lei, mas não retorna como fonte formal direta nos termos da concepção antiga. Tau pondera que a proposta foi fraca quanto à possibilidade de se realizar na prática. A contribuição de Gény, portanto, está em romper um período de silêncio ou indiferença e recolocar o costume no debate do direito positivo, sem converter essa abertura em uma revolta contra o Código."
+   ]
+  },
+  {
+   "head": "As quatro leituras em disputa",
+   "paragraphs": [
+    "Uma explicação sobre raízes celtas deslocaria o debate da função jurídica contemporânea do costume para sua origem histórica, tema que não sustenta a passagem. A formulação sobre o costume trabalhado por juristas acompanha a descrição que Tau faz da proposta, desde que se entenda que as soluções interpretativas se mantêm subordinadas à lei. A ideia de uma virada total contra o Código perde as reservas políticas e jurídicas de Gény e a exclusão do costume contrário à lei. Já a referência a uma rejeição francesa da origem romana troca a comparação efetivamente feita por Tau: ele contrapõe o reconhecimento do costume como fonte na doutrina francesa e a recepção mais favorável na ciência alemã, não oferece uma tese sobre a origem romana da legislação costumeira."
+   ]
+  }
+ ],
+ "options": {
+  "a": {
+   "focus": "Genealogia étnica",
+   "text": "Uma explicação sobre origens celtas dos costumes trata de sua genealogia histórica, enquanto Tau está examinando como a dogmática francesa reconhecia o costume como fonte do direito privado."
+  },
+  "b": {
+   "focus": "Mediação dos juristas",
+   "text": "Gény admite que juristas, jurisprudência e doutrina trabalhem o costume para completar ou precisar a lei e orientar interpretações futuras, mantendo a precedência legislativa."
+  },
+  "c": {
+   "focus": "Abertura sem inversão",
+   "text": "A obra de 1899 abriu espaço para o tema após o silêncio da exegese, mas Gény preservou a prioridade política e social da lei e recusou o costume contra legem."
+  },
+  "d": {
+   "focus": "O contraste franco-alemão",
+   "text": "Tau compara a relutância francesa em reconhecer o costume como fonte direta à disposição mais favorável da ciência jurídica alemã, sem atribuir o contraste a uma origem romana."
+  }
+ },
+ "prompt": "Como Gény reintroduziu o costume no direito privado francês e por que Tau considera essa abertura ao mesmo tempo significativa e limitada?",
+ "essay": [
+  "A discussão de François Gény parte de uma dificuldade criada pela cultura da codificação. O Código Civil francês de 1804 pretendia organizar o direito privado por regras gerais escritas, e o método exegético concentrou o trabalho jurídico na leitura da legislação. Nesse quadro, os costumes locais pareciam ocupar um espaço cada vez menor. Tau assinala que a doutrina francesa, em sua maioria, não reconhecia o costume como fonte direta do direito, enquanto a ciência alemã, influenciada pela Escola Histórica, lhe concedia acolhida mais favorável.",
+  "A obra de Gény, publicada em 1899, rompeu o silêncio francês sobre o assunto e ofereceu uma reação importante à exegese. Essa abertura, porém, não pretendia restabelecer a ordem plural anterior à codificação. O sistema moderno estava organizado pela generalidade das leis e pela centralização do Estado. Um retorno integral às antigas condições do costume ameaçaria a estrutura nova. Assim, o costume admitido por Gény é elaborado pelos juristas: a prática social ganha forma jurídica através do trabalho interpretativo, com participação da jurisprudência e da doutrina.",
+  "A operação é subsidiária e deve ser entendida com precisão. Quando o legislador deixa sem atualização uma regra menor, o costume pode ajudar a preencher o espaço; também pode esclarecer como uma disposição legal se aplica a práticas recorrentes. A lei continua prevalecendo e o costume que se opõe a ela deve ser repelido. Um uso que ajuda a determinar o sentido de uma regra não equivale a uma prática que elimina o comando expresso dessa regra. Essa fronteira impede que a descrição de Tau se transforme numa suposta defesa do costume contra o Código.",
+  "A solução é significativa porque devolve ao costume um lugar na teoria do direito privado, mas limitada porque sua eficácia depende da mediação oficial e porque Gény o mantém atrás da legislação. Tau percebe nessa construção um equilíbrio: reconhece que a vida jurídica não se reduz ao texto legal e, ao mesmo tempo, conserva a ordem fechada do direito moderno. Também nota que o alcance prático da proposta era fraco. O episódio mostra, assim, uma reabertura condicionada: o costume passa a ser considerado como material para completar e precisar a lei, sem recuperar a autonomia e o peso que tivera em ordens jurídicas anteriores."
+ ],
+ "variation": "Se uma prática local antiga contrariasse uma proibição expressa do Código, a proposta de Gény permitiria aplicá-la por ser costume?",
+ "turn": "Não. Segundo Tau, Gény mantinha a precedência social e política da lei e rejeitava o costume contrário a ela. A prática poderia auxiliar a interpretação de pontos não resolvidos ou a complementação de regras menores quando o legislador não atuasse, mas isso não autorizava afastar um comando legal expresso.",
+ "sources": [
+  "Víctor Tau Anzoátegui, “O costume entre a dogmática jurídica e a história”, seção 3.1, especialmente pp. 36–39; edição traduzida em Revista da Faculdade de Direito da UFRGS, n. 53, 2023."
+ ],
+ "links": [
+  {
+   "href": "aula-07.html#retorno-do-costume",
+   "label": "Aula 07: retorno do costume e proposta de Gény"
+  }
+ ]
+}
