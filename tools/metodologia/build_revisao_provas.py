@@ -8,7 +8,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA_PATH = Path(__file__).resolve().parent / "revisao_data.json"
+DOSSIE_DIR = Path(__file__).resolve().parent / "revisao_dossies"
+COURSE_DIR = ROOT / "courses" / "metodologia-juridica"
 OUT_PATH = ROOT / "courses" / "metodologia-juridica" / "revisao-provas.html"
+
+
+STATS: dict = {}
 
 
 def esc(text: str) -> str:
@@ -87,6 +92,96 @@ def render_evidence(evidence: list[dict]) -> str:
     )
 
 
+def _plain(text: str) -> str:
+    return re.sub(r"\[\[([^\[\]|\n]+)\|[^\[\]|\n]+\]\]", r"\1", text)
+
+
+def _href_ok(href: str) -> bool:
+    page, _, anchor = href.partition("#")
+    if not page or "://" in page or page.startswith("/"):
+        return False
+    fp = COURSE_DIR / page
+    if not fp.is_file():
+        return False
+    return not anchor or f'id="{anchor}"' in fp.read_text(encoding="utf-8")
+
+
+def load_dossie(qid: str):
+    path = DOSSIE_DIR / (qid.replace("-q", "-") + ".json")
+    if not path.is_file():
+        return None
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def dossie_words(d: dict) -> int:
+    parts = [d.get("thesis", ""), d.get("prompt", ""), d.get("variation", ""), d.get("turn", "")]
+    parts += d.get("essay", []) + d.get("sources", [])
+    for b in d.get("context", []):
+        parts += [b.get("head", "")] + b.get("paragraphs", [])
+    for o in d.get("options", {}).values():
+        parts += [o.get("focus", ""), o.get("text", "")]
+    return len(_plain(" ".join(x for x in parts if x)).split())
+
+
+def render_dossie(qid: str, title: str, key: str) -> tuple[str, int]:
+    d = load_dossie(qid)
+    if not d:
+        return "", 0
+    words = dossie_words(d)
+    minutes = max(1, round(words / 200))
+    out = [
+        f'<details class="rp-dossie" id="{qid}-dossie">',
+        f'<summary>Aprofundamento · {esc(title)} <span class="rp-dossie-time">≈ {minutes} min de leitura</span></summary>',
+        '<div class="rp-dossie-body">',
+    ]
+    if d.get("thesis", "").strip():
+        out.append(f'<div class="rp-dossie-lead">{paras_html(d["thesis"])}</div>')
+    ctx = [b for b in d.get("context", []) if b.get("head") or b.get("paragraphs")]
+    for i, b in enumerate(ctx, 1):
+        out.append(f'<h4 id="{qid}-ctx-{i}">{rich(b.get("head", "").strip())}</h4>')
+        out.extend(f"<p>{rich(p.strip())}</p>" for p in b.get("paragraphs", []) if p.strip())
+    opts = d.get("options", {})
+    if opts:
+        out.append(f'<h4 id="{qid}-alternativas">As quatro alternativas</h4>')
+        for letter in "abcd":
+            o = opts.get(letter)
+            if not o:
+                continue
+            tail = ""
+            if letter == key:
+                tail = " <em>(gabarito)</em>"
+            elif o.get("wrong"):
+                tail = " <em>(alternativa incorreta)</em>"
+            if isinstance(o.get("wrong"), str) and o["wrong"].strip():
+                tail = f' <em>({rich(o["wrong"].strip())})</em>'
+            out.append(
+                f'<p><strong>{letter}) {rich(o.get("focus", "").strip())}.</strong> '
+                f'{rich(o.get("text", "").strip())}{tail}</p>'
+            )
+    if d.get("prompt") or d.get("essay"):
+        out.append(f'<h4 id="{qid}-discursiva">Para a prova discursiva</h4>')
+        if d.get("prompt"):
+            out.append(f'<p class="rp-dossie-prompt"><em>{rich(d["prompt"].strip())}</em></p>')
+        out.extend(f"<p>{rich(p.strip())}</p>" for p in d.get("essay", []) if p.strip())
+    if d.get("variation") or d.get("turn"):
+        out.append(f'<h4 id="{qid}-variacao">Variação</h4>')
+        if d.get("variation"):
+            out.append(f'<p class="rp-dossie-prompt"><em>{rich(d["variation"].strip())}</em></p>')
+        if d.get("turn"):
+            out.append(paras_html(d["turn"]))
+    srcs = [x for x in d.get("sources", []) if x.strip()]
+    links = [l for l in d.get("links", []) if _href_ok(l.get("href", ""))]
+    if srcs or links:
+        out.append(f'<h4 id="{qid}-leituras">Leituras</h4>')
+        if srcs:
+            out.append("<ul>" + "".join(f"<li>{rich(x.strip())}</li>" for x in srcs) + "</ul>")
+        if links:
+            out.append("<ul>" + "".join(
+                f'<li><a href="{esc(l["href"])}">{esc(l["label"])}</a></li>' for l in links) + "</ul>")
+    out.append("</div></details>")
+    return "\n".join(out), words
+
+
 def render_question(q: dict) -> str:
     qid = q["id"]
     tag = f"{q['exam']} · Questão {q['num']}"
@@ -114,6 +209,8 @@ def render_question(q: dict) -> str:
     links_html = "\n".join(links_parts)
 
     ev_html = render_evidence(q.get("evidence", []))
+    dossie_html, dossie_n = render_dossie(qid, q["title"], q["key"])
+    STATS[qid] = dossie_n
 
     return f"""<section class="rp-item" id="{qid}" aria-labelledby="{qid}-h">
   <header class="rp-item-head">
@@ -178,6 +275,7 @@ def render_question(q: dict) -> str:
       {ev_html}
     </div>
   </div>
+{dossie_html}
 </section>"""
 
 
@@ -288,6 +386,18 @@ def main() -> None:
 .rp-ev-list li:last-child{{padding-bottom:0;border-bottom:0}}
 .rp-ev-claim{{font:400 15px/1.45 var(--serif)!important;color:var(--ink-2)!important;margin:0 0 6px!important}}
 .rp-ev-quote{{margin:0;padding-left:12px;border-left:2px solid var(--dif);font:italic 400 15.5px/1.5 var(--serif);color:var(--ink)}}
+.rp-dossie{{margin:24px 0 0;border:1.5px solid var(--ink);background:var(--paper)}}
+.rp-dossie>summary{{cursor:pointer;padding:12px 16px;font:700 13px/1.35 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink);background:var(--paper-2)}}
+.rp-dossie[open]>summary{{border-bottom:1.5px solid var(--ink)}}
+.rp-dossie-time{{font-weight:500;color:var(--ink-2);white-space:nowrap}}
+.rp-dossie-body{{max-width:68ch;margin:0 auto;padding:20px clamp(14px,3vw,28px) 26px}}
+.rp-dossie-body p{{font:400 18px/1.7 var(--serif);margin:0 0 14px;color:var(--ink);overflow-wrap:anywhere}}
+.rp-dossie-lead p{{font:400 20px/1.6 var(--serif);color:var(--ink)}}
+.rp-dossie-body h4{{font:700 18px/1.3 var(--sans);letter-spacing:-.01em;color:var(--ink);margin:28px 0 10px;scroll-margin-top:72px}}
+.rp-dossie-body ul{{margin:0 0 14px;padding-left:20px}}
+.rp-dossie-body li{{font:400 16px/1.55 var(--serif);color:var(--ink-2);margin-bottom:6px;overflow-wrap:anywhere}}
+.rp-dossie-body a{{color:var(--dif)}}
+.rp-dossie-prompt{{padding-left:12px;border-left:2px solid var(--rule)}}
 .of-prog{{background:var(--conc)!important;height:3px!important}}
 :root[data-theme="dark"] .rp-item{{box-shadow:5px 5px 0 #0b0d11}}
 @media (max-width:760px) and (orientation:portrait){{
@@ -300,6 +410,7 @@ def main() -> None:
 }}
 @media print{{
   .rp-tools,.rp-jump{{display:none}}
+  .rp-dossie>summary{{break-after:avoid}}
   .rp-item{{box-shadow:none;break-inside:auto;border:1px solid #888}}
   .xq-ground{{display:block!important}}
 }}
@@ -346,6 +457,7 @@ def main() -> None:
     <a class="rp-btn" href="#sec-p1">Ir para P1</a>
     <a class="rp-btn" href="#sec-p2">Ir para P2</a>
     <button type="button" class="rp-btn" id="rp-reveal-all">Mostrar todos os gabaritos nos testes</button>
+    <button type="button" class="rp-btn" id="rp-open-dossies" aria-pressed="false">Abrir todos os aprofundamentos</button>
     <span class="rp-btn-note">Os dossiês completos e dissertações modelo permanecem abertos abaixo de cada questão.</span>
   </div>
 
@@ -406,6 +518,19 @@ def main() -> None:
   }});
 }})();
 </script>
+<script>
+(() => {{
+  const btn = document.getElementById('rp-open-dossies');
+  if (!btn) return;
+  let open = false;
+  btn.addEventListener('click', () => {{
+    open = !open;
+    document.querySelectorAll('details.rp-dossie').forEach(d => {{ d.open = open; }});
+    btn.setAttribute('aria-pressed', String(open));
+    btn.textContent = open ? 'Fechar todos os aprofundamentos' : 'Abrir todos os aprofundamentos';
+  }});
+}})();
+</script>
 <script src="../../assets/offline.js" defer></script>
 <script src="../../assets/highlight.js" defer></script>
 <script src="../../assets/highlight-panel.js" defer></script>
@@ -413,6 +538,8 @@ def main() -> None:
 </html>
 """
     OUT_PATH.write_text(doc, encoding="utf-8")
+    if STATS:
+        print("dossier words:", min(STATS.values()), "-", max(STATS.values()))
     print(f"Wrote {OUT_PATH}: {len(doc.encode('utf-8'))} bytes, {len(doc.split())} words")
 
 
