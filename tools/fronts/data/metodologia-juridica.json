@@ -7,7 +7,7 @@
   "title": "Metodologia Jurídica",
   "deck": "Como os juristas passaram de textos herdados e casos concretos à construção de sistemas jurídicos?",
   "deck_flag": false,
-  "exam_html": "<aside class=\"exam-card\" aria-labelledby=\"exam-title\">\n    <h2 id=\"exam-title\">Revisão das provas</h2>\n    <p>Todas as 20 questões originais de P1 e P2 aplicadas no semestre — com enunciado, alternativas a–d, gabarito das provas corrigidas e análise discursiva para a recuperação.</p>\n    <a href=\"revisao-provas.html\"><span>Revisar as 20 questões de P1 e P2</span><span aria-hidden=\"true\">→</span></a>\n    <a href=\"revisao-rapida.html\"><span>Revisão rápida: enunciado e resposta discursiva modelo</span><span aria-hidden=\"true\">→</span></a>\n    <a href=\"exames-palestras.html\"><span>Palestras indicadas no Moodle</span><span aria-hidden=\"true\">→</span></a>\n  </aside>",
+  "exam_html": "<aside class=\"exam-card\" aria-labelledby=\"exam-title\">\n    <h2 id=\"exam-title\">Revisão das provas</h2>\n    <p>Todas as 20 questões originais de P1 e P2 aplicadas no semestre — com enunciado, alternativas a–d, gabarito das provas corrigidas e análise discursiva para a recuperação.</p>\n    <a href=\"revisao-provas.html\"><span>Revisar as 20 questões de P1 e P2</span><span aria-hidden=\"true\">→</span></a>\n    <a href=\"revisao-rapida.html\"><span>Revisão rápida: enunciado, tese central e resposta modelo</span><span aria-hidden=\"true\">→</span></a>\n    <a href=\"exames-palestras.html\"><span>Palestras indicadas no Moodle</span><span aria-hidden=\"true\">→</span></a>\n  </aside>",
   "review_href": "revisao-provas.html",
   "units": [
     {

@@ -10,7 +10,7 @@ import json
 from html import escape
 from pathlib import Path
 
-from build_revisao_provas import rich
+from build_revisao_provas import paras_html, rich
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -34,6 +34,7 @@ def render_question(q: dict) -> str:
   <header class="rr-head"><span class="rr-tag">{q['exam']} · Q{q['num']}</span><span class="rr-aula"><a href="aula-{q['aula']}.html">Aula {q['aula']}</a> · {esc(q['aula_title'])}</span></header>
   <p class="rr-stem">{esc(q['enunciado'])}</p>
   <ol class="rr-opts">{opts}</ol>
+  <section class="rr-thesis"><h4 class="rr-lbl">Tese central</h4>{paras_html(q["thesis"])}</section>
   <section class="rr-resp"><h4 class="rr-lbl">Resposta discursiva modelo (recuperação) · gabarito ({key})</h4>{essay}</section>
 </article>"""
 
@@ -44,7 +45,7 @@ def main() -> None:
     for exam in ("p1", "p2"):
         cards, links = [], []
         for q in data[exam]:
-            total += sum(len(p.split()) for p in q["essay"]) + len(q["enunciado"].split()) + sum(len(v.split()) for v in q["opts"].values())
+            total += sum(len(p.split()) for p in q["essay"]) + len(q["thesis"].split()) + len(q["enunciado"].split()) + sum(len(v.split()) for v in q["opts"].values())
             cards.append(render_question(q))
             links.append(f'<li><a href="#{q["id"]}"><b>Q{q["num"]}</b> {esc(q["title"])}</a></li>')
         label = "P1 · 22/09/2026" if exam == "p1" else "P2 · 08/12/2026"
@@ -86,6 +87,8 @@ def main() -> None:
 .rr-opts li{{padding:3px 6px;margin:1px 0}}
 .rr-opts li.rr-key{{background:color-mix(in srgb,var(--conc) 14%,transparent);font-weight:600}}
 .rr-lbl{{font:700 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--conc);margin:0 0 4px}}
+.rr-thesis{{border-left:3px solid var(--conc);padding:6px 0 4px 14px;margin:0 0 16px}}
+.rr-thesis p{{font:500 16px/1.55 var(--serif);margin:0 0 6px}}
 .rr-resp p{{font:400 16px/1.55 var(--serif);margin:0 0 8px}}
 @media (max-width:720px){{
   .rr-index{{grid-template-columns:1fr}}
@@ -104,7 +107,7 @@ def main() -> None:
 <header class="hero rr-hero">
   <div class="kicker label"><span>UFRGS · DIR03044</span><span>Turma A · 2026/2</span><span>Prof. Alfredo de J. Flores</span></div>
   <h1>Revisão rápida (P1 e P2)</h1>
-  <p class="deck">As 20 questões em versão enxuta: enunciado, alternativas (gabarito destacado) e a resposta discursiva modelo para a recuperação. Leitura completa em cerca de {minutes} minutos. Para contexto, citações e aprofundamentos, use a <a href="revisao-provas.html">revisão completa</a>.</p>
+  <p class="deck">As 20 questões em versão enxuta: enunciado, alternativas (gabarito destacado), tese central e a resposta discursiva modelo para a recuperação. Leitura completa em cerca de {minutes} minutos. Para contexto, citações e aprofundamentos, use a <a href="revisao-provas.html">revisão completa</a>.</p>
 </header>
 
 <main class="rr-main">
