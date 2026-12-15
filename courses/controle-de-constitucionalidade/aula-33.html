@@ -6,320 +6,230 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quando a violação leva à intervenção federal? · Controle de Constitucionalidade</title>
-<meta name="description" content="Aula 18 · Intervenção federal e representação interventiva: IF 114/MT, princípios sensíveis, recusa à lei federal, Lei nº 12.562/2011 e decreto presidencial.">
+<meta name="description" content="Aula 33 · Intervenção federal e representação interventiva (CF, arts. 34, VII, e 36, III; Lei 12.562/2011): princípios sensíveis, três fases, ADI vs. IF e casos no STF.">
 <link rel="stylesheet" href="assets/controle.css?v=65abbf042f">
-<style>
-/* Aula 18 · condição jurídica no STF vs. decreto presidencial */
-.autos-interv,.mapa-art34 {margin:34px 0 0}
-.autos-interv fieldset {min-inline-size:0;border:0;padding:0;margin:0}
-.autos-interv legend,.mapa-art34 figcaption {font:700 21px/1.25 var(--sans);padding:0;margin:0 0 13px}
-.autos-interv input {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-.autos-interv label {display:inline-flex;align-items:center;gap:9px;font:600 15px/1.2 var(--sans);padding:10px 14px 10px 0;margin:0 12px 0 0;cursor:pointer;border-bottom:2px solid var(--grid-major)}
-.autos-interv label::before {content:"";width:11px;height:11px;border:1.5px solid currentColor;border-radius:50%;box-sizing:border-box}
-.autos-interv input:checked+label {color:var(--dif);border-color:currentColor}
-#iv-ampla:checked+label {color:var(--conc)}
-.autos-interv input:checked+label::before {background:currentColor;box-shadow:inset 0 0 0 2px var(--paper)}
-.autos-interv input:focus-visible+label,.iv-leitura .term:focus-visible,.prosa .term:focus-visible {outline:2px solid var(--ink);outline-offset:4px}
-.iv-cena {display:grid;grid-template-columns:minmax(0,1.86fr) minmax(235px,1fr);align-items:center;gap:clamp(24px,4vw,60px);margin:6px 0 0}
-.iv-cena svg,.mapa-art34 svg {display:block;width:100%;height:auto}
-.iv-cena text,.mapa-art34 text {fill:var(--ink)}
-.iv-mono {font:500 12px var(--mono);letter-spacing:.06em}
-.iv-serif {font:italic 18px var(--serif)}
-.iv-art {font:650 15px var(--sans)}
-.iv-selo {font:700 11px var(--mono);letter-spacing:.08em}
-.iv-box-solid {fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
-.iv-resp-wash {fill:var(--dif-wash)}
-.iv-resp-box {fill:none;stroke:var(--dif);stroke-width:1.5}
-.iv-estado-susp {opacity:1}
-.iv-estado-ampla {opacity:0}
-#iv-ampla:checked~.iv-cena .iv-resp-wash {fill:var(--conc-wash)}
-#iv-ampla:checked~.iv-cena .iv-resp-box {stroke:var(--conc)}
-#iv-ampla:checked~.iv-cena .iv-estado-susp {opacity:0}
-#iv-ampla:checked~.iv-cena .iv-estado-ampla {opacity:1}
-@media(prefers-reduced-motion:no-preference){.iv-cena .iv-resp-wash,.iv-cena .iv-resp-box,.iv-cena .iv-estado-susp,.iv-cena .iv-estado-ampla{transition:fill .18s,stroke .18s,opacity .18s}}
-.iv-estados {display:grid}
-.iv-estados>div {grid-area:1/1;align-self:center}
-.iv-estados h2 {font:710 clamp(22px,2.15vw,31px)/1.12 var(--sans);letter-spacing:-.02em;margin:0 0 11px;color:var(--dif)}
-.iv-estados .st-ampla h2 {color:var(--conc)}
-.iv-estados p {font-size:18px;line-height:1.5;margin:0;max-width:39ch}
-#iv-susp:checked~.iv-cena .st-ampla,#iv-ampla:checked~.iv-cena .st-susp {visibility:hidden}
-.autos-interv figcaption,.mapa-art34 .legenda {font:400 14px/1.5 var(--sans);color:var(--ink-2);max-width:74ch;margin:10px 0 0}
-.mapa-art34 {border:1.5px solid var(--ink);background:var(--paper);padding:20px 22px;margin:28px 0}
-.mapa-art34 figcaption {margin:0 0 4px}
-.mapa-art34 .sub {font:400 15px/1.45 var(--sans);color:var(--ink-2);margin:0 0 14px}
-.iv-leitura {display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);gap:clamp(32px,6vw,92px);align-items:start}
-.iv-leitura .prosa {width:100%;min-width:0;margin-inline:0}
-.iv-leitura+.prosa {max-width:67ch}
-.iv-margem {font:400 16px/1.5 var(--sans);border-top:2px solid var(--ink);color:var(--ink-2);padding:13px 0 0;margin:5px 0 20px}
-.iv-margem .label {color:var(--ink)}
-.iv-margem p {margin:9px 0 12px}
-.iv-margem a {color:var(--conc);text-underline-offset:.19em}
-.prosa a,.fluxo a,.julgado a,.par a {text-decoration-thickness:1px;text-underline-offset:.2em}
-.iv-leitura .prosa:last-child {max-width:none}
-.prosa .term,.fluxo .term,.par .term {text-decoration:underline dotted var(--ink-2) 1.5px;text-underline-offset:.22em;cursor:help;position:relative}
-.prosa .held,.fluxo .held,.par .held {color:var(--dif);font-weight:600}
-.prosa .limit,.fluxo .limit,.par .limit {color:var(--conc);font-weight:600}
-:is(.prosa,.fluxo,.par) .term:is(:hover,:focus,.open):not(.fechado)::after {content:attr(data-def);position:absolute;left:0;top:calc(100% + 8px);z-index:5;width:max-content;max-width:29ch;padding:10px 12px;background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--grid-major);font:400 16px/1.45 var(--serif);letter-spacing:0;white-space:normal}
-@media(max-width:800px) and (orientation:portrait){.iv-cena,.iv-leitura{display:block}.iv-cena svg{max-width:630px}.iv-estados{margin:8px 0 14px}.iv-margem{margin:18px 0 27px;max-width:52ch}.autos-interv label{padding-right:4px;margin-right:8px}.prosa .term:is(:hover,:focus,.open):not(.fechado)::after,.fluxo .term:is(:hover,:focus,.open):not(.fechado)::after,.par .term:is(:hover,:focus,.open):not(.fechado)::after{position:fixed;left:16px;right:16px;top:auto;bottom:16px;max-width:none;width:auto}}
-@media print{.autos-interv label{display:none}.iv-estados{display:block}.iv-estados>div{visibility:visible!important;margin-bottom:10px}.iv-leitura .term::after{display:none}.julgado,.mapa-art34{break-inside:avoid}}
-.hero .titleblock {color:var(--ink)}
-</style>
+<link rel="stylesheet" href="../../assets/casa.css">
 </head>
 <body>
-<nav class="topbar"><a href="index.html">← Controle de Constitucionalidade</a><span>Aula 18 de 21</span><button class="theme-toggle" type="button" aria-pressed="false" title="Alternar modo noite"><span class="tt-track" aria-hidden="true"><span class="tt-knob"></span></span><span class="tt-label">Modo noite</span></button></nav>
-
+<nav class="topbar"><a href="index.html">← Controle de Constitucionalidade</a><span>Aula 33 de 36</span><button class="theme-toggle" type="button" aria-pressed="false" title="Alternar modo noite"><span class="tt-track" aria-hidden="true"><span class="tt-knob"></span></span><span class="tt-label">Modo noite</span></button></nav>
 <header class="hero">
   <div class="kicker label"><span>Programa · VI.5 Intervenção federal e representação interventiva</span><span>UFRGS · DIR03027 · 2026/2</span></div>
-  <h1><span class="split">Quem protege</span> <span class="split">a ordem federativa?</span></h1>
-  <p class="deck">A intervenção federal suspende temporariamente a autonomia de um Estado ou do Distrito Federal quando o pacto federativo está em risco. Na representação interventiva, o STF constata a violação constitucional como condição jurídica prévia, mas quem executa a medida por decreto é o Presidente da República.</p>
-  <figure class="autos-interv" data-genre="instrumento" data-does="alternar · o leitor compara o decreto que apenas suspende o ato estadual com o decreto de intervenção ampla submetido ao Congresso">
-    <fieldset>
-      <legend>Como se articulam a decisão do STF e o decreto presidencial?</legend>
-      <input type="radio" name="tipo-decreto" id="iv-susp" checked><label for="iv-susp">Suspensão do ato (art. 36, § 3º)</label>
-      <input type="radio" name="tipo-decreto" id="iv-ampla"><label for="iv-ampla">Intervenção ampla (art. 36, § 1º)</label>
-      <div class="iv-cena">
-        <svg viewBox="0 0 704 278" role="img" aria-label="Três etapas do processo interventivo: o PGR propõe representação e o STF constata a violação constitucional; o Presidente expede decreto em 15 dias; se bastar suspender o ato, dispensa-se o Congresso; caso contrário, o decreto nomeia interventor e vai ao Congresso em 24 horas.">
-          <g transform="translate(14 26)">
-            <rect x="0" y="0" width="194" height="202" rx="2" class="iv-box-solid"/>
-            <path d="M14 42H180" stroke="var(--grid-major)" stroke-width="1"/>
-            <text x="14" y="29" class="iv-mono">ETAPA 1 · STF</text>
-            <text x="14" y="68" class="iv-serif">Condição jurídica</text>
-            <text x="14" y="96" class="iv-art">PGR · art. 36, III</text>
-            <path d="M14 114h156m-156 11h124" stroke="var(--ink-2)" stroke-width="1.15"/>
-            <rect x="14" y="152" width="166" height="32" rx="2" fill="none" stroke="var(--ink-2)" stroke-width="1.3"/>
-            <text x="97" y="172" text-anchor="middle" class="iv-selo">CONSTATA VIOLAÇÃO</text>
-          </g>
-          <path d="M208 127H234" stroke="var(--ink-2)" stroke-width="1.6"/>
-          <g transform="translate(234 26)">
-            <rect x="0" y="0" width="194" height="202" rx="2" class="iv-box-solid"/>
-            <path d="M14 42H180" stroke="var(--grid-major)" stroke-width="1"/>
-            <text x="14" y="29" class="iv-mono">ETAPA 2 · EXECUTIVO</text>
-            <text x="14" y="68" class="iv-serif">Ato vinculado</text>
-            <text x="14" y="96" class="iv-art">Presidente · 15 dias</text>
-            <path d="M14 114h156m-156 11h120" stroke="var(--ink-2)" stroke-width="1.15"/>
-            <rect x="14" y="152" width="166" height="32" rx="2" fill="none" stroke="var(--ink-2)" stroke-width="1.3"/>
-            <text x="97" y="172" text-anchor="middle" class="iv-selo">EXPEDE O DECRETO</text>
-          </g>
-          <path d="M428 127H454" stroke="var(--ink-2)" stroke-width="1.6"/>
-          <g transform="translate(454 26)">
-            <rect x="0" y="0" width="236" height="202" rx="2" class="iv-box-solid"/>
-            <path d="M14 42H222" stroke="var(--grid-major)" stroke-width="1"/>
-            <rect x="12" y="96" width="212" height="44" class="iv-resp-wash"/>
-            <g class="iv-estado-susp">
-              <text x="14" y="29" class="iv-mono">ETAPA 3 · ART. 36, § 3º</text>
-              <text x="14" y="68" class="iv-serif">Medida suficiente</text>
-              <text x="20" y="114" class="iv-art">Suspende só o ato estadual</text>
-              <text x="20" y="132" class="iv-mono">SEM AFASTAMENTO LOCAL</text>
-            </g>
-            <g class="iv-estado-ampla">
-              <text x="14" y="29" class="iv-mono">ETAPA 3 · ART. 36, § 1º</text>
-              <text x="14" y="68" class="iv-serif">Intervenção efetiva</text>
-              <text x="20" y="114" class="iv-art">Prazo, alcance e interventor</text>
-              <text x="20" y="132" class="iv-mono">ANORMALIDADE GRAVE</text>
-            </g>
-            <rect x="14" y="152" width="208" height="32" rx="2" class="iv-resp-box"/>
-            <g class="iv-estado-susp">
-              <text x="118" y="172" text-anchor="middle" class="iv-selo" fill="var(--dif)" data-color-role="decided">DISPENSA CONGRESSO</text>
-            </g>
-            <g class="iv-estado-ampla">
-              <text x="118" y="172" text-anchor="middle" class="iv-selo" fill="var(--conc)" data-color-role="limit">CONGRESSO EM 24 HORAS</text>
-            </g>
-          </g>
-          <g class="iv-estado-susp">
-            <text x="352" y="260" text-anchor="middle" class="iv-mono" fill="var(--dif)" data-color-role="decided">O STF NÃO ANULA A LEI · O DECRETO SUSPENDE SUA EXECUÇÃO</text>
-          </g>
-          <g class="iv-estado-ampla">
-            <text x="352" y="260" text-anchor="middle" class="iv-mono" fill="var(--conc)" data-color-role="limit">SE A SUSPENSÃO NÃO BASTAR · CONTROLE POLÍTICO DO CONGRESSO</text>
-          </g>
-        </svg>
-        <div class="iv-estados" aria-live="polite">
-          <div class="st-susp"><h2>Suspender o ato pode bastar</h2><p>Se a paralisação do ato estadual impugnado já restabelecer a normalidade constitucional, o art. 36, § 3º ordena que o decreto presidencial se limite a suspendê-lo, dispensando o exame do Congresso.</p></div>
-          <div class="st-ampla"><h2>Quando a crise exige intervenção efetiva</h2><p>Se suspender o ato não for suficiente — como diante de grave omissão material —, o decreto fixa prazo, amplitude, condições e eventual interventor, devendo ser submetido ao Congresso Nacional em 24 horas.</p></div>
-        </div>
-      </div>
-    </fieldset>
-    <figcaption>A decisão judicial declara a violação federativa; o decreto do Presidente da República escolhe e executa a medida proporcional.</figcaption>
-  </figure>
+  <h1><span class="split">Quem protege</span><span class="split">a ordem federativa?</span></h1>
+  <p class="deck">A intervenção federal suspende, por tempo e alcance limitados, a autonomia de um Estado ou do Distrito Federal. Na <span class="held">representação interventiva</span>, o STF verifica o pressuposto constitucional da violação, mas <span class="limit">quem decreta e executa a medida</span> é o Presidente da República — em etapas rigorosamente separadas.</p>
+  <svg class="hero-fork figkit" viewBox="0 0 1080 150" role="img" aria-label="Duas colunas: no STF, a representação do PGR e a violação constatada; com o Presidente, o decreto e a medida mínima que restaura a normalidade"><text x="20" y="40" style="font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">STF</text><text x="560" y="40" style="font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">PRESIDENTE DA REPÚBLICA</text><line x1="540" y1="24" x2="540" y2="140" style="stroke:var(--ink-2);stroke-width:1"/><path d="M20 54H228L240 66V130H20Z" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.4"/><text x="32" y="76" style="font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">REPRESENTAÇÃO · PGR</text><line x1="32" y1="92" x2="220" y2="92" style="stroke:var(--ink-2);stroke-width:1"/><line x1="32" y1="103" x2="190" y2="103" style="stroke:var(--ink-2);stroke-width:1"/><g transform="rotate(-5 380 92)"><rect x="291.7" y="78" width="176.7" height="26" rx="3" style="fill:var(--dif-wash);stroke:var(--dif);stroke-width:2"/><text x="380" y="96.4" text-anchor="middle" style="font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;fill:var(--ink)">VIOLAÇÃO CONSTATADA</text></g><path d="M560 54H748L760 66V130H560Z" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.4"/><text x="572" y="76" style="font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;fill:var(--ink)">DECRETO</text><line x1="572" y1="92" x2="740" y2="92" style="stroke:var(--ink-2);stroke-width:1"/><line x1="572" y1="103" x2="710" y2="103" style="stroke:var(--ink-2);stroke-width:1"/><g transform="rotate(-5 900 92)"><rect x="836.1" y="78" width="127.8" height="26" rx="3" style="fill:var(--conc-wash);stroke:var(--conc);stroke-width:2"/><text x="900" y="96.4" text-anchor="middle" style="font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;fill:var(--ink)">MEDIDA MÍNIMA</text></g></svg>
   <div class="titleblock label" role="list">
-    <div role="listitem">Leitura<b>≈ 15 min</b></div>
-    <div role="listitem">Antes<b>Aula 17 · ADPF</b></div>
-    <div role="listitem">Depois<b>Aula 19 · Técnicas decisórias</b></div>
+    <div role="listitem">Leitura<b>≈ 16 min</b></div>
+    <div role="listitem">Antes<b>Aula 32 · ADPF</b></div>
+    <div role="listitem">Depois<b>Aula 34 · Técnicas decisórias</b></div>
     <div role="listitem">Questão<b>Quem decide cada etapa?</b></div>
   </div>
 </header>
 
-<section class="chapter" aria-labelledby="c1"><span class="num" aria-hidden="true">01</span><h2 id="c1">O linchamento de Matupá e os limites da intervenção federal</h2><p class="lede">A autonomia dos Estados é a regra da Federação. Mesmo diante de fatos brutais, a intervenção federal depende de hipótese taxativa e de risco sistemático à ordem constitucional.</p></section>
-<div class="wide">
-  <div class="iv-leitura">
-    <div class="prosa">
-      <p>Em 1996, chegou ao Plenário do Supremo Tribunal Federal um pedido extremo na <strong>Intervenção Federal nº 114-5/MT</strong> (rel. Min. Néri da Silveira). O Procurador-Geral da República requereu intervenção federal em Mato Grosso com base no art. 34, VII, <em>b</em>, da Constituição ("direitos da pessoa humana"), após três presos terem sido arrancados da custódia policial e linchados em praça pública no município de Matupá. Não havia uma lei estadual autorizando o crime; discutia-se se a incapacidade ou omissão das autoridades locais diante daquele episódio legitimava a medida interventiva.</p>
-      <p>O julgamento definiu duas balizas que regem a matéria até hoje. Primeiro, no conhecimento, os ministros Celso de Mello e Moreira Alves votaram pela inadmissibilidade, sustentando que a representação interventiva só alcançaria atos normativos estaduais. A maioria acompanhou o voto de Sepúlveda Pertence e assentou que também <span class="held">atos administrativos, atos concretos e omissões estaduais</span> podem ser objeto da representação — entendimento depois positivado no art. 3º, II, da Lei nº 12.562/2011.</p>
-      <p>Segundo, no mérito, o STF julgou o pedido improcedente por unanimidade. Como advertiu Pertence, a intervenção por violação aos direitos da pessoa humana exige uma "situação de fato de insegurança global dos direitos humanos", imputável à conivência, negligência ou impotência sistemática dos poderes estaduais. Um episódio isolado — apurado pelas autoridades locais — não basta para romper a <span class="term" tabindex="0" data-def="Capacidade constitucional de auto-organização, autolegislação, autogoverno e autoadministração assegurada aos Estados-membros e ao DF." aria-description="Capacidade constitucional de auto-organização, autolegislação, autogoverno e autoadministração assegurada aos Estados-membros e ao DF.">autonomia estadual</span>; se um evento pontual ameaçasse gravemente a ordem pública, caberia eventual intervenção espontânea do Presidente (art. 34, III), nunca a ação do PGR.</p>
-    </div>
-    <aside class="iv-margem">
-      <span class="label">União, Estados e Municípios</span>
-      <p>A União não intervém diretamente em municípios situados em Estados-membros (STF, <strong>IF 591-9/BA</strong>, rel. Min. Celso de Mello).</p>
-      <p>Nos municípios, somente o respectivo Estado pode intervir nas hipóteses taxativas do <a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art35">art. 35 da Constituição</a> — inclusive mediante representação do Procurador-Geral de Justiça ao Tribunal de Justiça estadual (art. 35, IV; Lei nº 5.778/1972). A União só interviria em município de Território Federal, hoje inexistente.</p>
-    </aside>
-  </div>
-
-  <div class="prosa">
-    <p>O <a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art34">art. 34 da Constituição</a> inicia com uma proibição: "A União não intervirá nos Estados nem no Distrito Federal, exceto para..." O rol que se segue é <strong>taxativo</strong> (<i lang="la">numerus clausus</i>). Já em 1947, na Representação nº 94/RS sobre o modelo parlamentarista da Constituição do Rio Grande do Sul, o ministro Castro Nunes ensinava que as hipóteses interventivas não podem ser ampliadas pelo STF nem submetidas a juízos políticos de conveniência. Na prática constitucional brasileira, embora haja registros de intervenções entre 1920 e 1966 (como Alagoas em 1957 e 1966 e Goiás em 1964), a medida sob a Carta de 1988 permaneceu excepcional.</p>
-    <p>Nem toda intervenção federal passa por ação do Procurador-Geral da República. Conforme a causa prevista no art. 34, o <a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art36">art. 36 da Constituição</a> organiza quatro modos distintos de deflagração.</p>
-  </div>
-
-  <figure class="mapa-art34" data-genre="classificação" data-does="distinguir · o leitor compara os quatro caminhos constitucionais que autorizam o Presidente da República a decretar intervenção federal">
-    <figcaption>Os quatro caminhos da intervenção federal (arts. 34 e 36 da CF)</figcaption>
-    <p class="sub">Apenas o quarto caminho envolve ação direta proposta pelo Procurador-Geral da República no Supremo Tribunal Federal.</p>
-    <svg viewBox="0 0 860 364" role="img" aria-label="Quatro quadros comparando as vias da intervenção federal: 1. Espontânea do Presidente nos casos do art. 34, I, II, III e V; 2. Por solicitação do Legislativo ou Executivo estadual ou requisição do STF no art. 34, IV; 3. Por requisição do STF, STJ ou TSE no descumprimento de ordem judicial do art. 34, VI; 4. Por representação interventiva do PGR no STF nos princípios sensíveis e recusa à lei federal.">
-      <g transform="translate(12 14)">
-        <rect x="0" y="0" width="408" height="162" rx="2" class="iv-box-solid"/>
-        <path d="M16 40H392" stroke="var(--grid-major)" stroke-width="1"/>
-        <text x="16" y="27" class="iv-mono">VIA 1 · ART. 34, I, II, III E V</text>
-        <text x="16" y="68" class="iv-serif">Intervenção espontânea</text>
-        <text x="16" y="92" class="iv-mono">Iniciativa direta do Presidente da República</text>
-        <text x="16" y="110" class="iv-mono">Integridade, invasão, ordem pública ou finanças</text>
-        <rect x="16" y="122" width="184" height="28" rx="2" fill="none" stroke="var(--ink-2)" stroke-width="1.2"/>
-        <text x="108" y="140" text-anchor="middle" class="iv-selo">CONGRESSO EM 24H</text>
-      </g>
-      <g transform="translate(440 14)">
-        <rect x="0" y="0" width="408" height="162" rx="2" class="iv-box-solid"/>
-        <path d="M16 40H392" stroke="var(--grid-major)" stroke-width="1"/>
-        <text x="16" y="27" class="iv-mono">VIA 2 · ART. 34, IV E ART. 36, I</text>
-        <text x="16" y="68" class="iv-serif">Coação a Poder local</text>
-        <text x="16" y="92" class="iv-mono">Solicitação do Legislativo ou Executivo local</text>
-        <text x="16" y="110" class="iv-mono">ou requisição do STF (coação ao Judiciário)</text>
-        <rect x="16" y="122" width="196" height="28" rx="2" fill="none" stroke="var(--ink-2)" stroke-width="1.2"/>
-        <text x="114" y="140" text-anchor="middle" class="iv-selo">SOLICITA OU REQUISITA</text>
-      </g>
-      <g transform="translate(12 190)">
-        <rect x="0" y="0" width="408" height="162" rx="2" class="iv-box-solid"/>
-        <path d="M16 40H392" stroke="var(--grid-major)" stroke-width="1"/>
-        <text x="16" y="27" class="iv-mono">VIA 3 · ART. 34, VI E ART. 36, II</text>
-        <text x="16" y="68" class="iv-serif">Desobediência judicial</text>
-        <text x="16" y="92" class="iv-mono">Requisição do STF, do STJ ou do TSE</text>
-        <text x="16" y="110" class="iv-mono">Descumprimento de ordem ou decisão judiciária</text>
-        <rect x="16" y="122" width="176" height="28" rx="2" fill="none" stroke="var(--ink-2)" stroke-width="1.2"/>
-        <text x="104" y="140" text-anchor="middle" class="iv-selo">ATO VINCULADO</text>
-      </g>
-      <g transform="translate(440 190)">
-        <rect x="0" y="0" width="408" height="162" rx="2" class="iv-box-solid"/>
-        <path d="M16 40H392" stroke="var(--grid-major)" stroke-width="1"/>
-        <text x="16" y="27" class="iv-mono">VIA 4 · ART. 36, III</text>
-        <text x="16" y="68" class="iv-serif">Representação do PGR</text>
-        <text x="16" y="92" class="iv-mono">Princípios sensíveis ou recusa à lei federal</text>
-        <text x="16" y="110" class="iv-mono">Julgamento prévio no STF (Lei nº 12.562/2011)</text>
-        <rect x="16" y="122" width="212" height="28" rx="2" fill="none" stroke="var(--conc)" stroke-width="1.4"/>
-        <text x="122" y="140" text-anchor="middle" class="iv-selo" fill="var(--conc)" data-color-role="decided">EXIGE PROVIMENTO DO STF</text>
-      </g>
-    </svg>
-    <p class="legenda">Fonte: arts. 34 e 36 da Constituição Federal (redação da EC nº 45/2004) e Barroso (2012, cap. IV, II).</p>
-  </figure>
-</div>
-
-<section class="chapter" aria-labelledby="c2"><span class="num conc" aria-hidden="true">02</span><h2 id="c2">Princípios sensíveis, recusa à lei federal e o embrião do controle concentrado</h2><p class="lede">Antes de haver ADI no Brasil, já existia representação interventiva. Sob a Emenda Constitucional nº 45/2004, ela protege os princípios sensíveis e a execução das leis federais perante o STF.</p></section>
-<div class="wide">
-  <div class="iv-leitura">
-    <div class="prosa">
-      <p>Pelo art. 36, III, da Constituição, a representação interventiva proposta pelo Procurador-Geral da República perante o STF cabe em duas hipóteses distintas:</p>
-      <p>A primeira é a violação dos chamados <span class="term" tabindex="0" data-def="Núcleo taxativo de princípios federativos do art. 34, VII, da Constituição cuja ofensa grave por Estado-membro ou pelo DF autoriza intervenção federal mediante provimento do STF." aria-description="Núcleo taxativo de princípios federativos do art. 34, VII, da Constituição cuja ofensa grave por Estado-membro ou pelo DF autoriza intervenção federal mediante provimento do STF.">princípios constitucionais sensíveis</span> (art. 34, VII): (<em>a</em>) forma republicana, sistema representativo e regime democrático — incluindo eletividade e temporariedade de mandatos, vedação à patrimonialização do poder e, segundo Gilmar Mendes e Paulo Gonet Branco, independência dos Poderes e garantias do Judiciário; (<em>b</em>) direitos da pessoa humana; (<em>c</em>) autonomia municipal (competências e repasses tributários dos arts. 29, 30, 156, 158 e 159); (<em>d</em>) prestação de contas da Administração direta e indireta; e (<em>e</em>) aplicação dos mínimos constitucionais na educação (25%, art. 212) e na saúde (EC nº 29/2000; art. 198, §§ 2º e 3º).</p>
-      <p>A segunda hipótese é a <strong>recusa à execução de lei federal</strong> (art. 34, VI, 1ª parte). Em 1988, o texto originário havia atribuído essa segunda hipótese ao STJ (no antigo inciso IV do art. 36), equívoco corrigido pela <strong>EC nº 45/2004</strong>, que reuniu ambas as ações no STF por envolverem conflito federativo entre União e Estado-membro (art. 102, I, <em>f</em>). A recusa pode ocorrer por lei estadual incompatível ou por conduta administrativa local que negue vigência à norma federal. Se o STF concluir que a lei estadual agiu corretamente porque a própria lei federal é inconstitucional, julga improcedente a representação e declara incidentalmente a invalidade da norma federal.</p>
-    </div>
-    <aside class="iv-margem">
-      <span class="label">Origem histórica (1934–1946)</span>
-      <p>A representação interventiva surgiu na <strong>Constituição de 1934</strong> (art. 12, § 2º), quando o PGR submetia ao STF a constitucionalidade da própria lei federal interventiva.</p>
-      <p>Na <strong>Constituição de 1946</strong> (art. 8º, parágrafo único), o objeto passou a ser o ato estadual infrator — tornando-se o primeiro instrumento brasileiro de controle concentrado e o embrião histórico da ADI e da ADC.</p>
-    </aside>
-  </div>
-
-  <blockquote class="law">
-    <cite>STF · Min. Moreira Alves (citado por Mendes &amp; Branco, 2023, cap. 10, VIII, item 4)</cite>
-    "A representação interventiva é instrumento jurídico que se integra num processo político – a intervenção – para legitimá-lo. Embora diga respeito à lei em tese, não se apresenta, propriamente, como instrumento de controle concentrado de constitucionalidade, uma vez que a declaração de inconstitucionalidade nela obtida não opera <em>erga omnes</em>, mas apenas possibilita (como elo de uma cadeia em que se conjugam poderes diversos) ao Presidente da República (ou ao governador, se for o caso) suspender a execução do ato impugnado."
-  </blockquote>
-</div>
-
-<section class="chapter" aria-labelledby="c3"><span class="num" aria-hidden="true">03</span><h2 id="c3">Rito da representação interventiva na Lei nº 12.562/2011</h2><p class="lede">Diferentemente da ADI, a representação instaura um conflito federativo entre partes determinadas, hoje disciplinado pela Lei nº 12.562/2011.</p></section>
-<div class="wide">
-  <div class="prosa">
-    <p>Embora possa discutir uma lei estadual em tese, a representação interventiva não é um processo objetivo sem partes: trata-se da judicialização de um <span class="term" tabindex="0" data-def="Controvérsia jurídica contraditória entre a União e um Estado-membro sobre a observância de deveres constitucionais impostos pelo pacto federativo." aria-description="Controvérsia jurídica contraditória entre a União e um Estado-membro sobre a observância de deveres constitucionais impostos pelo pacto federativo.">litígio federativo</span> concreto entre a União e o Estado-membro (ou Distrito Federal). A legitimidade ativa pertence exclusivamente ao <strong>Procurador-Geral da República</strong>; no polo passivo figuram os órgãos estaduais responsáveis pelo ato (Lei nº 12.562/2011, art. 2º) ou, como sustenta Barroso com base no art. 132 da Constituição, o próprio ente federado representado pela Procuradoria-Geral do Estado, porque a intervenção atinge a autonomia do ente como um todo.</p>
-  </div>
-
-  <div class="par">
-    <div class="regra"><span class="label">PGR como representante judicial da União</span><p>Para Gilmar Mendes, herdando a tradição das Cartas de 1946 e 1967/69, o PGR atua na representação interventiva não como substituto da sociedade nem como mero fiscal da lei, mas excepcionalmente como representante judicial da União na defesa da integridade federativa.</p></div>
-    <div class="excecao"><span class="label conc">PGR com independência funcional (art. 127 CF)</span><p>Luís Roberto Barroso e Alexandre de Moraes objetam que, após 1988, o Ministério Público não advoga pela União (função entregue à AGU). O PGR age com independência funcional: ainda que provocado pelo Presidente ou por terceiros, pode arquivar a representação se não se convencer da violação.</p></div>
-  </div>
-
-  <ol class="fluxo">
-    <li class="conc"><b>Petição inicial e controle liminar (arts. 3º e 4º da Lei nº 12.562/2011)</b>A inicial deve apontar o princípio sensível violado ou a lei federal recusada, identificar o ato normativo, administrativo, concreto ou a omissão questionada, juntar prova da infração e formular pedido específico (art. 3º). Se for inepta, não fundamentada ou manifestamente improcedente, o relator a indefere liminarmente — decisão impugnável por agravo em cinco dias (art. 4º, parágrafo único). Sob o Regimento Interno do STF (art. 351), o Presidente do Tribunal também tem atuado administrativamente para compor o conflito, como ocorreu nos despachos sobre precatórios vencidos de 2010 (IF 5.158/SP).</li>
-    <li><b>Medida liminar (art. 5º)</b>Na Rp 94/1947, o STF negou liminar por entender inconcebível suspender ato constituinte antes do decreto político; a doutrina (como Clèmerson Merlin Clève e Barroso) ainda ressalta essa tensão. A Lei nº 12.562/2011, porém, autorizou o Plenário a deferir liminar por maioria absoluta (seis votos), facultada oitiva prévia dos órgãos responsáveis, do AGU e do PGR em cinco dias (§ 1º), para suspender o andamento de processos, os efeitos de decisões judiciais ou administrativas ou adotar outra medida correlata (§ 2º).</li>
-    <li class="dif"><b>Informações, AGU, PGR e instrução (arts. 6º a 8º)</b>Recebida a ação, o relator requisita informações às autoridades estaduais em <strong>10 dias</strong> (art. 6º) e ouve sucessivamente o Advogado-Geral da União e o Procurador-Geral da República, em <strong>10 dias</strong> cada (§ 1º). Quando necessário, pode requisitar elementos adicionais, designar perito, convocar audiência pública ou admitir manifestação e documentos de interessados (art. 7º), lançando em seguida o relatório para inclusão em pauta (art. 8º).</li>
-    <li class="conc"><b>Quórum e remessa ao Presidente da República (arts. 9º a 12)</b>O julgamento exige presença mínima de <strong>oito ministros</strong> (art. 9º) e voto de ao menos <strong>seis ministros</strong> no mesmo sentido (art. 10), suspendendo-se a sessão se ausentes puderem alterar o resultado (parágrafo único). Julgada procedente a representação, o Presidente do STF leva o acórdão ao Presidente da República para cumprimento em <strong>15 dias improrrogáveis</strong> (art. 11). A decisão é irrecorrível e não admite ação rescisória (art. 12).</li>
-  </ol>
-</div>
-
-<section class="chapter" aria-labelledby="c4"><span class="num mix" aria-hidden="true">04</span><h2 id="c4">Representação interventiva não é ADI comum</h2><p class="lede">Mesmo quando examina uma lei estadual, a decisão da representação interventiva não retira a norma do ordenamento: funciona como condição jurídica para o decreto presidencial.</p></section>
-<div class="wide">
-  <div class="table-wrap">
-    <table class="compare">
-      <thead>
-        <tr><th>Critério</th><th class="dif">ADI genérica</th><th class="conc">Representação interventiva</th></tr>
-      </thead>
-      <tbody>
-        <tr><th>Natureza do processo</th><td>Processo <strong>objetivo</strong> sem partes formais, voltado à guarda da Constituição em tese.</td><td>Litígio federativo contraditório entre a União e Estado-membro ou DF.</td></tr>
-        <tr><th>Legitimidade ativa</th><td>Os nove legitimados do art. 103 da Constituição (universais e especiais).</td><td><strong>Exclusiva do PGR</strong> (art. 36, III, CF; art. 2º da Lei nº 12.562/2011).</td></tr>
-        <tr><th>Objeto alcançado</th><td>Lei ou ato normativo federal ou estadual primário, com generalidade e abstração.</td><td>Ato normativo, ato administrativo, <strong>ato concreto ou omissão</strong> estadual (IF 114/MT).</td></tr>
-        <tr><th>Parâmetro de controle</th><td>Todo o bloco de constitucionalidade federal.</td><td>Somente os <strong>princípios sensíveis</strong> (art. 34, VII) ou recusa à <strong>lei federal</strong> (art. 34, VI).</td></tr>
-        <tr><th>Efeito da decisão do STF</th><td>Anula ou declara inconstitucional com eficácia <em>erga omnes</em> e efeito vinculante.</td><td>Natureza declaratória (<i lang="de">Feststellungsurteil</i>): <span class="limit">não elimina a lei nem gera efeito erga omnes</span>; constitui <i lang="la">conditio juris</i> da intervenção.</td></tr>
-        <tr><th>Etapa posterior</th><td>Autoexecutável quanto à validade normativa; descumprimento gera reclamação.</td><td>Presidente deve cumprir em <strong>15 dias</strong> mediante decreto: suspende o ato (art. 36, § 3º) ou decreta intervenção ampla (§ 1º).</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="iv-leitura">
-    <div class="prosa">
-      <p>Na terminologia alemã recordada por Gilmar Mendes, o acórdão do STF na representação interventiva é uma sentença declaratória (<i lang="de">Feststellungsurteil</i>) que funciona como <i lang="la"><span class="term" tabindex="0" data-def="Condição jurídica prévia exigida pela Constituição para que outro órgão pratique legitimamente um ato posterior." aria-description="Condição jurídica prévia exigida pela Constituição para que outro órgão pratique legitimamente um ato posterior.">conditio juris</span></i>: sem o provimento do Supremo, o Presidente não pode intervir por princípio sensível ou recusa à lei federal; com o provimento, a decretação torna-se ato vinculado, cujo descumprimento pode configurar crime de responsabilidade.</p>
-      <p>Ainda assim, <span class="held">o STF não nomeia interventor nem cassa a lei diretamente</span>. Pelo art. 36, § 3º, da Constituição, se bastar suspender a execução do ato estadual para restabelecer a normalidade, o decreto presidencial limita-se a essa suspensão — e fica dispensada a submissão ao Congresso Nacional. Somente quando a crise exigir intervenção efetiva (nomeação de interventor, prazo e condições, art. 36, § 1º) o decreto é submetido em 24 horas ao Congresso (com convocação extraordinária se estiver em recesso, § 2º). Cessados os motivos, as autoridades afastadas retornam aos cargos, salvo impedimento legal (§ 4º).</p>
-    </div>
-    <aside class="iv-margem">
-      <span class="label">Por que é rara hoje?</span>
-      <p>Como aponta Barroso, sempre que a ofensa decorre de uma lei ou ato normativo estadual, a <strong>ADI genérica</strong> oferece caminho menos traumático ao pacto federativo: retira a norma do sistema com eficácia contra todos, sem depender do monopólio de iniciativa do PGR nem acionar o rito da intervenção.</p>
-    </aside>
-  </div>
-</div>
-
-<script>
-/* A definição acompanha o termo durante o foco, inclusive com o ponteiro fora da página. */
-for (const term of document.querySelectorAll('.term[data-def]')) {
-  term.addEventListener('focus', () => {
-    term.classList.remove('fechado');
-    term.classList.add('open');
-  });
-  term.addEventListener('blur', () => term.classList.remove('open', 'fechado'));
-  term.addEventListener('click', () => {
-    term.classList.remove('fechado');
-    term.classList.add('open');
-  });
-  term.addEventListener('pointerenter', () => term.classList.remove('fechado'));
-  term.addEventListener('pointerleave', () => term.classList.remove('fechado'));
-  term.addEventListener('keydown', e => {
-    if (e.key === 'Escape') {
-      term.classList.add('fechado');
-      term.classList.remove('open');
-    }
-  });
-}
-</script>
-
-<section class="chapter" aria-labelledby="c5"><span class="num" aria-hidden="true">05</span><h2 id="c5">Recupere sem olhar</h2><p class="lede">Responda primeiro; depois abra a resposta.</p></section>
-<div class="wide"><div class="quiz">
-  <details><summary>Quem pode propor a representação interventiva federal e ele é obrigado a fazê-lo?</summary><p>A legitimidade ativa é exclusiva do <strong>Procurador-Geral da República</strong> (art. 36, III, CF). Para Barroso, em razão da independência funcional do MP (art. 127), ele não é obrigado a ajuizar se concluir que não há violação.</p></details>
-  <details><summary>O que a IF 114/MT decidiu sobre atos concretos e fatos isolados?</summary><p>Decidiu que a representação interventiva também alcança atos administrativos, atos concretos e omissões estaduais (tese depois positivada na Lei nº 12.562/2011), mas exige insegurança global e sistemática — não bastando episódio isolado para decretar intervenção.</p></details>
-  <details><summary>O que mudou com a EC nº 45/2004 na recusa à execução de lei federal?</summary><p>Antes de 2004, a recusa à lei federal era julgada pelo STJ (revogado art. 36, IV). A EC nº 45/2004 concentrou também essa hipótese no STF, unificando-a no art. 36, III.</p></details>
-  <details><summary>A decisão procedente do STF na representação interventiva anula automaticamente a lei estadual?</summary><p>Não. A decisão do STF tem natureza declaratória e funciona como condição jurídica para o decreto do Presidente da República (que tem 15 dias improrrogáveis para expedi-lo, art. 11 da Lei nº 12.562/2011).</p></details>
-  <details><summary>Quando o decreto presidencial dispensa apreciação pelo Congresso Nacional?</summary><p>Quando a suspensão da execução do ato impugnado bastar ao restabelecimento da normalidade (art. 36, § 3º, CF). Se houver intervenção efetiva mais ampla, o decreto vai ao Congresso em 24 horas (art. 36, §§ 1º e 2º).</p></details>
-  <details><summary>A União pode intervir diretamente em um município localizado dentro de um Estado?</summary><p>Não (STF, IF 591/BA). A intervenção nos municípios compete ao respectivo Estado nas hipóteses do art. 35 da Constituição, inclusive mediante representação estadual ao Tribunal de Justiça.</p></details>
+<section class="chapter" aria-labelledby="c1">
+  <span class="num" aria-hidden="true">01</span>
+  <h2 id="c1">A intervenção é exceção e não serve de supervisão</h2>
+  <p class="lede">A Constituição protege a autonomia federativa e só admite intervenção nas hipóteses taxativas que ela própria enumera.</p>
+</section>
+<div class="wide"><div class="prosa">
+  <p>A regra estrutural da Federação brasileira está no <span class="art">art. 18, caput</span>, da Constituição: União, Estados, Distrito Federal e Municípios são entes autônomos. Por isso, o <span class="art">art. 34</span> abre com uma proibição direta — “A União não intervirá nos Estados nem no Distrito Federal, exceto para” — seguida de um rol taxativo de hipóteses de anormalidade. A intervenção federal funciona como medida extrema de preservação do próprio vínculo federativo, e não como instrumento rotineiro de tutela política.</p>
+  <aside class="fonte dec" aria-label="Fonte: STF, IF 591-9/BA">
+    <header><span>STF · IF 591-9/BA</span><span class="loc">Rel. Min. Celso de Mello · DJU 16.09.1998 · cit. em Barroso, pp. 348–349, n. 94</span></header>
+    <blockquote><p>O mecanismo de intervenção constitui instrumento essencial à viabilização do próprio sistema federativo, e, não obstante o caráter excepcional de sua utilização — necessariamente limitada às hipóteses taxativas definidas na Carta Política —, mostra-se impregnado de múltiplas funções de ordem político-jurídica, destinadas (a) a tornar efetiva a intangibilidade do vínculo federativo; (b) a fazer respeitar a integridade territorial das unidades federadas; (c) a promover a unidade do Estado Federal e (d) a preservar a incolumidade dos princípios fundamentais proclamados pela Constituição da República.</p></blockquote>
+  </aside>
+  <p>Em algumas hipóteses do <span class="art">art. 34</span> — como repelir invasão estrangeira ou pôr termo a grave comprometimento da ordem pública —, o Presidente da República age espontaneamente. Em outras, porém, a Constituição condiciona o decreto presidencial a um filtro judicial prévio. Quando o conflito envolve os <span class="term" tabindex="0" data-def="Núcleo de princípios arrolados no art. 34, VII, da Constituição cuja violação por Estado ou Distrito Federal autoriza representação interventiva do PGR perante o STF.">princípios constitucionais sensíveis</span> ou a recusa à execução de lei federal, a intervenção depende de provimento, pelo STF, de representação do Procurador-Geral da República.</p>
+  <aside class="fonte dec" aria-label="Fonte: CF, arts. 34, VII, e 36, III">
+    <header><span>Constituição Federal</span><span class="loc">arts. 34, VII, e 36, III</span></header>
+    <blockquote>
+      <p>Art. 34. A União não intervirá nos Estados nem no Distrito Federal, exceto para: (...) VII — assegurar a observância dos seguintes princípios constitucionais: a) forma republicana, sistema representativo e regime democrático; b) direitos da pessoa humana; c) autonomia municipal; d) prestação de contas da administração pública, direta ou indireta; e) aplicação do mínimo exigido da receita resultante de impostos estaduais, compreendida a proveniente de transferências, na manutenção e desenvolvimento do ensino e nas ações e serviços públicos de saúde.</p>
+      <p>Art. 36. A decretação da intervenção federal dependerá: (...) III — de provimento, pelo Supremo Tribunal Federal, de representação do Procurador-Geral da República, na hipótese do art. 34, VII, e no caso de recusa à execução de lei federal.</p>
+    </blockquote>
+  </aside>
+  <p>Historicamente, a ação direta interventiva nasceu na Constituição de 1934 e foi a <span class="held">primeira hipótese de controle concentrado</span> no direito brasileiro. Na Carta de 1946, ganhou o perfil básico preservado até hoje — passando a examinar o ato estadual impugnado, e não mais a lei interventiva do Congresso — e serviu de embrião para o controle abstrato de normas introduzido em 1965. Em 1988, a redação original atribuiu ao STJ a representação por recusa à execução de lei federal, mas a <span class="art">EC 45/2004</span> corrigiu esse desenho e reuniu ambas as hipóteses (princípios sensíveis e recusa à execução de lei federal) na competência originária do STF.</p>
+  <p>Atenção à divisão federativa de competências: a União <span class="limit">não intervém diretamente em municípios</span> localizados em Estados-membros (como reafirmou o STF na IF 591-9/BA). A intervenção nesses municípios compete exclusivamente ao próprio Estado, nas hipóteses do <span class="art">art. 35</span> (dívida fundada impaga por dois anos consecutivos, falta de prestação de contas, descumprimento dos mínimos de ensino e saúde, ou provimento pelo Tribunal de Justiça de representação interventiva estadual). A União só poderia intervir em município se este estivesse situado em Território Federal — situação hoje inexistente no Brasil.</p>
 </div></div>
-<nav class="endnav" aria-label="Aulas vizinhas"><a href="aula-32.html"><span>← Aula 17</span>Arguição de descumprimento de preceito fundamental</a><a href="aula-34.html" style="text-align:right"><span>Aula 19 →</span>Técnicas de decisão e efeitos</a></nav>
+
+<section class="chapter" aria-labelledby="c2">
+  <span class="num conc" aria-hidden="true">02</span>
+  <h2 id="c2">A representação interventiva na Lei 12.562/2011</h2>
+  <p class="lede">O procedimento percorre três fases distintas — judicial, intervenção branda e intervenção efetiva — sob rito próprio.</p>
+</section>
+<div class="wide"><div class="prosa">
+  <p>A <span class="art">Lei 12.562/2011</span> regulamentou o <span class="art">art. 36, III</span>, da Constituição e substituiu a antiga Lei 4.337/1964. A legitimidade ativa pertence exclusivamente ao <span class="held">Procurador-Geral da República</span>. A doutrina discute se o PGR atua como representante judicial da União nesse conflito federativo (como sustentam Gilmar Mendes e Oswaldo Aranha Bandeira de Mello) ou como defensor independente da ordem jurídica e do equilíbrio federativo (como defende Luís Roberto Barroso, à luz do <span class="art">art. 127</span> e do <span class="art">art. 129, IX</span>, da CF). Em qualquer leitura, é pacífico que o PGR possui independência funcional: mesmo provocado pelo Presidente da República, só ajuíza a representação se estiver convencido da violação constitucional.</p>
+  <p>O <span class="held">objeto</span> da representação interventiva é muito mais amplo do que o da ADI. Embora em 1946 o STF tenha chegado a restringi-lo a atos normativos (Rp 94/DF), hoje a jurisprudência e a Lei 12.562/2011 admitem a impugnação de lei ou ato normativo estadual ou distrital, ato governamental, ato administrativo, ato concreto e até mesmo <span class="limit">omissão</span> ou incapacidade das autoridades locais de proteger princípio sensível.</p>
+  <ol class="fluxo">
+    <li class="conc"><b>Petição inicial do PGR e juízo de admissibilidade</b>A inicial indica o princípio sensível violado ou a lei federal recusada, identifica o ato ou a omissão, reúne a prova da violação e especifica o pedido. Se o relator indeferir liminarmente a petição por inépcia ou falta de requisito, cabe agravo interno ao Plenário — cujo prazo passou de 5 dias (art. 4º, parágrafo único, da Lei 12.562/2011) para 15 dias úteis com o CPC/2015 (arts. 1.003, § 5º, e 1.070).</li>
+    <li><b>Solução administrativa, informações e instrução</b>Recebida a inicial, o relator tenta primeiro dirimir o conflito administrativamente. Não resolvido o impasse, solicita informações às autoridades estaduais ou distritais em 10 dias e ouve, sucessivamente, o Advogado-Geral da União e o PGR, cada qual em 10 dias. O relator pode ainda requisitar perícias, convocar audiência pública e admitir <em>amicus curiae</em> (art. 7º, parágrafo único).</li>
+    <li class="dif"><b>Medida liminar colegiada e julgamento de mérito</b>O art. 5º da Lei 12.562/2011 admite medida liminar apenas por decisão da <em>maioria absoluta</em> do STF (sem previsão de concessão monocrática pelo relator, dada a gravidade federativa da medida), podendo suspender processos ou efeitos de decisões judiciais ou administrativas relacionadas ao caso. No mérito, a sessão exige quórum de instalação de 8 ministros e decisão por maioria absoluta (6 votos). O acórdão é irrecorrível e insuscetível de ação rescisória.</li>
+    <li class="conc"><b>Requisição ao Presidente e decreto em duas gradações</b>Julgada procedente a representação, o STF não declara a nulidade da lei nem nomeia interventor: seu Presidente comunica o acórdão ao Presidente da República, que tem prazo improrrogável de 15 dias para dar cumprimento à requisição (ordem mandamental cujo descumprimento sujeita o Chefe do Executivo a responsabilização). Primeiro avalia-se a <em>intervenção branda</em> (<span class="art">CF, art. 36, § 3º</span>): se bastar suspender a execução do ato impugnado, o decreto limita-se a isso e dispensa o Congresso. Se não bastar, passa-se à <em>intervenção efetiva</em>, com amplitude, prazo, condições e eventual interventor, submetendo-se o decreto ao Congresso Nacional em 24 horas (com convocação extraordinária se estiver em recesso). Cessados os motivos, as autoridades afastadas retornam aos cargos, salvo impedimento legal (<span class="art">§ 4º</span>).</li>
+  </ol>
+</div></div>
+
+<div class="scrolly">
+  <div class="stage" aria-hidden="true"><figure data-mobile="redraw"><div class="d-only">
+    <svg id="p33-fases" class="panel fig figkit on" viewBox="0 0 600 420" role="img" aria-label="As três fases da representação interventiva: Fase 1 judicial no STF, Fase 2 intervenção branda por decreto de suspensão sem controle do Congresso, e Fase 3 intervenção efetiva com controle político do Congresso em 24 horas.">
+      <rect x="16" y="16" width="568" height="388" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"/>
+      <text x="300" y="44" text-anchor="middle" style="font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.1em;fill:var(--ink)">AS TRÊS FASES DA REPRESENTAÇÃO INTERVENTIVA</text>
+      <line x1="36" y1="56" x2="564" y2="56" style="stroke:var(--ink);stroke-width:1"/>
+
+      <!-- Phase 1 -->
+      <rect x="36" y="74" width="528" height="84" style="fill:var(--dif-wash);stroke:var(--dif);stroke-width:1.6"/>
+      <text x="50" y="96" style="font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;fill:var(--ink)">FASE 1 · JUDICIAL (STF · LEI 12.562/2011)</text>
+      <text x="50" y="117" style="font-family:var(--serif);font-size:13px;fill:var(--ink)">PGR propõe · Plenário (8 presentes, 6 votos) constata o pressuposto</text>
+      <text x="50" y="137" style="font-family:var(--serif);font-size:12px;font-style:italic;fill:var(--ink-2)">Não anula a lei nem nomeia interventor · requisita ao Presidente (15 dias)</text>
+
+      <!-- Arrow 1 -> 2 -->
+      <line x1="300" y1="158" x2="300" y2="184" style="stroke:var(--ink);stroke-width:1.6"/>
+      <polygon points="295,180 300,190 305,180" style="fill:var(--ink)"/>
+
+      <!-- Phase 2 -->
+      <rect x="36" y="190" width="528" height="84" style="fill:var(--paper-2);stroke:var(--ink);stroke-width:1.4"/>
+      <text x="50" y="212" style="font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;fill:var(--ink)">FASE 2 · INTERVENÇÃO BRANDA (CF, ART. 36, § 3º)</text>
+      <text x="50" y="233" style="font-family:var(--serif);font-size:13px;fill:var(--ink)">Decreto presidencial limita-se a suspender a execução do ato impugnado</text>
+      <text x="50" y="253" style="font-family:var(--serif);font-size:12px;font-style:italic;fill:var(--ink-2)">Se bastar para restaurar a normalidade · dispensada apreciação do Congresso Nacional</text>
+
+      <!-- Arrow 2 -> 3 -->
+      <line x1="300" y1="274" x2="300" y2="300" style="stroke:var(--ink);stroke-width:1.6;stroke-dasharray:4 3"/>
+      <polygon points="295,296 300,306 305,296" style="fill:var(--ink)"/>
+      <text x="312" y="294" style="font-family:var(--mono);font-size:9.5px;fill:var(--ink-2)">SE A SUSPENSÃO NÃO BASTAR</text>
+
+      <!-- Phase 3 -->
+      <rect x="36" y="306" width="528" height="84" style="fill:var(--conc-wash);stroke:var(--conc);stroke-width:1.6"/>
+      <text x="50" y="328" style="font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;fill:var(--ink)">FASE 3 · INTERVENÇÃO EFETIVA (CF, ART. 36, §§ 1º E 2º)</text>
+      <text x="50" y="349" style="font-family:var(--serif);font-size:13px;fill:var(--ink)">Decreto fixa amplitude, prazo, condições e, se couber, nomeia interventor</text>
+      <text x="50" y="369" style="font-family:var(--serif);font-size:12px;font-style:italic;fill:var(--ink-2)">Controle político obrigatório: Congresso Nacional aprecia em 24 horas</text>
+    </svg>
+  </div><div class="m-only">
+    <svg viewBox="0 0 350 388" role="img" aria-label="As três fases da representação interventiva: judicial no STF, intervenção branda e intervenção efetiva.">
+      <text x="12" y="22" font-size="14" font-family="var(--mono)" font-weight="700" fill="var(--ink)" letter-spacing="0.06em">TRÊS FASES · LEI 12.562/2011</text>
+      <line x1="12" y1="34" x2="338" y2="34" stroke="var(--ink)" stroke-width="1.2"/>
+
+      <rect x="12" y="48" width="326" height="96" fill="var(--dif-wash)" stroke="var(--dif)" stroke-width="1.6"/>
+      <text x="24" y="70" font-size="13" font-family="var(--mono)" font-weight="700" fill="var(--ink)">1. FASE JUDICIAL (STF)</text>
+      <text x="24" y="92" font-size="14" font-family="var(--serif)" fill="var(--ink)">PGR propõe; Plenário (6 votos) constata</text>
+      <text x="24" y="112" font-size="14" font-family="var(--serif)" fill="var(--ink)">o vício e requisita ao Presidente (15 dias).</text>
+      <text x="24" y="132" font-size="13" font-family="var(--serif)" font-style="italic" fill="var(--ink-2)">Irrecorrível e sem ação rescisória.</text>
+
+      <rect x="12" y="158" width="326" height="96" fill="var(--paper-2)" stroke="var(--ink)" stroke-width="1.4"/>
+      <text x="24" y="180" font-size="13" font-family="var(--mono)" font-weight="700" fill="var(--ink)">2. INTERVENÇÃO BRANDA</text>
+      <text x="24" y="202" font-size="14" font-family="var(--serif)" fill="var(--ink)">Decreto limita-se a suspender a execução</text>
+      <text x="24" y="222" font-size="14" font-family="var(--serif)" fill="var(--ink)">do ato impugnado (CF, art. 36, § 3º).</text>
+      <text x="24" y="242" font-size="13" font-family="var(--serif)" font-style="italic" fill="var(--ink-2)">Dispensa apreciação do Congresso.</text>
+
+      <rect x="12" y="268" width="326" height="104" fill="var(--conc-wash)" stroke="var(--conc)" stroke-width="1.6"/>
+      <text x="24" y="290" font-size="13" font-family="var(--mono)" font-weight="700" fill="var(--ink)">3. INTERVENÇÃO EFETIVA</text>
+      <text x="24" y="312" font-size="14" font-family="var(--serif)" fill="var(--ink)">Se suspender não bastar: decreto fixa</text>
+      <text x="24" y="332" font-size="14" font-family="var(--serif)" fill="var(--ink)">prazo, alcance e eventual interventor.</text>
+      <text x="24" y="354" font-size="13" font-family="var(--serif)" font-style="italic" fill="var(--ink-2)">Controle político do Congresso em 24h.</text>
+    </svg>
+  </div><figcaption><span>Fig. 1 · Escalonamento da representação interventiva (CF, art. 36)</span></figcaption>
+  </figure></div>
+  <div class="steps">
+    <div class="step" data-panel="p33-fases">
+      <div class="card">
+        <span class="label">Separação de papéis</span>
+        <h3>Por que o procedimento não salta direto ao interventor</h3>
+        <p>O escalonamento protege o princípio federativo contra remédios desproporcionais. Na Fase 1, o STF decide apenas a questão constitucional; na Fase 2, o Presidente tenta resolver o conflito apenas suspendendo o ato; só na Fase 3, quando a suspensão falha, abre-se a intervenção efetiva com controle político imediato do Congresso Nacional.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="chapter" aria-labelledby="c3">
+  <span class="num mix" aria-hidden="true">03</span>
+  <h2 id="c3">Representação interventiva não é ADI comum</h2>
+  <p class="lede">Embora ambas tramitem no STF, a representação interventiva julga um litígio federativo concreto — e tem espelho nos Estados.</p>
+</section>
+<div class="wide"><div class="prosa">
+  <p>A doutrina costuma situar a representação interventiva a meio caminho entre o controle abstrato e o controle concreto: Clèmerson Merlin Clève a descreve como “uma variante da fiscalização concreta realizada por meio de ação direta”. A razão está na própria estrutura do processo.</p>
+  <aside class="fonte" aria-label="Fonte: Luís Roberto Barroso sobre a natureza da ação direta interventiva">
+    <header><span>Luís Roberto Barroso</span><span class="loc">O controle de constitucionalidade no direito brasileiro, 2012, p. 351</span></header>
+    <blockquote><p>Embora seja formulado um juízo de certa forma abstrato acerca da constitucionalidade do ato normativo estadual — nas hipóteses em que o ato impugnado tenha essa natureza —, não se trata de um processo objetivo, sem partes ou sem um caso concreto subjacente. Cuida-se, sim, de um litígio constitucional, de uma relação processual contraditória, contrapondo União e Estado-membro, cujo desfecho pode resultar em intervenção federal.</p></blockquote>
+  </aside>
+  <p>Essa diferença explica também por que a ação direta interventiva ocupa papel restrito na prática contemporânea: sempre que o problema estiver em uma lei estadual inconstitucional, o próprio PGR prefere ajuizar uma ADI genérica, que retira a eficácia da norma com efeito vinculante e <em>erga omnes</em> sem desencadear o trauma institucional de uma intervenção federal.</p>
+</div>
+<div class="table-wrap">
+  <table class="compare">
+    <thead>
+      <tr>
+        <th scope="col">Critério</th>
+        <th scope="col" class="dif">ADI genérica (CF, art. 102, I, <em>a</em>)</th>
+        <th scope="col" class="conc">Representação interventiva (CF, art. 36, III)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Natureza do processo</th>
+        <td>Processo objetivo, sem partes formais nem conflito subjetivo subjacente.</td>
+        <td>Litígio constitucional contraditório entre União e Estado-membro (ou DF).</td>
+      </tr>
+      <tr>
+        <th scope="row">Legitimado ativo</th>
+        <td>Rol amplo de nove legitimados do <span class="art">art. 103</span> da CF.</td>
+        <td>Exclusivamente o Procurador-Geral da República.</td>
+      </tr>
+      <tr>
+        <th scope="row">Objeto</th>
+        <td>Lei ou ato normativo federal ou estadual.</td>
+        <td>Lei, ato normativo, ato administrativo, ato governamental, ato concreto ou omissão estadual/distrital.</td>
+      </tr>
+      <tr>
+        <th scope="row">Parâmetro</th>
+        <td>Qualquer norma constitucional em vigor.</td>
+        <td>Princípios sensíveis (<span class="art">art. 34, VII</span>) ou recusa à execução de lei federal (<span class="art">art. 34, VI</span>).</td>
+      </tr>
+      <tr>
+        <th scope="row">Efeito da procedência</th>
+        <td>Declara a nulidade da norma com eficácia <em>erga omnes</em> e efeito vinculante.</td>
+        <td>Reconhece o pressuposto jurídico e requisita providência ao Presidente da República (não nulifica diretamente a lei).</td>
+      </tr>
+      <tr>
+        <th scope="row">Controle político</th>
+        <td>Inexistente; a decisão judicial se basta.</td>
+        <td>Dispensado na intervenção branda (<span class="art">art. 36, § 3º</span>); obrigatório pelo Congresso em 24h na intervenção efetiva.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div class="prosa" style="margin-top:26px">
+  <p>O mesmo desenho reproduz-se por simetria na esfera estadual (<span class="art">CF, art. 35, IV</span>; Lei 5.778/1972, aplicada hoje em harmonia com a Lei 12.562/2011). Quando um Município viola princípios sensíveis da Constituição Estadual ou recusa execução de lei, ordem ou decisão judicial, o <span class="held">Procurador-Geral de Justiça</span> propõe representação interventiva perante o <span class="held">Tribunal de Justiça</span>. Julgada procedente, o Presidente do TJ requisita a medida ao <span class="limit">Governador</span>, que primeiro avalia a suspensão do ato (dispensando a Assembleia Legislativa) e, apenas se insuficiente, decreta a intervenção efetiva submetida à Assembleia em 24 horas.</p>
+</div></div>
+
+<section class="chapter" aria-labelledby="c4">
+  <span class="num" aria-hidden="true">04</span>
+  <h2 id="c4">Casos no STF: por que quase nunca se passa da Fase 1</h2>
+  <p class="lede">Sob a Constituição de 1988, nenhum pedido fundado no art. 36, III, chegou a produzir decreto presidencial de intervenção.</p>
+</section>
+<div class="wide"><div class="prosa">
+  <p>Dois julgamentos emblemáticos mostram o rigor com que o STF aplica o princípio da excepcionalidade. No primeiro — a <span class="held">IF 114/MT</span> (Caso Matupá, Rel. Min. Néri da Silveira, j. 13.03.1991) —, o PGR pediu intervenção federal no Estado de Mato Grosso após o linchamento brutal de três presos subtraídos da custódia policial por populares revoltados, apontando violação aos direitos da pessoa humana (<span class="art">art. 34, VII, b</span>). O STF deu um passo doutrinário decisivo ao reconhecer que a <em>omissão</em> estatal cabe na representação interventiva; no mérito, porém, indeferiu o pedido porque o Estado já estava apurando os fatos e adotando medidas concretas.</p>
+  <aside class="fonte dec" aria-label="Fonte: STF, IF 114/MT">
+    <header><span>STF · IF 114/MT (Caso Matupá)</span><span class="loc">Pleno · Rel. Min. Néri da Silveira · j. 13.03.1991 · cit. em Lenza, item 6.7.5.2.1</span></header>
+    <blockquote><p>Representação do Procurador-Geral da República pleiteando intervenção federal no Estado de Mato Grosso, para assegurar a observância dos ‘direitos da pessoa humana’, em face de fato criminoso praticado com extrema crueldade a indicar a inexistência de ‘condição mínima’, no Estado, ‘para assegurar o respeito ao primordial direito da pessoa humana, que é o direito à vida’. (...) Hipótese em que estão em causa ‘direitos da pessoa humana’, em sua compreensão mais ampla, revelando-se impotentes as autoridades policiais locais para manter a segurança de três presos que acabaram subtraídos de sua proteção, por populares revoltados pelo crime que lhes era imputado, sendo mortos com requintes de crueldade. Intervenção federal e restrição à autonomia do Estado-membro. Princípio federativo. Excepcionalidade da medida interventiva.</p></blockquote>
+  </aside>
+  <p>Quase vinte anos depois, na <span class="held">IF 5.179/DF</span> (Rel. Min. Cezar Peluso, Pleno, j. 30.06.2010, DJE 08.10.2010), o PGR pediu intervenção no Distrito Federal invocando o <span class="art">art. 34, VII, a</span> (princípios republicano, representativo e democrático) em razão de esquema de corrupção envolvendo o então Governador e parlamentares distritais. Novamente o Tribunal conheceu da representação, mas a julgou improcedente (vencido o Min. Ayres Britto), entendendo que a crise político-administrativa já havia sido contornada pelas próprias instituições locais — o que tornava a intervenção desproporcional. Outros pedidos ligados a graves violações em unidades prisionais ou socioeducativas tiveram destino semelhante de contenção, como a IF 4.822/DF (relativa ao antigo CAJE, julgada prejudicada em 2018 após a desativação e demolição da unidade) e a IF 5.129/RO (Presídio Urso Branco, em Porto Velho).</p>
+  <div class="caso"><span class="label">Síntese prática · Como distinguir as competências</span>Suponha que um ato estadual retire de todos os municípios competência administrativa assegurada pela Constituição, violando a autonomia municipal (<span class="art">art. 34, VII, c</span>). O PGR propõe representação interventiva no STF; o Estado presta informações; o relator busca solução administrativa. Se o Plenário julgar procedente por maioria absoluta (6 votos), o STF não nomeia interventor nem decreta a intervenção: requisita ao Presidente da República, que em até 15 dias edita decreto — limitando-se a suspender o ato estadual se isso bastar (<span class="art">art. 36, § 3º</span>), ou decretando intervenção efetiva submetida ao Congresso em 24 horas.</div>
+  <div class="par">
+    <div class="regra"><span class="label conc">Decisão do STF (Fase 1)</span><p>Resolve o litígio federativo, constata a violação de princípio sensível ou a recusa à lei federal e fornece o pressuposto jurídico obrigatório para a atuação do Executivo.</p></div>
+    <div class="excecao"><span class="label">Decreto presidencial (Fases 2 e 3)</span><p>Executa a requisição judicial escolhendo a medida mínima necessária — mera suspensão do ato ou intervenção efetiva sob controle político do Congresso em 24 horas.</p></div>
+  </div>
+  <div class="chave"><span class="label">Síntese da aula</span>A representação interventiva é uma ação contraditória exclusiva do PGR no STF (Lei 12.562/2011) para proteger princípios sensíveis ou a execução de lei federal. O Tribunal não anula a lei nem nomeia interventor: constata o pressuposto e requisita o decreto ao Presidente, que privilegia a suspensão do ato antes da intervenção efetiva.</div>
+</div></div>
+
+<section class="chapter" aria-labelledby="c5">
+  <span class="num" aria-hidden="true">↺</span>
+  <h2 id="c5">Recupere sem olhar</h2>
+  <p class="lede">Oito questões sobre legitimidade, objeto, procedimento da Lei 12.562/2011, casos do STF e espelho estadual.</p>
+</section>
+<div class="wide"><div class="quiz">
+  <details><summary>Quem pode propor a representação interventiva federal — e o Presidente da República pode obrigá-lo a ajuizar a ação?</summary><p>Apenas o Procurador-Geral da República (<span class="art">CF, art. 36, III</span>). Por força da independência funcional do Ministério Público, o PGR atua com discricionariedade técnica e não pode ser compelido pelo Presidente a propor a representação.</p></details>
+  <details><summary>O que mudou com a EC 45/2004 na representação por recusa à execução de lei federal?</summary><p>A redação original de 1988 atribuía essa hipótese ao STJ. A EC 45/2004 transferiu a competência para o STF (<span class="art">art. 36, III</span>), unificando ali tanto a violação de princípios sensíveis quanto a recusa à execução de lei federal.</p></details>
+  <details><summary>A representação interventiva só alcança leis estaduais ou também alcança omissões? Cite um precedente.</summary><p>Alcança leis, atos normativos, administrativos, governamentais, concretos e também omissões. Na IF 114/MT (Caso Matupá, 1991), o STF admitiu a representação por omissão estadual na proteção de direitos humanos de presos, embora tenha indeferido o mérito porque o Estado já apurava o crime.</p></details>
+  <details><summary>Qual é o quórum exigido pela Lei 12.562/2011 para liminar e para julgamento de mérito — e cabe recurso ou ação rescisória?</summary><p>A liminar exige maioria absoluta do Plenário (sem concessão monocrática pelo relator, art. 5º). O mérito exige 8 ministros presentes e decisão por maioria absoluta (6 votos). A decisão final é irrecorrível e insuscetível de ação rescisória.</p></details>
+  <details><summary>Qual é a diferença entre a Fase 2 (intervenção branda) e a Fase 3 (intervenção efetiva) quanto ao Congresso Nacional?</summary><p>Na Fase 2 (<span class="art">art. 36, § 3º</span>), o decreto presidencial limita-se a suspender a execução do ato impugnado e dispensa apreciação do Congresso. Só na Fase 3 (intervenção efetiva, quando a suspensão não basta) o decreto precisa ser submetido ao Congresso Nacional em 24 horas.</p></details>
+  <details><summary>Por que a representação interventiva não se confunde com uma ADI genérica?</summary><p>A ADI é processo objetivo de fiscalização abstrata de norma, com nove legitimados, cuja procedência declara a nulidade da lei. A representação interventiva é litígio federativo contraditório exclusivo do PGR, cujo objeto abrange atos concretos e omissões, e cuja procedência requisita decreto ao Presidente da República.</p></details>
+  <details><summary>Por que o STF indeferiu a IF 5.179/DF mesmo diante de graves denúncias de corrupção no Distrito Federal?</summary><p>Porque, no momento do julgamento (30.06.2010), a maioria do Plenário entendeu que a crise institucional já havia sido enfrentada pelos mecanismos locais, dissolvendo o quadro que justificaria a medida extrema da intervenção.</p></details>
+  <details><summary>A União pode usar representação interventiva no STF para intervir em um Município de Estado-membro?</summary><p>Não. A intervenção em Município situado em Estado compete ao próprio Estado (<span class="art">CF, art. 35, IV</span>), mediante representação do Procurador-Geral de Justiça ao Tribunal de Justiça local e decreto do Governador (salvo a hipótese hoje inexistente de Município em Território Federal).</p></details>
+</div></div>
+<nav class="endnav" aria-label="Aulas vizinhas"><a href="aula-32.html"><span>← Aula 32</span>Arguição de descumprimento de preceito fundamental</a><a href="aula-34.html" style="text-align:right"><span>Aula 34 →</span>Decidir sem apagar além do necessário</a></nav>
 <script src="assets/controle.js?v=f3b058afd3"></script>
 <script src="../../assets/offline.js" defer></script>
 <script src="../../assets/highlight.js" defer></script>
