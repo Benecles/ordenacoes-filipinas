@@ -25,6 +25,7 @@
     '.of-dock{position:fixed;right:14px;bottom:56px;z-index:81;display:flex;flex-direction:column;align-items:flex-end;gap:7px}',
     '.of-btn{display:inline-flex;align-items:center;gap:7px;border:0;border-bottom:1px solid transparent;background:transparent;color:var(--ink-2,#4d5662);box-shadow:none;padding:3px 2px;font:500 10.5px/1 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;opacity:1;transition:color .2s,border-color .2s}.of-btn:hover,.of-btn:focus-visible{opacity:1;border-bottom-color:var(--ink-2,#4d5662);outline:none}', /* 28/11 CEO: quiet corner marks (chairman 25/09 'hidden features ... not in your face'; HOUSE T5.9 no boxes or shadows) */
     '.of-btn:hover,.of-btn:focus-visible{color:var(--dif,#2b5597)}',
+    '@media(max-width:760px){.of-btn{background:var(--paper,#f2eee3);padding:4px 6px}}', /* 29/12: on phones the corner marks sat on top of body text; a paper patch (no border, no shadow) keeps them quiet but legible */
     '.of-btn kbd{font:500 10px/1 var(--mono,monospace);padding:0;border:0;color:inherit;opacity:.8}',
     '.of-backdrop{position:fixed;inset:0;z-index:120;background:rgba(12,15,22,.46);display:grid;place-items:start center;padding:min(10vh,84px) 16px 24px}',
     '.of-backdrop[hidden],.of-toc[hidden]{display:none}',
