@@ -1,246 +1,236 @@
-#!/usr/bin/env python3
-"""Direito Constitucional I front: the course as one constitution and what opens from it, "a Carta".
+"""Direito Constitucional I front: how the Constitution is made and changed (left), and what it guarantees (right),
+ending in the test every restriction of a right goes through. Run: python3 -m tools.fronts.drawings.consti_front"""
+import re
 
-  object   a history line (origins, types, the Brazilian charters with their years) runs into one node, the 1988
-           Constitution. Around it, an orbit holds what keeps it standing and working: supremacy, constituent power,
-           reform with its locked clauses, efficacy, rules and principles, proportionality; time (old laws received,
-           on the history line itself) and space (treaties, arriving from outside). From the node one ray carries
-           the theory of fundamental rights, and at its end the catalogue opens as a fan, one ray per right.
-  facts    25 lessons as numbered stops (Aula 03 has two parts); complementary readings stay in the register below.
-           Hover or focus writes the lesson's title and what it trains you to do.
-  hand     ink hairlines, lines at 2px; blue for the Constitution and the rights that come from it; orange only for
-           the lock on the reform; no boxes.
-usage: consti_front.py   (rewrites the drawing in tools/fronts/data/direito-constitucional-i.json; then front.py)
-"""
-import json
-import math
-import sys
-from pathlib import Path
+from tools.fronts.drawings.diagrama import Diagram, KEY
 
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
-sys.path.insert(0, str(HERE))
-import front  # noqa: E402
-from contratos_front import t, esc, num  # noqa: E402
-from controle_front import does_lines, Marks, CSS as BASE  # noqa: E402
-
-SLUG = 'direito-constitucional-i'
-DATA = HERE.parent / 'data' / f'{SLUG}.json'
-SANS, SERIF, MONO = 'var(--sans)', 'var(--serif)', 'var(--mono)'
-
-SHORT = {1: 'origens', 2: 'tipos', 3: 'Império e República', 4: 'de 1930 a 1988', 5: 'supremacia', 6: 'poder constituinte',
-         7: 'reforma e limites', 8: 'eficácia', 9: 'regras e princípios', 10: 'proporcionalidade', 11: 'recepção',
-         12: 'tratados', 13: 'humanos e fundamentais', 14: 'catálogo aberto', 15: 'funções e titulares',
-         16: 'aplicação imediata', 17: 'restrições', 18: 'consciência e religião', 19: 'expressão', 20: 'informação',
-         21: 'propriedade', 22: 'liberdade sexual', 23: 'direitos sociais', 24: 'moradia', 25: 'ambiente',
-         26: 'povos indígenas'}
+INK, BLUE, RED, SOFT, PAPER = "var(--ink)", "var(--dif)", "var(--conc)", "var(--ink-2)", "var(--paper)"
 
 
-def lesson_rows(data):
-    """k is the place on the drawing (1–26); the label keeps the syllabus number (Aula 03 has two parts)."""
-    rows, k = {}, 0
-    for l in data['lessons']:
-        if l.get('complementary'):
-            continue
-        k += 1
-        rows[k] = {'n': k, 'num': l['label'].split()[-1], 'href': l['href'], 'title': l['title'],
-                   'does': (l.get('reg') or {}).get('does', ''), 'min': front._minutes(SLUG, l['href']) or 20}
-    assert len(rows) == 26, len(rows)
-    return rows
+class Consti(Diagram):
+    """37 pages, 26 aulas: a stop shows the class number its page uses; a case page is a small stop beside it."""
+
+    def stop(self, n, x, y, label="", side="r", fio="", **kw):
+        l = self.lessons[n - 1]
+        num = l["label"].split()[-1]
+        sat = bool(l.get("complementary"))
+        self.aula(n, x, y, label, side, fio, **kw)
+        s = self.out[-1]
+        code = num + ("c" if sat else "")
+        s = s.replace(f'data-n="{n:02d}"', f'data-n="{code}"').replace(f"Aula {n:02d}:", f"Aula {num}{', página complementar' if sat else ''}:")
+        s = re.sub(r'(<text class="sn"[^>]*>)\d+(</text>)', lambda m: m[1] + ("c" if sat else num) + m[2], s)
+        if sat:
+            s = s.replace('r="12"', 'r="8.5"').replace(f'y="{y+4.2}"', f'y="{y+3.6}"').replace("font-size:11.5px", "font-size:11px")
+        self.out[-1] = s
+
+    def sat(self, n, x, y, to, fio="", rt=12):
+        """A case page tied to its aula, which sits at `to`."""
+        d = 1 if x > to else -1
+        self.line(f"M{to + rt * d} {y}H{x - 8.5 * d}", INK, 1.4, fio)
+        self.stop(n, x, y, fio=fio, hit=(x - 10, y - 16, 20, 32))
 
 
-class Stops:
-    def __init__(self, rows, R=15):
-        self.rows, self.R, self.svg, self.hz = rows, R, [], []
-
-    def add(self, k, x, y, side='below', cls=''):
-        r = self.rows[k]
-        dx, dy, anchor = {'below': (0, 19, 'middle'), 'above': (0, -10, 'middle'),
-                          'right': (11, 4.5, 'start'), 'left': (-11, 4.5, 'end')}[side]
-        self.svg.append(f'<g class="st {cls}" data-n="{k:02d}"><circle class="stop" cx="{num(x)}" cy="{num(y)}" r="4.2"/>'
-                        + t(x + dx, y + dy, r['num'], 12, MONO, 500, anchor, 'var(--ink-2)', cls='sn') + '</g>')
-        self.hz.append(f'<a class="hz" href="{r["href"]}" data-n="{k:02d}" aria-label="Aula {r["num"]}: {esc(r["title"])}. {esc(r["does"])}">'
-                       f'<desc>Aula {r["num"]} · {esc(r["title"])}</desc><circle class="hit" cx="{num(x)}" cy="{num(y)}" r="{self.R}"/></a>')
+g = Consti("direito-constitucional-i", p2_from=7)
+W, H = 1180, 610
+it = lambda x, y, s, c=SOFT, a="start", size=13, fio="": g.text(x, y, s, size, "serif", c, a, italic=True, halo=True)
 
 
-def name(x, y, s, anchor='start', size=15.5, italic=True, fill='var(--ink)'):
-    return t(x, y, s, size, SERIF, 400 if italic else 500, anchor, fill, italic=italic, cls='nm')
+def cut(x, y, fio=""):
+    g.line(f"M{x} {y-7}V{y+7}", RED, 3, fio)
 
 
-def ring(cx, cy, R, wob=1.0):
-    pts = []
-    for i in range(0, 361, 4):
-        a = math.radians(i)
-        r = R * (1 + wob * (.012 * math.sin(5 * a + R) + .008 * math.sin(3 * a + R / 7)))
-        pts.append(f'{num(cx + r * math.cos(a))} {num(cy + r * math.sin(a))}')
-    return 'M' + 'L'.join(pts) + 'Z'
+# ---- history: each charter is cut off by the next; the last one is replaced by 1988
+for i, yr in enumerate(("1824", "1891", "1934", "1937", "1946", "1967")):
+    x = 46 + 43 * i
+    g.line(f"M{x} 60H{x+32}", INK, 2.2, "hist"); g.port(x, 60, True, INK, 3.5); cut(x + 32, 60, "hist")
+    g.text(x + 16, 45, yr, 12.5, "mono", SOFT, "middle")
+it(46, 24, "cada carta revoga a anterior", RED)
+g.line("M300 60H318Q330 60 330 72V150", BLUE, 3, "hist"); g.arrow(330, 150, "d", BLUE, 3, "hist")
+g.text(340, 108, "1988", 14, "mono", BLUE, weight=600)
+g.line("M46 70V76H121V70", INK, 1.2, "hist"); g.line("M132 70V76H293V70", INK, 1.2, "hist")
+
+# ---- the box's left side: constituent power, reform, reception, treaties
+g.line("M16 190H270", INK, 3, "pc"); g.arrow(270, 190, "r", INK, 3, "pc")
+
+g.line("M270 242H44Q28 242 28 258V298Q28 314 44 314H270", BLUE, 2.2, "ref"); g.arrow(270, 314, "r", BLUE, 2.2, "ref")
+g.line("M222 290V338", RED, 3.5, "ref")
+g.line("M180 314Q196 314 198 332V346", RED, 2, "ref"); g.line("M192 341L204 353M204 341L192 353", RED, 2.2, "ref")
+it(150, 236, "emenda", BLUE, "middle")
+it(184, 351, "abolir não passa", RED, "end")
+it(264, 364, "art. 60, § 4º", RED, "end", size=12.5)
+
+g.line("M16 402H270", INK, 1.8, "rec"); g.arrow(270, 402, "r", INK, 1.8, "rec")
+g.line("M176 402Q196 402 198 420V426", RED, 2, "rec"); g.line("M192 421L204 433M204 421L192 433", RED, 2.2, "rec")
+it(16, 395, "lei anterior"); it(232, 395, "recebida", INK, "middle"); it(166, 431, "não recebida", RED, "end")
+
+g.line("M16 484H232Q250 484 250 468V466Q250 450 266 450H270", INK, 1.8, "trat"); g.arrow(270, 450, "r", INK, 1.8, "trat")
+g.line("M178 484Q196 484 196 500V520", INK, 1.6, "trat", "5 4"); g.arrow(196, 522, "d", INK, 1.6, "trat")
+it(16, 505, "vem de fora"); it(140, 468, "§ 3º: como emenda", INK, size=12.5)
+it(196, 539, "sem § 3º, de direitos", INK, "middle", 12.5); it(196, 554, "humanos: supralegal", INK, "middle", 12.5)
+
+# ---- below: ordinary law, under the Constitution and checked against it
+g.line("M330 562V470", INK, 2, "sup"); g.arrow(330, 470, "u", INK, 2, "sup")
+g.line("M304 532H356", RED, 3.5, "sup")
+g.line("M330 548H356", RED, 2, "sup"); g.arrow(362, 548, "r", RED, 2, "sup")
+it(369, 552, "contrária: cai", RED)
+g.box(280, 562, 100, 30); g.text(330, 582, "leis", 16, anchor="middle")
+
+# ---- norms leave the box: efficacy, rules and principles
+g.line("M390 250H494", BLUE, 3, "norm")
+g.line("M494 250C524 250 522 222 560 222", BLUE, 2.2, "norm"); g.line("M494 250C524 250 522 282 560 282", BLUE, 2.2, "norm")
+it(550, 212, "regras", BLUE, "end", 14); it(554, 304, "princípios", BLUE, "end", 14)
+
+# ---- the two documents
+g.box(270, 150, 120, 320, BLUE, 2.2)
+g.text(330, 176, "Constituição", 17, anchor="middle", weight=600); g.text(330, 196, "de 1988", 17, anchor="middle", weight=600)
+for y, c, s in ((190, INK, False), (242, BLUE, True), (314, BLUE, False), (402, INK, False), (450, INK, False)):
+    g.port(270, y, s, c)
+g.port(390, 250, True, BLUE); g.port(330, 470, False, INK); g.port(330, 150, False, BLUE)
+
+g.box(560, 36, 262, 562)
+g.text(576, 62, "Direitos fundamentais", 18, weight=600)
+g.line("M570 166H812", "var(--grid-major)", 1.4)
+for y in (222, 282): g.port(560, y, False, BLUE)
+
+ROWS = 202
+rights = [(24, "crença e consciência", ()), (25, "expressão", (26, 27)), (28, "informação", (29,)), (30, "propriedade", ()),
+          (31, "liberdade sexual", (32,)), (33, "direitos sociais", (34,)), (35, "moradia", ()), (36, "ambiente", ()), (37, "povos indígenas", ())]
+for i in range(9):
+    y = ROWS + 44 * i
+    k = f"r{i} teste"
+    g.line(f"M822 {y}H836Q848 {y} 848 {y-12}V92Q848 80 860 80H900", BLUE, 1.8, k)
+    g.port(822, y, True, BLUE)
+
+# ---- the test: one thread, down
+g.line("M900 80V540", BLUE, 4.5, "teste")
+g.line("M1152 238V546", RED, 2, "teste"); g.arrow(1152, 548, "d", RED, 2, "teste")
+g.port(900, 80, True, BLUE, 6)
+g.text(918, 78, "âmbito de proteção", 17, weight=600, halo=True); it(918, 96, "o que o direito protege")
+it(918, 172, "o Estado restringe")
+g.text(918, 212, "justificação", 17, weight=600, halo=True)
+for y, s, w in ((244, "fundamento", 86), (338, "meio e fim lícitos", 112), (378, "adequação", 68), (418, "necessidade", 78),
+                (458, "sentido estrito", 92), (500, "núcleo essencial", 108)):
+    g.line(f"M886 {y}H914", RED, 3.5, "teste")
+    g.text(924, y + 5, s, 15.5, halo=True)
+    g.line(f"M{924 + w + 10} {y}H1140Q1152 {y} 1152 {y+12}", RED, 1.3, "teste")
+it(924, 262, "a Constituição permite?")
+g.port(900, 540, True, BLUE, 6)
+g.text(900, 570, "restrição válida", 16, color=BLUE, anchor="middle", weight=600)
+g.text(1166, 570, "violação", 17, color=RED, anchor="end", weight=600)
+
+# ---- lessons (n = position in the course list)
+g.stop(1, 296, 226, "origens", "r", "hist", size=16)
+g.stop(3, 52, 94, "Império", "r", "hist", size=14)
+g.stop(4, 172, 94, "1930 a 1988", "r", "hist", size=14)
+g.stop(2, 296, 262, "tipos", "r", "hist", size=16)
+
+g.stop(7, 92, 190, "", fio="pc")
+it(112, 180, "poder constituinte", INK, size=15.5)
+
+g.stop(8, 222, 278, "", fio="ref")
+g.sat(9, 198, 278, 222, "ref"); g.sat(10, 179, 278, 198, "ref", 8.5)
+it(165, 283, "limites", INK, "end", 15.5)
+
+g.stop(15, 126, 402, "recepção", "t", "rec")
+g.stop(16, 100, 484, "tratados", "t", "trat")
+
+g.stop(5, 330, 506, "", fio="sup")
+it(349, 511, "guarda", INK, size=15.5)
+g.sat(6, 306, 506, 330, "sup")
+
+g.stop(11, 440, 250, "eficácia", "t", "norm")
+g.sat(12, 415, 250, 440, "norm")
+g.stop(13, 494, 250, "", fio="norm")
+
+g.stop(17, 584, 100, "humanos", "r", "norm")
+g.stop(18, 704, 100, "catálogo", "r", "norm trat")
+g.stop(19, 584, 140, "titulares", "r", "norm")
+g.stop(20, 704, 140, "destinatários", "r", "norm")
+g.sat(21, 704 - 24, 140, 704, "norm")
+
+for i, (n, label, cases) in enumerate(rights):
+    y, k = ROWS + 44 * i, f"r{i} teste"
+    g.stop(n, 584, y, "", fio=k, hit=(570, y - 20, 24, 40))
+    for j, c in enumerate(cases):
+        g.sat(c, 608 + 19 * j, y, 589 + 19 * j if j else 584, k, 8.5 if j else 12)
+    g.text(656, y + 5, label, 16)
+    g.line(f"M{672 + int(len(label) * 7.6)} {y}H822", BLUE, 1.6, k)
+
+g.stop(22, 900, 150, "intervenção", "r", "teste", size=17, weight=600)
+g.sat(23, 876, 150, 900, "teste")
+g.stop(14, 900, 298, "proporcionalidade", "r", "teste", size=16)
+desk = g.svg(W, H, "Diagrama de Direito Constitucional I. À esquerda, como a Constituição de 1988 se faz e muda: as cartas anteriores, o poder constituinte, a emenda com os limites do art. 60, § 4º, a recepção de leis, os tratados e a supremacia sobre as leis. À direita, as normas viram direitos fundamentais, e cada restrição a um direito passa por âmbito de proteção, intervenção e justificação. Os números são as aulas; as bolinhas menores, páginas complementares.")
+
+# ---- phone: the same parts from top to bottom; every page is a row
+ROW_T = {1: "origens", 3: "Império e 1ª República", 4: "de 1930 a 1988", 2: "tipos de Constituição", 7: "poder constituinte",
+         8: "reforma e limites", 9: "caso: ADIs 2.096 e 5.316", 10: "caso: precatórios", 15: "recepção", 16: "tratados",
+         5: "supremacia e guarda", 6: "caso: ADI 3.345", 11: "eficácia", 12: "caso: aposentadoria aos 75", 13: "regras e princípios",
+         17: "humanos e fundamentais", 18: "catálogo aberto", 19: "funções e titulares", 20: "aplicação imediata",
+         21: "caso: ADPF 132", 24: "crença e consciência", 25: "expressão", 26: "ódio e sátira eleitoral", 27: "caso: ADPF 130",
+         28: "informação", 29: "caso: imprensa livre", 30: "propriedade", 31: "liberdade sexual", 32: "casos: ADPF 132 e adoção",
+         33: "direitos sociais", 34: "retrocesso e teto", 35: "moradia", 36: "ambiente", 37: "povos indígenas",
+         22: "restrições: o teste", 23: "caso: licença à adotante", 14: "proporcionalidade"}
+# (header, thread colour, rows); a str row is a step of the test with no page of its own
+parts = [("Cartas anteriores", INK, [1, 3, 4]),
+         ("Constituição de 1988", BLUE, [2, 7, 8, 9, 10, 15, 16, 5, 6]),
+         ("Normas", BLUE, [11, 12, 13]),
+         ("Direitos fundamentais", BLUE, [17, 18, 19, 20, 21]),
+         ("Cada direito", BLUE, [24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37]),
+         ("O teste de toda restrição", BLUE, ["âmbito de proteção", 22, 23, "fundamento", 14, "meio e fim lícitos",
+                                             "adequação", "necessidade", "sentido estrito", "núcleo essencial"])]
 
 
-def build_desktop(rows):
-    """The Constitution as the cross-section of a trunk: every Brazilian charter is a ring, the oldest inside, 1988 the
-    living outer layer; what keeps it working sits on that layer; the rights grow out of it to the right."""
-    W, H = 1300, 620
-    CX, CY, RV = 330, 322, 211
-    m, o = Marks(rows), []
-    YEARS = [(64, '1824'), (88, '1891'), (110, '1934'), (128, '1937'), (149, '1946'), (172, '1967')]
-    o.append(f'<path class="core" d="{ring(CX, CY, 42)}"/>')
-    for R, _ in YEARS:
-        o.append(f'<path class="tree" d="{ring(CX, CY, R)}"/>')
-    o.append(f'<path class="live-band" d="{ring(CX, CY, RV)}"/><path class="live" d="{ring(CX, CY, RV - 11, .6)}"/><path class="live" d="{ring(CX, CY, RV + 11, .6)}"/>')
-    # the years, read along one radius
-    ang = math.radians(236)
-    for R, yr in YEARS + [(RV, '1988')]:
-        x, y = CX + R * math.cos(ang), CY + R * math.sin(ang)
-        o.append(t(x, y + 4, yr, 11 if yr != '1988' else 13, MONO, 600 if yr == '1988' else 500, 'middle',
-                   'var(--dif)' if yr == '1988' else 'var(--ink-2)', cls='yr'))
-    o.append(t(CX, 26, 'A CONSTITUIÇÃO DE 1988', 13, SANS, 700, 'middle', 'var(--dif)', track=.14)
-             + t(CX, 46, 'a camada viva; as cartas de antes ficam dentro', 15.5, SERIF, 400, 'middle', 'var(--ink-2)', italic=True))
-    # the history, from the heartwood out
-    ha = math.radians(-78)
-    for k, R in ((1, 0), (2, 54), (3, 86), (4, 130)):
-        x, y = CX + R * math.cos(ha), CY + R * math.sin(ha)
-        m.add(k, x, y, SHORT[k], 'start')
-    # what keeps it standing, on the living layer
-    ON = {5: -48, 6: -84, 7: -138, 11: 180, 12: 152, 8: 124, 9: 92, 10: 58}
-    for k, deg in ON.items():
-        a = math.radians(deg)
-        x, y = CX + RV * math.cos(a), CY + RV * math.sin(a)
-        c = math.cos(a)
-        out = 44 if k == 7 else (28 if k == 12 else 22)
-        lx, ly = CX + (RV + out) * math.cos(a), CY + (RV + out) * math.sin(a)
-        anchor = 'start' if c > .25 else 'end' if c < -.25 else 'middle'
-        dy = 5 if anchor != 'middle' else (-6 if math.sin(a) < 0 else 16)
-        m.add(k, x, y, blue=True)
-        o.append(t(lx, ly + dy, SHORT[k], 15.5, SERIF, 400, anchor, 'var(--ink)', italic=True, cls='sl'))
-    a7 = math.radians(-138)
-    lx, ly = CX + (RV + 30) * math.cos(a7) + 4, CY + (RV + 30) * math.sin(a7) + 2
-    o.append(f'<path class="lock" d="M{num(lx - 7)} {num(ly - 2)}h14v11h-14z M{num(lx - 4)} {num(ly - 2)}v-4a4 4 0 0 1 8 0v4"/>')
-    a12 = math.radians(152)
-    p0 = (CX + 315 * math.cos(a12) + 30, CY + 315 * math.sin(a12) + 46)
-    p1 = (CX + (RV + 22) * math.cos(a12), CY + (RV + 22) * math.sin(a12) + 28)
-    o.append(f'<path class="fromout" d="M{num(p0[0])} {num(p0[1])}Q{num(p0[0] + 34)} {num(p1[1] + 18)} {num(p1[0])} {num(p1[1])}"/>'
-             + t(p0[0] + 4, p0[1] + 20, 'de fora', 14, SERIF, 400, 'start', 'var(--ink-2)', italic=True))
-    # the rights grow out of the living layer
-    SX = CX + RV + 11
-    o.append(f'<path class="branch" d="M{SX} {CY}H820"/>')
-    for i, k in enumerate(range(13, 18)):
-        x = 600 + 44 * i
-        m.add(k, x, CY, blue=True)
-        o.append(f'<text class="sl" transform="translate({x + 8} {CY - 18}) rotate(-38)" style="font-family:{SERIF};font-size:15.5px;font-style:italic;fill:var(--ink)">{esc(SHORT[k])}</text>')
-    o.append(t(600, CY + 38, 'DIREITOS FUNDAMENTAIS', 12.5, SANS, 700, 'start', 'var(--dif)', track=.12)
-             + t(600, CY + 58, 'a teoria, depois cada um', 15.5, SERIF, 400, 'start', 'var(--ink-2)', italic=True))
-    FX, EX = 820, 990
-    ys = [CY - 196 + 49 * i for i in range(9)]
-    for k, y in zip(range(18, 27), ys):
-        o.append(f'<path class="ray" d="M{FX} {CY}C{FX + 70} {CY} {EX - 80} {num(y)} {EX - 12} {num(y)}"/>')
-        m.add(k, EX, y, SHORT[k], 'start', blue=True)
-    o.append(t(EX - 10, CY - 222, 'EM ESPÉCIE', 12.5, SANS, 700, 'start', 'var(--dif)', track=.12))
-    idle = ('<g class="idle" aria-hidden="true">' + t(40, H - 10, 'Passe o cursor em qualquer número para ver a aula; a lista completa está abaixo.', 16, SERIF, 400, 'start', 'var(--ink-2)', italic=True) + '</g>')
-    return (f'<svg class="vias-svg carta-svg" viewBox="0 0 {W} {H}" role="group" aria-label="O tronco: cada constituição brasileira é um anel, '
-            f'a mais antiga no centro, a de 1988 a camada viva de fora; sobre ela, supremacia, poder constituinte, reforma, eficácia, regras e '
-            f'princípios, proporcionalidade, recepção e tratados; dela crescem os direitos fundamentais. Cada aula é um número.">'
-            + ''.join(o) + ''.join(m.svg) + idle + does_lines(rows, 40, H - 34) + ''.join(m.hz) + '</svg>')
+def behind(a, b, color, w):
+    """a thread drawn under the stops already placed"""
+    g.out.insert(0, f'<path d="M30 {a}V{b}" fill="none" stroke="{color}" stroke-width="{w}" stroke-linecap="round"/>')
 
 
-def build_phone(rows):
-    """Keep the growth rings and root them in two branches on a narrow sheet."""
-    width, height = 360, 742
-    cx, cy, radius = 180, 177, 118
-    marks = Stops(rows, R=26)
-    drawing = [
-        t(12, 21, 'ORIGENS E HISTÓRIA', 12, SANS, 700, 'start', 'var(--ink)', track=.10),
-        f'<path class="core" d="{ring(cx, cy, 18)}"/>',
-    ]
-    rings = [(31, '1824'), (47, '1891'), (62, '1934'), (77, '1937'), (92, '1946'), (106, '1967')]
-    for index, (age, year) in enumerate(rings):
-        drawing.append(f'<path class="tree" d="{ring(cx, cy, age)}"/>')
-        offset = -5 if index % 2 == 0 else 31
-        y = cy + math.sqrt(age * age - offset * offset)
-        drawing.append(t(cx + offset, y + 4, year, 11.5, MONO, 500, 'middle', 'var(--ink-2)', cls='yr'))
-    drawing.append(f'<path class="live-band" d="{ring(cx, cy, radius)}"/>')
-    drawing.append(f'<path class="live" d="{ring(cx, cy, radius + 8)}"/>')
-    drawing.append(t(cx, cy + radius + 25, '1988 · CONSTITUIÇÃO EM VIGOR', 12, SANS, 700, 'middle', 'var(--dif)', track=.07))
+y, tops, prev, gates = 22, [], None, []
+for head, col, rows in parts:
+    w = 4.5 if head.startswith("O teste") else 2.6
+    if prev is not None:
+        if head == "Constituição de 1988":
+            behind(end_prev, y - 24, INK, 2.6); cut(30, y - 22)
+        else:
+            behind(end_prev, y - 6, col, w)
+        y += 8
+    g.box(10, y - 14, 300 if head != "Constituição de 1988" else 326, 30, BLUE if col == BLUE else INK, 1.8)
+    g.text(22, y + 6, head, 16.5, weight=600)
+    y += 16
+    start, last = y, y
+    for r in rows:
+        y += 27 if isinstance(r, str) else 40
+        if isinstance(r, str):
+            if r == "âmbito de proteção":
+                g.port(30, y, True, BLUE, 6); g.text(82, y + 5, r, 16, weight=600)
+            else:
+                g.line(f"M19 {y}H41", RED, 3.5); g.text(82, y + 5, r, 15.5, color=INK, halo=True)
+                gates.append((y, 82 + len(r) * 7.8 + 16))
+        else:
+            sat = bool(g.lessons[r - 1].get("complementary"))
+            if head == "Cada direito" and not sat:
+                g.line(f"M43 {y}H{58}", BLUE, 1.8)
+            if sat:
+                g.stop(r, 58, y, fio="", hit=(10, y - 19, 310, 38))
+                g.line(f"M30 {y-18}Q30 {y} 49 {y}", INK, 1.3)
+            else:
+                g.stop(r, 30, y, hit=(10, y - 19, 310, 38))
+            g.out_t = f'<text class="lb halo" x="82" y="{y+5}" style="font-family:var(--serif);font-size:{15 if sat else 16}px{";fill:var(--ink-2)" if sat else ""}">{ROW_T[r]}</text></a>'
+            i = -2 if sat else -1
+            g.out[i] = g.out[i].replace("</a>", g.out_t)
+        last = y
+    # the thread of this part, behind its stops
+    g.out.insert(0, f'<path d="M30 {start-14}V{last}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round"/>')
+    y += 46
+    prev, end_prev = head, last
+end = last + 42
+g.line(f"M30 {last}V{end-12}", BLUE, 4.5); g.port(30, end - 10, True, BLUE, 6)
+g.text(44, end - 5, "restrição válida", 16, color=BLUE, weight=600)
+for gy, x in gates:
+    g.line(f"M{x:.0f} {gy}H336Q346 {gy} 346 {gy+10}", RED, 1.4)
+g.line(f"M346 {gates[0][0]+10}V{end-18}", RED, 2); g.arrow(346, end - 16, "d", RED, 2)
+g.text(352, end + 8, "violação", 16, color=RED, anchor="end", weight=600)
+phone = g.svg(360, end + 20, "O mesmo diagrama de cima para baixo: as cartas anteriores, a Constituição de 1988, as normas, os direitos e o teste que toda restrição atravessa.")
 
-    for k, x, y, side in [(1, 144, 163, 'left'), (2, 188, 117, 'right'),
-                          (3, 223, 161, 'right'), (4, 138, 226, 'left')]:
-        marks.add(k, x, y, side)
-    angles = {5: -60, 6: -90, 7: -121, 8: -151, 9: 178, 10: 146, 11: -25, 12: 9}
-    for k, degree in angles.items():
-        theta = math.radians(degree)
-        x, y = cx + radius * math.cos(theta), cy + radius * math.sin(theta)
-        side = 'left' if x < cx - 10 else 'right'
-        marks.add(k, x, y, side, 'blue')
-
-    drawing.extend([
-        '<path class="branch" d="M180 307v37C180 363 168 363 159 383s14 38 21 50 7 34 7 59"/>',
-        t(12, 359, 'TEORIA DOS DIREITOS', 12, SANS, 700, 'start', 'var(--dif)', track=.08),
-        t(12, 485, 'DIREITOS EM ESPÉCIE', 12, SANS, 700, 'start', 'var(--dif)', track=.08),
-    ])
-    for k, x, y in [(13, 42, 394), (14, 109, 427), (15, 174, 406), (16, 241, 430), (17, 313, 397)]:
-        elbow = 159 + (x - 159) * .42
-        drawing.append(f'<path class="ray" d="M159 383Q{num(elbow)} {y + 11} {x} {y}"/>')
-        marks.add(k, x, y, 'above', 'blue')
-
-    for branch, x in enumerate((58, 180, 302)):
-        tip = x + (-16 if branch == 0 else 16 if branch == 2 else 9)
-        direction = 1 if branch == 0 else -1 if branch == 2 else 0
-        drawing.append(f'<path class="branch" d="M187 492C187 514 {x} 509 {x} 568S{tip} 667 {tip} 711"/>')
-        for leaf, y in enumerate((546, 608, 670)):
-            k = 18 + branch * 3 + leaf
-            lx = x + (18 if leaf % 2 == 0 else -14) * (direction or 1)
-            outline = f'M{x} {y + 20}Q{lx - 20} {y + 8} {lx} {y}Q{lx + 17} {y + 25} {x} {y + 20}Z'
-            drawing.append(f'<path class="frond" d="{outline}"/>')
-            marks.add(k, lx, y, 'left' if branch == 2 else 'right', 'blue')
-
-    return (
-        f'<svg class="vias-svg carta-phone" viewBox="0 0 {width} {height}" role="group" '
-        'aria-label="As constituições brasileiras formam os anéis de uma árvore. Da Constituição de 1988 crescem a teoria dos direitos e os direitos em espécie. Os números abrem as aulas.">'
-        + ''.join(drawing) + ''.join(marks.svg) + ''.join(marks.hz) + '</svg>'
-    )
-
-
-CSS_EXTRA = """
-.vias-fig .core { fill: var(--paper-2); stroke: var(--ink-2); stroke-width: 1; }
-.vias-fig .tree { fill: none; stroke: var(--ink-2); stroke-width: 1; opacity: .7; }
-.vias-fig .live-band { fill: none; stroke: var(--dif-wash); stroke-width: 22; }
-.vias-fig .live { fill: none; stroke: var(--dif); stroke-width: 1.6; }
-.vias-fig .yr { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
-.vias-fig .lock { fill: none; stroke: var(--conc); stroke-width: 1.6; stroke-linejoin: round; }
-.vias-fig .fromout { fill: none; stroke: var(--ink-2); stroke-width: 1.3; stroke-dasharray: 4 4; }
-.vias-fig .branch { fill: none; stroke: var(--dif); stroke-width: 2.2; }
-.vias-fig .ray { fill: none; stroke: var(--dif); stroke-width: 1.3; }
-.vias-fig .line { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
-.vias-fig .line.conc { stroke: var(--dif); }
-.vias-fig .tick { fill: none; stroke: var(--ink); stroke-width: 1; }
-.vias-fig .orbit { fill: none; stroke: var(--ink-2); stroke-width: 1.1; stroke-dasharray: 2 5; }
-.vias-fig .node { fill: var(--paper); stroke: var(--dif); stroke-width: 2.2; }
-.vias-fig .reform { fill: none; stroke: var(--ink); stroke-width: 1.2; }
-.vias-fig .lock { fill: var(--conc); }
-.vias-fig .lock-arc { fill: none; stroke: var(--conc); stroke-width: 1.5; }
-.vias-fig .arrive { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 4 4; }
-.vias-fig .ray { fill: none; stroke: var(--dif); stroke-width: 1.3; }
-.vias-fig .nm { transition: fill .15s ease; }
-.vias-fig .carta-phone .frond { fill: var(--dif-wash); stroke: var(--dif); stroke-width: 1; }
-.vias-fig .carta-phone .sn { paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
-.vias-fig .carta-phone .live-band { stroke-width: 15; }
-"""
-
-
-def main():
-    data = json.loads(DATA.read_text(encoding='utf-8'))
-    rows = lesson_rows(data)
-    desk = ('<figure id="vias" class="vias-fig" aria-label="Mapa do curso">' + build_desktop(rows) + '</figure>'
-            '<script>(function(){var f=document.getElementById("vias");if(!f)return;'
-            'function on(n){if(n)f.setAttribute("data-on",n);else f.removeAttribute("data-on");}'
-            'function z(e){var a=e.target.closest&&e.target.closest("a.hz");return a?a.getAttribute("data-n"):"";}'
-            'f.addEventListener("pointerover",function(e){on(z(e));});f.addEventListener("pointerleave",function(){on("");});'
-            'f.addEventListener("focusin",function(e){on(z(e));});f.addEventListener("focusout",function(){on("");});})();</script>')
-    phone = '<figure class="vias-fig phone-fig" aria-label="Mapa do curso">' + build_phone(rows) + '</figure>'
-    data['drawing'] = {'html': desk, 'phone_html': phone, 'css': BASE + CSS_EXTRA, 'map': True}
-    data.pop('index', None)
-    DATA.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    print(f'Updated the charter in {DATA.name}')
-
-
-if __name__ == '__main__':
-    main()
+g.save(desk, phone, "À esquerda, como a Constituição se faz e muda. À direita, o que ela garante: cada direito desce pelo mesmo teste até sair válido ou violado. Bolinha pequena é página complementar.",
+       KEY("P1 · aulas 01 a 04", "depois da P1"))

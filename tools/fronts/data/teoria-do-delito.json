@@ -1,380 +1,380 @@
 {
-  "course": "teoria-do-delito",
-  "code": "DIR01199",
-  "area": "Direito Penal",
-  "prof": "Prof. Orlando Faccini Neto",
-  "n_aulas": 15,
-  "title": "Teoria do Delito",
-  "deck": "Teoria geral do crime, tentativa e concurso de pessoas.",
-  "deck_flag": false,
-  "drawing": {
-    "html": "<figure id=\"crivo\" class=\"crivo-fig\" aria-label=\"Mapa do curso\"><svg class=\"crivo-svg\" viewBox=\"0 0 1100 590\" role=\"group\" aria-label=\"O crivo: o fato cai por quatro telas, conduta, tipicidade, ilicitude e culpabilidade; cada tela pode retê-lo; o que passa por todas é crime e se reparte entre autor, coautor e partícipe. As quinze aulas ficam na tela que estudam.\"><circle class=\"grain\" cx=\"330\" cy=\"30\" r=\"3\"/><circle class=\"grain\" cx=\"372\" cy=\"50\" r=\"3\"/><circle class=\"grain\" cx=\"408\" cy=\"22\" r=\"3\"/><circle class=\"grain\" cx=\"446\" cy=\"44\" r=\"3\"/><circle class=\"grain\" cx=\"488\" cy=\"28\" r=\"3\"/><circle class=\"grain\" cx=\"520\" cy=\"56\" r=\"3\"/><circle class=\"grain\" cx=\"556\" cy=\"36\" r=\"3\"/><circle class=\"grain\" cx=\"596\" cy=\"20\" r=\"3\"/><circle class=\"grain\" cx=\"630\" cy=\"48\" r=\"3\"/><circle class=\"grain\" cx=\"668\" cy=\"30\" r=\"3\"/><circle class=\"grain\" cx=\"704\" cy=\"52\" r=\"3\"/><circle class=\"grain\" cx=\"742\" cy=\"26\" r=\"3\"/><circle class=\"grain\" cx=\"770\" cy=\"46\" r=\"3\"/><circle class=\"grain\" cx=\"452\" cy=\"62\" r=\"3\"/><circle class=\"grain\" cx=\"612\" cy=\"64\" r=\"3\"/><text x=\"246\" y=\"40\" text-anchor=\"end\" style=\"font-family:var(--sans);font-size:13px;font-weight:700;fill:var(--ink);letter-spacing:0.12em\">O FATO</text><text x=\"246\" y=\"62\" text-anchor=\"end\" style=\"font-family:var(--serif);font-size:16px;font-weight:400;fill:var(--ink-2);font-style:italic\">o que aconteceu?</text><path class=\"wall\" d=\"M270 74L430 404L530 434V444M830 74L670 404L570 434V444\"/><path class=\"rim\" d=\"M256 74H844\"/><g class=\"it \" data-n=\"01 02\"><path class=\"screen\" d=\"M303.9 144H796.1\"/><path class=\"mesh\" d=\"M309.9 144v6M318.9 144v6M327.9 144v6M336.9 144v6M345.9 144v6M354.9 144v6M363.9 144v6M372.9 144v6M381.9 144v6M390.9 144v6M399.9 144v6M408.9 144v6M417.9 144v6M426.9 144v6M435.9 144v6M444.9 144v6M453.9 144v6M462.9 144v6M471.9 144v6M480.9 144v6M489.9 144v6M498.9 144v6M507.9 144v6M516.9 144v6M525.9 144v6M534.9 144v6M543.9 144v6M552.9 144v6M561.9 144v6M570.9 144v6M579.9 144v6M588.9 144v6M597.9 144v6M606.9 144v6M615.9 144v6M624.9 144v6M633.9 144v6M642.9 144v6M651.9 144v6M660.9 144v6M669.9 144v6M678.9 144v6M687.9 144v6M696.9 144v6M705.9 144v6M714.9 144v6M723.9 144v6M732.9 144v6M741.9 144v6M750.9 144v6M759.9 144v6M768.9 144v6M777.9 144v6M786.9 144v6\"/><circle class=\"grain held\" cx=\"774.1\" cy=\"140\" r=\"3\"/><circle class=\"grain held\" cx=\"761.1\" cy=\"140\" r=\"3\"/><circle class=\"grain held\" cx=\"748.1\" cy=\"140\" r=\"3\"/><text x=\"261\" y=\"114\" text-anchor=\"end\" style=\"font-family:var(--sans);font-size:14px;font-weight:700;fill:var(--dif);letter-spacing:0.12em\">CONDUTA</text><path class=\"exit\" d=\"M800.1 142Q846.1 144 888.1 166\"/><circle class=\"grain out\" cx=\"842.1\" cy=\"147\" r=\"3\"/><text x=\"898.1\" y=\"172\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:17px;font-weight:400;fill:var(--conc);font-style:italic\">não há ação</text></g><g class=\"it \" data-n=\"03 04 05 06 07 08\"><path class=\"screen\" d=\"M363.1 266H736.9\"/><path class=\"mesh\" d=\"M369.1 266v6M378.1 266v6M387.1 266v6M396.1 266v6M405.1 266v6M414.1 266v6M423.1 266v6M432.1 266v6M441.1 266v6M450.1 266v6M459.1 266v6M468.1 266v6M477.1 266v6M486.1 266v6M495.1 266v6M504.1 266v6M513.1 266v6M522.1 266v6M531.1 266v6M540.1 266v6M549.1 266v6M558.1 266v6M567.1 266v6M576.1 266v6M585.1 266v6M594.1 266v6M603.1 266v6M612.1 266v6M621.1 266v6M630.1 266v6M639.1 266v6M648.1 266v6M657.1 266v6M666.1 266v6M675.1 266v6M684.1 266v6M693.1 266v6M702.1 266v6M711.1 266v6M720.1 266v6\"/><circle class=\"grain held\" cx=\"714.9\" cy=\"262\" r=\"3\"/><circle class=\"grain held\" cx=\"701.9\" cy=\"262\" r=\"3\"/><circle class=\"grain held\" cx=\"688.9\" cy=\"262\" r=\"3\"/><text x=\"307.5\" y=\"210\" text-anchor=\"end\" style=\"font-family:var(--sans);font-size:14px;font-weight:700;fill:var(--dif);letter-spacing:0.12em\">TIPICIDADE</text><path class=\"exit\" d=\"M740.9 264Q786.9 266 828.9 288\"/><circle class=\"grain out\" cx=\"782.9\" cy=\"269\" r=\"3\"/><text x=\"838.9\" y=\"294\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:17px;font-weight:400;fill:var(--conc);font-style:italic\">fato atípico</text></g><g class=\"it \" data-n=\"09 10\"><path class=\"screen\" d=\"M397 336H703\"/><path class=\"mesh\" d=\"M403 336v6M412 336v6M421 336v6M430 336v6M439 336v6M448 336v6M457 336v6M466 336v6M475 336v6M484 336v6M493 336v6M502 336v6M511 336v6M520 336v6M529 336v6M538 336v6M547 336v6M556 336v6M565 336v6M574 336v6M583 336v6M592 336v6M601 336v6M610 336v6M619 336v6M628 336v6M637 336v6M646 336v6M655 336v6M664 336v6M673 336v6M682 336v6M691 336v6\"/><circle class=\"grain held\" cx=\"681\" cy=\"332\" r=\"3\"/><circle class=\"grain held\" cx=\"668\" cy=\"332\" r=\"3\"/><text x=\"354.1\" y=\"306\" text-anchor=\"end\" style=\"font-family:var(--sans);font-size:14px;font-weight:700;fill:var(--dif);letter-spacing:0.12em\">ILICITUDE</text><path class=\"exit\" d=\"M707 334Q753 336 795 358\"/><circle class=\"grain out\" cx=\"749\" cy=\"339\" r=\"3\"/><text x=\"805\" y=\"364\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:17px;font-weight:400;fill:var(--conc);font-style:italic\">fato justificado</text></g><g class=\"it \" data-n=\"11 12 13\"><path class=\"screen\" d=\"M430 404H670\"/><path class=\"mesh\" d=\"M436 404v6M445 404v6M454 404v6M463 404v6M472 404v6M481 404v6M490 404v6M499 404v6M508 404v6M517 404v6M526 404v6M535 404v6M544 404v6M553 404v6M562 404v6M571 404v6M580 404v6M589 404v6M598 404v6M607 404v6M616 404v6M625 404v6M634 404v6M643 404v6M652 404v6M661 404v6\"/><circle class=\"grain held\" cx=\"648\" cy=\"400\" r=\"3\"/><circle class=\"grain held\" cx=\"635\" cy=\"400\" r=\"3\"/><text x=\"387.5\" y=\"375\" text-anchor=\"end\" style=\"font-family:var(--sans);font-size:14px;font-weight:700;fill:var(--dif);letter-spacing:0.12em\">CULPABILIDADE</text><path class=\"exit\" d=\"M674 402Q720 404 762 426\"/><circle class=\"grain out\" cx=\"716\" cy=\"407\" r=\"3\"/><text x=\"772\" y=\"432\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:17px;font-weight:400;fill:var(--conc);font-style:italic\">sem culpabilidade</text></g><path class=\"divide\" d=\"M556 152V260\"/><text x=\"544\" y=\"164\" text-anchor=\"end\" style=\"font-family:var(--serif);font-size:14px;font-weight:400;fill:var(--ink-2);font-style:italic\">tipo objetivo</text><text x=\"568\" y=\"164\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:14px;font-weight:400;fill:var(--dif);font-style:italic\">tipo subjetivo</text><path class=\"neck\" d=\"M550 444V455\"/><circle class=\"crime\" cx=\"550\" cy=\"462\" r=\"7\"/><text x=\"572\" y=\"467\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:14px;font-weight:700;fill:var(--dif);letter-spacing:0.14em\">CRIME</text><text x=\"640\" y=\"467\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:17px;font-weight:400;fill:var(--ink-2);font-style:italic\">típico, ilícito, culpável</text><g class=\"it \" data-n=\"14 15\"><path class=\"line\" d=\"M550 469C550 496 470 494 470 524\"/><circle class=\"person\" cx=\"470\" cy=\"524\" r=\"4\"/><text x=\"470\" y=\"548\" text-anchor=\"middle\" style=\"font-family:var(--serif);font-size:17px;font-weight:400;fill:var(--ink);font-style:italic\">autor</text><path class=\"line\" d=\"M550 469C550 496 550 494 550 524\"/><circle class=\"person\" cx=\"550\" cy=\"524\" r=\"4\"/><text x=\"550\" y=\"548\" text-anchor=\"middle\" style=\"font-family:var(--serif);font-size:17px;font-weight:400;fill:var(--ink);font-style:italic\">coautor</text><path class=\"line acc\" d=\"M550 469C550 496 630 494 630 524\"/><circle class=\"person\" cx=\"630\" cy=\"524\" r=\"4\"/><text x=\"630\" y=\"548\" text-anchor=\"middle\" style=\"font-family:var(--serif);font-size:17px;font-weight:400;fill:var(--ink);font-style:italic\">partícipe</text></g><text x=\"1076\" y=\"40\" text-anchor=\"end\" style=\"font-family:var(--mono);font-size:12px;font-weight:500;fill:var(--conc)\">P1 · aulas 01 a 07</text><text x=\"1076\" y=\"60\" text-anchor=\"end\" style=\"font-family:var(--mono);font-size:12px;font-weight:500;fill:var(--conc)\">P2 · aulas 08 a 15</text><g class=\"it tg\" data-n=\"01\"><circle class=\"mk\" cx=\"314\" cy=\"112\" r=\"10.5\"/><text class=\"lab-n\" x=\"314\" y=\"116\" text-anchor=\"middle\" style=\"font-family:var(--mono);font-size:10.5px;font-weight:600;fill:var(--ink)\">01</text><text class=\"lab-t\" x=\"330\" y=\"117\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16px;font-weight:400;fill:var(--ink)\">arquitetura do delito</text></g><g class=\"it tg\" data-n=\"02\"><circle class=\"mk\" cx=\"560\" cy=\"112\" r=\"10.5\"/><text class=\"lab-n\" x=\"560\" y=\"116\" text-anchor=\"middle\" style=\"font-family:var(--mono);font-size:10.5px;font-weight:600;fill:var(--ink)\">02</text><text class=\"lab-t\" x=\"576\" y=\"117\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16px;font-weight:400;fill:var(--ink)\">conduta</text></g><g class=\"it tg\" data-n=\"03\"><circle class=\"mk\" cx=\"374\" cy=\"190\" r=\"10.5\"/><text class=\"lab-n\" x=\"374\" y=\"194\" text-anchor=\"middle\" style=\"font-family:var(--mono);font-size:10.5px;font-weight:600;fill:var(--ink)\">03</text><text class=\"lab-t\" x=\"390\" y=\"195\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16px;font-weight:400;fill:var(--ink)\">tipicidade objetiva</text></g><g class=\"it tg\" data-n=\"07\"><circle class=\"mk\" cx=\"374\" cy=\"218\" r=\"10.5\"/><text class=\"lab-n\" x=\"374\" y=\"222\" text-anchor=\"middle\" style=\"font-family:var(--mono);font-size:10.5px;font-weight:600;fill:var(--ink)\">07</text><text class=\"lab-t\" x=\"390\" y=\"223\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16px;font-weight:400;fill:var(--ink)\">nexo causal</text></g><g class=\"it tg\" data-n=\"08\"><circle class=\"mk\" cx=\"374\" cy=\"246\" r=\"10.5\"/><text class=\"lab-n\" x=\"374\" y=\"250\" text-anchor=\"middle\" style=\"font-family:var(--mono);font-size:10.5px;font-weight:600;fill:var(--ink)\">08</text><text class=\"lab-t\" x=\"390\" y=\"251\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16px;font-weight:400;fill:var(--ink)\">tentativa</text></g><g class=\"it tg\" data-n=\"04\"><circle class=\"mk subj\" cx=\"580\" cy=\"190\" r=\"10.5\"/><text class=\"lab-n\" x=\"580\" y=\"194\" text-anchor=\"middle\" style=\"font-family:var(--mono);font-size:10.5px;font-weight:600;fill:var(--dif)\">04</text><text class=\"lab-t\" x=\"596\" y=\"195\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16px;font-weight:400;fill:var(--ink)\">dolo</text></g><g class=\"it tg\" data-n=\"05\"><circle class=\"mk subj\" cx=\"580\" cy=\"218\" r=\"10.5\"/><text class=\"lab-n\" x=\"580\" y=\"222\" text-anchor=\"middle\" style=\"font-family:var(--mono);font-size:10.5px;font-weight:600;fill:var(--dif)\">05</text><text class=\"lab-t\" x=\"596\" y=\"223\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16px;font-weight:400;fill:var(--ink)\">erro de tipo</text></g><g class=\"it tg\" data-n=\"06\"><circle class=\"mk subj\" cx=\"580\" cy=\"246\" r=\"10.5\"/><text class=\"lab-n\" x=\"580\" y=\"250\" text-anchor=\"middle\" style=\"font-family:var(--mono);font-size:10.5px;font-weight:600;fill:var(--dif)\">06</text><text class=\"lab-t\" x=\"596\" y=\"251\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16px;font-weight:400;fill:var(--ink)\">culpa e preterdolo</text></g><g class=\"it tg\" data-n=\"09\"><circle class=\"mk\" cx=\"414\" cy=\"288\" r=\"10.5\"/><text class=\"lab-n\" x=\"414\" y=\"292\" text-anchor=\"middle\" style=\"font-family:var(--mono);font-size:10.5px;font-weight:600;fill:var(--ink)\">09</text><text class=\"lab-t\" x=\"430\" y=\"293\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16px;font-weight:400;fill:var(--ink)\">antijuridicidade</text></g><g class=\"it tg\" data-n=\"10\"><circle class=\"mk\" cx=\"414\" cy=\"316\" r=\"10.5\"/><text class=\"lab-n\" x=\"414\" y=\"320\" text-anchor=\"middle\" style=\"font-family:var(--mono);font-size:10.5px;font-weight:600;fill:var(--ink)\">10</text><text class=\"lab-t\" x=\"430\" y=\"321\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16px;font-weight:400;fill:var(--ink)\">limites das justificantes</text></g><g class=\"it tg\" data-n=\"11\"><circle class=\"mk\" cx=\"434\" cy=\"358\" r=\"10.5\"/><text class=\"lab-n\" x=\"434\" y=\"362\" text-anchor=\"middle\" style=\"font-family:var(--mono);font-size:10.5px;font-weight:600;fill:var(--ink)\">11</text><text class=\"lab-t\" x=\"450\" y=\"363\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16px;font-weight:400;fill:var(--ink)\">culpabilidade</text></g><g class=\"it tg\" data-n=\"12\"><circle class=\"mk\" cx=\"434\" cy=\"386\" r=\"10.5\"/><text class=\"lab-n\" x=\"434\" y=\"390\" text-anchor=\"middle\" style=\"font-family:var(--mono);font-size:10.5px;font-weight:600;fill:var(--ink)\">12</text><text class=\"lab-t\" x=\"450\" y=\"391\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16px;font-weight:400;fill:var(--ink)\">imputabilidade</text></g><g class=\"it tg\" data-n=\"13\"><circle class=\"mk\" cx=\"574\" cy=\"358\" r=\"10.5\"/><text class=\"lab-n\" x=\"574\" y=\"362\" text-anchor=\"middle\" style=\"font-family:var(--mono);font-size:10.5px;font-weight:600;fill:var(--ink)\">13</text><text class=\"lab-t\" x=\"590\" y=\"363\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16px;font-weight:400;fill:var(--ink)\">exigibilidade</text></g><g class=\"it tg\" data-n=\"14\"><circle class=\"mk\" cx=\"420\" cy=\"498\" r=\"10.5\"/><text class=\"lab-n\" x=\"420\" y=\"502\" text-anchor=\"middle\" style=\"font-family:var(--mono);font-size:10.5px;font-weight:600;fill:var(--ink)\">14</text><text class=\"lab-t\" x=\"404\" y=\"503\" text-anchor=\"end\" style=\"font-family:var(--serif);font-size:16px;font-weight:400;fill:var(--ink)\">autoria e domínio do fato</text></g><g class=\"it tg\" data-n=\"15\"><circle class=\"mk\" cx=\"680\" cy=\"498\" r=\"10.5\"/><text class=\"lab-n\" x=\"680\" y=\"502\" text-anchor=\"middle\" style=\"font-family:var(--mono);font-size:10.5px;font-weight:600;fill:var(--ink)\">15</text><text class=\"lab-t\" x=\"696\" y=\"503\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16px;font-weight:400;fill:var(--ink)\">participação</text></g><g class=\"idle\" aria-hidden=\"true\"><text x=\"24\" y=\"580\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16.5px;font-weight:400;fill:var(--ink-2);font-style:italic\">Nullum crimen, nulla poena sine praevia lege</text><text x=\"352\" y=\"580\" text-anchor=\"start\" style=\"font-family:var(--mono);font-size:11.5px;font-weight:400;fill:var(--ink-2)\">CP, art. 1º</text></g><g class=\"does\" data-n=\"01\" aria-hidden=\"true\"><text x=\"24\" y=\"556\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:12px;font-weight:700;fill:var(--dif);letter-spacing:0.06em\">AULA 01 · Conceito analítico e arquitetura do delito · 25 MIN</text><text x=\"24\" y=\"580\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16.5px;font-weight:400;fill:var(--ink);font-style:italic\">Ordenar a análise penal pelos filtros da conduta à culpabilidade.</text></g><g class=\"does\" data-n=\"02\" aria-hidden=\"true\"><text x=\"24\" y=\"556\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:12px;font-weight:700;fill:var(--dif);letter-spacing:0.06em\">AULA 02 · Conduta e modelos de ação · 15 MIN</text><text x=\"24\" y=\"580\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16.5px;font-weight:400;fill:var(--ink);font-style:italic\">Comparar causalismo, finalismo e teoria social ao analisar a conduta.</text></g><g class=\"does\" data-n=\"03\" aria-hidden=\"true\"><text x=\"24\" y=\"556\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:12px;font-weight:700;fill:var(--dif);letter-spacing:0.06em\">AULA 03 · Tipo e tipicidade objetiva · 15 MIN</text><text x=\"24\" y=\"580\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16.5px;font-weight:400;fill:var(--ink);font-style:italic\">Verificar a tipicidade objetiva confrontando elementos do tipo e fatos provados.</text></g><g class=\"does\" data-n=\"04\" aria-hidden=\"true\"><text x=\"24\" y=\"556\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:12px;font-weight:700;fill:var(--dif);letter-spacing:0.06em\">AULA 04 · Tipo subjetivo e dolo · 10 MIN</text><text x=\"24\" y=\"580\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16.5px;font-weight:400;fill:var(--ink);font-style:italic\">Distinguir dolo eventual de culpa consciente pelos elementos de conhecimento e vontade.</text></g><g class=\"does\" data-n=\"05\" aria-hidden=\"true\"><text x=\"24\" y=\"556\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:12px;font-weight:700;fill:var(--dif);letter-spacing:0.06em\">AULA 05 · Erro de tipo e classificação · 15 MIN</text><text x=\"24\" y=\"580\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16.5px;font-weight:400;fill:var(--ink);font-style:italic\">Classificar o erro sobre elemento do tipo e determine seu efeito sobre o dolo.</text></g><g class=\"does\" data-n=\"06\" aria-hidden=\"true\"><text x=\"24\" y=\"556\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:12px;font-weight:700;fill:var(--dif);letter-spacing:0.06em\">AULA 06 · Culpa e preterdolo · 15 MIN</text><text x=\"24\" y=\"580\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16.5px;font-weight:400;fill:var(--ink);font-style:italic\">Imputar o resultado culposo pelo dever de cuidado, risco e nexo causal.</text></g><g class=\"does\" data-n=\"07\" aria-hidden=\"true\"><text x=\"24\" y=\"556\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:12px;font-weight:700;fill:var(--dif);letter-spacing:0.06em\">AULA 07 · Nexo causal e concausas · 15 MIN</text><text x=\"24\" y=\"580\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16.5px;font-weight:400;fill:var(--ink);font-style:italic\">Examinar o nexo causal e a imputação objetiva diante de concausas.</text></g><g class=\"does\" data-n=\"08\" aria-hidden=\"true\"><text x=\"24\" y=\"556\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:12px;font-weight:700;fill:var(--dif);letter-spacing:0.06em\">AULA 08 · Iter criminis e tentativa · 10 MIN</text><text x=\"24\" y=\"580\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16.5px;font-weight:400;fill:var(--ink);font-style:italic\">Distinguir preparação, execução e consumação para reconhecer a tentativa.</text></g><g class=\"does\" data-n=\"09\" aria-hidden=\"true\"><text x=\"24\" y=\"556\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:12px;font-weight:700;fill:var(--dif);letter-spacing:0.06em\">AULA 09 · Antijuridicidade e normas de permissão · 15 MIN</text><text x=\"24\" y=\"580\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16.5px;font-weight:400;fill:var(--ink);font-style:italic\">Identificar a permissão jurídica que afasta a antijuridicidade do fato típico.</text></g><g class=\"does\" data-n=\"10\" aria-hidden=\"true\"><text x=\"24\" y=\"556\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:12px;font-weight:700;fill:var(--dif);letter-spacing:0.06em\">AULA 10 · Causas de justificação e seus limites · 15 MIN</text><text x=\"24\" y=\"580\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16.5px;font-weight:400;fill:var(--ink);font-style:italic\">Avaliar os limites da justificante e a ocorrência de excesso no caso concreto.</text></g><g class=\"does\" data-n=\"11\" aria-hidden=\"true\"><text x=\"24\" y=\"556\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:12px;font-weight:700;fill:var(--dif);letter-spacing:0.06em\">AULA 11 · Culpabilidade: conceito e teorias · 15 MIN</text><text x=\"24\" y=\"580\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16.5px;font-weight:400;fill:var(--ink);font-style:italic\">Examinar se o injusto pode ser pessoalmente censurado ao agente.</text></g><g class=\"does\" data-n=\"12\" aria-hidden=\"true\"><text x=\"24\" y=\"556\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:12px;font-weight:700;fill:var(--dif);letter-spacing:0.06em\">AULA 12 · Imputabilidade e capacidade pessoal · 10 MIN</text><text x=\"24\" y=\"580\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16.5px;font-weight:400;fill:var(--ink);font-style:italic\">Avaliar a imputabilidade pelo efeito da condição mental na ação ou omissão.</text></g><g class=\"does\" data-n=\"13\" aria-hidden=\"true\"><text x=\"24\" y=\"556\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:12px;font-weight:700;fill:var(--dif);letter-spacing:0.06em\">AULA 13 · Exigibilidade sob pressão · 10 MIN</text><text x=\"24\" y=\"580\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16.5px;font-weight:400;fill:var(--ink);font-style:italic\">Examinar coação e obediência hierárquica para decidir se era exigível outra conduta.</text></g><g class=\"does\" data-n=\"14\" aria-hidden=\"true\"><text x=\"24\" y=\"556\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:12px;font-weight:700;fill:var(--dif);letter-spacing:0.06em\">AULA 14 · Autoria, coautoria e domínio do fato · 15 MIN</text><text x=\"24\" y=\"580\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16.5px;font-weight:400;fill:var(--ink);font-style:italic\">Classificar autoria imediata, coautoria e autoria mediata pelo domínio do fato.</text></g><g class=\"does\" data-n=\"15\" aria-hidden=\"true\"><text x=\"24\" y=\"556\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:12px;font-weight:700;fill:var(--dif);letter-spacing:0.06em\">AULA 15 · Participação e seus limites · 20 MIN</text><text x=\"24\" y=\"580\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16.5px;font-weight:400;fill:var(--ink);font-style:italic\">Delimitar a participação e individualize a imputação conforme os arts. 29 a 31.</text></g><a class=\"hz\" href=\"unidade-01.html\" data-n=\"01\" aria-label=\"Aula 01: Conceito analítico e arquitetura do delito. Ordenar a análise penal pelos filtros da conduta à culpabilidade. 25 min de leitura.\"><desc>Aula 01 · Conceito analítico e arquitetura do delito</desc><rect class=\"hit\" x=\"300\" y=\"98\" width=\"198\" height=\"28\"/></a><a class=\"hz\" href=\"unidade-02.html\" data-n=\"02\" aria-label=\"Aula 02: Conduta e modelos de ação. Comparar causalismo, finalismo e teoria social ao analisar a conduta. 15 min de leitura.\"><desc>Aula 02 · Conduta e modelos de ação</desc><rect class=\"hit\" x=\"546\" y=\"98\" width=\"86\" height=\"28\"/></a><a class=\"hz\" href=\"unidade-03.html\" data-n=\"03\" aria-label=\"Aula 03: Tipo e tipicidade objetiva. Verificar a tipicidade objetiva confrontando elementos do tipo e fatos provados. 15 min de leitura.\"><desc>Aula 03 · Tipo e tipicidade objetiva</desc><rect class=\"hit\" x=\"360\" y=\"176\" width=\"182\" height=\"28\"/></a><a class=\"hz\" href=\"unidade-07.html\" data-n=\"07\" aria-label=\"Aula 07: Nexo causal e concausas. Examinar o nexo causal e a imputação objetiva diante de concausas. 15 min de leitura.\"><desc>Aula 07 · Nexo causal e concausas</desc><rect class=\"hit\" x=\"360\" y=\"204\" width=\"118\" height=\"28\"/></a><a class=\"hz\" href=\"unidade-08.html\" data-n=\"08\" aria-label=\"Aula 08: Iter criminis e tentativa. Distinguir preparação, execução e consumação para reconhecer a tentativa. 10 min de leitura.\"><desc>Aula 08 · Iter criminis e tentativa</desc><rect class=\"hit\" x=\"360\" y=\"232\" width=\"102\" height=\"28\"/></a><a class=\"hz\" href=\"unidade-04.html\" data-n=\"04\" aria-label=\"Aula 04: Tipo subjetivo e dolo. Distinguir dolo eventual de culpa consciente pelos elementos de conhecimento e vontade. 10 min de leitura.\"><desc>Aula 04 · Tipo subjetivo e dolo</desc><rect class=\"hit\" x=\"566\" y=\"176\" width=\"62\" height=\"28\"/></a><a class=\"hz\" href=\"unidade-05.html\" data-n=\"05\" aria-label=\"Aula 05: Erro de tipo e classificação. Classificar o erro sobre elemento do tipo e determine seu efeito sobre o dolo. 15 min de leitura.\"><desc>Aula 05 · Erro de tipo e classificação</desc><rect class=\"hit\" x=\"566\" y=\"204\" width=\"126\" height=\"28\"/></a><a class=\"hz\" href=\"unidade-06.html\" data-n=\"06\" aria-label=\"Aula 06: Culpa e preterdolo. Imputar o resultado culposo pelo dever de cuidado, risco e nexo causal. 15 min de leitura.\"><desc>Aula 06 · Culpa e preterdolo</desc><rect class=\"hit\" x=\"566\" y=\"232\" width=\"174\" height=\"28\"/></a><a class=\"hz\" href=\"unidade-09.html\" data-n=\"09\" aria-label=\"Aula 09: Antijuridicidade e normas de permissão. Identificar a permissão jurídica que afasta a antijuridicidade do fato típico. 15 min de leitura.\"><desc>Aula 09 · Antijuridicidade e normas de permissão</desc><rect class=\"hit\" x=\"400\" y=\"274\" width=\"158\" height=\"28\"/></a><a class=\"hz\" href=\"unidade-10.html\" data-n=\"10\" aria-label=\"Aula 10: Causas de justificação e seus limites. Avaliar os limites da justificante e a ocorrência de excesso no caso concreto. 15 min de leitura.\"><desc>Aula 10 · Causas de justificação e seus limites</desc><rect class=\"hit\" x=\"400\" y=\"302\" width=\"230\" height=\"28\"/></a><a class=\"hz\" href=\"unidade-11.html\" data-n=\"11\" aria-label=\"Aula 11: Culpabilidade: conceito e teorias. Examinar se o injusto pode ser pessoalmente censurado ao agente. 15 min de leitura.\"><desc>Aula 11 · Culpabilidade: conceito e teorias</desc><rect class=\"hit\" x=\"420\" y=\"344\" width=\"134\" height=\"28\"/></a><a class=\"hz\" href=\"unidade-12.html\" data-n=\"12\" aria-label=\"Aula 12: Imputabilidade e capacidade pessoal. Avaliar a imputabilidade pelo efeito da condição mental na ação ou omissão. 10 min de leitura.\"><desc>Aula 12 · Imputabilidade e capacidade pessoal</desc><rect class=\"hit\" x=\"420\" y=\"372\" width=\"142\" height=\"28\"/></a><a class=\"hz\" href=\"unidade-13.html\" data-n=\"13\" aria-label=\"Aula 13: Exigibilidade sob pressão. Examinar coação e obediência hierárquica para decidir se era exigível outra conduta. 10 min de leitura.\"><desc>Aula 13 · Exigibilidade sob pressão</desc><rect class=\"hit\" x=\"560\" y=\"344\" width=\"134\" height=\"28\"/></a><a class=\"hz\" href=\"unidade-14.html\" data-n=\"14\" aria-label=\"Aula 14: Autoria, coautoria e domínio do fato. Classificar autoria imediata, coautoria e autoria mediata pelo domínio do fato. 15 min de leitura.\"><desc>Aula 14 · Autoria, coautoria e domínio do fato</desc><rect class=\"hit\" x=\"204\" y=\"484\" width=\"230\" height=\"28\"/></a><a class=\"hz\" href=\"unidade-15.html\" data-n=\"15\" aria-label=\"Aula 15: Participação e seus limites. Delimitar a participação e individualize a imputação conforme os arts. 29 a 31. 20 min de leitura.\"><desc>Aula 15 · Participação e seus limites</desc><rect class=\"hit\" x=\"666\" y=\"484\" width=\"126\" height=\"28\"/></a></svg></figure><script>(function(){var f=document.getElementById(\"crivo\");if(!f)return;function on(n){if(n)f.setAttribute(\"data-on\",n);else f.removeAttribute(\"data-on\");}function z(e){var a=e.target.closest&&e.target.closest(\"a.hz\");return a?a.getAttribute(\"data-n\"):\"\";}f.addEventListener(\"pointerover\",function(e){on(z(e));});f.addEventListener(\"pointerleave\",function(){on(\"\");});f.addEventListener(\"focusin\",function(e){on(z(e));});f.addEventListener(\"focusout\",function(){on(\"\");});})();</script>",
-    "phone_html": "<figure class=\"crivo-fig phone-fig\" aria-label=\"Mapa do curso\"><svg class=\"crivo-svg\" viewBox=\"0 0 360 978\" role=\"group\" aria-label=\"O crivo: o fato desce por quatro filtros; o que passa por todos é crime.\"><text x=\"22\" y=\"22\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700;fill:var(--ink);letter-spacing:0.1em\">O FATO</text><text x=\"80\" y=\"22\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:14px;font-weight:400;fill:var(--ink-2);font-style:italic\">o que aconteceu?</text><circle class=\"dot\" cx=\"34\" cy=\"40\" r=\"4\"/><path class=\"line\" d=\"M34 40V150\"/><path class=\"gate\" d=\"M12 146H56M12 154H56\"/><text x=\"64\" y=\"154\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700;fill:var(--dif);letter-spacing:0.1em\">CONDUTA</text><text x=\"141\" y=\"154\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:15px;font-weight:400;fill:var(--conc);font-style:italic\">ou: não há ação</text><path class=\"cut\" d=\"M20 372L48 360\"/><text x=\"356\" y=\"370\" text-anchor=\"end\" style=\"font-family:var(--mono);font-size:11.5px;font-weight:600;fill:var(--conc)\">P1 | P2</text><path class=\"line\" d=\"M34 146C34 160 28 156 28 170V422C28 436 34 432 34 446\"/><path class=\"line subj\" d=\"M34 146C34 160 40 156 40 170V422C40 436 34 432 34 446\"/><path class=\"line\" d=\"M34 150V146\"/><text x=\"356\" y=\"258\" text-anchor=\"end\" style=\"font-family:var(--serif);font-size:14px;font-weight:400;fill:var(--ink);font-style:italic\">tipo objetivo</text><text x=\"356\" y=\"276\" text-anchor=\"end\" style=\"font-family:var(--serif);font-size:14px;font-weight:400;fill:var(--dif);font-style:italic\">tipo subjetivo</text><path class=\"gate\" d=\"M12 452H56M12 460H56\"/><text x=\"64\" y=\"460\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700;fill:var(--dif);letter-spacing:0.1em\">TIPICIDADE</text><text x=\"168\" y=\"460\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:15px;font-weight:400;fill:var(--conc);font-style:italic\">ou: fato atípico</text><path class=\"line\" d=\"M34 456V572\"/><path class=\"gate\" d=\"M12 568H56M12 576H56\"/><text x=\"64\" y=\"576\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700;fill:var(--dif);letter-spacing:0.1em\">ILICITUDE</text><text x=\"159\" y=\"576\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:15px;font-weight:400;fill:var(--conc);font-style:italic\">ou: fato justificado</text><path class=\"line\" d=\"M34 572V732\"/><path class=\"gate\" d=\"M12 728H56M12 736H56\"/><text x=\"64\" y=\"736\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700;fill:var(--dif);letter-spacing:0.1em\">CULPABILIDADE</text><text x=\"195\" y=\"736\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:15px;font-weight:400;fill:var(--conc);font-style:italic\">ou: sem culpabilidade</text><path class=\"line\" d=\"M34 732V764\"/><circle class=\"dot solid\" cx=\"34\" cy=\"764\" r=\"5\"/><text x=\"64\" y=\"769\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:12.5px;font-weight:700;fill:var(--dif);letter-spacing:0.14em\">CRIME</text><text x=\"126\" y=\"769\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:14px;font-weight:400;fill:var(--ink-2);font-style:italic\">típico, ilícito, culpável</text><path class=\"line\" d=\"M34 764V874\"/><g class=\"it \" data-n=\"14 15\"><path class=\"line\" d=\"M34 874C34 914 34 904 34 944\"/><circle class=\"dot\" cx=\"34\" cy=\"944\" r=\"3\"/><text x=\"34\" y=\"966\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:15px;font-weight:400;fill:var(--ink);font-style:italic\">autor</text><path class=\"line\" d=\"M34 874C34 914 170 904 170 944\"/><circle class=\"dot\" cx=\"170\" cy=\"944\" r=\"3\"/><text x=\"170\" y=\"966\" text-anchor=\"middle\" style=\"font-family:var(--serif);font-size:15px;font-weight:400;fill:var(--ink);font-style:italic\">coautor</text><path class=\"line acc\" d=\"M34 874C34 914 300 904 300 944\"/><circle class=\"dot\" cx=\"300\" cy=\"944\" r=\"3\"/><text x=\"300\" y=\"966\" text-anchor=\"middle\" style=\"font-family:var(--serif);font-size:15px;font-weight:400;fill:var(--ink);font-style:italic\">partícipe</text></g><g class=\"it tg\" data-n=\"01\"><circle class=\"dot\" cx=\"34\" cy=\"65\" r=\"3\"/><path class=\"stem\" d=\"M39 65H58\"/><text class=\"lab-n\" x=\"64\" y=\"58\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:11px;font-weight:700;fill:var(--ink-2);letter-spacing:0.1em\">AULA 01</text><text class=\"lab-t\" x=\"64\" y=\"77\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:17px;font-weight:500;fill:var(--ink)\">Arquitetura do delito</text></g><a class=\"hz\" href=\"unidade-01.html\" data-n=\"01\" aria-label=\"Aula 01: Conceito analítico e arquitetura do delito. Ordenar a análise penal pelos filtros da conduta à culpabilidade. 25 min de leitura.\"><rect class=\"hit\" x=\"0\" y=\"40\" width=\"360\" height=\"44\"/></a><g class=\"it tg\" data-n=\"02\"><circle class=\"dot\" cx=\"34\" cy=\"109\" r=\"3\"/><path class=\"stem\" d=\"M39 109H58\"/><text class=\"lab-n\" x=\"64\" y=\"102\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:11px;font-weight:700;fill:var(--ink-2);letter-spacing:0.1em\">AULA 02</text><text class=\"lab-t\" x=\"64\" y=\"121\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:17px;font-weight:500;fill:var(--ink)\">Conduta</text></g><a class=\"hz\" href=\"unidade-02.html\" data-n=\"02\" aria-label=\"Aula 02: Conduta e modelos de ação. Comparar causalismo, finalismo e teoria social ao analisar a conduta. 15 min de leitura.\"><rect class=\"hit\" x=\"0\" y=\"84\" width=\"360\" height=\"44\"/></a><g class=\"it tg\" data-n=\"03\"><circle class=\"dot\" cx=\"28\" cy=\"181\" r=\"3\"/><path class=\"stem\" d=\"M33 181H58\"/><text class=\"lab-n\" x=\"64\" y=\"174\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:11px;font-weight:700;fill:var(--ink-2);letter-spacing:0.1em\">AULA 03</text><text class=\"lab-t\" x=\"64\" y=\"193\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:17px;font-weight:500;fill:var(--ink)\">Tipicidade objetiva</text></g><a class=\"hz\" href=\"unidade-03.html\" data-n=\"03\" aria-label=\"Aula 03: Tipo e tipicidade objetiva. Verificar a tipicidade objetiva confrontando elementos do tipo e fatos provados. 15 min de leitura.\"><rect class=\"hit\" x=\"0\" y=\"156\" width=\"360\" height=\"44\"/></a><g class=\"it tg\" data-n=\"04\"><circle class=\"dot subj\" cx=\"40\" cy=\"225\" r=\"3\"/><path class=\"stem\" d=\"M45 225H58\"/><text class=\"lab-n\" x=\"64\" y=\"218\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:11px;font-weight:700;fill:var(--ink-2);letter-spacing:0.1em\">AULA 04</text><text class=\"lab-t\" x=\"64\" y=\"237\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:17px;font-weight:500;fill:var(--ink)\">Dolo</text></g><a class=\"hz\" href=\"unidade-04.html\" data-n=\"04\" aria-label=\"Aula 04: Tipo subjetivo e dolo. Distinguir dolo eventual de culpa consciente pelos elementos de conhecimento e vontade. 10 min de leitura.\"><rect class=\"hit\" x=\"0\" y=\"200\" width=\"360\" height=\"44\"/></a><g class=\"it tg\" data-n=\"05\"><circle class=\"dot subj\" cx=\"40\" cy=\"269\" r=\"3\"/><path class=\"stem\" d=\"M45 269H58\"/><text class=\"lab-n\" x=\"64\" y=\"262\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:11px;font-weight:700;fill:var(--ink-2);letter-spacing:0.1em\">AULA 05</text><text class=\"lab-t\" x=\"64\" y=\"281\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:17px;font-weight:500;fill:var(--ink)\">Erro de tipo</text></g><a class=\"hz\" href=\"unidade-05.html\" data-n=\"05\" aria-label=\"Aula 05: Erro de tipo e classificação. Classificar o erro sobre elemento do tipo e determine seu efeito sobre o dolo. 15 min de leitura.\"><rect class=\"hit\" x=\"0\" y=\"244\" width=\"360\" height=\"44\"/></a><g class=\"it tg\" data-n=\"06\"><circle class=\"dot subj\" cx=\"40\" cy=\"313\" r=\"3\"/><path class=\"stem\" d=\"M45 313H58\"/><text class=\"lab-n\" x=\"64\" y=\"306\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:11px;font-weight:700;fill:var(--ink-2);letter-spacing:0.1em\">AULA 06</text><text class=\"lab-t\" x=\"64\" y=\"325\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:17px;font-weight:500;fill:var(--ink)\">Culpa e preterdolo</text></g><a class=\"hz\" href=\"unidade-06.html\" data-n=\"06\" aria-label=\"Aula 06: Culpa e preterdolo. Imputar o resultado culposo pelo dever de cuidado, risco e nexo causal. 15 min de leitura.\"><rect class=\"hit\" x=\"0\" y=\"288\" width=\"360\" height=\"44\"/></a><g class=\"it tg\" data-n=\"07\"><circle class=\"dot\" cx=\"28\" cy=\"357\" r=\"3\"/><path class=\"stem\" d=\"M33 357H58\"/><text class=\"lab-n\" x=\"64\" y=\"350\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:11px;font-weight:700;fill:var(--ink-2);letter-spacing:0.1em\">AULA 07</text><text class=\"lab-t\" x=\"64\" y=\"369\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:17px;font-weight:500;fill:var(--ink)\">Nexo causal</text></g><a class=\"hz\" href=\"unidade-07.html\" data-n=\"07\" aria-label=\"Aula 07: Nexo causal e concausas. Examinar o nexo causal e a imputação objetiva diante de concausas. 15 min de leitura.\"><rect class=\"hit\" x=\"0\" y=\"332\" width=\"360\" height=\"44\"/></a><g class=\"it tg\" data-n=\"08\"><circle class=\"dot\" cx=\"28\" cy=\"415\" r=\"3\"/><path class=\"stem\" d=\"M33 415H58\"/><text class=\"lab-n\" x=\"64\" y=\"408\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:11px;font-weight:700;fill:var(--ink-2);letter-spacing:0.1em\">AULA 08</text><text class=\"lab-t\" x=\"64\" y=\"427\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:17px;font-weight:500;fill:var(--ink)\">Tentativa</text></g><a class=\"hz\" href=\"unidade-08.html\" data-n=\"08\" aria-label=\"Aula 08: Iter criminis e tentativa. Distinguir preparação, execução e consumação para reconhecer a tentativa. 10 min de leitura.\"><rect class=\"hit\" x=\"0\" y=\"390\" width=\"360\" height=\"44\"/></a><g class=\"it tg\" data-n=\"09\"><circle class=\"dot\" cx=\"34\" cy=\"487\" r=\"3\"/><path class=\"stem\" d=\"M39 487H58\"/><text class=\"lab-n\" x=\"64\" y=\"480\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:11px;font-weight:700;fill:var(--ink-2);letter-spacing:0.1em\">AULA 09</text><text class=\"lab-t\" x=\"64\" y=\"499\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:17px;font-weight:500;fill:var(--ink)\">Antijuridicidade</text></g><a class=\"hz\" href=\"unidade-09.html\" data-n=\"09\" aria-label=\"Aula 09: Antijuridicidade e normas de permissão. Identificar a permissão jurídica que afasta a antijuridicidade do fato típico. 15 min de leitura.\"><rect class=\"hit\" x=\"0\" y=\"462\" width=\"360\" height=\"44\"/></a><g class=\"it tg\" data-n=\"10\"><circle class=\"dot\" cx=\"34\" cy=\"531\" r=\"3\"/><path class=\"stem\" d=\"M39 531H58\"/><text class=\"lab-n\" x=\"64\" y=\"524\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:11px;font-weight:700;fill:var(--ink-2);letter-spacing:0.1em\">AULA 10</text><text class=\"lab-t\" x=\"64\" y=\"543\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:17px;font-weight:500;fill:var(--ink)\">Limites das justificantes</text></g><a class=\"hz\" href=\"unidade-10.html\" data-n=\"10\" aria-label=\"Aula 10: Causas de justificação e seus limites. Avaliar os limites da justificante e a ocorrência de excesso no caso concreto. 15 min de leitura.\"><rect class=\"hit\" x=\"0\" y=\"506\" width=\"360\" height=\"44\"/></a><g class=\"it tg\" data-n=\"11\"><circle class=\"dot\" cx=\"34\" cy=\"603\" r=\"3\"/><path class=\"stem\" d=\"M39 603H58\"/><text class=\"lab-n\" x=\"64\" y=\"596\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:11px;font-weight:700;fill:var(--ink-2);letter-spacing:0.1em\">AULA 11</text><text class=\"lab-t\" x=\"64\" y=\"615\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:17px;font-weight:500;fill:var(--ink)\">Culpabilidade</text></g><a class=\"hz\" href=\"unidade-11.html\" data-n=\"11\" aria-label=\"Aula 11: Culpabilidade: conceito e teorias. Examinar se o injusto pode ser pessoalmente censurado ao agente. 15 min de leitura.\"><rect class=\"hit\" x=\"0\" y=\"578\" width=\"360\" height=\"44\"/></a><g class=\"it tg\" data-n=\"12\"><circle class=\"dot\" cx=\"34\" cy=\"647\" r=\"3\"/><path class=\"stem\" d=\"M39 647H58\"/><text class=\"lab-n\" x=\"64\" y=\"640\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:11px;font-weight:700;fill:var(--ink-2);letter-spacing:0.1em\">AULA 12</text><text class=\"lab-t\" x=\"64\" y=\"659\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:17px;font-weight:500;fill:var(--ink)\">Imputabilidade</text></g><a class=\"hz\" href=\"unidade-12.html\" data-n=\"12\" aria-label=\"Aula 12: Imputabilidade e capacidade pessoal. Avaliar a imputabilidade pelo efeito da condição mental na ação ou omissão. 10 min de leitura.\"><rect class=\"hit\" x=\"0\" y=\"622\" width=\"360\" height=\"44\"/></a><g class=\"it tg\" data-n=\"13\"><circle class=\"dot\" cx=\"34\" cy=\"691\" r=\"3\"/><path class=\"stem\" d=\"M39 691H58\"/><text class=\"lab-n\" x=\"64\" y=\"684\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:11px;font-weight:700;fill:var(--ink-2);letter-spacing:0.1em\">AULA 13</text><text class=\"lab-t\" x=\"64\" y=\"703\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:17px;font-weight:500;fill:var(--ink)\">Exigibilidade</text></g><a class=\"hz\" href=\"unidade-13.html\" data-n=\"13\" aria-label=\"Aula 13: Exigibilidade sob pressão. Examinar coação e obediência hierárquica para decidir se era exigível outra conduta. 10 min de leitura.\"><rect class=\"hit\" x=\"0\" y=\"666\" width=\"360\" height=\"44\"/></a><g class=\"it tg\" data-n=\"14\"><circle class=\"dot\" cx=\"34\" cy=\"809\" r=\"3\"/><path class=\"stem\" d=\"M39 809H58\"/><text class=\"lab-n\" x=\"64\" y=\"802\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:11px;font-weight:700;fill:var(--ink-2);letter-spacing:0.1em\">AULA 14</text><text class=\"lab-t\" x=\"64\" y=\"821\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:17px;font-weight:500;fill:var(--ink)\">Autoria e domínio do fato</text></g><a class=\"hz\" href=\"unidade-14.html\" data-n=\"14\" aria-label=\"Aula 14: Autoria, coautoria e domínio do fato. Classificar autoria imediata, coautoria e autoria mediata pelo domínio do fato. 15 min de leitura.\"><rect class=\"hit\" x=\"0\" y=\"784\" width=\"360\" height=\"44\"/></a><g class=\"it tg\" data-n=\"15\"><circle class=\"dot\" cx=\"34\" cy=\"853\" r=\"3\"/><path class=\"stem\" d=\"M39 853H58\"/><text class=\"lab-n\" x=\"64\" y=\"846\" text-anchor=\"start\" style=\"font-family:var(--sans);font-size:11px;font-weight:700;fill:var(--ink-2);letter-spacing:0.1em\">AULA 15</text><text class=\"lab-t\" x=\"64\" y=\"865\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:17px;font-weight:500;fill:var(--ink)\">Participação</text></g><a class=\"hz\" href=\"unidade-15.html\" data-n=\"15\" aria-label=\"Aula 15: Participação e seus limites. Delimitar a participação e individualize a imputação conforme os arts. 29 a 31. 20 min de leitura.\"><rect class=\"hit\" x=\"0\" y=\"828\" width=\"360\" height=\"44\"/></a></svg></figure>",
-    "css": "\n.crivo-svg { display: block; width: 100%; height: auto; overflow: visible; }\n.crivo-fig { margin: 0; }\n.crivo-fig .line { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }\n.crivo-fig .line.subj { stroke: var(--dif); }\n.crivo-fig .line.acc { stroke-dasharray: 2 5; }\n.crivo-fig .gate { fill: none; stroke: var(--ink); stroke-width: 1.3; }\n.crivo-fig .exit { fill: none; stroke: var(--conc); stroke-width: 1.4; stroke-dasharray: 3 3; }\n.crivo-fig .exit-tip, .crivo-fig .cut { fill: none; stroke: var(--conc); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }\n.crivo-fig .stem { fill: none; stroke: var(--ink); stroke-width: 1; }\n.crivo-fig .dot { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }\n.crivo-fig .dot.subj { stroke: var(--dif); }\n.crivo-fig .dot.solid { fill: var(--dif); stroke: var(--dif); }\n.crivo-fig .wall { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linejoin: round; }\n.crivo-fig .rim { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }\n.crivo-fig .screen { fill: none; stroke: var(--ink); stroke-width: 1.4; }\n.crivo-fig .mesh { fill: none; stroke: var(--ink-2); stroke-width: 1; }\n.crivo-fig .divide { fill: none; stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 2 4; }\n.crivo-fig .grain { fill: var(--ink-2); }\n.crivo-fig .grain.held { fill: var(--ink); }\n.crivo-fig .grain.out { fill: var(--conc); }\n.crivo-fig .neck { fill: none; stroke: var(--dif); stroke-width: 2; }\n.crivo-fig .crime { fill: var(--dif); }\n.crivo-fig .person { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }\n.crivo-fig .mk { fill: var(--paper); stroke: var(--ink); stroke-width: 1.3; }\n.crivo-fig .mk.subj { stroke: var(--dif); }\n.crivo-fig .hit { fill: transparent; }\n.crivo-fig a.hz { cursor: pointer; }\n.crivo-fig a.hz:focus { outline: none; }\n.crivo-fig a.hz:focus-visible .hit { stroke: var(--dif); stroke-width: 1.5; }\n.crivo-fig .it, .crivo-fig .does, .crivo-fig .idle { transition: opacity .16s ease; }\n.crivo-fig .does { opacity: 0; }\n.crivo-fig .lab-t, .crivo-fig .lab-n { transition: fill .16s ease; }\n.phone-fig .tg:hover .lab-t { fill: var(--dif); }\n@media (prefers-reduced-motion: reduce) { .crivo-fig * { transition: none !important; } }\n.crivo-fig[data-on=\"01\"] .it:not([data-n~=\"01\"]){opacity:.22}\n.crivo-fig[data-on=\"01\"] .tg[data-n=\"01\"] .mk{stroke-width:2.4}\n.crivo-fig[data-on=\"01\"] .tg[data-n=\"01\"] .lab-t{fill:var(--dif)}\n.crivo-fig[data-on=\"01\"] .tg[data-n=\"01\"] .lab-n{fill:var(--ink)}\n.crivo-fig[data-on=\"01\"] .does[data-n=\"01\"]{opacity:1}\n.crivo-fig[data-on=\"01\"] .idle{opacity:0}\n.crivo-fig[data-on=\"02\"] .it:not([data-n~=\"02\"]){opacity:.22}\n.crivo-fig[data-on=\"02\"] .tg[data-n=\"02\"] .mk{stroke-width:2.4}\n.crivo-fig[data-on=\"02\"] .tg[data-n=\"02\"] .lab-t{fill:var(--dif)}\n.crivo-fig[data-on=\"02\"] .tg[data-n=\"02\"] .lab-n{fill:var(--ink)}\n.crivo-fig[data-on=\"02\"] .does[data-n=\"02\"]{opacity:1}\n.crivo-fig[data-on=\"02\"] .idle{opacity:0}\n.crivo-fig[data-on=\"03\"] .it:not([data-n~=\"03\"]){opacity:.22}\n.crivo-fig[data-on=\"03\"] .tg[data-n=\"03\"] .mk{stroke-width:2.4}\n.crivo-fig[data-on=\"03\"] .tg[data-n=\"03\"] .lab-t{fill:var(--dif)}\n.crivo-fig[data-on=\"03\"] .tg[data-n=\"03\"] .lab-n{fill:var(--ink)}\n.crivo-fig[data-on=\"03\"] .does[data-n=\"03\"]{opacity:1}\n.crivo-fig[data-on=\"03\"] .idle{opacity:0}\n.crivo-fig[data-on=\"04\"] .it:not([data-n~=\"04\"]){opacity:.22}\n.crivo-fig[data-on=\"04\"] .tg[data-n=\"04\"] .mk{stroke-width:2.4}\n.crivo-fig[data-on=\"04\"] .tg[data-n=\"04\"] .lab-t{fill:var(--dif)}\n.crivo-fig[data-on=\"04\"] .tg[data-n=\"04\"] .lab-n{fill:var(--ink)}\n.crivo-fig[data-on=\"04\"] .does[data-n=\"04\"]{opacity:1}\n.crivo-fig[data-on=\"04\"] .idle{opacity:0}\n.crivo-fig[data-on=\"05\"] .it:not([data-n~=\"05\"]){opacity:.22}\n.crivo-fig[data-on=\"05\"] .tg[data-n=\"05\"] .mk{stroke-width:2.4}\n.crivo-fig[data-on=\"05\"] .tg[data-n=\"05\"] .lab-t{fill:var(--dif)}\n.crivo-fig[data-on=\"05\"] .tg[data-n=\"05\"] .lab-n{fill:var(--ink)}\n.crivo-fig[data-on=\"05\"] .does[data-n=\"05\"]{opacity:1}\n.crivo-fig[data-on=\"05\"] .idle{opacity:0}\n.crivo-fig[data-on=\"06\"] .it:not([data-n~=\"06\"]){opacity:.22}\n.crivo-fig[data-on=\"06\"] .tg[data-n=\"06\"] .mk{stroke-width:2.4}\n.crivo-fig[data-on=\"06\"] .tg[data-n=\"06\"] .lab-t{fill:var(--dif)}\n.crivo-fig[data-on=\"06\"] .tg[data-n=\"06\"] .lab-n{fill:var(--ink)}\n.crivo-fig[data-on=\"06\"] .does[data-n=\"06\"]{opacity:1}\n.crivo-fig[data-on=\"06\"] .idle{opacity:0}\n.crivo-fig[data-on=\"07\"] .it:not([data-n~=\"07\"]){opacity:.22}\n.crivo-fig[data-on=\"07\"] .tg[data-n=\"07\"] .mk{stroke-width:2.4}\n.crivo-fig[data-on=\"07\"] .tg[data-n=\"07\"] .lab-t{fill:var(--dif)}\n.crivo-fig[data-on=\"07\"] .tg[data-n=\"07\"] .lab-n{fill:var(--ink)}\n.crivo-fig[data-on=\"07\"] .does[data-n=\"07\"]{opacity:1}\n.crivo-fig[data-on=\"07\"] .idle{opacity:0}\n.crivo-fig[data-on=\"08\"] .it:not([data-n~=\"08\"]){opacity:.22}\n.crivo-fig[data-on=\"08\"] .tg[data-n=\"08\"] .mk{stroke-width:2.4}\n.crivo-fig[data-on=\"08\"] .tg[data-n=\"08\"] .lab-t{fill:var(--dif)}\n.crivo-fig[data-on=\"08\"] .tg[data-n=\"08\"] .lab-n{fill:var(--ink)}\n.crivo-fig[data-on=\"08\"] .does[data-n=\"08\"]{opacity:1}\n.crivo-fig[data-on=\"08\"] .idle{opacity:0}\n.crivo-fig[data-on=\"09\"] .it:not([data-n~=\"09\"]){opacity:.22}\n.crivo-fig[data-on=\"09\"] .tg[data-n=\"09\"] .mk{stroke-width:2.4}\n.crivo-fig[data-on=\"09\"] .tg[data-n=\"09\"] .lab-t{fill:var(--dif)}\n.crivo-fig[data-on=\"09\"] .tg[data-n=\"09\"] .lab-n{fill:var(--ink)}\n.crivo-fig[data-on=\"09\"] .does[data-n=\"09\"]{opacity:1}\n.crivo-fig[data-on=\"09\"] .idle{opacity:0}\n.crivo-fig[data-on=\"10\"] .it:not([data-n~=\"10\"]){opacity:.22}\n.crivo-fig[data-on=\"10\"] .tg[data-n=\"10\"] .mk{stroke-width:2.4}\n.crivo-fig[data-on=\"10\"] .tg[data-n=\"10\"] .lab-t{fill:var(--dif)}\n.crivo-fig[data-on=\"10\"] .tg[data-n=\"10\"] .lab-n{fill:var(--ink)}\n.crivo-fig[data-on=\"10\"] .does[data-n=\"10\"]{opacity:1}\n.crivo-fig[data-on=\"10\"] .idle{opacity:0}\n.crivo-fig[data-on=\"11\"] .it:not([data-n~=\"11\"]){opacity:.22}\n.crivo-fig[data-on=\"11\"] .tg[data-n=\"11\"] .mk{stroke-width:2.4}\n.crivo-fig[data-on=\"11\"] .tg[data-n=\"11\"] .lab-t{fill:var(--dif)}\n.crivo-fig[data-on=\"11\"] .tg[data-n=\"11\"] .lab-n{fill:var(--ink)}\n.crivo-fig[data-on=\"11\"] .does[data-n=\"11\"]{opacity:1}\n.crivo-fig[data-on=\"11\"] .idle{opacity:0}\n.crivo-fig[data-on=\"12\"] .it:not([data-n~=\"12\"]){opacity:.22}\n.crivo-fig[data-on=\"12\"] .tg[data-n=\"12\"] .mk{stroke-width:2.4}\n.crivo-fig[data-on=\"12\"] .tg[data-n=\"12\"] .lab-t{fill:var(--dif)}\n.crivo-fig[data-on=\"12\"] .tg[data-n=\"12\"] .lab-n{fill:var(--ink)}\n.crivo-fig[data-on=\"12\"] .does[data-n=\"12\"]{opacity:1}\n.crivo-fig[data-on=\"12\"] .idle{opacity:0}\n.crivo-fig[data-on=\"13\"] .it:not([data-n~=\"13\"]){opacity:.22}\n.crivo-fig[data-on=\"13\"] .tg[data-n=\"13\"] .mk{stroke-width:2.4}\n.crivo-fig[data-on=\"13\"] .tg[data-n=\"13\"] .lab-t{fill:var(--dif)}\n.crivo-fig[data-on=\"13\"] .tg[data-n=\"13\"] .lab-n{fill:var(--ink)}\n.crivo-fig[data-on=\"13\"] .does[data-n=\"13\"]{opacity:1}\n.crivo-fig[data-on=\"13\"] .idle{opacity:0}\n.crivo-fig[data-on=\"14\"] .it:not([data-n~=\"14\"]){opacity:.22}\n.crivo-fig[data-on=\"14\"] .tg[data-n=\"14\"] .mk{stroke-width:2.4}\n.crivo-fig[data-on=\"14\"] .tg[data-n=\"14\"] .lab-t{fill:var(--dif)}\n.crivo-fig[data-on=\"14\"] .tg[data-n=\"14\"] .lab-n{fill:var(--ink)}\n.crivo-fig[data-on=\"14\"] .does[data-n=\"14\"]{opacity:1}\n.crivo-fig[data-on=\"14\"] .idle{opacity:0}\n.crivo-fig[data-on=\"15\"] .it:not([data-n~=\"15\"]){opacity:.22}\n.crivo-fig[data-on=\"15\"] .tg[data-n=\"15\"] .mk{stroke-width:2.4}\n.crivo-fig[data-on=\"15\"] .tg[data-n=\"15\"] .lab-t{fill:var(--dif)}\n.crivo-fig[data-on=\"15\"] .tg[data-n=\"15\"] .lab-n{fill:var(--ink)}\n.crivo-fig[data-on=\"15\"] .does[data-n=\"15\"]{opacity:1}\n.crivo-fig[data-on=\"15\"] .idle{opacity:0}\n",
-    "map": true
-  },
-  "exam_html": "<section class=\"front-row\" aria-label=\"Revisões de prova\">\n  <aside class=\"exam-card\" aria-labelledby=\"exam-title\">\n    <h2 id=\"exam-title\">Revisões de prova</h2>\n    <p>Materiais de estudo ligados às aulas e ao programa; as revisões não são gabaritos oficiais nem garantem cobertura de avaliação.</p>\n    <a href=\"revisao-p1.html\"><span>Abrir revisão P1</span><span aria-hidden=\"true\">→</span></a>\n    <a href=\"revisao-p2.html\"><span>Abrir revisão P2</span><span aria-hidden=\"true\">→</span></a>\n    <a class=\"resume\" href=\"#\" hidden><span>Continuar de onde parou</span><span aria-hidden=\"true\">→</span></a>\n  </aside>\n  <script>(function(){try{if(localStorage.getItem('ordenacoes-no-resume'))return;var d=JSON.parse(localStorage.getItem('ordenacoes-delito-last')||'null');if(!d||!/^(unidade|suplemento)-\\d\\d[a-z-]*\\.html$/.test(d.h))return;var a=document.querySelector('.exam-card .resume');a.href=d.h;a.firstChild.textContent='Continuar: '+String(d.t).slice(0,52);a.hidden=false}catch(e){}})()</script>\n</section>",
-  "review_href": "revisao-p1.html",
-  "units": [
+ "course": "teoria-do-delito",
+ "code": "DIR01199",
+ "area": "Direito Penal",
+ "prof": "Prof. Orlando Faccini Neto",
+ "n_aulas": 15,
+ "title": "Teoria do Delito",
+ "deck": "Teoria geral do crime, tentativa e concurso de pessoas.",
+ "deck_flag": false,
+ "drawing": {
+  "html": "<figure class=\"dg\" aria-label=\"Diagrama do curso\"><svg viewBox=\"0 0 1180 586\" role=\"group\" aria-label=\"Diagrama do crime. O fato entra pela esquerda, acompanhado de autores e partícipes, e atravessa conduta, tipicidade, antijuridicidade e culpabilidade até crime e pena. De cada filtro sai uma linha vermelha para não há crime ou isento de pena. Acima, a régua do iter criminis mostra até onde o ato foi.\"><path class=\"fio f-iter\" d=\"M200 76H500\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"2 6\"/><path class=\"fio f-iter f-fato\" d=\"M500 76H1052\" fill=\"none\" stroke=\"var(--dif)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path class=\"fio f-iter\" d=\"M200 70V82\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path class=\"fio f-iter\" d=\"M350 70V82\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path class=\"fio f-iter\" d=\"M900 70V82\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path class=\"fio f-iter\" d=\"M1052 70V82\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"275\" y=\"60\" text-anchor=\"middle\" style=\"font-family:var(--mono);font-size:13px;font-weight:400;fill:var(--ink)\">cogitação</text><text x=\"425\" y=\"60\" text-anchor=\"middle\" style=\"font-family:var(--mono);font-size:13px;font-weight:400;fill:var(--ink)\">preparação</text><text x=\"700\" y=\"60\" text-anchor=\"middle\" style=\"font-family:var(--mono);font-size:13px;font-weight:400;fill:var(--ink)\">execução</text><text x=\"976\" y=\"60\" text-anchor=\"middle\" style=\"font-family:var(--mono);font-size:13px;font-weight:400;fill:var(--ink)\">consumação</text><path class=\"fio f-iter\" d=\"M500 48V100\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"512\" y=\"100\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:13px;font-weight:400;fill:var(--conc);font-style:italic\">tentativa pune daqui</text><path class=\"fio f-iter\" d=\"M704 77V88\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"704\" cy=\"76\" r=\"4.5\" fill=\"var(--conc)\" stroke=\"var(--conc)\" stroke-width=\"1.6\"/><text x=\"704\" y=\"103\" text-anchor=\"middle\" style=\"font-family:var(--serif);font-size:12.5px;font-weight:400;fill:var(--conc);font-style:italic\">parou por causa alheia:</text><text x=\"704\" y=\"119\" text-anchor=\"middle\" style=\"font-family:var(--serif);font-size:13px;font-weight:400;fill:var(--ink)\">tentativa, pena menor</text><path class=\"fio f-iter\" d=\"M848 77V88\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"848\" cy=\"76\" r=\"4.5\" fill=\"var(--conc)\" stroke=\"var(--conc)\" stroke-width=\"1.6\"/><text x=\"848\" y=\"103\" text-anchor=\"middle\" style=\"font-family:var(--serif);font-size:12.5px;font-weight:400;fill:var(--conc);font-style:italic\">parou porque quis:</text><text x=\"848\" y=\"119\" text-anchor=\"middle\" style=\"font-family:var(--serif);font-size:13px;font-weight:400;fill:var(--ink)\">só pelo já feito</text><path d=\"M200 158V148H524M724 148H1052V158\" fill=\"none\" stroke=\"var(--ink-2)\" stroke-width=\"1.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path class=\"fio f-fato\" d=\"M122 212H200\" fill=\"none\" stroke=\"var(--dif)\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path class=\"fio f-autor\" d=\"M116 310H134Q160 310 160 284V234Q160 212 186 212\" fill=\"none\" stroke=\"var(--dif)\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path class=\"fio f-part\" d=\"M153 382H158Q182 382 182 358V226Q182 212 196 212\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"5 4\"/><text x=\"57\" y=\"329\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:13px;font-weight:400;fill:var(--ink-2);font-style:italic\">e coautoria</text><text x=\"28\" y=\"409\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:12.5px;font-weight:400;fill:var(--conc);font-style:italic\">só com crime tentado</text><text x=\"22\" y=\"268\" text-anchor=\"start\" style=\"font-family:var(--mono);font-size:12.5px;font-weight:400;fill:var(--ink-2)\">quem concorre</text><path class=\"fio f-fato\" d=\"M360 212H392\" fill=\"none\" stroke=\"var(--dif)\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path class=\"fio f-fato\" d=\"M628 212H660\" fill=\"none\" stroke=\"var(--dif)\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path class=\"fio f-fato\" d=\"M836 212H864\" fill=\"none\" stroke=\"var(--dif)\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path class=\"fio f-fato\" d=\"M1052 212H1072\" fill=\"none\" stroke=\"var(--dif)\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"200\" y=\"176\" width=\"160\" height=\"268\" fill=\"var(--paper)\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><text x=\"214\" y=\"213\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:18px;font-weight:600;fill:var(--ink)\">Conduta</text><text x=\"214\" y=\"233\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:13.5px;font-weight:400;fill:var(--ink-2);font-style:italic\">há ação?</text><circle cx=\"200\" cy=\"212\" r=\"4.5\" fill=\"var(--paper)\" stroke=\"var(--dif)\" stroke-width=\"1.6\"/><circle cx=\"360\" cy=\"212\" r=\"4.5\" fill=\"var(--dif)\" stroke=\"var(--dif)\" stroke-width=\"1.6\"/><rect x=\"392\" y=\"176\" width=\"236\" height=\"268\" fill=\"var(--paper)\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><text x=\"406\" y=\"213\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:18px;font-weight:600;fill:var(--ink)\">Tipicidade</text><text x=\"406\" y=\"233\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:13.5px;font-weight:400;fill:var(--ink-2);font-style:italic\">cabe no tipo?</text><circle cx=\"392\" cy=\"212\" r=\"4.5\" fill=\"var(--paper)\" stroke=\"var(--dif)\" stroke-width=\"1.6\"/><circle cx=\"628\" cy=\"212\" r=\"4.5\" fill=\"var(--dif)\" stroke=\"var(--dif)\" stroke-width=\"1.6\"/><rect x=\"660\" y=\"176\" width=\"176\" height=\"268\" fill=\"var(--paper)\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><text x=\"674\" y=\"213\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:18px;font-weight:600;fill:var(--ink)\">Antijuridicidade</text><text x=\"674\" y=\"233\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:13.5px;font-weight:400;fill:var(--ink-2);font-style:italic\">há permissão?</text><circle cx=\"660\" cy=\"212\" r=\"4.5\" fill=\"var(--paper)\" stroke=\"var(--dif)\" stroke-width=\"1.6\"/><circle cx=\"836\" cy=\"212\" r=\"4.5\" fill=\"var(--dif)\" stroke=\"var(--dif)\" stroke-width=\"1.6\"/><rect x=\"864\" y=\"176\" width=\"188\" height=\"268\" fill=\"var(--paper)\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><text x=\"878\" y=\"213\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:18px;font-weight:600;fill:var(--ink)\">Culpabilidade</text><text x=\"878\" y=\"233\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:13.5px;font-weight:400;fill:var(--ink-2);font-style:italic\">cabe censura?</text><circle cx=\"864\" cy=\"212\" r=\"4.5\" fill=\"var(--paper)\" stroke=\"var(--dif)\" stroke-width=\"1.6\"/><circle cx=\"1052\" cy=\"212\" r=\"4.5\" fill=\"var(--dif)\" stroke=\"var(--dif)\" stroke-width=\"1.6\"/><path class=\"fio f-sai f-f1\" d=\"M228 444V552Q228 564 240 564H1072\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path class=\"fio f-sai f-f2\" d=\"M420 444V552Q420 564 432 564H1072\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path class=\"fio f-sai f-f3\" d=\"M688 444V552Q688 564 700 564H1072\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path class=\"fio f-sai f-f4\" d=\"M892 444V510Q892 522 904 522H1072\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path class=\"fio f-sai f-f1 f-f2 f-f3\" d=\"M1065 559L1072 564L1065 569\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path class=\"fio f-sai f-f4\" d=\"M1065 517L1072 522L1065 527\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"239\" y=\"466\" text-anchor=\"start\" class=\"halo\" style=\"font-family:var(--serif);font-size:13.5px;font-weight:400;fill:var(--conc);font-style:italic\">reflexo, força física,</text><text x=\"239\" y=\"483\" text-anchor=\"start\" class=\"halo\" style=\"font-family:var(--serif);font-size:13.5px;font-weight:400;fill:var(--conc);font-style:italic\">inconsciência</text><text x=\"431\" y=\"466\" text-anchor=\"start\" class=\"halo\" style=\"font-family:var(--serif);font-size:13.5px;font-weight:400;fill:var(--conc);font-style:italic\">atípico: falta elemento,</text><text x=\"431\" y=\"483\" text-anchor=\"start\" class=\"halo\" style=\"font-family:var(--serif);font-size:13.5px;font-weight:400;fill:var(--conc);font-style:italic\">nexo, dolo ou culpa</text><text x=\"699\" y=\"466\" text-anchor=\"start\" class=\"halo\" style=\"font-family:var(--serif);font-size:13.5px;font-weight:400;fill:var(--conc);font-style:italic\">justificado</text><text x=\"699\" y=\"483\" text-anchor=\"start\" class=\"halo\" style=\"font-family:var(--serif);font-size:13.5px;font-weight:400;fill:var(--conc);font-style:italic\">art. 23</text><text x=\"903\" y=\"466\" text-anchor=\"start\" class=\"halo\" style=\"font-family:var(--serif);font-size:13.5px;font-weight:400;fill:var(--conc);font-style:italic\">inimputável,</text><text x=\"903\" y=\"483\" text-anchor=\"start\" class=\"halo\" style=\"font-family:var(--serif);font-size:13.5px;font-weight:400;fill:var(--conc);font-style:italic\">erro de proibição,</text><text x=\"903\" y=\"500\" text-anchor=\"start\" class=\"halo\" style=\"font-family:var(--serif);font-size:13.5px;font-weight:400;fill:var(--conc);font-style:italic\">coação moral, ordem</text><path class=\"fio f-excesso f-f3\" d=\"M688 510H838Q850 510 850 498V220\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"5 4\"/><path class=\"fio f-excesso f-f3\" d=\"M845 225L850 218L855 225\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"769\" y=\"503\" text-anchor=\"middle\" class=\"halo\" style=\"font-family:var(--serif);font-size:13px;font-weight:400;fill:var(--conc);font-style:italic\">o excesso segue</text><rect x=\"1072\" y=\"176\" width=\"106\" height=\"92\" fill=\"var(--paper)\" stroke=\"var(--dif)\" stroke-width=\"2.4\"/><circle cx=\"1072\" cy=\"212\" r=\"4.5\" fill=\"var(--dif)\" stroke=\"var(--dif)\" stroke-width=\"1.6\"/><text x=\"1125\" y=\"218\" text-anchor=\"middle\" style=\"font-family:var(--serif);font-size:21px;font-weight:600;fill:var(--dif)\">crime</text><text x=\"1125\" y=\"248\" text-anchor=\"middle\" style=\"font-family:var(--serif);font-size:16px;font-weight:400;fill:var(--ink)\">pena</text><rect x=\"1072\" y=\"505\" width=\"106\" height=\"34\" fill=\"var(--paper)\" stroke=\"var(--conc)\" stroke-width=\"1.8\"/><text x=\"1125\" y=\"527\" text-anchor=\"middle\" style=\"font-family:var(--serif);font-size:13.5px;font-weight:600;fill:var(--conc)\">isento de pena</text><rect x=\"1072\" y=\"547\" width=\"106\" height=\"34\" fill=\"var(--paper)\" stroke=\"var(--conc)\" stroke-width=\"1.8\"/><text x=\"1125\" y=\"569\" text-anchor=\"middle\" style=\"font-family:var(--serif);font-size:13.5px;font-weight:600;fill:var(--conc)\">não há crime</text><a class=\"hz\" href=\"unidade-01.html\" data-n=\"01\" data-t=\"Conceito analítico e arquitetura do delito\" data-d=\"Ordenar a análise penal pelos filtros da conduta à culpabilidade.\" data-fio=\"fato\" aria-label=\"Aula 01: Conceito analítico e arquitetura do delito. Ordenar a análise penal pelos filtros da conduta à culpabilidade.\"><circle class=\"stop\" cx=\"40\" cy=\"212\" r=\"12\"/><text class=\"sn\" x=\"40\" y=\"216.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">01</text><text class=\"lb halo\" x=\"57\" y=\"217\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:20px;font-weight:600\">o fato</text></a><a class=\"hz p2\" href=\"unidade-14.html\" data-n=\"14\" data-t=\"Autoria, coautoria e domínio do fato\" data-d=\"Classificar autoria imediata, coautoria e autoria mediata pelo domínio do fato.\" data-fio=\"autor fato\" aria-label=\"Aula 14: Autoria, coautoria e domínio do fato. Classificar autoria imediata, coautoria e autoria mediata pelo domínio do fato.\"><circle class=\"stop\" cx=\"40\" cy=\"310\" r=\"12\"/><text class=\"sn\" x=\"40\" y=\"314.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">14</text><text class=\"lb halo\" x=\"57\" y=\"315\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16px;font-weight:400\">autoria</text></a><a class=\"hz p2\" href=\"unidade-15.html\" data-n=\"15\" data-t=\"Participação e seus limites\" data-d=\"Delimitar a participação e individualize a imputação conforme os arts. 29 a 31.\" data-fio=\"part fato\" aria-label=\"Aula 15: Participação e seus limites. Delimitar a participação e individualize a imputação conforme os arts. 29 a 31.\"><circle class=\"stop\" cx=\"40\" cy=\"382\" r=\"12\"/><text class=\"sn\" x=\"40\" y=\"386.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">15</text><text class=\"lb halo\" x=\"57\" y=\"387\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16px;font-weight:400\">participação</text></a><a class=\"hz p2\" href=\"unidade-08.html\" data-n=\"08\" data-t=\"Iter criminis e tentativa\" data-d=\"Distinguir preparação, execução e consumação para reconhecer a tentativa.\" data-fio=\"iter fato\" aria-label=\"Aula 08: Iter criminis e tentativa. Distinguir preparação, execução e consumação para reconhecer a tentativa.\"><circle class=\"stop\" cx=\"40\" cy=\"76\" r=\"12\"/><text class=\"sn\" x=\"40\" y=\"80.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">08</text><text class=\"lb halo\" x=\"57\" y=\"81\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:16px;font-weight:400\">iter criminis</text></a><a class=\"hz sup\" href=\"suplemento-17.html\" data-n=\"Leitura\" data-t=\"Política criminal e método\" data-d=\"Relacionar as funções das categorias penais a seus limites legais.\" data-fio=\"f1 f2 f3 f4 fato\" aria-label=\"Leitura complementar: Política criminal e método. Relacionar as funções das categorias penais a seus limites legais.\"><circle class=\"stop\" cx=\"544\" cy=\"148\" r=\"10\"/><text class=\"sn\" x=\"544\" y=\"152.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">+</text><text class=\"lb halo\" x=\"561\" y=\"153\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:14.5px;font-weight:400\">política criminal e método</text></a><a class=\"hz\" href=\"unidade-02.html\" data-n=\"02\" data-t=\"Conduta e modelos de ação\" data-d=\"Comparar causalismo, finalismo e teoria social ao analisar a conduta.\" data-fio=\"f1 fato\" aria-label=\"Aula 02: Conduta e modelos de ação. Comparar causalismo, finalismo e teoria social ao analisar a conduta.\"><circle class=\"stop\" cx=\"222\" cy=\"270\" r=\"12\"/><text class=\"sn\" x=\"222\" y=\"274.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">02</text><text class=\"lb halo\" x=\"239\" y=\"275\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:15.5px;font-weight:400\">modelos de ação</text></a><a class=\"hz sup\" href=\"suplemento-16.html\" data-n=\"Leitura\" data-t=\"Teorias da conduta\" data-d=\"Distinguir ação, omissão e resultado pelas teorias da conduta.\" data-fio=\"f1 fato\" aria-label=\"Leitura complementar: Teorias da conduta. Distinguir ação, omissão e resultado pelas teorias da conduta.\"><circle class=\"stop\" cx=\"222\" cy=\"304\" r=\"10\"/><text class=\"sn\" x=\"222\" y=\"308.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">+</text><text class=\"lb halo\" x=\"239\" y=\"309\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:14.5px;font-weight:400\">teorias</text></a><text x=\"214\" y=\"340\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:13.5px;font-weight:400;fill:var(--ink-2);font-style:italic\">ação ou omissão</text><a class=\"hz\" href=\"unidade-03.html\" data-n=\"03\" data-t=\"Tipo e tipicidade objetiva\" data-d=\"Verificar a tipicidade objetiva confrontando elementos do tipo e fatos provados.\" data-fio=\"f2 fato\" aria-label=\"Aula 03: Tipo e tipicidade objetiva. Verificar a tipicidade objetiva confrontando elementos do tipo e fatos provados.\"><circle class=\"stop\" cx=\"416\" cy=\"264\" r=\"12\"/><text class=\"sn\" x=\"416\" y=\"268.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">03</text><text class=\"lb halo\" x=\"433\" y=\"269\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:15.5px;font-weight:400\">tipo objetivo</text></a><a class=\"hz\" href=\"unidade-07.html\" data-n=\"07\" data-t=\"Nexo causal e concausas\" data-d=\"Examinar o nexo causal e a imputação objetiva diante de concausas.\" data-fio=\"f2 fato\" aria-label=\"Aula 07: Nexo causal e concausas. Examinar o nexo causal e a imputação objetiva diante de concausas.\"><circle class=\"stop\" cx=\"416\" cy=\"294\" r=\"12\"/><text class=\"sn\" x=\"416\" y=\"298.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">07</text><text class=\"lb halo\" x=\"433\" y=\"299\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:15.5px;font-weight:400\">nexo e imputação</text></a><a class=\"hz\" href=\"unidade-04.html\" data-n=\"04\" data-t=\"Tipo subjetivo e dolo\" data-d=\"Distinguir dolo eventual de culpa consciente pelos elementos de conhecimento e vontade.\" data-fio=\"f2 fato\" aria-label=\"Aula 04: Tipo subjetivo e dolo. Distinguir dolo eventual de culpa consciente pelos elementos de conhecimento e vontade.\"><circle class=\"stop\" cx=\"416\" cy=\"324\" r=\"12\"/><text class=\"sn\" x=\"416\" y=\"328.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">04</text><text class=\"lb halo\" x=\"433\" y=\"329\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:15.5px;font-weight:400\">dolo</text></a><a class=\"hz\" href=\"unidade-05.html\" data-n=\"05\" data-t=\"Erro de tipo e classificação\" data-d=\"Classificar o erro sobre elemento do tipo e determine seu efeito sobre o dolo.\" data-fio=\"f2 fato\" aria-label=\"Aula 05: Erro de tipo e classificação. Classificar o erro sobre elemento do tipo e determine seu efeito sobre o dolo.\"><circle class=\"stop\" cx=\"416\" cy=\"354\" r=\"12\"/><text class=\"sn\" x=\"416\" y=\"358.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">05</text><text class=\"lb halo\" x=\"433\" y=\"359\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:15.5px;font-weight:400\">erro de tipo</text></a><path class=\"fio f-f2 f-fato\" d=\"M416 366V382\" fill=\"none\" stroke=\"var(--dif)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"3 3\"/><text x=\"433\" y=\"376\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:12.5px;font-weight:400;fill:var(--dif);font-style:italic\">evitável: resta culpa, se prevista</text><a class=\"hz\" href=\"unidade-06.html\" data-n=\"06\" data-t=\"Culpa e preterdolo\" data-d=\"Imputar o resultado culposo pelo dever de cuidado, risco e nexo causal.\" data-fio=\"f2 fato\" aria-label=\"Aula 06: Culpa e preterdolo. Imputar o resultado culposo pelo dever de cuidado, risco e nexo causal.\"><circle class=\"stop\" cx=\"416\" cy=\"394\" r=\"12\"/><text class=\"sn\" x=\"416\" y=\"398.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">06</text><text class=\"lb halo\" x=\"433\" y=\"399\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:15.5px;font-weight:400\">culpa e preterdolo</text></a><a class=\"hz sup\" href=\"suplemento-18.html\" data-n=\"Leitura\" data-t=\"Tipo, dever, omissão e imprudência\" data-d=\"Analisar omissão e autoria conforme o tipo, o dever preexistente e a equivalência.\" data-fio=\"f2 fato\" aria-label=\"Leitura complementar: Tipo, dever, omissão e imprudência. Analisar omissão e autoria conforme o tipo, o dever preexistente e a equivalência.\"><circle class=\"stop\" cx=\"416\" cy=\"424\" r=\"10\"/><text class=\"sn\" x=\"416\" y=\"428.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">+</text><text class=\"lb halo\" x=\"433\" y=\"429\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:14.5px;font-weight:400\">dever e omissão</text></a><a class=\"hz p2\" href=\"unidade-09.html\" data-n=\"09\" data-t=\"Antijuridicidade e normas de permissão\" data-d=\"Identificar a permissão jurídica que afasta a antijuridicidade do fato típico.\" data-fio=\"f3\" aria-label=\"Aula 09: Antijuridicidade e normas de permissão. Identificar a permissão jurídica que afasta a antijuridicidade do fato típico.\"><circle class=\"stop\" cx=\"684\" cy=\"270\" r=\"12\"/><text class=\"sn\" x=\"684\" y=\"274.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">09</text><text class=\"lb halo\" x=\"701\" y=\"275\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:15.5px;font-weight:400\">norma permissiva</text></a><text x=\"674\" y=\"300\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:13px;font-weight:400;fill:var(--ink-2);font-style:italic\">defesa, necessidade,</text><text x=\"674\" y=\"317\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:13px;font-weight:400;fill:var(--ink-2);font-style:italic\">dever, direito</text><a class=\"hz p2\" href=\"unidade-10.html\" data-n=\"10\" data-t=\"Causas de justificação e seus limites\" data-d=\"Avaliar os limites da justificante e a ocorrência de excesso no caso concreto.\" data-fio=\"f3 excesso\" aria-label=\"Aula 10: Causas de justificação e seus limites. Avaliar os limites da justificante e a ocorrência de excesso no caso concreto.\"><circle class=\"stop\" cx=\"684\" cy=\"350\" r=\"12\"/><text class=\"sn\" x=\"684\" y=\"354.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">10</text><text class=\"lb halo\" x=\"701\" y=\"355\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:15.5px;font-weight:400\">limites, excesso</text></a><a class=\"hz sup p2\" href=\"suplemento-19.html\" data-n=\"Leitura\" data-t=\"Justificação e conflito social\" data-d=\"Reconstruir os princípios que fundamentam e limitam as permissões jurídicas.\" data-fio=\"f3\" aria-label=\"Leitura complementar: Justificação e conflito social. Reconstruir os princípios que fundamentam e limitam as permissões jurídicas.\"><circle class=\"stop\" cx=\"684\" cy=\"386\" r=\"10\"/><text class=\"sn\" x=\"684\" y=\"390.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">+</text><text class=\"lb halo\" x=\"701\" y=\"391\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:14.5px;font-weight:400\">conflito social</text></a><a class=\"hz p2\" href=\"unidade-11.html\" data-n=\"11\" data-t=\"Culpabilidade: conceito e teorias\" data-d=\"Examinar se o injusto pode ser pessoalmente censurado ao agente.\" data-fio=\"f4 fato\" aria-label=\"Aula 11: Culpabilidade: conceito e teorias. Examinar se o injusto pode ser pessoalmente censurado ao agente.\"><circle class=\"stop\" cx=\"888\" cy=\"264\" r=\"12\"/><text class=\"sn\" x=\"888\" y=\"268.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">11</text><text class=\"lb halo\" x=\"905\" y=\"269\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:15.5px;font-weight:400\">reprovação</text></a><a class=\"hz p2\" href=\"unidade-12.html\" data-n=\"12\" data-t=\"Imputabilidade e capacidade pessoal\" data-d=\"Avaliar a imputabilidade pelo efeito da condição mental na ação ou omissão.\" data-fio=\"f4\" aria-label=\"Aula 12: Imputabilidade e capacidade pessoal. Avaliar a imputabilidade pelo efeito da condição mental na ação ou omissão.\"><circle class=\"stop\" cx=\"888\" cy=\"298\" r=\"12\"/><text class=\"sn\" x=\"888\" y=\"302.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">12</text><text class=\"lb halo\" x=\"905\" y=\"303\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:15.5px;font-weight:400\">imputabilidade</text></a><text x=\"905\" y=\"320\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:12.5px;font-weight:400;fill:var(--ink-2);font-style:italic\">parcial: pena reduzida</text><text x=\"905\" y=\"346\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:14.5px;font-weight:400;fill:var(--ink)\">consciência do ilícito</text><a class=\"hz p2\" href=\"unidade-13.html\" data-n=\"13\" data-t=\"Exigibilidade sob pressão\" data-d=\"Examinar coação e obediência hierárquica para decidir se era exigível outra conduta.\" data-fio=\"f4\" aria-label=\"Aula 13: Exigibilidade sob pressão. Examinar coação e obediência hierárquica para decidir se era exigível outra conduta.\"><circle class=\"stop\" cx=\"888\" cy=\"376\" r=\"12\"/><text class=\"sn\" x=\"888\" y=\"380.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">13</text><text class=\"lb halo\" x=\"905\" y=\"381\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:15.5px;font-weight:400\">exigibilidade</text></a><a class=\"hz sup p2\" href=\"suplemento-20.html\" data-n=\"Leitura\" data-t=\"Culpabilidade e desistência\" data-d=\"Relacionar culpabilidade, necessidade de pena e desistência no fato global.\" data-fio=\"f4 iter\" aria-label=\"Leitura complementar: Culpabilidade e desistência. Relacionar culpabilidade, necessidade de pena e desistência no fato global.\"><circle class=\"stop\" cx=\"888\" cy=\"418\" r=\"10\"/><text class=\"sn\" x=\"888\" y=\"422.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">+</text><text class=\"lb halo\" x=\"905\" y=\"423\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:14.5px;font-weight:400\">pena necessária?</text></a></svg><figcaption><span class=\"cap-idle\">O fato entra pela esquerda e só vira crime se atravessar os quatro filtros; cada linha vermelha mostra por onde ele sai.</span><span class=\"cap-on\" aria-live=\"polite\"><b></b><span></span></span><span class=\"cap-key\"><i class=\"k1\"></i>P1 · aulas 01 a 07<i class=\"k2\"></i>P2 · aulas 08 a 15</span></figcaption></figure><script>(function(){var f=document.currentScript.previousElementSibling,b=f.querySelector(\".cap-on b\"),s=f.querySelector(\".cap-on span\");function off(){f.removeAttribute(\"data-on\");f.querySelectorAll(\".dim\").forEach(function(e){e.classList.remove(\"dim\")})}function on(e){var a=e.target.closest&&e.target.closest(\".hz\");off();if(!a)return;f.setAttribute(\"data-on\",a.dataset.n);b.textContent=a.dataset.n+\" \\u00b7 \"+a.dataset.t+\".\";s.textContent=\" \"+a.dataset.d;var k=(a.dataset.fio||\"\").split(\" \").filter(Boolean);if(k.length)f.querySelectorAll(\".fio\").forEach(function(e){if(!k.some(function(x){return e.classList.contains(\"f-\"+x)}))e.classList.add(\"dim\")})}f.addEventListener(\"pointerover\",on);f.addEventListener(\"focusin\",on);f.addEventListener(\"pointerleave\",off);f.addEventListener(\"focusout\",off)})();</script>",
+  "phone_html": "<figure class=\"dg\" aria-label=\"Diagrama do curso\"><svg viewBox=\"0 0 360 1511\" role=\"group\" aria-label=\"O mesmo diagrama de cima para baixo: o fato desce pelos quatro filtros e as saídas vermelhas levam a isento de pena ou não há crime.\"><path class=\"fio f-fato\" d=\"M34 56V1399\" fill=\"none\" stroke=\"var(--dif)\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path class=\"fio f-sai\" d=\"M346 548V1469\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path class=\"fio f-sai\" d=\"M341 1464L346 1471L351 1464\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path class=\"fio f-sai f-f4\" d=\"M328 1345V1447Q328 1457 318 1457H198Q188 1457 188 1467V1469\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path class=\"fio f-sai f-f4\" d=\"M183 1464L188 1471L193 1464\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"10\" y=\"22\" width=\"302\" height=\"34\" fill=\"var(--paper)\" stroke=\"var(--dif)\" stroke-width=\"1.8\"/><text x=\"22\" y=\"45\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:17px;font-weight:600;fill:var(--ink)\">O fato</text><a class=\"hz\" href=\"unidade-01.html\" data-n=\"01\" data-t=\"Conceito analítico e arquitetura do delito\" data-d=\"Ordenar a análise penal pelos filtros da conduta à culpabilidade.\" data-fio=\"fato\" aria-label=\"Aula 01: Conceito analítico e arquitetura do delito. Ordenar a análise penal pelos filtros da conduta à culpabilidade.\"><rect class=\"hit\" x=\"8\" y=\"61\" width=\"306\" height=\"38\"/><circle class=\"stop\" cx=\"34\" cy=\"80\" r=\"12\"/><text class=\"sn\" x=\"34\" y=\"84.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">01</text><text class=\"lb halo\" x=\"74\" y=\"85\" style=\"font-family:var(--serif);font-size:16px\">arquitetura do delito</text></a><text x=\"74\" y=\"117\" text-anchor=\"start\" class=\"halo\" style=\"font-family:var(--serif);font-size:13.5px;font-weight:400;fill:var(--ink-2);font-style:italic\">quem concorre</text><path class=\"fio f-autor f-part\" d=\"M54 148V194Q54 214 34 214\" fill=\"none\" stroke=\"var(--dif)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><a class=\"hz p2\" href=\"unidade-14.html\" data-n=\"14\" data-t=\"Autoria, coautoria e domínio do fato\" data-d=\"Classificar autoria imediata, coautoria e autoria mediata pelo domínio do fato.\" data-fio=\"autor\" aria-label=\"Aula 14: Autoria, coautoria e domínio do fato. Classificar autoria imediata, coautoria e autoria mediata pelo domínio do fato.\"><rect class=\"hit\" x=\"8\" y=\"129\" width=\"306\" height=\"38\"/><circle class=\"stop\" cx=\"54\" cy=\"148\" r=\"12\"/><text class=\"sn\" x=\"54\" y=\"152.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">14</text><text class=\"lb halo\" x=\"74\" y=\"153\" style=\"font-family:var(--serif);font-size:16px\">autoria e coautoria</text></a><a class=\"hz p2\" href=\"unidade-15.html\" data-n=\"15\" data-t=\"Participação e seus limites\" data-d=\"Delimitar a participação e individualize a imputação conforme os arts. 29 a 31.\" data-fio=\"part\" aria-label=\"Aula 15: Participação e seus limites. Delimitar a participação e individualize a imputação conforme os arts. 29 a 31.\"><rect class=\"hit\" x=\"8\" y=\"167\" width=\"306\" height=\"38\"/><circle class=\"stop\" cx=\"54\" cy=\"186\" r=\"12\"/><text class=\"sn\" x=\"54\" y=\"190.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">15</text><text class=\"lb halo\" x=\"74\" y=\"191\" style=\"font-family:var(--serif);font-size:16px\">participação</text></a><rect x=\"10\" y=\"236\" width=\"302\" height=\"34\" fill=\"var(--paper)\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><text x=\"22\" y=\"259\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:17px;font-weight:600;fill:var(--ink)\">Até onde o ato foi</text><text x=\"302\" y=\"258\" text-anchor=\"end\" style=\"font-family:var(--serif);font-size:13px;font-weight:400;fill:var(--ink-2);font-style:italic\">iter criminis</text><a class=\"hz p2\" href=\"unidade-08.html\" data-n=\"08\" data-t=\"Iter criminis e tentativa\" data-d=\"Distinguir preparação, execução e consumação para reconhecer a tentativa.\" data-fio=\"iter\" aria-label=\"Aula 08: Iter criminis e tentativa. Distinguir preparação, execução e consumação para reconhecer a tentativa.\"><rect class=\"hit\" x=\"8\" y=\"275\" width=\"306\" height=\"38\"/><circle class=\"stop\" cx=\"34\" cy=\"294\" r=\"12\"/><text class=\"sn\" x=\"34\" y=\"298.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">08</text><text class=\"lb halo\" x=\"74\" y=\"299\" style=\"font-family:var(--serif);font-size:16px\">tentativa e desistência</text></a><text x=\"74\" y=\"325\" text-anchor=\"start\" class=\"halo\" style=\"font-family:var(--serif);font-size:13.5px;font-weight:400;fill:var(--ink);font-style:italic\">cogitação · preparação · execução · consumação</text><text x=\"74\" y=\"347\" text-anchor=\"start\" class=\"halo\" style=\"font-family:var(--serif);font-size:13.5px;font-weight:400;fill:var(--conc);font-style:italic\">tentativa pune a partir da execução</text><a class=\"hz sup\" href=\"suplemento-17.html\" data-n=\"Leitura\" data-t=\"Política criminal e método\" data-d=\"Relacionar as funções das categorias penais a seus limites legais.\" data-fio=\"f1 f2 f3 f4\" aria-label=\"Leitura complementar: Política criminal e método. Relacionar as funções das categorias penais a seus limites legais.\"><rect class=\"hit\" x=\"8\" y=\"359\" width=\"306\" height=\"38\"/><circle class=\"stop\" cx=\"34\" cy=\"378\" r=\"10\"/><text class=\"sn\" x=\"34\" y=\"382.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">+</text><text class=\"lb halo\" x=\"74\" y=\"383\" style=\"font-family:var(--serif);font-size:16px\">política criminal e método</text></a><rect x=\"10\" y=\"414\" width=\"302\" height=\"34\" fill=\"var(--paper)\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><text x=\"22\" y=\"437\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:17px;font-weight:600;fill:var(--ink)\">Conduta</text><text x=\"302\" y=\"436\" text-anchor=\"end\" style=\"font-family:var(--serif);font-size:13px;font-weight:400;fill:var(--ink-2);font-style:italic\">há ação?</text><a class=\"hz\" href=\"unidade-02.html\" data-n=\"02\" data-t=\"Conduta e modelos de ação\" data-d=\"Comparar causalismo, finalismo e teoria social ao analisar a conduta.\" data-fio=\"f1\" aria-label=\"Aula 02: Conduta e modelos de ação. Comparar causalismo, finalismo e teoria social ao analisar a conduta.\"><rect class=\"hit\" x=\"8\" y=\"453\" width=\"306\" height=\"38\"/><circle class=\"stop\" cx=\"34\" cy=\"472\" r=\"12\"/><text class=\"sn\" x=\"34\" y=\"476.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">02</text><text class=\"lb halo\" x=\"74\" y=\"477\" style=\"font-family:var(--serif);font-size:16px\">modelos de ação</text></a><a class=\"hz sup\" href=\"suplemento-16.html\" data-n=\"Leitura\" data-t=\"Teorias da conduta\" data-d=\"Distinguir ação, omissão e resultado pelas teorias da conduta.\" data-fio=\"f1\" aria-label=\"Leitura complementar: Teorias da conduta. Distinguir ação, omissão e resultado pelas teorias da conduta.\"><rect class=\"hit\" x=\"8\" y=\"491\" width=\"306\" height=\"38\"/><circle class=\"stop\" cx=\"34\" cy=\"510\" r=\"10\"/><text class=\"sn\" x=\"34\" y=\"514.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">+</text><text class=\"lb halo\" x=\"74\" y=\"515\" style=\"font-family:var(--serif);font-size:16px\">teorias da conduta</text></a><path class=\"fio f-sai f-f1\" d=\"M34 538H336Q346 538 346 548\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"34\" cy=\"538\" r=\"4\" fill=\"var(--conc)\" stroke=\"var(--conc)\" stroke-width=\"1.6\"/><text x=\"74\" y=\"557\" text-anchor=\"start\" class=\"halo\" style=\"font-family:var(--serif);font-size:13.5px;font-weight:400;fill:var(--conc);font-style:italic\">reflexo, força física, inconsciência</text><rect x=\"10\" y=\"583\" width=\"302\" height=\"34\" fill=\"var(--paper)\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><text x=\"22\" y=\"606\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:17px;font-weight:600;fill:var(--ink)\">Tipicidade</text><text x=\"302\" y=\"605\" text-anchor=\"end\" style=\"font-family:var(--serif);font-size:13px;font-weight:400;fill:var(--ink-2);font-style:italic\">cabe no tipo?</text><a class=\"hz\" href=\"unidade-03.html\" data-n=\"03\" data-t=\"Tipo e tipicidade objetiva\" data-d=\"Verificar a tipicidade objetiva confrontando elementos do tipo e fatos provados.\" data-fio=\"f2\" aria-label=\"Aula 03: Tipo e tipicidade objetiva. Verificar a tipicidade objetiva confrontando elementos do tipo e fatos provados.\"><rect class=\"hit\" x=\"8\" y=\"622\" width=\"306\" height=\"38\"/><circle class=\"stop\" cx=\"34\" cy=\"641\" r=\"12\"/><text class=\"sn\" x=\"34\" y=\"645.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">03</text><text class=\"lb halo\" x=\"74\" y=\"646\" style=\"font-family:var(--serif);font-size:16px\">tipo objetivo</text></a><a class=\"hz\" href=\"unidade-04.html\" data-n=\"04\" data-t=\"Tipo subjetivo e dolo\" data-d=\"Distinguir dolo eventual de culpa consciente pelos elementos de conhecimento e vontade.\" data-fio=\"f2\" aria-label=\"Aula 04: Tipo subjetivo e dolo. Distinguir dolo eventual de culpa consciente pelos elementos de conhecimento e vontade.\"><rect class=\"hit\" x=\"8\" y=\"660\" width=\"306\" height=\"38\"/><circle class=\"stop\" cx=\"34\" cy=\"679\" r=\"12\"/><text class=\"sn\" x=\"34\" y=\"683.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">04</text><text class=\"lb halo\" x=\"74\" y=\"684\" style=\"font-family:var(--serif);font-size:16px\">dolo</text></a><a class=\"hz\" href=\"unidade-05.html\" data-n=\"05\" data-t=\"Erro de tipo e classificação\" data-d=\"Classificar o erro sobre elemento do tipo e determine seu efeito sobre o dolo.\" data-fio=\"f2\" aria-label=\"Aula 05: Erro de tipo e classificação. Classificar o erro sobre elemento do tipo e determine seu efeito sobre o dolo.\"><rect class=\"hit\" x=\"8\" y=\"698\" width=\"306\" height=\"38\"/><circle class=\"stop\" cx=\"34\" cy=\"717\" r=\"12\"/><text class=\"sn\" x=\"34\" y=\"721.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">05</text><text class=\"lb halo\" x=\"74\" y=\"722\" style=\"font-family:var(--serif);font-size:16px\">erro de tipo</text></a><a class=\"hz\" href=\"unidade-06.html\" data-n=\"06\" data-t=\"Culpa e preterdolo\" data-d=\"Imputar o resultado culposo pelo dever de cuidado, risco e nexo causal.\" data-fio=\"f2\" aria-label=\"Aula 06: Culpa e preterdolo. Imputar o resultado culposo pelo dever de cuidado, risco e nexo causal.\"><rect class=\"hit\" x=\"8\" y=\"736\" width=\"306\" height=\"38\"/><circle class=\"stop\" cx=\"34\" cy=\"755\" r=\"12\"/><text class=\"sn\" x=\"34\" y=\"759.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">06</text><text class=\"lb halo\" x=\"74\" y=\"760\" style=\"font-family:var(--serif);font-size:16px\">culpa e preterdolo</text></a><a class=\"hz\" href=\"unidade-07.html\" data-n=\"07\" data-t=\"Nexo causal e concausas\" data-d=\"Examinar o nexo causal e a imputação objetiva diante de concausas.\" data-fio=\"f2\" aria-label=\"Aula 07: Nexo causal e concausas. Examinar o nexo causal e a imputação objetiva diante de concausas.\"><rect class=\"hit\" x=\"8\" y=\"774\" width=\"306\" height=\"38\"/><circle class=\"stop\" cx=\"34\" cy=\"793\" r=\"12\"/><text class=\"sn\" x=\"34\" y=\"797.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">07</text><text class=\"lb halo\" x=\"74\" y=\"798\" style=\"font-family:var(--serif);font-size:16px\">nexo e imputação</text></a><a class=\"hz sup\" href=\"suplemento-18.html\" data-n=\"Leitura\" data-t=\"Tipo, dever, omissão e imprudência\" data-d=\"Analisar omissão e autoria conforme o tipo, o dever preexistente e a equivalência.\" data-fio=\"f2\" aria-label=\"Leitura complementar: Tipo, dever, omissão e imprudência. Analisar omissão e autoria conforme o tipo, o dever preexistente e a equivalência.\"><rect class=\"hit\" x=\"8\" y=\"812\" width=\"306\" height=\"38\"/><circle class=\"stop\" cx=\"34\" cy=\"831\" r=\"10\"/><text class=\"sn\" x=\"34\" y=\"835.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">+</text><text class=\"lb halo\" x=\"74\" y=\"836\" style=\"font-family:var(--serif);font-size:16px\">dever e omissão</text></a><text x=\"74\" y=\"862\" text-anchor=\"start\" class=\"halo\" style=\"font-family:var(--serif);font-size:13.5px;font-weight:400;fill:var(--dif);font-style:italic\">erro evitável: resta culpa, se prevista</text><path class=\"fio f-sai f-f2\" d=\"M34 883H336Q346 883 346 893\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"34\" cy=\"883\" r=\"4\" fill=\"var(--conc)\" stroke=\"var(--conc)\" stroke-width=\"1.6\"/><text x=\"74\" y=\"902\" text-anchor=\"start\" class=\"halo\" style=\"font-family:var(--serif);font-size:13.5px;font-weight:400;fill:var(--conc);font-style:italic\">atípico, ou erro inevitável</text><rect x=\"10\" y=\"928\" width=\"302\" height=\"34\" fill=\"var(--paper)\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><text x=\"22\" y=\"951\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:17px;font-weight:600;fill:var(--ink)\">Antijuridicidade</text><text x=\"302\" y=\"950\" text-anchor=\"end\" style=\"font-family:var(--serif);font-size:13px;font-weight:400;fill:var(--ink-2);font-style:italic\">há permissão?</text><a class=\"hz p2\" href=\"unidade-09.html\" data-n=\"09\" data-t=\"Antijuridicidade e normas de permissão\" data-d=\"Identificar a permissão jurídica que afasta a antijuridicidade do fato típico.\" data-fio=\"f3\" aria-label=\"Aula 09: Antijuridicidade e normas de permissão. Identificar a permissão jurídica que afasta a antijuridicidade do fato típico.\"><rect class=\"hit\" x=\"8\" y=\"967\" width=\"306\" height=\"38\"/><circle class=\"stop\" cx=\"34\" cy=\"986\" r=\"12\"/><text class=\"sn\" x=\"34\" y=\"990.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">09</text><text class=\"lb halo\" x=\"74\" y=\"991\" style=\"font-family:var(--serif);font-size:16px\">normas de permissão</text></a><a class=\"hz p2\" href=\"unidade-10.html\" data-n=\"10\" data-t=\"Causas de justificação e seus limites\" data-d=\"Avaliar os limites da justificante e a ocorrência de excesso no caso concreto.\" data-fio=\"f3\" aria-label=\"Aula 10: Causas de justificação e seus limites. Avaliar os limites da justificante e a ocorrência de excesso no caso concreto.\"><rect class=\"hit\" x=\"8\" y=\"1005\" width=\"306\" height=\"38\"/><circle class=\"stop\" cx=\"34\" cy=\"1024\" r=\"12\"/><text class=\"sn\" x=\"34\" y=\"1028.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">10</text><text class=\"lb halo\" x=\"74\" y=\"1029\" style=\"font-family:var(--serif);font-size:16px\">limites e excesso</text></a><a class=\"hz sup p2\" href=\"suplemento-19.html\" data-n=\"Leitura\" data-t=\"Justificação e conflito social\" data-d=\"Reconstruir os princípios que fundamentam e limitam as permissões jurídicas.\" data-fio=\"f3\" aria-label=\"Leitura complementar: Justificação e conflito social. Reconstruir os princípios que fundamentam e limitam as permissões jurídicas.\"><rect class=\"hit\" x=\"8\" y=\"1043\" width=\"306\" height=\"38\"/><circle class=\"stop\" cx=\"34\" cy=\"1062\" r=\"10\"/><text class=\"sn\" x=\"34\" y=\"1066.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">+</text><text class=\"lb halo\" x=\"74\" y=\"1067\" style=\"font-family:var(--serif);font-size:16px\">conflito social</text></a><path class=\"fio f-sai f-f3\" d=\"M34 1090H336Q346 1090 346 1100\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"34\" cy=\"1090\" r=\"4\" fill=\"var(--conc)\" stroke=\"var(--conc)\" stroke-width=\"1.6\"/><text x=\"74\" y=\"1109\" text-anchor=\"start\" class=\"halo\" style=\"font-family:var(--serif);font-size:13.5px;font-weight:400;fill:var(--conc);font-style:italic\">justificado (art. 23); o excesso segue</text><rect x=\"10\" y=\"1135\" width=\"302\" height=\"34\" fill=\"var(--paper)\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/><text x=\"22\" y=\"1158\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:17px;font-weight:600;fill:var(--ink)\">Culpabilidade</text><text x=\"302\" y=\"1157\" text-anchor=\"end\" style=\"font-family:var(--serif);font-size:13px;font-weight:400;fill:var(--ink-2);font-style:italic\">cabe censura?</text><a class=\"hz p2\" href=\"unidade-11.html\" data-n=\"11\" data-t=\"Culpabilidade: conceito e teorias\" data-d=\"Examinar se o injusto pode ser pessoalmente censurado ao agente.\" data-fio=\"f4\" aria-label=\"Aula 11: Culpabilidade: conceito e teorias. Examinar se o injusto pode ser pessoalmente censurado ao agente.\"><rect class=\"hit\" x=\"8\" y=\"1174\" width=\"306\" height=\"38\"/><circle class=\"stop\" cx=\"34\" cy=\"1193\" r=\"12\"/><text class=\"sn\" x=\"34\" y=\"1197.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">11</text><text class=\"lb halo\" x=\"74\" y=\"1198\" style=\"font-family:var(--serif);font-size:16px\">conceito e teorias</text></a><a class=\"hz p2\" href=\"unidade-12.html\" data-n=\"12\" data-t=\"Imputabilidade e capacidade pessoal\" data-d=\"Avaliar a imputabilidade pelo efeito da condição mental na ação ou omissão.\" data-fio=\"f4\" aria-label=\"Aula 12: Imputabilidade e capacidade pessoal. Avaliar a imputabilidade pelo efeito da condição mental na ação ou omissão.\"><rect class=\"hit\" x=\"8\" y=\"1212\" width=\"306\" height=\"38\"/><circle class=\"stop\" cx=\"34\" cy=\"1231\" r=\"12\"/><text class=\"sn\" x=\"34\" y=\"1235.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">12</text><text class=\"lb halo\" x=\"74\" y=\"1236\" style=\"font-family:var(--serif);font-size:16px\">imputabilidade</text></a><a class=\"hz p2\" href=\"unidade-13.html\" data-n=\"13\" data-t=\"Exigibilidade sob pressão\" data-d=\"Examinar coação e obediência hierárquica para decidir se era exigível outra conduta.\" data-fio=\"f4\" aria-label=\"Aula 13: Exigibilidade sob pressão. Examinar coação e obediência hierárquica para decidir se era exigível outra conduta.\"><rect class=\"hit\" x=\"8\" y=\"1250\" width=\"306\" height=\"38\"/><circle class=\"stop\" cx=\"34\" cy=\"1269\" r=\"12\"/><text class=\"sn\" x=\"34\" y=\"1273.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">13</text><text class=\"lb halo\" x=\"74\" y=\"1274\" style=\"font-family:var(--serif);font-size:16px\">exigibilidade</text></a><a class=\"hz sup p2\" href=\"suplemento-20.html\" data-n=\"Leitura\" data-t=\"Culpabilidade e desistência\" data-d=\"Relacionar culpabilidade, necessidade de pena e desistência no fato global.\" data-fio=\"f4\" aria-label=\"Leitura complementar: Culpabilidade e desistência. Relacionar culpabilidade, necessidade de pena e desistência no fato global.\"><rect class=\"hit\" x=\"8\" y=\"1288\" width=\"306\" height=\"38\"/><circle class=\"stop\" cx=\"34\" cy=\"1307\" r=\"10\"/><text class=\"sn\" x=\"34\" y=\"1311.2\" text-anchor=\"middle\" style=\"font-family:var(--sans);font-size:11.5px;font-weight:700\">+</text><text class=\"lb halo\" x=\"74\" y=\"1312\" style=\"font-family:var(--serif);font-size:16px\">pena necessária?</text></a><path class=\"fio f-sai f-f4\" d=\"M34 1335H318Q328 1335 328 1345\" fill=\"none\" stroke=\"var(--conc)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"34\" cy=\"1335\" r=\"4\" fill=\"var(--conc)\" stroke=\"var(--conc)\" stroke-width=\"1.6\"/><text x=\"74\" y=\"1354\" text-anchor=\"start\" class=\"halo\" style=\"font-family:var(--serif);font-size:13.5px;font-weight:400;fill:var(--conc);font-style:italic\">inimputável, erro de proibição,</text><text x=\"74\" y=\"1373\" text-anchor=\"start\" class=\"halo\" style=\"font-family:var(--serif);font-size:13.5px;font-weight:400;fill:var(--conc);font-style:italic\">coação moral, ordem</text><rect x=\"10\" y=\"1399\" width=\"302\" height=\"34\" fill=\"var(--paper)\" stroke=\"var(--dif)\" stroke-width=\"1.8\"/><text x=\"22\" y=\"1422\" text-anchor=\"start\" style=\"font-family:var(--serif);font-size:17px;font-weight:600;fill:var(--ink)\">Crime e pena</text><rect x=\"130\" y=\"1471\" width=\"116\" height=\"30\" fill=\"var(--paper)\" stroke=\"var(--conc)\" stroke-width=\"1.6\"/><text x=\"188\" y=\"1491\" text-anchor=\"middle\" style=\"font-family:var(--serif);font-size:14px;font-weight:600;fill:var(--conc)\">isento de pena</text><rect x=\"258\" y=\"1471\" width=\"100\" height=\"30\" fill=\"var(--paper)\" stroke=\"var(--conc)\" stroke-width=\"1.6\"/><text x=\"308\" y=\"1491\" text-anchor=\"middle\" style=\"font-family:var(--serif);font-size:14px;font-weight:600;fill:var(--conc)\">não há crime</text></svg></figure>",
+  "css": ".dg{margin:0}\n.dg svg{display:block;width:100%;height:auto;overflow:visible}\n.dg .fio{transition:opacity .15s}\n.dg .dim{opacity:.16}\n.dg .halo{paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}\n.dg .stop{fill:var(--paper);stroke:var(--ink);stroke-width:1.8}\n.dg .p2 .stop{fill:var(--ink)}\n.dg .sn,.dg .lb{fill:var(--ink)}\n.dg .p2 .sn{fill:var(--paper)}\n.dg .hit{fill:transparent}\n.dg a.hz{cursor:pointer;outline:none}\n.dg a.hz:hover .stop,.dg a.hz:focus-visible .stop{fill:var(--dif);stroke:var(--dif)}\n.dg a.hz:hover .sn,.dg a.hz:focus-visible .sn{fill:var(--paper)}\n.dg a.hz:hover .lb,.dg a.hz:focus-visible .lb{fill:var(--dif);text-decoration:underline}\n.dg figcaption{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:10px;border-top:1px solid var(--grid-major);font:italic 16px/1.4 var(--serif);color:var(--ink-2);min-height:2.9em}\n.dg .cap-idle,.dg .cap-on{flex:1 1 560px}\n.dg .cap-on{display:none;color:var(--ink)}\n.dg .cap-on b{font-style:normal}\n.dg[data-on] .cap-idle{display:none}\n.dg[data-on] .cap-on{display:block}\n.dg .cap-key{font:600 12.5px var(--sans);color:var(--ink)}\n.dg .cap-key i{display:inline-block;width:10px;height:10px;border-radius:50%;border:1.8px solid var(--ink);margin:0 6px 0 14px;vertical-align:-1px}\n.dg .cap-key .k2{background:var(--ink)}\n.dg .sup .stop{stroke:var(--ink-2);stroke-width:1.4;stroke-dasharray:3 2.6}\n.dg .sup.p2 .stop{fill:var(--ink-2);stroke-dasharray:none}\n.dg .sup .lb{fill:var(--ink-2);font-style:italic}\n",
+  "map": true
+ },
+ "exam_html": "<section class=\"front-row\" aria-label=\"Revisões de prova\">\n  <aside class=\"exam-card\" aria-labelledby=\"exam-title\">\n    <h2 id=\"exam-title\">Revisões de prova</h2>\n    <p>Materiais de estudo ligados às aulas e ao programa; as revisões não são gabaritos oficiais nem garantem cobertura de avaliação.</p>\n    <a href=\"revisao-p1.html\"><span>Abrir revisão P1</span><span aria-hidden=\"true\">→</span></a>\n    <a href=\"revisao-p2.html\"><span>Abrir revisão P2</span><span aria-hidden=\"true\">→</span></a>\n    <a class=\"resume\" href=\"#\" hidden><span>Continuar de onde parou</span><span aria-hidden=\"true\">→</span></a>\n  </aside>\n  <script>(function(){try{if(localStorage.getItem('ordenacoes-no-resume'))return;var d=JSON.parse(localStorage.getItem('ordenacoes-delito-last')||'null');if(!d||!/^(unidade|suplemento)-\\d\\d[a-z-]*\\.html$/.test(d.h))return;var a=document.querySelector('.exam-card .resume');a.href=d.h;a.firstChild.textContent='Continuar: '+String(d.t).slice(0,52);a.hidden=false}catch(e){}})()</script>\n</section>",
+ "review_href": "revisao-p1.html",
+ "units": [
+  {
+   "label": "Semanas 1–2",
+   "title": "Quadro geral da teoria do crime",
+   "desc": "Conceitos básicos.",
+   "lessons": [
     {
-      "label": "Semanas 1–2",
-      "title": "Quadro geral da teoria do crime",
-      "desc": "Conceitos básicos.",
-      "lessons": [
-        {
-          "href": "unidade-01.html",
-          "label": "Aula 01",
-          "title": "Conceito analítico e arquitetura do delito",
-          "complementary": false,
-          "reg": {
-            "does": "Ordenar a análise penal pelos filtros da conduta à culpabilidade."
-          }
-        },
-        {
-          "href": "unidade-02.html",
-          "label": "Aula 02",
-          "title": "Conduta e modelos de ação",
-          "complementary": false,
-          "reg": {
-            "does": "Comparar causalismo, finalismo e teoria social ao analisar a conduta."
-          }
-        },
-        {
-          "href": "suplemento-16.html",
-          "label": "Leitura complementar",
-          "title": "Teorias da conduta",
-          "complementary": true,
-          "reg": {
-            "does": "Distinguir ação, omissão e resultado pelas teorias da conduta."
-          }
-        },
-        {
-          "href": "suplemento-17.html",
-          "label": "Leitura complementar",
-          "title": "Política criminal e método",
-          "complementary": true,
-          "reg": {
-            "does": "Relacionar as funções das categorias penais a seus limites legais."
-          }
-        }
-      ]
+     "href": "unidade-01.html",
+     "label": "Aula 01",
+     "title": "Conceito analítico e arquitetura do delito",
+     "complementary": false,
+     "reg": {
+      "does": "Ordenar a análise penal pelos filtros da conduta à culpabilidade."
+     }
     },
     {
-      "label": "Semanas 3–6",
-      "title": "Teoria do tipo objetivo e subjetivo",
-      "desc": "Dolo e culpa.",
-      "lessons": [
-        {
-          "href": "unidade-03.html",
-          "label": "Aula 03",
-          "title": "Tipo e tipicidade objetiva",
-          "complementary": false,
-          "reg": {
-            "does": "Verificar a tipicidade objetiva confrontando elementos do tipo e fatos provados."
-          }
-        },
-        {
-          "href": "unidade-04.html",
-          "label": "Aula 04",
-          "title": "Tipo subjetivo e dolo",
-          "complementary": false,
-          "reg": {
-            "does": "Distinguir dolo eventual de culpa consciente pelos elementos de conhecimento e vontade."
-          }
-        },
-        {
-          "href": "unidade-05.html",
-          "label": "Aula 05",
-          "title": "Erro de tipo e classificação",
-          "complementary": false,
-          "reg": {
-            "does": "Classificar o erro sobre elemento do tipo e determine seu efeito sobre o dolo."
-          }
-        },
-        {
-          "href": "unidade-06.html",
-          "label": "Aula 06",
-          "title": "Culpa e preterdolo",
-          "complementary": false,
-          "reg": {
-            "does": "Imputar o resultado culposo pelo dever de cuidado, risco e nexo causal."
-          }
-        },
-        {
-          "href": "suplemento-18.html",
-          "label": "Leitura complementar",
-          "title": "Tipo, dever, omissão e imprudência",
-          "complementary": true,
-          "reg": {
-            "does": "Analisar omissão e autoria conforme o tipo, o dever preexistente e a equivalência."
-          }
-        }
-      ]
+     "href": "unidade-02.html",
+     "label": "Aula 02",
+     "title": "Conduta e modelos de ação",
+     "complementary": false,
+     "reg": {
+      "does": "Comparar causalismo, finalismo e teoria social ao analisar a conduta."
+     }
     },
     {
-      "label": "Semanas 7–8",
-      "title": "Nexo causal, imputação objetiva e tentativa",
-      "desc": "Iter criminis e tentativa.",
-      "lessons": [
-        {
-          "href": "unidade-07.html",
-          "label": "Aula 07",
-          "title": "Nexo causal e concausas",
-          "complementary": false,
-          "reg": {
-            "does": "Examinar o nexo causal e a imputação objetiva diante de concausas."
-          }
-        },
-        {
-          "href": "unidade-08.html",
-          "label": "Aula 08",
-          "title": "Iter criminis e tentativa",
-          "complementary": false,
-          "reg": {
-            "does": "Distinguir preparação, execução e consumação para reconhecer a tentativa."
-          }
-        }
-      ]
+     "href": "suplemento-16.html",
+     "label": "Leitura complementar",
+     "title": "Teorias da conduta",
+     "complementary": true,
+     "reg": {
+      "does": "Distinguir ação, omissão e resultado pelas teorias da conduta."
+     }
     },
     {
-      "label": "Semanas 9–10",
-      "title": "Antijuridicidade e excludentes",
-      "desc": "Causas de justificação.",
-      "lessons": [
-        {
-          "href": "unidade-09.html",
-          "label": "Aula 09",
-          "title": "Antijuridicidade e normas de permissão",
-          "complementary": false,
-          "reg": {
-            "does": "Identificar a permissão jurídica que afasta a antijuridicidade do fato típico."
-          }
-        },
-        {
-          "href": "unidade-10.html",
-          "label": "Aula 10",
-          "title": "Causas de justificação e seus limites",
-          "complementary": false,
-          "reg": {
-            "does": "Avaliar os limites da justificante e a ocorrência de excesso no caso concreto."
-          }
-        },
-        {
-          "href": "suplemento-19.html",
-          "label": "Leitura complementar",
-          "title": "Justificação e conflito social",
-          "complementary": true,
-          "reg": {
-            "does": "Reconstruir os princípios que fundamentam e limitam as permissões jurídicas."
-          }
-        }
-      ]
-    },
-    {
-      "label": "Semanas 11–13",
-      "title": "Culpabilidade e excludentes",
-      "desc": "Responsabilidade penal e causas de exclusão.",
-      "lessons": [
-        {
-          "href": "unidade-11.html",
-          "label": "Aula 11",
-          "title": "Culpabilidade: conceito e teorias",
-          "complementary": false,
-          "reg": {
-            "does": "Examinar se o injusto pode ser pessoalmente censurado ao agente."
-          }
-        },
-        {
-          "href": "unidade-12.html",
-          "label": "Aula 12",
-          "title": "Imputabilidade e capacidade pessoal",
-          "complementary": false,
-          "reg": {
-            "does": "Avaliar a imputabilidade pelo efeito da condição mental na ação ou omissão."
-          }
-        },
-        {
-          "href": "unidade-13.html",
-          "label": "Aula 13",
-          "title": "Exigibilidade sob pressão",
-          "complementary": false,
-          "reg": {
-            "does": "Examinar coação e obediência hierárquica para decidir se era exigível outra conduta."
-          }
-        },
-        {
-          "href": "suplemento-20.html",
-          "label": "Leitura complementar",
-          "title": "Culpabilidade e desistência",
-          "complementary": true,
-          "reg": {
-            "does": "Relacionar culpabilidade, necessidade de pena e desistência no fato global."
-          }
-        }
-      ]
-    },
-    {
-      "label": "Semanas 14–15",
-      "title": "Concurso de pessoas",
-      "desc": "Autoria e participação.",
-      "lessons": [
-        {
-          "href": "unidade-14.html",
-          "label": "Aula 14",
-          "title": "Autoria, coautoria e domínio do fato",
-          "complementary": false,
-          "reg": {
-            "does": "Classificar autoria imediata, coautoria e autoria mediata pelo domínio do fato."
-          }
-        },
-        {
-          "href": "unidade-15.html",
-          "label": "Aula 15",
-          "title": "Participação e seus limites",
-          "complementary": false,
-          "reg": {
-            "does": "Delimitar a participação e individualize a imputação conforme os arts. 29 a 31."
-          }
-        }
-      ]
+     "href": "suplemento-17.html",
+     "label": "Leitura complementar",
+     "title": "Política criminal e método",
+     "complementary": true,
+     "reg": {
+      "does": "Relacionar as funções das categorias penais a seus limites legais."
+     }
     }
-  ],
-  "info_items_html": "<div class=\"fontes-card\" role=\"dialog\" aria-label=\"Bibliografia do programa\"><h2>Bibliografia do programa</h2><ul><li>João Paulo Orsini Martinelli e Leonardo Schmitt de Bem, <i>Lições Fundamentais de Direito Penal: Parte Geral</i> (2023)</li><li>Ângelo Roberto Ilha da Silva, <i>Instituições de Direito Penal</i>, 6ª ed. (2025)</li><li>Rogério Sanches Cunha, <i>Manual de Direito Penal – Parte Geral</i> (2023)</li><li>Francisco de Assis Toledo, <i>Princípios Básicos de Direito Penal</i> (1994)</li><li>Cezar Roberto Bitencourt, <i>Tratado de Direito Penal</i> (2023)</li><li>Orlando Faccini Neto, <i>Teoria Geral do Crime</i>, 2ª ed. (2023)</li></ul></div>",
-  "bibliografia": {
-    "basica": [
-      "MARTINELLI, João Paulo Orsini; SCHIMITT DE BEM, Leonardo. Lições Fundamentais de Direito Penal: Parte Geral. São Paulo: Saraiva, 2023.",
-      "ILHA DA SILVA, Ângelo Roberto. Instituições de Direito Penal. 6ª ed. São Paulo: Tirant lo Blanch, 2025.",
-      "SANCHES CUNHA, Rogério. Manual de Direito Penal – Parte Geral (volume único). Salvador: JusPodivm, 2023.",
-      "ASSIS TOLEDO, Francisco de. Princípios Básicos de Direito Penal. São Paulo: Saraiva, 1994.",
-      "BITENCOURT, Cezar Roberto. Tratado de Direito Penal. São Paulo: Saraiva, 2023.",
-      "FACCINI NETO, Orlando. Teoria Geral do Crime. 2ª ed. Curitiba: Juruá, 2023."
-    ],
-    "complementar": [],
-    "source_file": "/Users/benecles/Documents/UFRGS 2026-2/Teoria do Delito/Anotações/PLANO TEORIA DO DELITO 2026 (2).docx"
+   ]
   },
-  "endnote_html": "<p class=\"endnote\">Teoria do Delito · UFRGS · 2026/2. As leituras complementares aprofundam as unidades; não são aulas do programa.</p>",
-  "excluded_pages": [
+  {
+   "label": "Semanas 3–6",
+   "title": "Teoria do tipo objetivo e subjetivo",
+   "desc": "Dolo e culpa.",
+   "lessons": [
     {
-      "page": "index.html",
-      "reason": "A própria página de entrada do curso, preservada como referência do front anterior."
+     "href": "unidade-03.html",
+     "label": "Aula 03",
+     "title": "Tipo e tipicidade objetiva",
+     "complementary": false,
+     "reg": {
+      "does": "Verificar a tipicidade objetiva confrontando elementos do tipo e fatos provados."
+     }
     },
     {
-      "page": "revisao-p1.html",
-      "reason": "Página de revisão de prova, vinculada separadamente como chamada de avaliação."
+     "href": "unidade-04.html",
+     "label": "Aula 04",
+     "title": "Tipo subjetivo e dolo",
+     "complementary": false,
+     "reg": {
+      "does": "Distinguir dolo eventual de culpa consciente pelos elementos de conhecimento e vontade."
+     }
     },
     {
-      "page": "guia-de-estudo.html",
-      "reason": "Guia editorial do curso, não é aula do programa."
+     "href": "unidade-05.html",
+     "label": "Aula 05",
+     "title": "Erro de tipo e classificação",
+     "complementary": false,
+     "reg": {
+      "does": "Classificar o erro sobre elemento do tipo e determine seu efeito sobre o dolo."
+     }
     },
     {
-      "page": "mapa-do-curso.html",
-      "reason": "Mapa de consulta do curso, não é aula do programa."
+     "href": "unidade-06.html",
+     "label": "Aula 06",
+     "title": "Culpa e preterdolo",
+     "complementary": false,
+     "reg": {
+      "does": "Imputar o resultado culposo pelo dever de cuidado, risco e nexo causal."
+     }
     },
     {
-      "page": "editorial.html",
-      "reason": "Página editorial de contexto, não é aula do programa."
-    },
-    {
-      "page": "unidade-01-casos.html",
-      "reason": "Aprofundamento de casos da unidade 01."
-    },
-    {
-      "page": "unidade-02-funcionalismo.html",
-      "reason": "Aprofundamento temático de funcionalismo."
-    },
-    {
-      "page": "unidade-03-elementos.html",
-      "reason": "Aprofundamento de aplicação e elementos."
-    },
-    {
-      "page": "unidade-04-dolo.html",
-      "reason": "Aprofundamento sobre arquitetura do dolo."
-    },
-    {
-      "page": "unidade-04-aplicacoes.html",
-      "reason": "Aprofundamento de prova e casos."
-    },
-    {
-      "page": "unidade-05-fronteiras.html",
-      "reason": "Aprofundamento de fronteiras e aplicações."
-    },
-    {
-      "page": "unidade-06-omissao.html",
-      "reason": "Aprofundamento de omissão e dever."
-    },
-    {
-      "page": "unidade-07-imputacao.html",
-      "reason": "Aprofundamento de imputação objetiva."
-    },
-    {
-      "page": "unidade-08-tentativa.html",
-      "reason": "Aprofundamento de interrupção e resposta."
-    },
-    {
-      "page": "unidade-09-casos.html",
-      "reason": "Aprofundamento de casos e limites da permissão."
-    },
-    {
-      "page": "unidade-10-excesso.html",
-      "reason": "Aprofundamento de aplicação e excesso."
-    },
-    {
-      "page": "unidade-11-reprovacao.html",
-      "reason": "Aprofundamento sobre reprovação e consequência."
-    },
-    {
-      "page": "unidade-12-erro-proibicao.html",
-      "reason": "Aprofundamento sobre erro de proibição."
-    },
-    {
-      "page": "unidade-13-casos.html",
-      "reason": "Aprofundamento de aplicação do art. 22."
-    },
-    {
-      "page": "unidade-14-dominio.html",
-      "reason": "Aprofundamento de limites e casos de autoria."
-    },
-    {
-      "page": "unidade-15-casos.html",
-      "reason": "Aprofundamento de casos e prova."
-    },
-    {
-      "page": "unidade-08-original.html",
-      "reason": "Cópia de segurança do material original, não é uma aula publicada."
+     "href": "suplemento-18.html",
+     "label": "Leitura complementar",
+     "title": "Tipo, dever, omissão e imprudência",
+     "complementary": true,
+     "reg": {
+      "does": "Analisar omissão e autoria conforme o tipo, o dever preexistente e a equivalência."
+     }
     }
-  ],
-  "reg": {
-    "exams": [
-      {
-        "label": "P1",
-        "covers": [
-          "unidade-01.html",
-          "unidade-02.html",
-          "suplemento-16.html",
-          "suplemento-17.html",
-          "unidade-03.html",
-          "unidade-04.html",
-          "unidade-05.html",
-          "unidade-06.html",
-          "suplemento-18.html",
-          "unidade-07.html"
-        ]
-      },
-      {
-        "label": "P2",
-        "covers": [
-          "unidade-08.html",
-          "unidade-09.html",
-          "unidade-10.html",
-          "suplemento-19.html",
-          "unidade-11.html",
-          "unidade-12.html",
-          "unidade-13.html",
-          "suplemento-20.html",
-          "unidade-14.html",
-          "unidade-15.html"
-        ]
-      }
-    ]
+   ]
+  },
+  {
+   "label": "Semanas 7–8",
+   "title": "Nexo causal, imputação objetiva e tentativa",
+   "desc": "Iter criminis e tentativa.",
+   "lessons": [
+    {
+     "href": "unidade-07.html",
+     "label": "Aula 07",
+     "title": "Nexo causal e concausas",
+     "complementary": false,
+     "reg": {
+      "does": "Examinar o nexo causal e a imputação objetiva diante de concausas."
+     }
+    },
+    {
+     "href": "unidade-08.html",
+     "label": "Aula 08",
+     "title": "Iter criminis e tentativa",
+     "complementary": false,
+     "reg": {
+      "does": "Distinguir preparação, execução e consumação para reconhecer a tentativa."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Semanas 9–10",
+   "title": "Antijuridicidade e excludentes",
+   "desc": "Causas de justificação.",
+   "lessons": [
+    {
+     "href": "unidade-09.html",
+     "label": "Aula 09",
+     "title": "Antijuridicidade e normas de permissão",
+     "complementary": false,
+     "reg": {
+      "does": "Identificar a permissão jurídica que afasta a antijuridicidade do fato típico."
+     }
+    },
+    {
+     "href": "unidade-10.html",
+     "label": "Aula 10",
+     "title": "Causas de justificação e seus limites",
+     "complementary": false,
+     "reg": {
+      "does": "Avaliar os limites da justificante e a ocorrência de excesso no caso concreto."
+     }
+    },
+    {
+     "href": "suplemento-19.html",
+     "label": "Leitura complementar",
+     "title": "Justificação e conflito social",
+     "complementary": true,
+     "reg": {
+      "does": "Reconstruir os princípios que fundamentam e limitam as permissões jurídicas."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Semanas 11–13",
+   "title": "Culpabilidade e excludentes",
+   "desc": "Responsabilidade penal e causas de exclusão.",
+   "lessons": [
+    {
+     "href": "unidade-11.html",
+     "label": "Aula 11",
+     "title": "Culpabilidade: conceito e teorias",
+     "complementary": false,
+     "reg": {
+      "does": "Examinar se o injusto pode ser pessoalmente censurado ao agente."
+     }
+    },
+    {
+     "href": "unidade-12.html",
+     "label": "Aula 12",
+     "title": "Imputabilidade e capacidade pessoal",
+     "complementary": false,
+     "reg": {
+      "does": "Avaliar a imputabilidade pelo efeito da condição mental na ação ou omissão."
+     }
+    },
+    {
+     "href": "unidade-13.html",
+     "label": "Aula 13",
+     "title": "Exigibilidade sob pressão",
+     "complementary": false,
+     "reg": {
+      "does": "Examinar coação e obediência hierárquica para decidir se era exigível outra conduta."
+     }
+    },
+    {
+     "href": "suplemento-20.html",
+     "label": "Leitura complementar",
+     "title": "Culpabilidade e desistência",
+     "complementary": true,
+     "reg": {
+      "does": "Relacionar culpabilidade, necessidade de pena e desistência no fato global."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Semanas 14–15",
+   "title": "Concurso de pessoas",
+   "desc": "Autoria e participação.",
+   "lessons": [
+    {
+     "href": "unidade-14.html",
+     "label": "Aula 14",
+     "title": "Autoria, coautoria e domínio do fato",
+     "complementary": false,
+     "reg": {
+      "does": "Classificar autoria imediata, coautoria e autoria mediata pelo domínio do fato."
+     }
+    },
+    {
+     "href": "unidade-15.html",
+     "label": "Aula 15",
+     "title": "Participação e seus limites",
+     "complementary": false,
+     "reg": {
+      "does": "Delimitar a participação e individualize a imputação conforme os arts. 29 a 31."
+     }
+    }
+   ]
   }
+ ],
+ "info_items_html": "<div class=\"fontes-card\" role=\"dialog\" aria-label=\"Bibliografia do programa\"><h2>Bibliografia do programa</h2><ul><li>João Paulo Orsini Martinelli e Leonardo Schmitt de Bem, <i>Lições Fundamentais de Direito Penal: Parte Geral</i> (2023)</li><li>Ângelo Roberto Ilha da Silva, <i>Instituições de Direito Penal</i>, 6ª ed. (2025)</li><li>Rogério Sanches Cunha, <i>Manual de Direito Penal – Parte Geral</i> (2023)</li><li>Francisco de Assis Toledo, <i>Princípios Básicos de Direito Penal</i> (1994)</li><li>Cezar Roberto Bitencourt, <i>Tratado de Direito Penal</i> (2023)</li><li>Orlando Faccini Neto, <i>Teoria Geral do Crime</i>, 2ª ed. (2023)</li></ul></div>",
+ "bibliografia": {
+  "basica": [
+   "MARTINELLI, João Paulo Orsini; SCHIMITT DE BEM, Leonardo. Lições Fundamentais de Direito Penal: Parte Geral. São Paulo: Saraiva, 2023.",
+   "ILHA DA SILVA, Ângelo Roberto. Instituições de Direito Penal. 6ª ed. São Paulo: Tirant lo Blanch, 2025.",
+   "SANCHES CUNHA, Rogério. Manual de Direito Penal – Parte Geral (volume único). Salvador: JusPodivm, 2023.",
+   "ASSIS TOLEDO, Francisco de. Princípios Básicos de Direito Penal. São Paulo: Saraiva, 1994.",
+   "BITENCOURT, Cezar Roberto. Tratado de Direito Penal. São Paulo: Saraiva, 2023.",
+   "FACCINI NETO, Orlando. Teoria Geral do Crime. 2ª ed. Curitiba: Juruá, 2023."
+  ],
+  "complementar": [],
+  "source_file": "/Users/benecles/Documents/UFRGS 2026-2/Teoria do Delito/Anotações/PLANO TEORIA DO DELITO 2026 (2).docx"
+ },
+ "endnote_html": "<p class=\"endnote\">Teoria do Delito · UFRGS · 2026/2. As leituras complementares aprofundam as unidades; não são aulas do programa.</p>",
+ "excluded_pages": [
+  {
+   "page": "index.html",
+   "reason": "A própria página de entrada do curso, preservada como referência do front anterior."
+  },
+  {
+   "page": "revisao-p1.html",
+   "reason": "Página de revisão de prova, vinculada separadamente como chamada de avaliação."
+  },
+  {
+   "page": "guia-de-estudo.html",
+   "reason": "Guia editorial do curso, não é aula do programa."
+  },
+  {
+   "page": "mapa-do-curso.html",
+   "reason": "Mapa de consulta do curso, não é aula do programa."
+  },
+  {
+   "page": "editorial.html",
+   "reason": "Página editorial de contexto, não é aula do programa."
+  },
+  {
+   "page": "unidade-01-casos.html",
+   "reason": "Aprofundamento de casos da unidade 01."
+  },
+  {
+   "page": "unidade-02-funcionalismo.html",
+   "reason": "Aprofundamento temático de funcionalismo."
+  },
+  {
+   "page": "unidade-03-elementos.html",
+   "reason": "Aprofundamento de aplicação e elementos."
+  },
+  {
+   "page": "unidade-04-dolo.html",
+   "reason": "Aprofundamento sobre arquitetura do dolo."
+  },
+  {
+   "page": "unidade-04-aplicacoes.html",
+   "reason": "Aprofundamento de prova e casos."
+  },
+  {
+   "page": "unidade-05-fronteiras.html",
+   "reason": "Aprofundamento de fronteiras e aplicações."
+  },
+  {
+   "page": "unidade-06-omissao.html",
+   "reason": "Aprofundamento de omissão e dever."
+  },
+  {
+   "page": "unidade-07-imputacao.html",
+   "reason": "Aprofundamento de imputação objetiva."
+  },
+  {
+   "page": "unidade-08-tentativa.html",
+   "reason": "Aprofundamento de interrupção e resposta."
+  },
+  {
+   "page": "unidade-09-casos.html",
+   "reason": "Aprofundamento de casos e limites da permissão."
+  },
+  {
+   "page": "unidade-10-excesso.html",
+   "reason": "Aprofundamento de aplicação e excesso."
+  },
+  {
+   "page": "unidade-11-reprovacao.html",
+   "reason": "Aprofundamento sobre reprovação e consequência."
+  },
+  {
+   "page": "unidade-12-erro-proibicao.html",
+   "reason": "Aprofundamento sobre erro de proibição."
+  },
+  {
+   "page": "unidade-13-casos.html",
+   "reason": "Aprofundamento de aplicação do art. 22."
+  },
+  {
+   "page": "unidade-14-dominio.html",
+   "reason": "Aprofundamento de limites e casos de autoria."
+  },
+  {
+   "page": "unidade-15-casos.html",
+   "reason": "Aprofundamento de casos e prova."
+  },
+  {
+   "page": "unidade-08-original.html",
+   "reason": "Cópia de segurança do material original, não é uma aula publicada."
+  }
+ ],
+ "reg": {
+  "exams": [
+   {
+    "label": "P1",
+    "covers": [
+     "unidade-01.html",
+     "unidade-02.html",
+     "suplemento-16.html",
+     "suplemento-17.html",
+     "unidade-03.html",
+     "unidade-04.html",
+     "unidade-05.html",
+     "unidade-06.html",
+     "suplemento-18.html",
+     "unidade-07.html"
+    ]
+   },
+   {
+    "label": "P2",
+    "covers": [
+     "unidade-08.html",
+     "unidade-09.html",
+     "unidade-10.html",
+     "suplemento-19.html",
+     "unidade-11.html",
+     "unidade-12.html",
+     "unidade-13.html",
+     "suplemento-20.html",
+     "unidade-14.html",
+     "unidade-15.html"
+    ]
+   }
+  ]
+ }
 }
