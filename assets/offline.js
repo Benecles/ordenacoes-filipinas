@@ -12,7 +12,7 @@
     '.cu-plane{position:fixed;left:10px;bottom:10px;z-index:80;width:30px;height:30px;border-radius:50%;border:1px solid currentColor;' +
     'background:var(--paper,#f2eee3);color:var(--ink-2,#4a4f55);opacity:.28;cursor:pointer;display:grid;place-items:center;padding:0;transition:opacity .2s}' +
     '.cu-plane:hover,.cu-plane:focus-visible,.cu-plane[aria-expanded="true"]{opacity:1}' +
-    '@media(max-width:760px){.cu-plane:not(.on):not(.busy){opacity:1;color:var(--muted,#9a958a);border-color:var(--grid-major,#c9c1aa)}}' + // 29/12: opaque paper disc on phones so body text does not show through the faded button
+    '@media(max-width:760px) and (orientation:portrait){.cu-plane:not(.on):not(.busy){opacity:1;color:var(--muted,#9a958a);border-color:var(--grid-major,#c9c1aa)}}' + // 29/12: opaque paper disc on phones so body text does not show through the faded button
     '.cu-plane.on{opacity:.9;color:#e8820c}' +
     '.cu-plane svg{width:16px;height:16px}' +
     // while saving, the circle around the plane is the progress bar; it closes into the orange ring of airplane mode

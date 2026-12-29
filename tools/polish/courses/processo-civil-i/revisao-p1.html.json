@@ -4,16 +4,8 @@
 "after": "b{display:block;margin-bottom:5px;font:500 10px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--conc)}\n@media(max-width:560px) and (orientation:portrait){.revisao-intro p,.topic-block p{font-size:17px}.topic-block h3{font-size:21px}}"
 },
 {
-"before": "0 5px}.titleblock .title-value{display:block;font-weight:600}\n.topic-block .answer-label{display:inline-block;margin-right:5px;font:500 10px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--conc)}.topic-block .frame .answer-label{display:block;margin:0 0 5px}.titleblock .title-value{display:block;font-weight:600}\n.topic-block .answer-label{display:inline-block;margin-right:5px;font:500 10px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--conc)}.topic-block .frame .answer-label{display:block;margin:0 0 5px}.titleblock .title-value{display:block;font-weight:600}\n.topic-block .answer-label{display:inline-block;margin-right:5px;font:500 10px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--conc)}.topic-block .frame .answer-label{display:block;margin:0 0 5px}.titleblock .title-value{display:block;font-weight:600}\n</style>\n</head>\n<body>\n",
-"after": "0 5px}.titleblock .title-value{display:block;font-weight:600}\n</style>\n</head>\n<body>\n"
-},
-{
 "before": " I-a</span><span>DIR02002</span><s<nav class=\"revisao-nav\" aria-label=\"Tópicos da revisão\"><a href=\"#semana-01\">Semana 01</a><a href=\"#semanas-03-04\">",
 "after": " I-a</span><span>DIR02002</span><span>Revisão</span></div>\n  <h1><span class=\"split\">Revisão</span><span class=\"split\">P1</span></h1>\n  <p class=\"deck\">Questões anteriores, regras do CPC e caminhos de resposta, na ordem do programa.</p>\n  <svg class=\"hero-fork\" viewBox=\"0 0 1080 170\" aria-hidden=\"true\"><path d=\"M70 72H1010\" style=\"fill:none;stroke:var(--grid-major);stroke-width:3\"/><g style=\"font:12px var(--mono);letter-spacing:.06em;fill:var(--ink)\"><circle cx=\"70\" cy=\"72\" r=\"7\"/><text x=\"70\" y=\"35\" text-anchor=\"middle\">DEMANDA</text><circle cx=\"305\" cy=\"72\" r=\"7\"/><text x=\"305\" y=\"119\" text-anchor=\"middle\">SUJEITOS</text><circle cx=\"540\" cy=\"72\" r=\"7\"/><text x=\"540\" y=\"35\" text-anchor=\"middle\">ATOS</text><circle cx=\"775\" cy=\"72\" r=\"7\"/><text x=\"775\" y=\"119\" text-anchor=\"middle\">DEFESA</text><circle cx=\"1010\" cy=\"72\" r=\"7\"/><text x=\"1010\" y=\"35\" text-anchor=\"middle\">SANEAMENTO</text></g></svg>\n  <div class=\"titleblock label\" role=\"list\"><div role=\"listitem\">Cobertura<span class=\"title-value\">Semanas 1–9</span></div><div role=\"listitem\">Organização<span class=\"title-value\">ordem do programa</span></div><div role=\"listitem\">Respostas<span class=\"title-value\">gabarito comentado</span></div></div>\n</header>\n<nav class=\"revisao-nav\" aria-label=\"Tópicos da revisão\"><a href=\"#semana-01\">Semana 01</a><a href=\"#semanas-03-04\">"
-},
-{
-"before": "</title>\n<meta name=\"description\" content=\"Questões anteriores e roteiro de resposta para os temas da primeira parte de Processo Civil I-a.\">\n<link rel=\"stylesheet\" href=\"../../assets/casa.css\">\n<link rel=\"stylesheet\" href=\"assets/curso.css?v=32067c15c6\">\n<style>\n.revisao-nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin:24px",
-"after": "</title>\n<meta name=\"description\" content=\"Questões anteriores e roteiro de resposta para os temas da primeira parte de Processo Civil I-a.\">\n<link rel=\"stylesheet\" href=\"../../assets/casa.css\">\n<link rel=\"stylesheet\" href=\"assets/curso.css?v=f2feb51e35\">\n<style>\n.revisao-nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin:24px"
 },
 {
 "before": "de danos morais (1,0) — a) Trata-se de",
@@ -60,20 +52,12 @@
 "after": "de: (1,0)\n\na) Cachoeirinha, exclusivamente.\nb) Cachoeirinha, Porto"
 },
 {
-"before": "parte autora.\nc) Alvorada.\nd) Gravataí.</p><details><summary>Gabarito comentado",
-"after": "parte autora.\nc) Alvorada, exclusivamente.\nd) Gravataí, exclusivamente.</p><details><summary>Gabarito comentado"
-},
-{
 "before": "é correto afirmar que — a) Deverá o",
 "after": "é correto afirmar que: a) Deverá o"
 },
 {
 "before": "Passos. Pode-se afirmar que — a) Trata-se de",
 "after": "Passos. Pode-se afirmar que: a) Trata-se de"
-},
-{
-"before": "</span> c) R$ 150.000,00 — R$ 100.000,00, valor",
-"after": "</span> c) R$ 150.000,00: R$ 100.000,00, valor"
 },
 {
 "before": "depende da relação jurídica — assistência simples quando",
@@ -90,5 +74,81 @@
 {
 "before": "Atualizada para o CPC/2015 — o enunciado é",
 "after": "Atualizada para o CPC/2015: o enunciado é"
+},
+{
+"before": " do art. 144. Alternativa c contém repetição ‘II’ no OCR, preservada literalmente.</p><p><span class=\"answer-label\">Base:</span> ",
+"after": " do art. 144.</p><p><span class=\"answer-label\">Base:</span> "
+},
+{
+"before": "Arts. 113, I, and 117</p></details></section><section class=\"bank-question\" id=\"exam-2017-2-p1-q3\">",
+"after": "Arts. 113, I, e 117</p></details></section><section class=\"bank-question\" id=\"exam-2017-2-p1-q3\">"
+},
+{
+"before": "</span> CPC, arts. 114–115; PDF 1, questão 2</p></details></section><section class=\"bank-question\" id=\"exam-2018-1-p1-q5\"><h4>Prova",
+"after": "</span> CPC, arts. 114–115</p></details></section><section class=\"bank-question\" id=\"exam-2018-1-p1-q5\"><h4>Prova"
+},
+{
+"before": "Lei 8.906/1994, art. 26; PDF 2, questão 5</p></details></section><section class=\"bank-question\" id=\"exam-2018-1-p1-q6\"><h4>Prova",
+"after": "Lei 8.906/1994, art. 26</p></details></section><section class=\"bank-question\" id=\"exam-2018-1-p1-q6\"><h4>Prova"
+},
+{
+"before": "</span> CPC, arts. 55–57; PDF 2, questão 6</p></details></section><section class=\"bank-question\" id=\"exam-2018-2-p1-v1-q5\"><h4>Prova",
+"after": "</span> CPC, arts. 55–57</p></details></section><section class=\"bank-question\" id=\"exam-2018-2-p1-v1-q5\"><h4>Prova"
+},
+{
+"before": " improcedência liminar?</p><div class=\"question-links\"><a class=\"study-link\" href=\"aula-03.html#quem-e-parte\">Ler: Partes e litisconsórcio</a><a class=\"practice-link\" href=\"cartoes.html?questao=exam-2018-2-p1-v1-q8\">Praticar esta ",
+"after": " improcedência liminar?</p><div class=\"question-links\"><a class=\"study-link\" href=\"aula-02.html\">Ler: Improcedência liminar e audiência inicial</a><a class=\"practice-link\" href=\"cartoes.html?questao=exam-2018-2-p1-v1-q8\">Praticar esta "
+},
+{
+"before": "</p><p><span class=\"answer-label\">Base:</span> cap. 12, PDF 507–534; arts. 113–117</p></details></section>",
+"after": "</p><p><span class=\"answer-label\">Base:</span> arts. 113–117</p></details></section>"
+},
+{
+"before": "</p><p><span class=\"answer-label\">Base:</span> cap. 12, PDF 507–534; arts. 113, 116–117</p>",
+"after": "</p><p><span class=\"answer-label\">Base:</span> arts. 113, 116–117</p>"
+},
+{
+"before": "V</p><p><span class=\"answer-label\">Base:</span> cap. 12, PDF 507–534; arts. 55 e",
+"after": "V</p><p><span class=\"answer-label\">Base:</span> arts. 55 e"
+},
+{
+"before": "arts. 119, 125, 138; PDF 1, questão 4</p></details></section><section class=\"bank-question\" id=\"exam-2018-2-p1-v1-q2\"><h4>Prova",
+"after": "arts. 119, 125, 138</p></details></section><section class=\"bank-question\" id=\"exam-2018-2-p1-v1-q2\"><h4>Prova"
+},
+{
+"before": "e 1.003, § 5º; PDF 1, questão 1</p></details></section><section class=\"bank-question\" id=\"exam-2018-1-p1-q3\"><h4>Prova",
+"after": "e 1.003, § 5º</p></details></section><section class=\"bank-question\" id=\"exam-2018-1-p1-q3\"><h4>Prova"
+},
+{
+"before": "CPC, arts. 46, 63; PDF 1, questão 3</p></details></section><section class=\"bank-question\" id=\"exam-2018-1-p1-q8\"><h4>Prova",
+"after": "CPC, arts. 46, 63</p></details></section><section class=\"bank-question\" id=\"exam-2018-1-p1-q8\"><h4>Prova"
+},
+{
+"before": "Base:</span> CPC, arts.  rel. 62–64; art. 966, II; PDF 2, questão 8</p></details></section><section class=\"bank-question\" id=\"exam-2018-1-p1-q9\"><h4>Prova",
+"after": "Base:</span> CPC, arts. 62–64; art. 966, II</p></details></section><section class=\"bank-question\" id=\"exam-2018-1-p1-q9\"><h4>Prova"
+},
+{
+"before": "art. 239, § 1º; PDF 2, questão 9</p></details></section><section class=\"bank-question\" id=\"exam-2018-1-p1-q10\"><h4>Prova",
+"after": "art. 239, § 1º</p></details></section><section class=\"bank-question\" id=\"exam-2018-1-p1-q10\"><h4>Prova"
+},
+{
+"before": "</span> CPC, arts. 149–155; PDF 2, questão 10</p></details></section><section class=\"bank-question\" id=\"exam-2025-2-p1-q1\"><h4>Prova",
+"after": "</span> CPC, arts. 149–155</p></details></section><section class=\"bank-question\" id=\"exam-2025-2-p1-q1\"><h4>Prova"
+},
+{
+"before": " do banco:</span> e — Sob o CPC/2015, a complementação apresentada ainda dentro do prazo de contestação pode integrar a defesa; além disso, a contestação de corréu afasta os efeitos materiais da revelia quanto a fatos comuns. Atualizada para o",
+"after": " do banco:</span> a — Pela regra da aula 11, a contestação já apresentada consuma a faculdade de contestar (preclusão consumativa; o art. 342 limita o que se acrescenta depois), e a petição complementar não é considerada. Os fatos não impugnados por Dalvo presumem-se verdadeiros também contra a revel Serotonina, porque o art. 345, I só a protege quanto aos fatos que o corréu contestou. Parte da doutrina admite completar a contestação ainda dentro do prazo; por essa leitura, a resposta seria e. Atualizada para o"
+},
+{
+"before": "</span> Arts. 335, 341 e 345, I",
+"after": "</span> Arts. 335, 341, 342 e 345, I"
+},
+{
+"before": "invalidar o ato.</p><p><span class=\"answer-label\">Base:</span> Base normativa não discriminada.</p></details></section><section class=\"bank-question\" id=\"exam-2018-1-p1-q7\"><h4>Prova ",
+"after": "invalidar o ato.</p></details></section><section class=\"bank-question\" id=\"exam-2018-1-p1-q7\"><h4>Prova "
+},
+{
+"before": "arts. 188, 277, 282–283; PDF 2, questão 7</p></details></section><section class=\"bank-question\" id=\"exam-2018-2-p1-v1-q4\"><h4>Prova",
+"after": "arts. 188, 277, 282–283</p></details></section><section class=\"bank-question\" id=\"exam-2018-2-p1-v1-q4\"><h4>Prova"
 }
 ]

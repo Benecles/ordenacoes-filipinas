@@ -1,46 +1,6 @@
 [
 {
-"before": "da intimação no DJe na sexta, 12 de setembro. Pede-se o dia de",
-"after": "da intimação no DJE em 12/09/2025 (sexta-feira). Indique o dia de"
-},
-{
-"before": "</a></nav>\n<script src=\"assets/curso.js?v=7928ccf795\"></script>\n<script src=\"../../assets/offline.js\" defer></script>\n<script src=\"../../assets/highlight.js\" defer></script>\n",
-"after": "</a></nav>\n<script src=\"assets/curso.js?v=7928ccf795\"></script>\n<script src=\"../../assets/casa.js\" defer></script>\n<script src=\"../../assets/offline.js\" defer></script>\n<script src=\"../../assets/highlight.js\" defer></script>\n"
-},
-{
-"before": "e incluindo o do vencimento. O dia em que o prazo é disparado (a publicação, a juntada do aviso de recebimento) não entra na conta: o primeiro dia contado é o dia útil seguinte. O dia do vencimento entra, e é nele que a parte ainda pode praticar o ato.</p><p>O § 1º do art. 224 trata de um tropeço comum. Se o dia do começo ou o do vencimento coincidir com dia em",
-"after": "e incluindo o dia do vencimento.</p>\n  <p>§ 1º Os dias do começo e do vencimento do prazo serão protraídos para o primeiro dia útil seguinte, se coincidirem com dia em"
-},
-{
-"before": "o expediente forense encerrou antes da hora normal ou começou depois, ou em que houve indisponibilidade da comunicação eletrônica, o prazo é protraído para o primeiro dia útil seguinte. Se o último dia do prazo coincidiu com uma indisponibilidade da comunicação eletrônica, o prazo vence no dia útil seguinte, e a parte que age nesse dia é tempestiva.</p><p>Dois exemplos ajudam a fixar a mecânica. Um prazo de cinco dias úteis que começa a ser contado numa segunda-feira tem o primeiro dia contado na própria segunda e o último na sexta, sem sábados nem domingos no meio. Se o prazo fosse de dez dias úteis, terminaria na sexta da semana seguinte. Uma conta em dias corridos dá resultado diferente nos dois casos, e é o erro mais comum em prova.</p></div></div>\n<section class=\"chapter\" aria-labelledby=\"c3\"><span class=\"num dif\" aria-hidden=\"true\">03</span><h2 id=\"c3\">O dia do começo depende do modo de comunicação</h2></section>\n<div class=\"longform\"><div><p>O prazo da parte, do procurador, da Advocacia",
-"after": "o expediente forense for encerrado antes ou iniciado depois da hora normal ou houver indisponibilidade da comunicação eletrônica.</p>\n  <p>§ 2º Considera-se como data de publicação o primeiro dia útil seguinte ao da disponibilização da informação no Diário da Justiça eletrônico.</p>\n  <p>§ 3º A contagem do prazo terá início no primeiro dia útil que seguir ao da publicação.</p>\n  </blockquote>\n</aside><section class=\"chapter\" aria-labelledby=\"c3\"><span class=\"num conc\" aria-hidden=\"true\">03</span><h2 id=\"c3\">Da disponibilização ao primeiro dia contado</h2></section> <div class=\"longform\"><div> <p>Agora, volte à frase da certidão. Ela diz que a Nota nº 1690/2015 foi disponibilizada no DJE em 21/05/2015, quinta-feira; em seguida, registra que se considera publicada no primeiro dia útil seguinte. Nesse registro, a publicação é 22/05, sexta-feira. A Lei 11.419/2006 define publicação no primeiro dia útil após a disponibilização e início do prazo no dia útil seguinte à publicação; assim, o primeiro dia contado é 25/05, segunda-feira. Disponibilização, publicação e primeiro dia contado são três marcos distintos. </p> <p>O Código de 2015 formula a distinção para a informação no Diário da Justiça eletrônico: considera publicada no primeiro dia útil depois da disponibilização, e a contagem começa no primeiro dia útil seguinte à publicação.  Para a certidão de maio de 2015, porém, o cálculo permanece ligado à lei então vigente; as regras atuais abaixo servem para identificar os eventos do CPC/2015, não para reger retroativamente aquele documento. </p> <p>Para as demais formas de comunicação, o CPC/2015 identifica eventos próprios como dia do começo do prazo. A tabela reúne os principais marcos do art. 231; ela não trata da validade nem da execução de cada modalidade. </p> <table> <thead><tr><th>Forma de comunicação</th><th>Evento indicado pelo art. 231</th></tr></thead> <tbody> <tr><td>Correio</td><td>Juntada do aviso de recebimento.</td></tr> <tr><td>Oficial de justiça</td><td>Juntada do mandado cumprido.</td></tr> <tr><td>Ato do escrivão ou chefe de secretaria</td><td>Data em que ocorre a citação ou intimação.</td></tr> <tr><td>Edital</td><td>Dia útil seguinte ao fim da dilação fixada.</td></tr> <tr><td>Meio eletrônico</td><td>Dia útil seguinte à consulta ou ao fim do prazo para consulta.</td></tr> <tr><td>Carta precatória, rogatória ou de ordem</td><td>Juntada do comunicado do art. 232 ou, se não houver, da carta cumprida nos autos de origem.</td></tr> <tr><td>Diário da Justiça impresso ou eletrônico</td><td>Data da publicação.</td></tr> <tr><td>Retirada dos autos em carga</td><td>Dia da carga.</td></tr> <tr><td>Citação eletrônica confirmada</td><td>Quinto dia útil após a confirmação prevista na mensagem.</td></tr> </tbody> </table> <p>O art. 230 situa o prazo da parte, de seu procurador, da Advocacia"
-},
-{
-"before": " I-a</title>\n<meta name=\"description\" content=\"Identifique o marco inicial, conte o prazo e determine quando o ato ainda pode ser praticado.\">\n<link rel=\"stylesheet\" href=\"assets/curso.css?v=32067c15c6\">\n<link rel=\"stylesheet\" href=\"../../assets/casa.css\">\n<style>.longform{max-width:1180px;margin:28px ",
-"after": " I-a</title>\n<meta name=\"description\" content=\"Identifique o marco inicial, conte o prazo e determine quando o ato ainda pode ser praticado.\">\n<link rel=\"stylesheet\" href=\"assets/curso.css?v=f2feb51e35\">\n<link rel=\"stylesheet\" href=\"../../assets/casa.css\">\n<style>.longform{max-width:1180px;margin:28px "
-},
-{
-"before": " 229</span></header><blockquote lang=\"pt-BR\"><p>===== Art. 229 =====</p><p>Art. 229. Os ",
-"after": " 229</span></header><blockquote lang=\"pt-BR\"><p>Art. 229. Os "
-},
-{
-"before": "\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Contagem dos prazos processuais · Processo Civil",
-"after": "\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Prazos e preclusão · Processo Civil"
-},
-{
-"before": "Aula 09 · prazos processuais</span><button class=\"theme-toggle\" type=\"button\" aria-pressed=\"false\" title=\"Alternar modo noite\"><span class=\"tt-track\" aria-hidden=\"true\"><span class=\"tt-knob\"></span></span>",
-"after": "Aula 09 · Prazos e preclusão</span><button class=\"theme-toggle\" type=\"button\" aria-pressed=\"false\" title=\"Alternar modo noite\"><span class=\"tt-track\" aria-hidden=\"true\"><span class=\"tt-knob\"></span></span>"
-},
-{
-"before": "2026/2</span></div>\n  <h1><span class=\"split\">Contagem dos</span><span class=\"split\">prazos processuais</span></h1>\n  <p class=\"deck\">Identifique ",
-"after": "2026/2</span></div>\n  <h1><span class=\"split\">Prazos e preclusão</span></h1>\n  <p class=\"deck\">Identifique "
-},
-{
-"before": " · Antes <b>Comunicação e forma do ato</b> · Depois <b>Contestação</b></p>\n  <!-- A07_42_HERO_START --><figure class=\"hero-art inst\" data-does=\"contar · marcar disponibilização, publicação e os cinco dias até o vencimento · qual data inicia a contagem do prazo?\"><svg id=\"pci-a07-count\" data-family=\"figure.calendar\" class=\"fig inst-step\" viewBox=\"0 0 648 388\" role=\"button\" tabindex=\"0\" aria-label=\"Calendário de maio de 2015. Pressione para contar: disponibilizada em 21/05, publicada em 22/05, cinco dias a partir de 25/05, vencimento em 29/05.\" data-steps=\"7\">",
-"after": " · Antes <b>Aula 08 · Atos processuais, processo eletrônico e cooperação</b> · Depois <b>Aula 10 · Resposta do réu e contestação</b></p>\n  <!-- A07_42_HERO_START --><figure class=\"hero-art inst\" data-does=\"contar · marcar disponibilização, publicação e os cinco dias até o vencimento · qual data inicia a contagem do prazo?\"><svg id=\"pci-a07-count\" data-family=\"figure.calendar\" class=\"fig inst-step\" viewBox=\"0 0 648 388\" role=\"button\" tabindex=\"0\" aria-label=\"Calendário de maio de 2015. Pressione para contar: disponibilizada em 21/05, publicada em 22/05, cinco dias a partir de 25/05, vencimento em 29/05.\" data-steps=\"7\">"
-},
-{
-"before": "← Aula 08</span>O ato entre juízos</a><a href=\"aula-08.html\" style=\"text-align:right\"><span>Aula 10 →</span>A defesa na contestação</a></nav>\n<script src=\"assets/curso.js?v=7928ccf795\">",
-"after": "← Aula 08</span>Atos processuais, processo eletrônico e cooperação</a><a href=\"aula-08.html\" style=\"text-align:right\"><span>Aula 10 →</span>Resposta do réu e contestação</a></nav>\n<script src=\"assets/curso.js?v=7928ccf795\">"
+"before": "uma data de janeiro que o calendário",
+"after": "uma data de fevereiro que o calendário"
 }
 ]

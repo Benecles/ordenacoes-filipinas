@@ -1,0 +1,18 @@
+[
+{
+"before": "\n  <div class=\"reading\">\n    <p class=\"lede\" data-claim=\"17\">A Independência alterou a estrutura em",
+"after": "\n  <div class=\"reading\">\n    <p class=\"lede\" data-claim=\"17\">A vinda da Corte, a Independência e a criação dos cursos jurídicos alteraram a estrutura em"
+},
+{
+"before": "lei operava. A instalação da Casa de Suplicação no Rio e a criação das faculdades de direito ofereceram instituições próprias",
+"after": "lei operava. A Casa da Suplicação instalada no Rio desde 1808 e as faculdades de direito criadas em 1827 ofereceram instituições próprias"
+},
+{
+"before": " combinação política</span> Na primeira Constituinte brasileira, o Marquês de Caravelas foi relator do projeto que desembocaria na Constituição de 1824.",
+"after": " combinação política</span> Após a dissolução da Constituinte de 1823, Carneiro de Campos, futuro Marquês de Caravelas, foi o principal redator, no Conselho de Estado, do projeto que se tornou a Constituição de 1824."
+},
+{
+"before": "medievais como Acúrsio e Bártolo, e à opinião",
+"after": "medievais como Acúrsio (a Glosa) e Bártolo (os comentários), e à opinião"
+}
+]
