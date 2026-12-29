@@ -16,7 +16,7 @@ CSS = """.dg{margin:0}
 .dg .halo{paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
 .dg .stop{fill:var(--paper);stroke:var(--ink);stroke-width:1.8}
 .dg .p2 .stop{fill:var(--ink)}
-.dg .sn{fill:var(--ink)}
+.dg .sn,.dg .lb{fill:var(--ink)}
 .dg .p2 .sn{fill:var(--paper)}
 .dg .hit{fill:transparent}
 .dg a.hz{cursor:pointer;outline:none}
