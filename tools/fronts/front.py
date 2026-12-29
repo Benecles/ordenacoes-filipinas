@@ -607,7 +607,7 @@ def _topics(slug: str, href: str) -> list[str]:
     out = []
     for raw in re.findall(r"<h2\b[^>]*>(.*?)</h2>", page.read_text(encoding="utf-8"), re.S):
         text = re.sub(r"^\s*\d+\.\s*", "", html.unescape(re.sub(r"<[^>]+>", "", raw))).strip()
-        if text and not re.match(r"Quest(ão|ões) de (prova|revisão|simulado)", text, re.I):
+        if text and not re.match(r"Quest(ão|ões) de (prova|revisão|simulado)|(Nas provas|As decisões nas provas)$", text, re.I):
             out.append(text)
     return out
 

@@ -7,17 +7,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.reading_time import reading_minutes
 
-# C2 of work/pipeline/processo-civil-i/course-blueprint.md. Keeping this sequence
+# The course's 24-lesson order (six parts, overhaul of 28/12/2026). Keeping this sequence
 # in the blocking check makes the reader-facing study positions independent of
 # URL numbers and prevents page reordering from silently changing the register.
-PROCESSO_STUDY_ORDER = [
-    'aula-01.html', 'aula-02.html', 'aula-03.html', 'aula-04.html',
-    'aula-12.html', 'aula-05.html', 'aula-06-citacao.html', 'aula-06.html',
-    'aula-07.html', 'aula-08.html', 'aula-08-revelia.html', 'aula-09.html',
-    'aula-13.html', 'aula-10-estabilizacao.html', 'aula-10.html', 'aula-11.html',
-    'aula-11-merito.html', 'aula-14.html', 'aula-15.html', 'aula-16.html',
-    'aula-17.html', 'aula-18.html',
-]
+PROCESSO_STUDY_ORDER = [f'aula-{n}.html' for n in (
+    '01 01-pedidos 02 03 03-unitario 04 12 05 06 06-citacao 07 08 08-revelia 09 11 10 10-estabilizacao 14 15 16 17 18 19-documentos 19-audiencia'
+).split()]
 def txt(s): return ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', s)).split())
 bad = 0
 slugs = sys.argv[1:] or [Path(p).stem for p in sorted(glob.glob(os.path.join(os.path.dirname(__file__), 'data', '*.json')))

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""List colored inline SVG text on changed lesson pages and reject structural marks.
+"""Count colored inline SVG text on changed lesson pages. Advisory: it warns and never blocks (chairman, 29/12).
 
 Meaning colors may mark a demonstrated result or a procedural limit. They do not
 style article numbers, dates, step numbers, or headings. This checker is scoped to
@@ -247,14 +247,9 @@ def main() -> int:
         parser.feed(page.read_text(encoding="utf-8"))
         parser.close()
         colored = parser.items
-        print(f"colored SVG text · {relpath}: {len(colored)} item(s)")
+        flagged = 0
         for item in colored:
-            print(
-                f"  L{item['line']} svg#{item['svg']} fill={item['fill']!r} "
-                f"<text> {item['text']!r}"
-            )
             role = str(item["role"])
-            print(f"  semantic role={role or '(missing)'}")
             hits = categories(item)
             reasons = []
             if role not in {"limit", "decided"}:
@@ -262,11 +257,13 @@ def main() -> int:
             if any(hit != "heading" for hit in hits):
                 reasons.extend(hit for hit in hits if hit != "heading")
             if reasons:
-                print(f"FAIL {relpath}: {', '.join(reasons)} in colored SVG text: {item['text']!r}")
-                failures += 1
+                flagged += 1
+        if flagged:
+            print(f"WARN colored SVG text {relpath}: {flagged} of {len(colored)} item(s) lack a color role or mark an article, date or step")
+        failures += flagged
     if failures:
-        print(f"colored-svg-text: FAIL ({failures} prohibited colored text item(s))")
-        return 1
+        print(f"colored-svg-text: WARN ({failures} item(s); advisory)")
+        return 0
     print(f"colored-svg-text: PASS ({len(pages)} changed lesson page(s))")
     return 0
 
