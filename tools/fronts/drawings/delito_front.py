@@ -1,301 +1,195 @@
-#!/usr/bin/env python3
-"""Teoria do Delito front: the course as one sieve, "o crivo".
+"""Teoria do Delito front: one fact, four gates, each with its own way out. Run: python3 -m tools.fronts.drawings.delito_front"""
+import re
 
-  object   the fact runs left to right through four gates (conduta, tipicidade, ilicitude, culpabilidade). Each gate
-           can stop it: an orange drop under the gate says what the fact becomes there (no action, atypical, justified,
-           not culpable). What passes all four is a crime, and the line then splits into the people who answer for it
-           (autor, coautor, partícipe). Through tipicidade the line runs as two strands, objective (ink) and subjective
-           (blue), which meet again at the gate.
-  facts    each lesson stands on a stem at the gate it studies, in syllabus order; P1 | P2 is an orange cut where the
-           syllabus splits the exams (after Aula 07). Hover or focus lights the lesson and writes what it trains you to
-           do on the line below the drawing.
-  hand     ink hairlines, the line at 2px; blue for what qualifies the fact, orange only where it stops; no boxes.
-usage: delito_front.py   (rewrites the drawing in tools/fronts/data/teoria-do-delito.json; then run front.py)
+from tools.fronts.drawings.diagrama import Diagram, KEY
+
+INK, BLUE, RED, SOFT = "var(--ink)", "var(--dif)", "var(--conc)", "var(--ink-2)"
+g = Diagram("teoria-do-delito", p2_from=11)     # P1: positions 1-10 (Aulas 01-07), P2: the rest
+PAGE = {i + 1: (None if l.get("complementary") else l["label"].split()[-1]) for i, l in enumerate(g.lessons)}
+CSS = """.dg .sup .stop{stroke:var(--ink-2);stroke-width:1.4;stroke-dasharray:3 2.6}
+.dg .sup.p2 .stop{fill:var(--ink-2);stroke-dasharray:none}
+.dg .sup .lb{fill:var(--ink-2);font-style:italic}
 """
-import json
-import sys
-from pathlib import Path
-
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
-sys.path.insert(0, str(HERE))
-import front  # noqa: E402
-from contratos_front import t, esc, num, wrap  # noqa: E402  (one hand for every front)
-
-SLUG = 'teoria-do-delito'
-DATA = HERE.parent / 'data' / f'{SLUG}.json'
-SANS, SERIF, MONO = 'var(--sans)', 'var(--serif)', 'var(--mono)'
-
-SHORT = {1: 'Arquitetura do delito', 2: 'Conduta', 3: 'Tipicidade objetiva', 4: 'Dolo', 5: 'Erro de tipo',
-         6: 'Culpa e preterdolo', 7: 'Nexo causal', 8: 'Tentativa', 9: 'Antijuridicidade',
-         10: 'Limites das justificantes', 11: 'Culpabilidade', 12: 'Imputabilidade', 13: 'Exigibilidade',
-         14: 'Autoria e domínio do fato', 15: 'Participação'}
-OBJ, SUBJ = {3, 7, 8}, {4, 5, 6}          # which strand of the tipicidade stretch each lesson studies
-# gate: (name, exit, last lesson before it)
-GATES = [('CONDUTA', 'não há ação', 2), ('TIPICIDADE', 'fato atípico', 8),
-         ('ILICITUDE', 'fato justificado', 10), ('CULPABILIDADE', 'sem culpabilidade', 13)]
-CUT_AFTER = 7                              # P1 covers Aulas 01–07
-PEOPLE = [('autor', -34), ('coautor', 0), ('partícipe', 34)]
 
 
-def lesson_rows(data):
-    rows = []
-    for u in data['units']:
-        for l in u['lessons']:
-            if l.get('complementary'):
-                continue
-            n = len(rows) + 1
-            rows.append({'n': n, 'href': l['href'], 'title': l['title'], 'short': SHORT[n],
-                         'does': l['reg']['does'], 'min': front._minutes(SLUG, l['href']) or 50})
-    assert len(rows) == 15, len(rows)
-    return rows
+def aula(n, x, y, label="", side="r", fio="", **kw):
+    """The pen counts list positions; show the number the lesson page itself carries, and '+' for extra readings."""
+    g.aula(n, x, y, label, side, fio, **kw)
+    s = g.out[-1]
+    if PAGE[n]:
+        s = s.replace(f'>{n:02d}</text>', f'>{PAGE[n]}</text>').replace(f'data-n="{n:02d}"', f'data-n="{PAGE[n]}"').replace(f"Aula {n:02d}:", f"Aula {PAGE[n]}:")
+    else:
+        s = re.sub(r'class="hz( p2)?"', r'class="hz sup\1"', s).replace('r="12"', 'r="10"').replace(f'>{n:02d}</text>', '>+</text>')
+        s = s.replace(f'data-n="{n:02d}"', 'data-n="Leitura"').replace(f"Aula {n:02d}:", "Leitura complementar:")
+    g.out[-1] = s
 
 
-def aria(r):
-    return f'Aula {r["n"]:02d}: {r["title"]}. {r["does"]} {r["min"]} min de leitura.'
+# ---------------------------------------------------------------- desktop
+TY, NAO, ISENTO = 212, 564, 522
+GATES = [(200, 160, "Conduta", "há ação?", "f1"), (392, 236, "Tipicidade", "cabe no tipo?", "f2"),
+         (660, 176, "Antijuridicidade", "há permissão?", "f3"), (864, 188, "Culpabilidade", "cabe censura?", "f4")]
+
+# iter criminis: how far the act travelled
+g.line("M200 76H500", INK, 1.6, "iter", "2 6")
+g.line("M500 76H1052", BLUE, 3, "iter fato")
+for x in (200, 350, 900, 1052): g.line(f"M{x} 70V82", INK, 1.4, "iter")
+for x, t in ((275, "cogitação"), (425, "preparação"), (700, "execução"), (976, "consumação")):
+    g.text(x, 60, t, 13, "mono", INK, "middle")
+g.line("M500 48V100", RED, 3, "iter")
+g.text(512, 100, "tentativa pune daqui", 13, color=RED, italic=True)
+for x, a, b in ((704, "parou por causa alheia:", "tentativa, pena menor"), (848, "parou porque quis:", "só pelo já feito")):
+    g.line(f"M{x} 77V88", RED, 2.4, "iter"); g.port(x, 76, True, RED, 4.5)
+    g.text(x, 103, a, 12.5, color=RED, anchor="middle", italic=True)
+    g.text(x, 119, b, 13, anchor="middle")
+
+# the four categories, seen from criminal policy
+g.line("M200 158V148H524M724 148H1052V158", SOFT, 1.1)
+
+# the fact and who joins it
+g.line(f"M122 {TY}H200", BLUE, 4.5, "fato")
+g.line(f"M116 310H134Q160 310 160 284V{TY+22}Q160 {TY} 186 {TY}", BLUE, 2.4, "autor")
+g.line(f"M153 382H158Q182 382 182 358V{TY+14}Q182 {TY} 196 {TY}", INK, 1.8, "part", "5 4")
+g.text(57, 329, "e coautoria", 13, color=SOFT, italic=True)
+g.text(28, 409, "só com crime tentado", 12.5, color=RED, italic=True)
+g.text(22, 268, "quem concorre", 12.5, "mono", SOFT)
+
+# the thread between gates, and its arrival
+for a, b in ((360, 392), (628, 660), (836, 864), (1052, 1072)): g.line(f"M{a} {TY}H{b}", BLUE, 4.5, "fato")
+
+# gates
+for x, w, name, q, f in GATES:
+    g.box(x, 176, w, 268, INK, 1.8)
+    g.text(x + 14, TY + 1, name, 18, weight=600)
+    g.text(x + 14, TY + 21, q, 13.5, color=SOFT, italic=True)
+    g.port(x, TY, False, BLUE, 4.5); g.port(x + w, TY, True, BLUE, 4.5)
+
+# exits: red drops into the lanes that end without crime or without penalty
+for x, f in ((228, "f1"), (420, "f2"), (688, "f3")):
+    g.line(f"M{x} 444V{NAO-12}Q{x} {NAO} {x+12} {NAO}H1072", RED, 2.2, f"sai {f}")
+g.line(f"M892 444V{ISENTO-12}Q892 {ISENTO} 904 {ISENTO}H1072", RED, 2.2, "sai f4")
+g.arrow(1072, NAO, "r", RED, 2.2, "sai f1 f2 f3"); g.arrow(1072, ISENTO, "r", RED, 2.2, "sai f4")
+for x, f, rows in ((228, "f1", ("reflexo, força física,", "inconsciência")), (420, "f2", ("atípico: falta elemento,", "nexo, dolo ou culpa")),
+                   (688, "f3", ("justificado", "art. 23")), (892, "f4", ("inimputável,", "erro de proibição,", "coação moral, ordem"))):
+    for i, s in enumerate(rows): g.text(x + 11, 466 + 17 * i, s, 13.5, color=RED, italic=True, halo=True)
+# excess is not covered by the permission: it goes on
+g.line(f"M688 510H838Q850 510 850 498V{TY+8}", RED, 1.8, "excesso f3", "5 4"); g.arrow(850, TY + 6, "u", RED, 1.8, "excesso f3")
+g.text(769, 503, "o excesso segue", 13, color=RED, anchor="middle", italic=True, halo=True)
+
+# ends
+g.box(1072, 176, 106, 92, BLUE, 2.4); g.port(1072, TY, True, BLUE, 4.5)
+g.text(1125, TY + 6, "crime", 21, color=BLUE, anchor="middle", weight=600); g.text(1125, TY + 36, "pena", 16, anchor="middle")
+for y, a in ((ISENTO, "isento de pena"), (NAO, "não há crime")):
+    g.box(1072, y - 17, 106, 34, RED, 1.8); g.text(1125, y + 5, a, 13.5, color=RED, anchor="middle", weight=600)
+
+# lessons on what they teach
+aula(1, 40, TY, "o fato", fio="fato", size=20, weight=600)
+aula(19, 40, 310, "autoria", fio="autor fato", size=16)
+aula(20, 40, 382, "participação", fio="part fato", size=16)
+aula(11, 40, 76, "iter criminis", fio="iter fato", size=16)
+aula(4, 544, 148, "política criminal e método", fio="f1 f2 f3 f4 fato", size=14.5)
+aula(2, 222, 270, "modelos de ação", fio="f1 fato")
+aula(3, 222, 304, "teorias", fio="f1 fato", size=14.5)
+g.text(214, 340, "ação ou omissão", 13.5, color=SOFT, italic=True)
+aula(5, 416, 264, "tipo objetivo", fio="f2 fato")
+aula(10, 416, 294, "nexo e imputação", fio="f2 fato")
+aula(6, 416, 324, "dolo", fio="f2 fato")
+aula(7, 416, 354, "erro de tipo", fio="f2 fato")
+g.line("M416 366V382", BLUE, 2, "f2 fato", "3 3")
+g.text(433, 376, "evitável: resta culpa, se prevista", 12.5, color=BLUE, italic=True)
+aula(8, 416, 394, "culpa e preterdolo", fio="f2 fato")
+aula(9, 416, 424, "dever e omissão", fio="f2 fato", size=14.5)
+aula(12, 684, 270, "norma permissiva", fio="f3")
+g.text(674, 300, "defesa, necessidade,", 13, color=SOFT, italic=True)
+g.text(674, 317, "dever, direito", 13, color=SOFT, italic=True)
+aula(13, 684, 350, "limites, excesso", fio="f3 excesso")
+aula(14, 684, 386, "conflito social", fio="f3", size=14.5)
+aula(15, 888, 264, "reprovação", fio="f4 fato")
+aula(16, 888, 298, "imputabilidade", fio="f4")
+g.text(905, 320, "parcial: pena reduzida", 12.5, color=SOFT, italic=True)
+g.text(905, 346, "consciência do ilícito", 14.5)
+aula(17, 888, 376, "exigibilidade", fio="f4")
+aula(18, 888, 418, "pena necessária?", fio="f4 iter", size=14.5)
+desk = g.svg(1180, 586, "Diagrama do crime. O fato entra pela esquerda, acompanhado de autores e partícipes, e atravessa conduta, tipicidade, antijuridicidade e culpabilidade até crime e pena. De cada filtro sai uma linha vermelha para não há crime ou isento de pena. Acima, a régua do iter criminis mostra até onde o ato foi.")
+
+# ---------------------------------------------------------------- phone: the same thread runs downwards
+y = 0
 
 
-def it(n, inner, cls=''):
-    return f'<g class="it {cls}" data-n="{n}">{inner}</g>'
+def head(t, q="", color=INK, h=34):
+    global y
+    y += 22; top = y
+    g.box(10, top, 302, h, color, 1.8); g.text(22, top + 23, t, 17, weight=600)
+    if q: g.text(302, top + 22, q, 13, color=SOFT, anchor="end", italic=True)
+    y = top + h
+    return top
 
 
-def layout(step, gate_gap, x0):
-    """x of every lesson, every gate and the crime point."""
-    xs, gates, x = {}, [], x0
-    ends = {g[2]: g for g in GATES}
-    for n in range(1, 16):
-        xs[n] = x
-        if n in ends:
-            gates.append((x + gate_gap / 2, *ends[n]))
-            x += gate_gap
-            if n == 13:
-                crime = x + gate_gap * .45
-                x += gate_gap * 1.1
-        else:
-            x += step
-    return xs, gates, crime
+def row(n, t, fio="", x=34):
+    global y
+    y += 38
+    aula(n, x, y - 14, "", fio=fio, hit=(8, y - 33, 306, 38))
+    g.out[-1] = g.out[-1].replace("</a>", f'<text class="lb halo" x="74" y="{y-9}" style="font-family:var(--serif);font-size:16px">{t}</text></a>')
 
 
-def build_desktop(rows):
-    """The sieve itself: a funnel of four screens, the fact poured in at the top, what each screen holds back sliding
-    out to the right, and the crime falling from the spout into the people who answer for it."""
-    W, H = 1100, 590
-    TOP, BOT = 74, 404                       # rim and last screen
-    L0, R0, L1, R1 = 270, 830, 430, 670      # funnel walls at the rim and at the last screen
-    xl = lambda y: L0 + (L1 - L0) * (y - TOP) / (BOT - TOP)
-    xr = lambda y: R0 - (R0 - R1) * (y - TOP) / (BOT - TOP)
-    BANDS = [(TOP, 144), (144, 266), (266, 336), (336, BOT)]   # one band per screen, tipicidade the deepest
-    R = {r['n']: r for r in rows}
-    o, marks, hz = [], [], []
-    # the grains of the fact, poured in
-    grains = [(330, 30), (372, 50), (408, 22), (446, 44), (488, 28), (520, 56), (556, 36), (596, 20), (630, 48),
-              (668, 30), (704, 52), (742, 26), (770, 46), (452, 62), (612, 64)]
-    o.append(''.join(f'<circle class="grain" cx="{x}" cy="{y}" r="3"/>' for x, y in grains))
-    o.append(t(L0 - 24, 40, 'O FATO', 13, SANS, 700, 'end', 'var(--ink)', track=.12)
-             + t(L0 - 24, 62, 'o que aconteceu?', 16, SERIF, 400, 'end', 'var(--ink-2)', italic=True))
-    # the funnel walls and spout
-    o.append(f'<path class="wall" d="M{L0} {TOP}L{L1} {BOT}L{530} {BOT + 30}V{BOT + 40}M{R0} {TOP}L{R1} {BOT}L{570} {BOT + 30}V{BOT + 40}"/>')
-    o.append(f'<path class="rim" d="M{L0 - 14} {TOP}H{R0 + 14}"/>')
-    for k, ((y0, y1), (name, out, last)) in enumerate(zip(BANDS, GATES)):
-        first = GATES[k - 1][2] + 1 if k else 1
-        ns = ' '.join(f'{n:02d}' for n in range(first, last + 1))
-        a, b = xl(y1), xr(y1)
-        mesh = ''.join(f'M{num(x)} {y1}v6' for x in [a + 6 + 9 * i for i in range(int((b - a - 6) // 9))])
-        caught = ''.join(f'<circle class="grain held" cx="{num(b - 22 - 13 * i)}" cy="{y1 - 4}" r="3"/>' for i in range(3 - k // 2))
-        ex, ey = b + 92, y1 + 22
-        g = (f'<path class="screen" d="M{num(a)} {y1}H{num(b)}"/><path class="mesh" d="{mesh}"/>{caught}'
-             + t(xl((y0 + y1) / 2) - 26, (y0 + y1) / 2 + 5, name, 14, SANS, 700, 'end', 'var(--dif)', track=.12)
-             + f'<path class="exit" d="M{num(b + 4)} {y1 - 2}Q{num(b + 50)} {y1} {num(ex)} {ey}"/>'
-             f'<circle class="grain out" cx="{num(b + 46)}" cy="{y1 + 3}" r="3"/>'
-             + t(ex + 10, ey + 6, out, 17, SERIF, 400, 'start', 'var(--conc)', italic=True))
-        o.append(it(ns, g))
-    # tipicidade holds two halves: what happened outside, and what the agent knew and wanted
-    mid = 556
-    o.append(f'<path class="divide" d="M{mid} {BANDS[1][0] + 8}V{BANDS[1][1] - 6}"/>'
-             + t(mid - 12, BANDS[1][0] + 20, 'tipo objetivo', 14, SERIF, 400, 'end', 'var(--ink-2)', italic=True)
-             + t(mid + 12, BANDS[1][0] + 20, 'tipo subjetivo', 14, SERIF, 400, 'start', 'var(--dif)', italic=True))
-    # each lesson sits in the screen it studies
-    POS = {1: (314, 112), 2: (560, 112),
-           3: (374, 190), 7: (374, 218), 8: (374, 246),
-           4: (580, 190), 5: (580, 218), 6: (580, 246),
-           9: (414, 288), 10: (414, 316),
-           11: (434, 358), 12: (434, 386), 13: (574, 358)}
-    def mark(n, x, y, anchor='start', blue=False):
-        r = R[n]
-        nx = x + 16 if anchor == 'start' else x - 16
-        marks.append(it(f'{n:02d}', f'<circle class="mk{" subj" if blue else ""}" cx="{x}" cy="{y}" r="10.5"/>'
-                        + t(x, y + 4, f'{n:02d}', 10.5, MONO, 600, 'middle', 'var(--dif)' if blue else 'var(--ink)', cls='lab-n')
-                        + t(nx, y + 5, r['short'].lower() if n != 1 else 'arquitetura do delito', 16, SERIF, 400, anchor, 'var(--ink)', cls='lab-t'), 'tg'))
-        w = len(r['short']) * 8 + 30
-        hx = x - 14 if anchor == 'start' else x - w + 14
-        hz.append(f'<a class="hz" href="{r["href"]}" data-n="{n:02d}" aria-label="{esc(aria(r))}"><desc>Aula {n:02d} · {esc(r["title"])}</desc>'
-                  f'<rect class="hit" x="{num(hx)}" y="{y - 14}" width="{w}" height="28"/></a>')
-    for n, (x, y) in POS.items():
-        mark(n, x, y, blue=n in SUBJ)
-    # the crime falls from the spout, and splits into the people who answer for it
-    cy = BOT + 58
-    o.append(f'<path class="neck" d="M550 {BOT + 40}V{cy - 7}"/><circle class="crime" cx="550" cy="{cy}" r="7"/>'
-             + t(572, cy + 5, 'CRIME', 14, SANS, 700, 'start', 'var(--dif)', track=.14)
-             + t(640, cy + 5, 'típico, ilícito, culpável', 17, SERIF, 400, 'start', 'var(--ink-2)', italic=True))
-    fy = cy + 62
-    fan = []
-    for who, fx in (('autor', 470), ('coautor', 550), ('partícipe', 630)):
-        cls = 'line' + (' acc' if who == 'partícipe' else '')
-        fan.append(f'<path class="{cls}" d="M550 {cy + 7}C550 {cy + 34} {fx} {fy - 30} {fx} {fy}"/><circle class="person" cx="{fx}" cy="{fy}" r="4"/>'
-                   + t(fx, fy + 24, who, 17, SERIF, 400, 'middle', 'var(--ink)', italic=True))
-    o.append(it('14 15', ''.join(fan)))
-    mark(14, 420, fy - 26, 'end')
-    mark(15, 680, fy - 26)
-    o.append(t(W - 24, 40, 'P1 · aulas 01 a 07', 12, MONO, 500, 'end', 'var(--conc)')
-             + t(W - 24, 60, 'P2 · aulas 08 a 15', 12, MONO, 500, 'end', 'var(--conc)'))
-    does = []
-    for r in rows:
-        n = r['n']
-        does.append(f'<g class="does" data-n="{n:02d}" aria-hidden="true">'
-                    + t(24, H - 34, f'AULA {n:02d} · {r["title"]} · {r["min"]} MIN', 12, SANS, 700, 'start', 'var(--dif)', track=.06)
-                    + t(24, H - 10, r['does'], 16.5, SERIF, 400, 'start', 'var(--ink)', italic=True) + '</g>')
-    idle = ('<g class="idle" aria-hidden="true">' + t(24, H - 10, 'Nullum crimen, nulla poena sine praevia lege', 16.5, SERIF, 400, 'start', 'var(--ink-2)', italic=True)
-            + t(352, H - 10, 'CP, art. 1º', 11.5, MONO, 400, 'start', 'var(--ink-2)') + '</g>')
-    return (f'<svg class="crivo-svg" viewBox="0 0 {W} {H}" role="group" aria-label="O crivo: o fato cai por quatro telas, '
-            f'conduta, tipicidade, ilicitude e culpabilidade; cada tela pode retê-lo; o que passa por todas é crime e se reparte entre '
-            f'autor, coautor e partícipe. As quinze aulas ficam na tela que estudam.">'
-            + ''.join(o) + ''.join(marks) + idle + ''.join(does) + ''.join(hz) + '</svg>')
+def note(t, color=SOFT, step=24, fio=""):
+    global y
+    y += step; g.text(74, y - 7, t, 13.5, color=color, italic=True, halo=True)
 
 
-def build_phone(rows):
-    W, LX, TX = 360, 34, 64
-    o, y = [], 40
-    o.append(t(LX - 12, 22, 'O FATO', 11.5, SANS, 700, 'start', 'var(--ink)', track=.1)
-             + t(LX + 46, 22, 'o que aconteceu?', 14, SERIF, 400, 'start', 'var(--ink-2)', italic=True))
-    o.append(f'<circle class="dot" cx="{LX}" cy="{y}" r="4"/>')
-    seg_start, rows_svg = y, []
-    ends = {g[2]: g for g in GATES}
-    split = None
-    for r in rows[:13]:
-        n = r['n']
-        if n == 3:
-            split = y - 10
-        if n == CUT_AFTER + 1:
-            o.append(f'<path class="cut" d="M{LX - 14} {y - 4}L{LX + 14} {y - 16}"/>'
-                     + t(W - 4, y - 6, 'P1 | P2', 11.5, MONO, 600, 'end', 'var(--conc)'))
-            y += 14
-        y += 30
-        cx = LX + (-6 if n in OBJ else 6 if n in SUBJ else 0)
-        rows_svg.append(it(f'{n:02d}', f'<circle class="dot{" subj" if n in SUBJ else ""}" cx="{cx}" cy="{y - 5}" r="3"/>'
-                           f'<path class="stem" d="M{cx + 5} {y - 5}H{TX - 6}"/>'
-                           + t(TX, y - 12, f'AULA {n:02d}', 11, SANS, 700, 'start', 'var(--ink-2)', track=.1, cls='lab-n')
-                           + t(TX, y + 7, r['short'], 17, SERIF, 500, 'start', 'var(--ink)', cls='lab-t'), 'tg')
-                        + f'<a class="hz" href="{r["href"]}" data-n="{n:02d}" aria-label="{esc(aria(r))}">'
-                          f'<rect class="hit" x="0" y="{y - 30}" width="{W}" height="44"/></a>')
-        y += 14
-        if n in ends:
-            gname, out, _ = ends[n]
-            y += 22
-            if n == 8:
-                o.append(f'<path class="line" d="M{LX} {split}C{LX} {split + 14} {LX - 6} {split + 10} {LX - 6} {split + 24}V{y - 34}C{LX - 6} {y - 20} {LX} {y - 24} {LX} {y - 10}"/>'
-                         f'<path class="line subj" d="M{LX} {split}C{LX} {split + 14} {LX + 6} {split + 10} {LX + 6} {split + 24}V{y - 34}C{LX + 6} {y - 20} {LX} {y - 24} {LX} {y - 10}"/>')
-                o.append(f'<path class="line" d="M{LX} {seg_start}V{split}"/>')
-                o.append(t(W - 4, split + 112, 'tipo objetivo', 14, SERIF, 400, 'end', 'var(--ink)', italic=True)
-                         + t(W - 4, split + 130, 'tipo subjetivo', 14, SERIF, 400, 'end', 'var(--dif)', italic=True))
-            else:
-                o.append(f'<path class="line" d="M{LX} {seg_start}V{y}"/>')
-            o.append(f'<path class="gate" d="M{LX - 22} {y - 4}H{LX + 22}M{LX - 22} {y + 4}H{LX + 22}"/>'
-                     + t(TX, y + 4, gname, 11.5, SANS, 700, 'start', 'var(--dif)', track=.1)
-                     + t(TX + len(gname) * 9 + 14, y + 4, f'ou: {out}', 15, SERIF, 400, 'start', 'var(--conc)', italic=True))
-            seg_start = y
-            y += 6
-            if n == 3:
-                pass
-    # crime, then the two lessons on who answers for it, then the split into the people
-    y += 26
-    o.append(f'<path class="line" d="M{LX} {seg_start}V{y}"/><circle class="dot solid" cx="{LX}" cy="{y}" r="5"/>'
-             + t(TX, y + 5, 'CRIME', 12.5, SANS, 700, 'start', 'var(--dif)', track=.14)
-             + t(TX + 62, y + 5, 'típico, ilícito, culpável', 14, SERIF, 400, 'start', 'var(--ink-2)', italic=True))
-    seg_start = y
-    y += 6
-    for r in rows[13:]:
-        n = r['n']
-        y += 44
-        rows_svg.append(it(f'{n:02d}', f'<circle class="dot" cx="{LX}" cy="{y - 5}" r="3"/><path class="stem" d="M{LX + 5} {y - 5}H{TX - 6}"/>'
-                           + t(TX, y - 12, f'AULA {n:02d}', 11, SANS, 700, 'start', 'var(--ink-2)', track=.1, cls='lab-n')
-                           + t(TX, y + 7, r['short'], 17, SERIF, 500, 'start', 'var(--ink)', cls='lab-t'), 'tg')
-                        + f'<a class="hz" href="{r["href"]}" data-n="{n:02d}" aria-label="{esc(aria(r))}">'
-                          f'<rect class="hit" x="0" y="{y - 30}" width="{W}" height="44"/></a>')
-    y += 16
-    o.append(f'<path class="line" d="M{LX} {seg_start}V{y}"/>')
-    end_y = y + 70
-    fan = []
-    for who, ex in (('autor', LX), ('coautor', 170), ('partícipe', 300)):
-        cls = 'line' + (' acc' if who == 'partícipe' else '')
-        fan.append(f'<path class="{cls}" d="M{LX} {y}C{LX} {y + 40} {ex} {end_y - 40} {ex} {end_y}"/>'
-                   f'<circle class="dot" cx="{ex}" cy="{end_y}" r="3"/>'
-                   + t(ex, end_y + 22, who, 15, SERIF, 400, 'middle' if ex != LX else 'start', 'var(--ink)', italic=True))
-    o.append(it('14 15', ''.join(fan)))
-    H = end_y + 34
-    return (f'<svg class="crivo-svg" viewBox="0 0 {W} {H}" role="group" aria-label="O crivo: o fato desce por quatro filtros; o que passa por todos é crime.">'
-            + ''.join(o) + ''.join(rows_svg) + '</svg>')
+def out(rows, lane, fio):
+    """A red exit leaving the thread at this height, towards its lane."""
+    global y
+    y += 14; top = y
+    g.line(f"M34 {top}H{lane-10}Q{lane} {top} {lane} {top+10}", RED, 2, fio)
+    g.port(34, top, True, RED, 4)
+    for s in rows:
+        y += 19; g.text(74, y, s, 13.5, color=RED, italic=True, halo=True)
+    y += 4
+    return top
 
 
-CSS = """
-.crivo-svg { display: block; width: 100%; height: auto; overflow: visible; }
-.crivo-fig { margin: 0; }
-.crivo-fig .line { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
-.crivo-fig .line.subj { stroke: var(--dif); }
-.crivo-fig .line.acc { stroke-dasharray: 2 5; }
-.crivo-fig .gate { fill: none; stroke: var(--ink); stroke-width: 1.3; }
-.crivo-fig .exit { fill: none; stroke: var(--conc); stroke-width: 1.4; stroke-dasharray: 3 3; }
-.crivo-fig .exit-tip, .crivo-fig .cut { fill: none; stroke: var(--conc); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.crivo-fig .stem { fill: none; stroke: var(--ink); stroke-width: 1; }
-.crivo-fig .dot { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
-.crivo-fig .dot.subj { stroke: var(--dif); }
-.crivo-fig .dot.solid { fill: var(--dif); stroke: var(--dif); }
-.crivo-fig .wall { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linejoin: round; }
-.crivo-fig .rim { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
-.crivo-fig .screen { fill: none; stroke: var(--ink); stroke-width: 1.4; }
-.crivo-fig .mesh { fill: none; stroke: var(--ink-2); stroke-width: 1; }
-.crivo-fig .divide { fill: none; stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 2 4; }
-.crivo-fig .grain { fill: var(--ink-2); }
-.crivo-fig .grain.held { fill: var(--ink); }
-.crivo-fig .grain.out { fill: var(--conc); }
-.crivo-fig .neck { fill: none; stroke: var(--dif); stroke-width: 2; }
-.crivo-fig .crime { fill: var(--dif); }
-.crivo-fig .person { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
-.crivo-fig .mk { fill: var(--paper); stroke: var(--ink); stroke-width: 1.3; }
-.crivo-fig .mk.subj { stroke: var(--dif); }
-.crivo-fig .hit { fill: transparent; }
-.crivo-fig a.hz { cursor: pointer; }
-.crivo-fig a.hz:focus { outline: none; }
-.crivo-fig a.hz:focus-visible .hit { stroke: var(--dif); stroke-width: 1.5; }
-.crivo-fig .it, .crivo-fig .does, .crivo-fig .idle { transition: opacity .16s ease; }
-.crivo-fig .does { opacity: 0; }
-.crivo-fig .lab-t, .crivo-fig .lab-n { transition: fill .16s ease; }
-.phone-fig .tg:hover .lab-t { fill: var(--dif); }
-@media (prefers-reduced-motion: reduce) { .crivo-fig * { transition: none !important; } }
-""" + ''.join(
-    (lambda S, n: (
-        f'{S} .it:not([data-n~="{n}"]){{opacity:.22}}\n'
-        f'{S} .tg[data-n="{n}"] .mk{{stroke-width:2.4}}\n'
-        f'{S} .tg[data-n="{n}"] .lab-t{{fill:var(--dif)}}\n'
-        f'{S} .tg[data-n="{n}"] .lab-n{{fill:var(--ink)}}\n'
-        f'{S} .does[data-n="{n}"]{{opacity:1}}\n'
-        f'{S} .idle{{opacity:0}}\n'))(f'.crivo-fig[data-on="{n:02d}"]', f'{n:02d}') for n in range(1, 16))
+thread_at = len(g.out)
+head("O fato", "", BLUE); fact_top = 22
+row(1, "arquitetura do delito", "fato")
+note("quem concorre", SOFT, 30)
+join_at = len(g.out)
+row(19, "autoria e coautoria", "autor", 54)
+row(20, "participação", "part", 54)
+join_end = y
+g.line(f"M54 {join_end-52}V{join_end-6}Q54 {join_end+14} 34 {join_end+14}", BLUE, 2, "autor part")
+g.out.insert(join_at, g.out.pop())
+y += 14
+head("Até onde o ato foi", "iter criminis")
+row(11, "tentativa e desistência", "iter")
+note("cogitação · preparação · execução · consumação", INK, 24)
+note("tentativa pune a partir da execução", RED, 22)
+row(4, "política criminal e método", "f1 f2 f3 f4")
+head("Conduta", "há ação?")
+row(2, "modelos de ação", "f1"); row(3, "teorias da conduta", "f1")
+e1 = out(("reflexo, força física, inconsciência",), 346, "sai f1")
+head("Tipicidade", "cabe no tipo?")
+row(5, "tipo objetivo", "f2"); row(6, "dolo", "f2"); row(7, "erro de tipo", "f2"); row(8, "culpa e preterdolo", "f2"); row(10, "nexo e imputação", "f2")
+row(9, "dever e omissão", "f2")
+note("erro evitável: resta culpa, se prevista", BLUE, 24)
+e2 = out(("atípico, ou erro inevitável",), 346, "sai f2")
+head("Antijuridicidade", "há permissão?")
+row(12, "normas de permissão", "f3"); row(13, "limites e excesso", "f3"); row(14, "conflito social", "f3")
+e3 = out(("justificado (art. 23); o excesso segue",), 346, "sai f3")
+head("Culpabilidade", "cabe censura?")
+row(15, "conceito e teorias", "f4"); row(16, "imputabilidade", "f4"); row(17, "exigibilidade", "f4"); row(18, "pena necessária?", "f4")
+e4 = out(("inimputável, erro de proibição,", "coação moral, ordem"), 328, "sai f4")
+crime = head("Crime e pena", "", BLUE)
+y = crime + 34 + 38
+end_top = y
+g.box(130, end_top, 116, 30, RED); g.text(188, end_top + 20, "isento de pena", 14, color=RED, anchor="middle", weight=600)
+g.box(258, end_top, 100, 30, RED); g.text(308, end_top + 20, "não há crime", 14, color=RED, anchor="middle", weight=600)
+tail, g.out = g.out, []
+g.line(f"M34 {fact_top+34}V{crime}", BLUE, 4, "fato")
+g.line(f"M346 {e1+10}V{end_top-2}", RED, 2, "sai"); g.arrow(346, end_top, "d", RED, 2, "sai")
+g.line(f"M328 {e4+10}V{end_top-24}Q328 {end_top-14} 318 {end_top-14}H198Q188 {end_top-14} 188 {end_top-4}V{end_top-2}", RED, 2, "sai f4")
+g.arrow(188, end_top, "d", RED, 2, "sai f4")
+g.out += tail
+phone = g.svg(360, end_top + 40, "O mesmo diagrama de cima para baixo: o fato desce pelos quatro filtros e as saídas vermelhas levam a isento de pena ou não há crime.")
 
-
-def main():
-    data = json.loads(DATA.read_text(encoding='utf-8'))
-    rows = lesson_rows(data)
-    desk = ('<figure id="crivo" class="crivo-fig" aria-label="Mapa do curso">' + build_desktop(rows) + '</figure>'
-            '<script>(function(){var f=document.getElementById("crivo");if(!f)return;'
-            'function on(n){if(n)f.setAttribute("data-on",n);else f.removeAttribute("data-on");}'
-            'function z(e){var a=e.target.closest&&e.target.closest("a.hz");return a?a.getAttribute("data-n"):"";}'
-            'f.addEventListener("pointerover",function(e){on(z(e));});f.addEventListener("pointerleave",function(){on("");});'
-            'f.addEventListener("focusin",function(e){on(z(e));});f.addEventListener("focusout",function(){on("");});})();</script>')
-    phone = '<figure class="crivo-fig phone-fig" aria-label="Mapa do curso">' + build_phone(rows) + '</figure>'
-    data['drawing'] = {'html': desk, 'phone_html': phone, 'css': CSS, 'map': True}
-    data.pop('index', None)          # the register stays below the drawing
-    DATA.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    print(f'Updated the sieve in {DATA.name}')
-
-
-if __name__ == '__main__':
-    main()
+g.save(desk, phone, "O fato entra pela esquerda e só vira crime se atravessar os quatro filtros; cada linha vermelha mostra por onde ele sai.",
+       KEY("P1 · aulas 01 a 07", "P2 · aulas 08 a 15"), CSS)
