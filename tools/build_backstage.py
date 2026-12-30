@@ -749,10 +749,14 @@ def build_stage_sources() -> str:
     body = f'''
 {stage_nav("stage-sources.html")}
 <section class="bp-hero">
-  <div class="bp-kicker"><span>Pipeline Stage 01 of 05 · Course.md &amp; Drive.md</span><strong>Zero silent gaps</strong></div>
+  <div class="bp-kicker"><span>Pipeline Stage 01 of 05 · Course.md &amp; Drive.md</span><strong>Mandatory Source Gate</strong></div>
   <h1>Sources &amp; Syllabus.</h1>
-  <p class="bp-dek">Before a single word of any lesson is written, we lock down the real UFRGS syllabus, locate every reading on disk or Drive, log exact edition differences honestly, and lock past exams away so writers never peek at answer keys.</p>
+  <p class="bp-dek">Before a single word of any lesson is planned or written, we lock down the real UFRGS syllabus, audit <strong>every Básica and Complementar</strong> entry against local disk and Google Drive, actively search Drive for auxiliary material, and hand Benecles the missing-books shopping list.</p>
 </section>
+
+<div class="bp-callout warn">
+  <strong>Hard Pre-Build Gate (updated 30/12):</strong> Never start <code>plan.py</code> or lesson building without first sending Benecles the full missing-books list. Missing syllabus or missing <em>Básica</em> reading = hard stop. For already-built courses, run the exact same check as a post-mortem.
+</div>
 
 <section class="bp-sec">
   <div class="bp-sec-head"><h2><span class="sn">01</span>Intake &amp; quarantine funnel</h2><span class="meta">Course.md · Drive.md</span></div>
@@ -763,12 +767,13 @@ def build_stage_sources() -> str:
 </section>
 
 <section class="bp-sec">
-  <div class="bp-sec-head"><h2><span class="sn">02</span>The four rules of Stage 01</h2><span class="meta">plain-English summary</span></div>
+  <div class="bp-sec-head"><h2><span class="sn">02</span>The five rules of Stage 01</h2><span class="meta">plain-English summary</span></div>
   <div class="bp-stage-cols">
-    <article class="bp-stage-box"><div class="tag-line">Search order</div><h3>Disk first, then Drive</h3><p>We always check local folders (<code>corpus/</code>, <code>materials/</code>, the 130 Skydive books) before touching Google Drive via <code>drive.py</code> (using the <code>felipe.chaves</code> account). Statutes always come from compiled Planalto texts.</p></article>
-    <article class="bp-stage-box"><div class="tag-line">Honesty rule</div><h3>Log edition mismatches upfront</h3><p>If our local PDF is older than the 2026/2 syllabus (for example, Venosa 17ª instead of 26ª, Pereira 18ª instead of 26ª, or Gomes 26ª instead of 28ª), we record that upfront and verify every rule against current compiled law.</p></article>
-    <article class="bp-stage-box"><div class="tag-line">Audit table</div><h3>Four explicit statuses</h3><p>Every item from the syllabus gets exactly one status: <strong>listed</strong>, <strong>on disk</strong>, <strong>missing</strong>, or <strong>unreadable scan</strong>. Live writing stops if a primary required book is missing without approval.</p></article>
-    <article class="bp-stage-box"><div class="tag-line">Hard wall</div><h3>Exam quarantine</h3><p>Past P1/P2 exams, gabaritos, and student review notes are tagged as exams and kept out of the reading pool so the Writer teaches the real law rather than reverse-engineering old questions.</p></article>
+    <article class="bp-stage-box"><div class="tag-line">Search order</div><h3>Disk first, then full Drive index</h3><p>Check local folders (<code>corpus/</code>, <code>materials/</code>, 130 Skydive books) first, then query <code>drive.py</code> (<code>felipe.chaves</code> account). Confirm key book drives (<code>CAAR</code>, <code>drive da mily</code>, <code>FACULDADE</code>, <code>Drive Tchecufrgs</code>) are not blind-spot <code>0 files</code> entries before concluding a book is missing.</p></article>
+    <article class="bp-stage-box"><div class="tag-line">Exploratory search</div><h3>Look beyond the syllabus list</h3><p>Because Drive folders are organized by semester or owner (not course), run exploratory <code>drive.py find</code> searches by professor name, course title, UFRGS semester folder, and USP cadernos to surface slides, notes, articles, and newer editions.</p></article>
+    <article class="bp-stage-box"><div class="tag-line">Honesty rule</div><h3>Log edition mismatches upfront</h3><p>Audit <strong>both</strong> <em>Básica</em> and <em>Complementar</em> entries. When a local PDF is older than the 2026/2 syllabus (e.g., Venosa 17ª vs. 26ª, Pereira 18ª vs. 26ª, Gomes 26ª vs. 28ª), log that mismatch and verify every rule against current compiled Planalto law.</p></article>
+    <article class="bp-stage-box"><div class="tag-line">Audit &amp; handoff</div><h3>Four explicit statuses + shopping list</h3><p>Every syllabus item gets one status: <strong>on disk/shelf</strong>, <strong>on Drive / Skydive</strong>, <strong>missing</strong>, or <strong>unreadable scan</strong>. Hand Benecles the missing-books shopping list before writing — never silently build from half a shelf.</p></article>
+    <article class="bp-stage-box"><div class="tag-line">Hard wall</div><h3>Exam quarantine</h3><p>Past P1/P2 exams, gabaritos, and student review notes are tagged as exams and kept out of the reading pool — while double-checking false positives (like <em>Carpes</em>'s book on <em>ônus da prova</em> in Processo Civil I) so real books aren't quarantined by mistake.</p></article>
   </div>
 </section>
 {stage_endnav("stage-sources.html")}
@@ -778,13 +783,13 @@ def build_stage_sources() -> str:
 
 def build_stage_shelf() -> str:
     shelf_rows = [
-        ("Teoria Geral dos Contratos", "Built (23 lessons)", "102 KB", "0 leaks", "ok", "Ready · Built"),
-        ("Metodologia Jurídica", "Existing shelf", "44 KB", "0 leaks", "ok", "Shelf ready"),
-        ("Processo Civil I", "Existing shelf", "229 KB", "0 leaks", "ok", "Shelf ready"),
-        ("Direito Constitucional I", "25-lesson plan", "443 KB", "0 leaks", "ok", "Ready (planned)"),
-        ("Controle de Constitucionalidade", "169 sources · 18,465 secs", "760 KB", "0 leaks", "ok", "Shelf ready"),
+        ("Teoria Geral dos Contratos", "23 built · 2/2 Básica (older eds.) · 3/12 Comp.", "102 KB", "0 leaks", "warn", "Post-mortem: 6 Comp. missing"),
+        ("Metodologia Jurídica", "15 built · 5/6 Básica · 5/5 Comp.", "44 KB", "0 leaks", "ok", "Missing Cirne Lima n.62"),
+        ("Processo Civil I", "24 built · Carpes mis-tagged exam", "229 KB", "0 leaks", "warn", "Fix Carpes quarantine"),
+        ("Direito Constitucional I", "25-lesson plan · 3/6 Básica readable", "443 KB", "0 leaks", "warn", "Canotilho/J.A. scans blocked"),
+        ("Controle de Constitucionalidade", "169 sources · 18,465 secs · 7/8 Básica", "760 KB", "0 leaks", "warn", "Trim TOC · 5 Comp. missing"),
         ("Direito Latino-americano", "92 sources · 3,791 secs", "258 KB", "0 leaks", "warn", "11 no-text scans"),
-        ("Teoria do Delito", "102 sources · 11,430 secs", "482 KB", "0 leaks", "alert", "Missing CP + 3 books"),
+        ("Teoria do Delito", "102 sources · 11,430 secs", "482 KB", "0 leaks", "alert", "Missing CP + 3 Básica"),
     ]
     rows_html = "".join(
         f'<tr><td><b>{E(name)}</b></td><td>{E(stats)}</td><td class="num">{E(toc)}</td>'
