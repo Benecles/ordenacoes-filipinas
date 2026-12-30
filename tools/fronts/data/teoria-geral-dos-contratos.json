@@ -144,8 +144,8 @@
   },
   {
    "label": "Unidade 05",
-   "title": "Classificações e garantias",
-   "desc": "Reúne os regimes que mudam o contrato conforme sua estrutura, seu risco, sua forma e as garantias contra vícios e evicção.",
+   "title": "Sinalagma, risco e garantias",
+   "desc": "Examina as exceções do sinalagma, a repartição do risco nos contratos aleatórios e as garantias contra vícios redibitórios e evicção.",
    "lessons": [
     {
      "href": "aula-10.html",
@@ -179,7 +179,14 @@
       "does": "Escolher a ação do adquirente e contar o prazo",
       "ask": "Que garantia tem quem recebe coisa defeituosa ou a perde para outro?"
      }
-    },
+    }
+   ]
+  },
+  {
+   "label": "Unidade 06",
+   "title": "Classificações dos contratos",
+   "desc": "Reúne os regimes que mudam o contrato conforme sua tipicidade, forma, modo de adesão e coligação com outros negócios.",
+   "lessons": [
     {
      "href": "aula-13.html",
      "label": "Aula 13",
@@ -205,7 +212,7 @@
    ]
   },
   {
-   "label": "Unidade 06",
+   "label": "Unidade 07",
    "title": "Interpretação",
    "desc": "Mostra como extrair o sentido juridicamente vinculante das cláusulas e como os tribunais aplicam os arts. 112 e 113.",
    "lessons": [
@@ -234,7 +241,7 @@
    ]
   },
   {
-   "label": "Unidade 07",
+   "label": "Unidade 08",
    "title": "Revisão",
    "desc": "Examina quando desequilíbrios de origem ou fatos supervenientes autorizam corrigir ou renegociar o programa contratual.",
    "lessons": [
@@ -274,7 +281,7 @@
    ]
   },
   {
-   "label": "Unidade 08",
+   "label": "Unidade 09",
    "title": "Cessão e extinção",
    "desc": "Acompanha a substituição de uma parte e os quatro caminhos de encerramento: distrato, denúncia, resolução e impossibilidade.",
    "lessons": [
