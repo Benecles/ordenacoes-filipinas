@@ -212,8 +212,9 @@ def main():
     repoint_cards()
     repoint_articles()
     retire_old()
-    for step in ('tools/fronts/drawings/contratos_front.py', 'tools/build_search.py', 'tools/offline_build.py'):
-        subprocess.run([sys.executable, step], cwd=ROOT, check=True)
+    stamp = "import sys; sys.path.insert(0, 'tools'); import assetver; assetver.run()"
+    for step in (['tools/fronts/drawings/contratos_front.py'], ['-c', stamp], ['tools/build_search.py'], ['tools/offline_build.py']):
+        subprocess.run([sys.executable, *step], cwd=ROOT, check=True, stdout=subprocess.DEVNULL if step[0] == '-c' else None)
     for w in sorted(set(warnings)):
         print('WARN', w)
 
