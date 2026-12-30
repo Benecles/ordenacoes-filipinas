@@ -213,15 +213,15 @@ def svg_timeline_5gens() -> str:
 
 def svg_pipeline() -> str:
     stages = [
-        ("01", "Sources", "Course.md · Drive.md", 108),
-        ("02", "Shelf & Plan", "shelf.py · plan.py", 324),
-        ("03", "Write & Quote", "writer.md · quote.py", 540),
-        ("04", "Draw", "artist.md · pen.py", 756),
-        ("05", "Verify & Ship", "reader · shot · CI", 972),
+        ("01", "Sources", "Course.md · Drive.md", 108, "stage-sources.html"),
+        ("02", "Shelf & Plan", "shelf.py · plan.py", 324, "stage-shelf.html"),
+        ("03", "Write & Quote", "writer.md · quote.py", 540, "stage-write.html"),
+        ("04", "Draw", "artist.md · pen.py", 756, "stage-draw.html"),
+        ("05", "Verify & Ship", "reader · shot · CI", 972, "stage-verify.html"),
     ]
     parts = [
-        '<svg viewBox="0 0 1080 230" role="img" aria-label="Five-stage lesson builder pipeline: Sources, Shelf and Plan, Write and Quote, Draw, Verify and Ship">',
-        '<title>Five-stage lesson builder pipeline</title>',
+        '<svg viewBox="0 0 1080 230" role="img" aria-label="Five-stage lesson builder pipeline: Sources, Shelf and Plan, Write and Quote, Draw, Verify and Ship. Click any stage to open its full blueprint.">',
+        '<title>Five-stage lesson builder pipeline (clickable)</title>',
         '<defs><marker id="bp-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#ffd84a"/></marker></defs>',
         '<line x1="168" y1="108" x2="254" y2="108" stroke="#ffd84a" stroke-width="2" marker-end="url(#bp-arr)"/>',
         '<line x1="384" y1="108" x2="470" y2="108" stroke="#ffd84a" stroke-width="2" marker-end="url(#bp-arr)"/>',
@@ -235,13 +235,15 @@ def svg_pipeline() -> str:
         '<rect x="26" y="10" width="164" height="24" fill="#0e284d" stroke="#ff6b5b" stroke-width="1.2"/>',
         '<text x="108" y="26" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#ff6b5b">EXAMS EXCLUDED</text>',
     ]
-    for num, label, sub, cx in stages:
+    for num, label, sub, cx, href in stages:
         parts.append(
-            f'<g><rect x="{cx-68}" y="62" width="136" height="92" fill="#1a4177" stroke="#f3f6fb" stroke-width="1.8"/>'
+            f'<a class="bp-pipe-link" href="{E(href)}" aria-label="Open Stage {num}: {E(label)} blueprint">'
+            f'<rect x="{cx-68}" y="62" width="136" height="92" fill="#1a4177" stroke="#f3f6fb" stroke-width="1.8"/>'
             f'<rect x="{cx-68}" y="62" width="136" height="24" fill="#0e284d" stroke="#f3f6fb" stroke-width="1.2"/>'
             f'<text x="{cx-58}" y="78" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#ffd84a">{num}</text>'
+            f'<text x="{cx+58}" y="78" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="#93add1">OPEN →</text>'
             f'<text x="{cx}" y="112" text-anchor="middle" font-family="Archivo, sans-serif" font-size="16" font-weight="700" fill="#f3f6fb">{E(label)}</text>'
-            f'<text x="{cx}" y="136" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#c9d6ea">{E(sub)}</text></g>'
+            f'<text x="{cx}" y="136" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#c9d6ea">{E(sub)}</text></a>'
         )
     parts.append("</svg>")
     return "".join(parts)
@@ -483,29 +485,519 @@ def build_index(courses: list[dict], all_pages: list[dict]) -> str:
     return shell("Backstage · Blueprint Board · Ordenações Filipinas", body, 1, script)
 
 
+STAGE_PAGES = [
+    ("01", "stage-sources.html", "Sources", "Sources & Syllabus", "Syllabus, local disks, Drive, statutes, and exam quarantine."),
+    ("02", "stage-shelf.html", "Shelf & Plan", "Shelf & Plan", "How books become clean indexed text, printed pages, and ordered lessons (0 tokens)."),
+    ("03", "stage-write.html", "Write & Quote", "Write & Quote", "One continuous writer session, exact quote splicing, and cache-safe retries."),
+    ("04", "stage-draw.html", "Draw", "Draw", "Dedicated Artist pass with connected heroes, alternating glosses, and house colors."),
+    ("05", "stage-verify.html", "Verify & Ship", "Verify & Ship", "Blind reader screenshots, WebKit geometry checks, CI, and human sign-off."),
+]
+
+
+def stage_nav(active_file: str) -> str:
+    links = [f'<a class="bp-stage-back" href="system.html">← System overview</a>']
+    for num, href, short, _full, _desc in STAGE_PAGES:
+        cur = ' aria-current="page"' if href == active_file else ""
+        links.append(f'<a href="{E(href)}"{cur}>{num} · {E(short)}</a>')
+    return f'<nav class="bp-stage-nav" aria-label="Pipeline stages">{"".join(links)}</nav>'
+
+
+def stage_endnav(active_file: str) -> str:
+    idx = next(i for i, row in enumerate(STAGE_PAGES) if row[1] == active_file)
+    prev_row = STAGE_PAGES[idx - 1] if idx > 0 else None
+    next_row = STAGE_PAGES[idx + 1] if idx + 1 < len(STAGE_PAGES) else None
+    prev_html = (
+        f'<a href="{E(prev_row[1])}"><span>← Stage {prev_row[0]}</span>{E(prev_row[3])}</a>'
+        if prev_row else '<a href="system.html"><span>Overview</span>← System blueprint</a>'
+    )
+    mid_html = '<a href="system.html"><span>All 5 stages</span>System blueprint</a>'
+    next_html = (
+        f'<a href="{E(next_row[1])}"><span>Stage {next_row[0]} →</span>{E(next_row[3])}</a>'
+        if next_row else '<a href="dictionary.html"><span>Next reference →</span>Design dictionary</a>'
+    )
+    return f'<nav class="bp-endnav" aria-label="Adjacent pipeline stages">{prev_html}{mid_html}{next_html}</nav>'
+
+
+def svg_stage_sources() -> str:
+    return (
+        '<svg viewBox="0 0 1080 264" role="img" aria-label="Source intake funnel from syllabus, disk, Drive, and statutes through the audit table into reading pool vs quarantined exam vault">'
+        '<title>Stage 01 — Sources &amp; Syllabus intake funnel</title>'
+        '<defs><marker id="bp-s1-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#ffd84a"/></marker></defs>'
+        # Left inputs
+        '<rect x="20" y="24" width="268" height="44" fill="#1a4177" stroke="#f3f6fb" stroke-width="1.5"/>'
+        '<text x="154" y="44" text-anchor="middle" font-family="Archivo, sans-serif" font-size="13.5" font-weight="700" fill="#f3f6fb">UFRGS Plano de Ensino</text>'
+        '<text x="154" y="60" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#c9d6ea">topics, order, required editions</text>'
+        '<rect x="20" y="84" width="268" height="44" fill="#1a4177" stroke="#f3f6fb" stroke-width="1.5"/>'
+        '<text x="154" y="104" text-anchor="middle" font-family="Archivo, sans-serif" font-size="13.5" font-weight="700" fill="#f3f6fb">Local Disk First</text>'
+        '<text x="154" y="120" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#c9d6ea">corpus/ · materials/ · 130 Skydive books</text>'
+        '<rect x="20" y="144" width="268" height="44" fill="#1a4177" stroke="#f3f6fb" stroke-width="1.5"/>'
+        '<text x="154" y="164" text-anchor="middle" font-family="Archivo, sans-serif" font-size="13.5" font-weight="700" fill="#f3f6fb">Google Drive (drive.py)</text>'
+        '<text x="154" y="180" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#c9d6ea">felipe.chaves · refresh when missing</text>'
+        '<rect x="20" y="204" width="268" height="44" fill="#1a4177" stroke="#f3f6fb" stroke-width="1.5"/>'
+        '<text x="154" y="224" text-anchor="middle" font-family="Archivo, sans-serif" font-size="13.5" font-weight="700" fill="#f3f6fb">Compiled Planalto Laws</text>'
+        '<text x="154" y="240" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#c9d6ea">CF/88 · CC/2002 · CDC · CPC/2015</text>'
+        # Arrows to audit table
+        '<line x1="288" y1="46" x2="352" y2="118" stroke="#ffd84a" stroke-width="1.6" marker-end="url(#bp-s1-arr)"/>'
+        '<line x1="288" y1="106" x2="352" y2="128" stroke="#ffd84a" stroke-width="1.6" marker-end="url(#bp-s1-arr)"/>'
+        '<line x1="288" y1="166" x2="352" y2="140" stroke="#ffd84a" stroke-width="1.6" marker-end="url(#bp-s1-arr)"/>'
+        '<line x1="288" y1="226" x2="352" y2="152" stroke="#ffd84a" stroke-width="1.6" marker-end="url(#bp-s1-arr)"/>'
+        # Middle Audit Gate
+        '<rect x="360" y="72" width="286" height="124" fill="#0e284d" stroke="#ffd84a" stroke-width="2"/>'
+        '<text x="503" y="98" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#ffd84a">4-COLUMN SOURCE AUDIT</text>'
+        '<line x1="378" y1="110" x2="628" y2="110" stroke="rgba(243,246,251,0.28)"/>'
+        '<text x="503" y="132" text-anchor="middle" font-family="Spectral, serif" font-size="14" fill="#f3f6fb">listed  |  on disk  |  missing  |  unreadable</text>'
+        '<text x="503" y="156" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#c9d6ea">edition mismatches logged honestly</text>'
+        '<text x="503" y="176" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#93add1">no writing while main reading is missing</text>'
+        # Fork arrows to outputs
+        '<line x1="646" y1="112" x2="748" y2="82" stroke="#5ce1e6" stroke-width="2" marker-end="url(#bp-s1-arr)"/>'
+        '<line x1="646" y1="158" x2="748" y2="192" stroke="#ff6b5b" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#bp-s1-arr)"/>'
+        # Right outputs
+        '<rect x="756" y="42" width="296" height="78" fill="#1a4177" stroke="#5ce1e6" stroke-width="2"/>'
+        '<text x="904" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#5ce1e6">ROLE: READING</text>'
+        '<text x="904" y="90" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15" font-weight="700" fill="#f3f6fb">Clean Reading Pool → Stage 02</text>'
+        '<text x="904" y="108" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#c9d6ea">books · slides · articles · statutes · cases</text>'
+        '<rect x="756" y="152" width="296" height="78" fill="#0e284d" stroke="#ff6b5b" stroke-width="2" stroke-dasharray="5 3"/>'
+        '<text x="904" y="178" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#ff6b5b">ROLE: EXAM (QUARANTINED)</text>'
+        '<text x="904" y="200" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15" font-weight="700" fill="#f3f6fb">Past Exams &amp; Answer Keys</text>'
+        '<text x="904" y="218" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#c9d6ea">hidden from Writer &amp; contents.txt forever</text>'
+        '</svg>'
+    )
+
+
+def svg_shelf_assembly() -> str:
+    steps = [
+        ("STEP 1", "Fingerprint & Dedup", "CRC32 (PDF text) · SHA1", "drops renamed copies", "#f3f6fb", 136),
+        ("STEP 2", "Exam Quarantine", "path & name filter", "tags role='exam'", "#ff6b5b", 398),
+        ("STEP 3", "Page Offset Vote", "header/footer numbers", "pdf_page - shift", "#ffd84a", 660),
+        ("STEP 4", "Split & Health Gate", "chapters · slides · arts", "<20 w/pg → blocked", "#5ce1e6", 922),
+    ]
+    out = [
+        '<svg viewBox="0 0 1080 232" role="img" aria-label="Four-step shelf.py assembly line: Fingerprint and deduplicate, Exam quarantine, Printed-page offset voting, and Section splitting with health gate">',
+        '<title>How shelf.py processes raw files (0 AI tokens)</title>',
+        '<defs><marker id="bp-sh-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#ffd84a"/></marker></defs>',
+        '<line x1="252" y1="104" x2="274" y2="104" stroke="#ffd84a" stroke-width="2" marker-end="url(#bp-sh-arr)"/>',
+        '<line x1="514" y1="104" x2="536" y2="104" stroke="#ffd84a" stroke-width="2" marker-end="url(#bp-sh-arr)"/>',
+        '<line x1="776" y1="104" x2="798" y2="104" stroke="#ffd84a" stroke-width="2" marker-end="url(#bp-sh-arr)"/>',
+    ]
+    for kicker, title, line1, line2, col, cx in steps:
+        out.append(
+            f'<rect x="{cx-116}" y="42" width="232" height="124" fill="#1a4177" stroke="{col}" stroke-width="1.8"/>'
+            f'<rect x="{cx-116}" y="42" width="232" height="28" fill="#0e284d" stroke="{col}" stroke-width="1.2"/>'
+            f'<text x="{cx}" y="60" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="{col}">{kicker}</text>'
+            f'<text x="{cx}" y="98" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15.5" font-weight="700" fill="#f3f6fb">{E(title)}</text>'
+            f'<text x="{cx}" y="124" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#c9d6ea">{E(line1)}</text>'
+            f'<text x="{cx}" y="144" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#93add1">{E(line2)}</text>'
+        )
+    out.append(
+        '<rect x="20" y="186" width="1040" height="32" fill="#0e284d" stroke="rgba(243,246,251,0.3)"/>'
+        '<text x="540" y="206" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#5ce1e6">100% deterministic Python (shelf.py) · 0 AI tokens spent · runs in seconds per course · reproducible from disk</text>'
+        '</svg>'
+    )
+    return "".join(out)
+
+
+def svg_shelf_files_to_plan() -> str:
+    return (
+        '<svg viewBox="0 0 1080 264" role="img" aria-label="Shelf files on disk (sources.json, sections.json, contents.txt, blocked.json) feeding one-call plan.py into plan/lessons.json and verified library orders">'
+        '<title>From shelf files on disk to lesson plan and verified orders</title>'
+        '<defs><marker id="bp-sf-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#ffd84a"/></marker></defs>'
+        # Left column: 4 shelf files
+        '<rect x="26" y="20" width="290" height="46" fill="#1a4177" stroke="#f3f6fb" stroke-width="1.5"/>'
+        '<text x="42" y="40" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#ffd84a">sources.json</text>'
+        '<text x="42" y="56" font-family="Spectral, serif" font-size="13" fill="#c9d6ea">registry · role · fingerprint · page_shift · health</text>'
+        '<rect x="26" y="78" width="290" height="46" fill="#1a4177" stroke="#f3f6fb" stroke-width="1.5"/>'
+        '<text x="42" y="98" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#ffd84a">sections.json</text>'
+        '<text x="42" y="114" font-family="Spectral, serif" font-size="13" fill="#c9d6ea">IDs S001..Snnn · titles · printed page ranges</text>'
+        '<rect x="26" y="136" width="290" height="46" fill="#1a4177" stroke="#5ce1e6" stroke-width="1.8"/>'
+        '<text x="42" y="156" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#5ce1e6">contents.txt</text>'
+        '<text x="42" y="172" font-family="Spectral, serif" font-size="13" fill="#c9d6ea">compact Table of Contents (fits one prompt)</text>'
+        '<rect x="26" y="194" width="290" height="46" fill="#0e284d" stroke="#ff6b5b" stroke-width="1.5" stroke-dasharray="4 3"/>'
+        '<text x="42" y="214" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#ff6b5b">blocked.json</text>'
+        '<text x="42" y="230" font-family="Spectral, serif" font-size="13" fill="#c9d6ea">image-only scans / garbled OCR awaiting fix</text>'
+        # Arrows into plan.py
+        '<line x1="316" y1="159" x2="412" y2="124" stroke="#5ce1e6" stroke-width="2" marker-end="url(#bp-sf-arr)"/>'
+        '<line x1="316" y1="43" x2="412" y2="96" stroke="#ffd84a" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#bp-sf-arr)"/>'
+        # Middle: plan.py
+        '<rect x="420" y="64" width="236" height="106" fill="#0e284d" stroke="#ffd84a" stroke-width="2"/>'
+        '<text x="538" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#ffd84a">1 AI CALL / COURSE</text>'
+        '<text x="538" y="116" text-anchor="middle" font-family="Archivo, sans-serif" font-size="18" font-weight="700" fill="#f3f6fb">plan.py</text>'
+        '<text x="538" y="138" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#c9d6ea">reads contents.txt + syllabus</text>'
+        '<text x="538" y="156" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#93add1">resumes cleanly from disk</text>'
+        # Arrow into plan/lessons.json
+        '<line x1="656" y1="117" x2="736" y2="90" stroke="#ffd84a" stroke-width="2" marker-end="url(#bp-sf-arr)"/>'
+        '<path d="M316 101 H356 V206 H736" fill="none" stroke="#5ce1e6" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#bp-sf-arr)"/>'
+        # Right top: plan/lessons.json
+        '<rect x="744" y="34" width="310" height="96" fill="#1a4177" stroke="#f3f6fb" stroke-width="1.8"/>'
+        '<text x="762" y="58" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#ffd84a">plan/lessons.json</text>'
+        '<text x="762" y="80" font-family="Spectral, serif" font-size="13.5" fill="#f3f6fb">• ordered lessons &amp; main questions</text>'
+        '<text x="762" y="99" font-family="Spectral, serif" font-size="13.5" fill="#f3f6fb">• explicit promises per lesson</text>'
+        '<text x="762" y="118" font-family="Spectral, serif" font-size="13.5" fill="#f3f6fb">• reading_map (primary + support IDs)</text>'
+        # Right bottom: verified library order
+        '<rect x="744" y="150" width="310" height="86" fill="#0e284d" stroke="#5ce1e6" stroke-width="1.8"/>'
+        '<text x="762" y="174" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#5ce1e6">VERIFIED LIBRARY ORDER (STAGE 03)</text>'
+        '<text x="762" y="196" font-family="Spectral, serif" font-size="13.5" fill="#f3f6fb">Writer requests (ID + exact title).</text>'
+        '<text x="762" y="216" font-family="Spectral, serif" font-size="13.5" fill="#c9d6ea">Mismatch is rejected — no wrong pages!</text>'
+        '</svg>'
+    )
+
+
+def svg_stage_write() -> str:
+    return (
+        '<svg viewBox="0 0 1080 232" role="img" aria-label="Continuous Writer session loop: read pinned prefix, order sections by ID and title, write prose with quote pointers, splice exact quotes with quote.py, and apply smart diff fixes">'
+        '<title>Stage 03 — Single-mind Writer &amp; Quote loop</title>'
+        '<defs><marker id="bp-w-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#ffd84a"/></marker></defs>'
+        '<rect x="28" y="42" width="184" height="106" fill="#1a4177" stroke="#5ce1e6" stroke-width="1.8"/>'
+        '<text x="120" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5ce1e6">1 · READ (CACHED)</text>'
+        '<text x="120" y="96" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15" font-weight="700" fill="#f3f6fb">Static prefix first</text>'
+        '<text x="120" y="118" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#c9d6ea">&lt;example&gt; + contents.txt</text>'
+        '<text x="120" y="134" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#93add1">before {core}</text>'
+
+        '<rect x="242" y="42" width="176" height="106" fill="#1a4177" stroke="#f3f6fb" stroke-width="1.6"/>'
+        '<text x="330" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#ffd84a">2 · ORDER</text>'
+        '<text x="330" y="96" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15" font-weight="700" fill="#f3f6fb">Extra sections</text>'
+        '<text x="330" y="118" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#c9d6ea">matched by ID + title</text>'
+        '<text x="330" y="134" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#93add1">printed pages kept</text>'
+
+        '<rect x="448" y="42" width="184" height="106" fill="#1a4177" stroke="#f3f6fb" stroke-width="1.6"/>'
+        '<text x="540" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#ffd84a">3 · WRITE</text>'
+        '<text x="540" y="96" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15" font-weight="700" fill="#f3f6fb">One full lesson</text>'
+        '<text x="540" y="118" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#c9d6ea">rule first · PT-BR</text>'
+        '<text x="540" y="134" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#93add1">quote pointers only</text>'
+
+        '<rect x="662" y="42" width="184" height="106" fill="#0e284d" stroke="#5ce1e6" stroke-width="1.8"/>'
+        '<text x="754" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5ce1e6">4 · QUOTE.PY</text>'
+        '<text x="754" y="96" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15" font-weight="700" fill="#f3f6fb">Exact splice</text>'
+        '<text x="754" y="118" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#c9d6ea">0 typed quotes</text>'
+        '<text x="754" y="134" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#93add1">garbled OCR rejected</text>'
+
+        '<rect x="876" y="42" width="176" height="106" fill="#1a4177" stroke="#ffd84a" stroke-width="1.6"/>'
+        '<text x="964" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#ffd84a">5 · FIX (&lt;diff&gt;)</text>'
+        '<text x="964" y="96" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15" font-weight="700" fill="#f3f6fb">Surgical edits</text>'
+        '<text x="964" y="118" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#c9d6ea">tools="" · text only</text>'
+        '<text x="964" y="134" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#93add1">voice cap ≤ 7%</text>'
+
+        '<line x1="212" y1="95" x2="236" y2="95" stroke="#ffd84a" stroke-width="2" marker-end="url(#bp-w-arr)"/>'
+        '<line x1="418" y1="95" x2="442" y2="95" stroke="#ffd84a" stroke-width="2" marker-end="url(#bp-w-arr)"/>'
+        '<line x1="632" y1="95" x2="656" y2="95" stroke="#ffd84a" stroke-width="2" marker-end="url(#bp-w-arr)"/>'
+        '<line x1="846" y1="95" x2="870" y2="95" stroke="#ffd84a" stroke-width="2" marker-end="url(#bp-w-arr)"/>'
+
+        '<rect x="28" y="176" width="1024" height="36" fill="#0e284d" stroke="rgba(243,246,251,0.3)"/>'
+        '<text x="540" y="198" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#ffd84a">JSONL rollback guard in mind.py: failed API / rate-limit retries never stack duplicate prompts into the session transcript</text>'
+        '</svg>'
+    )
+
+
+def svg_stage_draw() -> str:
+    return (
+        '<svg viewBox="0 0 1080 264" role="img" aria-label="Lesson drawing rhythm: full-width connected hero diagram at top, alternating 372px side glosses alongside prose, and 1084px wide diagrams breaking long sections">'
+        '<title>Stage 04 — Visual rhythm &amp; three figure formats</title>'
+        # Hero plate
+        '<rect x="36" y="20" width="1008" height="66" fill="#1a4177" stroke="#5ce1e6" stroke-width="2"/>'
+        '<text x="540" y="48" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15.5" font-weight="700" fill="#f3f6fb">CONNECTED HERO · 1084 × 400–460</text>'
+        '<text x="540" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5ce1e6">one connected system with stage brackets + ruled strip — never disconnected clip-art boxes</text>'
+        # Mid prose + side glosses
+        '<rect x="36" y="106" width="320" height="62" fill="#0e284d" stroke="#ffd84a" stroke-width="1.6"/>'
+        '<text x="196" y="132" text-anchor="middle" font-family="Archivo, sans-serif" font-size="13.5" font-weight="700" fill="#ffd84a">Side Gloss · 372w (left)</text>'
+        '<text x="196" y="150" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#c9d6ea">sits beside 2–4 paragraphs</text>'
+        '<rect x="376" y="106" width="328" height="62" fill="rgba(243,246,251,0.06)" stroke="rgba(243,246,251,0.35)" stroke-dasharray="4 3"/>'
+        '<text x="540" y="134" text-anchor="middle" font-family="Spectral, serif" font-size="14" fill="#c9d6ea">Prose column (20px Spectral)</text>'
+        '<text x="540" y="152" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#93add1">blue = rule · terracotta = stop/limit</text>'
+        '<rect x="724" y="106" width="320" height="62" fill="#0e284d" stroke="#ff6b5b" stroke-width="1.6"/>'
+        '<text x="884" y="132" text-anchor="middle" font-family="Archivo, sans-serif" font-size="13.5" font-weight="700" fill="#ff6b5b">Side Gloss · 372w (right)</text>'
+        '<text x="884" y="150" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#c9d6ea">alternates sides · ≥3 shapes/label</text>'
+        # Wide figure
+        '<rect x="36" y="188" width="1008" height="54" fill="#1a4177" stroke="#f3f6fb" stroke-width="1.6"/>'
+        '<text x="540" y="212" text-anchor="middle" font-family="Archivo, sans-serif" font-size="14.5" font-weight="700" fill="#f3f6fb">WIDE FIGURE · 1084w · breaks long stretches</text>'
+        '<text x="540" y="230" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#c9d6ea">target cadence: 1 drawing every 220–600 words · artist defects route to Artist (look-3), never Writer</text>'
+        '</svg>'
+    )
+
+
+def svg_stage_verify() -> str:
+    gates = [
+        ("GATE 1", "Blind Reader", "close-up PNGs + promises", "checks accuracy & flow", "#5ce1e6", 136),
+        ("GATE 2", "WebKit Geometry", "shot.swift · 1440 & 390", "overflow · overlap · font", "#ffd84a", 398),
+        ("GATE 3", "Site Checks", "offline_build + check_all.sh", "fronts · clocks · JS · packs", "#f3f6fb", 660),
+        ("GATE 4", "CI & Human Yes", "checks.yml + Benecles", "squash-merge to main", "#3fd47e", 922),
+    ]
+    out = [
+        '<svg viewBox="0 0 1080 226" role="img" aria-label="Four verification gates before publishing: Blind Reader, WebKit Geometry, Site Checks, and CI plus human approval">',
+        '<title>Stage 05 — Four gates before anything ships</title>',
+        '<defs><marker id="bp-v-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#ffd84a"/></marker></defs>',
+        '<line x1="252" y1="100" x2="274" y2="100" stroke="#ffd84a" stroke-width="2" marker-end="url(#bp-v-arr)"/>',
+        '<line x1="514" y1="100" x2="536" y2="100" stroke="#ffd84a" stroke-width="2" marker-end="url(#bp-v-arr)"/>',
+        '<line x1="776" y1="100" x2="798" y2="100" stroke="#ffd84a" stroke-width="2" marker-end="url(#bp-v-arr)"/>',
+    ]
+    for kicker, title, line1, line2, col, cx in gates:
+        out.append(
+            f'<rect x="{cx-116}" y="40" width="232" height="120" fill="#1a4177" stroke="{col}" stroke-width="1.8"/>'
+            f'<rect x="{cx-116}" y="40" width="232" height="26" fill="#0e284d" stroke="{col}" stroke-width="1.2"/>'
+            f'<text x="{cx}" y="57" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="{col}">{kicker}</text>'
+            f'<text x="{cx}" y="94" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15.5" font-weight="700" fill="#f3f6fb">{E(title)}</text>'
+            f'<text x="{cx}" y="118" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="#c9d6ea">{E(line1)}</text>'
+            f'<text x="{cx}" y="138" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="#93add1">{E(line2)}</text>'
+        )
+    out.append(
+        '<path d="M398 162 V196 H136 V166" fill="none" stroke="#ff6b5b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#bp-v-arr)"/>'
+        '<text x="540" y="200" font-family="IBM Plex Mono, monospace" font-size="11" fill="#ff6b5b">defects loop back to Writer (prose/facts) or Artist (look-3 drawings) until clean</text>'
+        '</svg>'
+    )
+    return "".join(out)
+
+
+def build_stage_sources() -> str:
+    body = f'''
+{stage_nav("stage-sources.html")}
+<section class="bp-hero">
+  <div class="bp-kicker"><span>Pipeline Stage 01 of 05 · Course.md &amp; Drive.md</span><strong>Zero silent gaps</strong></div>
+  <h1>Sources &amp; Syllabus.</h1>
+  <p class="bp-dek">Before a single word of any lesson is written, we lock down the real UFRGS syllabus, locate every reading on disk or Drive, log exact edition differences honestly, and lock past exams away so writers never peek at answer keys.</p>
+</section>
+
+<section class="bp-sec">
+  <div class="bp-sec-head"><h2><span class="sn">01</span>Intake &amp; quarantine funnel</h2><span class="meta">Course.md · Drive.md</span></div>
+  <figure class="bp-plate">
+    {svg_stage_sources()}
+    <figcaption>Every source enters through the 4-column audit table. Only clean readings proceed into the Shelf (Stage 02); past exams and answer keys stay quarantined forever.</figcaption>
+  </figure>
+</section>
+
+<section class="bp-sec">
+  <div class="bp-sec-head"><h2><span class="sn">02</span>The four rules of Stage 01</h2><span class="meta">plain-English summary</span></div>
+  <div class="bp-stage-cols">
+    <article class="bp-stage-box"><div class="tag-line">Search order</div><h3>Disk first, then Drive</h3><p>We always check local folders (<code>corpus/</code>, <code>materials/</code>, the 130 Skydive books) before touching Google Drive via <code>drive.py</code> (using the <code>felipe.chaves</code> account). Statutes always come from compiled Planalto texts.</p></article>
+    <article class="bp-stage-box"><div class="tag-line">Honesty rule</div><h3>Log edition mismatches upfront</h3><p>If our local PDF is older than the 2026/2 syllabus (for example, Venosa 17ª instead of 26ª, Pereira 18ª instead of 26ª, or Gomes 26ª instead of 28ª), we record that upfront and verify every rule against current compiled law.</p></article>
+    <article class="bp-stage-box"><div class="tag-line">Audit table</div><h3>Four explicit statuses</h3><p>Every item from the syllabus gets exactly one status: <strong>listed</strong>, <strong>on disk</strong>, <strong>missing</strong>, or <strong>unreadable scan</strong>. Live writing stops if a primary required book is missing without approval.</p></article>
+    <article class="bp-stage-box"><div class="tag-line">Hard wall</div><h3>Exam quarantine</h3><p>Past P1/P2 exams, gabaritos, and student review notes are tagged as exams and kept out of the reading pool so the Writer teaches the real law rather than reverse-engineering old questions.</p></article>
+  </div>
+</section>
+{stage_endnav("stage-sources.html")}
+'''
+    return shell("Stage 01 · Sources & Syllabus · Backstage", body, 1)
+
+
+def build_stage_shelf() -> str:
+    shelf_rows = [
+        ("Teoria Geral dos Contratos", "Built (23 lessons)", "102 KB", "0 leaks", "ok", "Ready · Built"),
+        ("Metodologia Jurídica", "Existing shelf", "44 KB", "0 leaks", "ok", "Shelf ready"),
+        ("Processo Civil I", "Existing shelf", "229 KB", "0 leaks", "ok", "Shelf ready"),
+        ("Direito Constitucional I", "25-lesson plan", "443 KB", "0 leaks", "ok", "Ready (planned)"),
+        ("Controle de Constitucionalidade", "169 sources · 18,465 secs", "760 KB", "0 leaks", "ok", "Shelf ready"),
+        ("Direito Latino-americano", "92 sources · 3,791 secs", "258 KB", "0 leaks", "warn", "11 no-text scans"),
+        ("Teoria do Delito", "102 sources · 11,430 secs", "482 KB", "0 leaks", "alert", "Missing CP + 3 books"),
+    ]
+    rows_html = "".join(
+        f'<tr><td><b>{E(name)}</b></td><td>{E(stats)}</td><td class="num">{E(toc)}</td>'
+        f'<td class="num ok">{E(leaks)}</td><td class="num"><span class="bp-pill {st}">{E(status)}</span></td></tr>'
+        for name, stats, toc, leaks, st, status in shelf_rows
+    )
+    body = f'''
+{stage_nav("stage-shelf.html")}
+<section class="bp-hero">
+  <div class="bp-kicker"><span>Pipeline Stage 02 of 05 · shelf.py &amp; plan.py</span><strong>0 AI tokens for the whole Shelf</strong></div>
+  <h1>How the Shelf &amp; Plan work.</h1>
+  <p class="bp-dek">Instead of dumping giant 700-page PDFs into an AI chat (expensive, slow, and prone to wrong page numbers), <strong>the Shelf</strong> turns a course's entire folder of books, slides, articles, and laws into a clean, numbered library card catalog — using plain Python and <strong>zero AI tokens</strong>.</p>
+</section>
+
+<div class="bp-callout">
+  <strong>In one sentence:</strong> Think of the Shelf as a librarian who checks every PDF, throws out duplicate copies, hides old exams in a locked drawer, figures out the <em>real printed book page numbers</em>, flags blurry scans, and hands the Writer a compact Table of Contents (<code>contents.txt</code>) plus exact section numbers to request.
+</div>
+
+<section class="bp-sec">
+  <div class="bp-sec-head"><h2><span class="sn">01</span>The 4-step shelf.py assembly line</h2><span class="meta">runs deterministically in seconds</span></div>
+  <figure class="bp-plate">
+    {svg_shelf_assembly()}
+    <figcaption>Every file in the course folder passes through four automated gates before it is allowed onto the Writer's desk.</figcaption>
+  </figure>
+  <div class="bp-stage-cols">
+    <article class="bp-stage-box">
+      <div class="tag-line">Step 1 · Deduplication</div>
+      <h3>Content fingerprinting (CRC32 &amp; SHA1)</h3>
+      <p>People download the same book twice under different names (<code>Venosa_final.pdf</code> and <code>Venosa(1).pdf</code>). <code>shelf.py</code> fingerprints PDFs by their extracted text (CRC32) and non-PDF files by SHA1, automatically keeping one canonical copy and dropping duplicates.</p>
+    </article>
+    <article class="bp-stage-box">
+      <div class="tag-line">Step 2 · Safety wall</div>
+      <h3>Exam quarantine</h3>
+      <p>Path and filename rules identify past exams, P1/P2 papers, gabaritos, and solved tests, tagging them <code>role: "exam"</code>. Anything tagged as an exam is excluded from <code>contents.txt</code> and cannot be ordered by writers during lesson drafting.</p>
+    </article>
+    <article class="bp-stage-box">
+      <div class="tag-line">Step 3 · Real page numbers</div>
+      <h3>Printed-page offset voting</h3>
+      <p>PDF page 42 is almost never book page 42 (because of covers, prefaces, and Roman numerals). <code>shelf.py</code> reads page headers and footers across the whole book and votes on the most common shift: <code>printed_page = pdf_page − shift</code>. That way every citation matches the physical book.</p>
+    </article>
+    <article class="bp-stage-box">
+      <div class="tag-line">Step 4 · Splitting &amp; health gate</div>
+      <h3>Catch blurry scans early</h3>
+      <p>Books split into chapters/sections, slide decks by deck, and statutes by article. If a PDF is just photos of pages or garbled OCR (fewer than <strong>20 readable words per page</strong>), it goes straight into <code>blocked.json</code> (<code>no-text</code> or <code>garbled</code>) instead of poisoning a lesson silently.</p>
+    </article>
+  </div>
+</section>
+
+<section class="bp-sec">
+  <div class="bp-sec-head"><h2><span class="sn">02</span>The 4 files on disk → 1-call Plan</h2><span class="meta">shelf/ → plan/lessons.json</span></div>
+  <figure class="bp-plate">
+    {svg_shelf_files_to_plan()}
+    <figcaption>After shelf.py writes four predictable JSON/text files, plan.py makes exactly ONE AI call per course to turn the syllabus + contents.txt into the complete lesson blueprint.</figcaption>
+  </figure>
+  <div class="bp-stage-cols">
+    <article class="bp-stage-box">
+      <div class="tag-line">The 4 shelf files</div>
+      <h3>What sits in <code>shelf/</code></h3>
+      <ul>
+        <li><strong><code>sources.json</code>:</strong> master list of every file, its role (<code>reading</code> vs <code>exam</code>), fingerprint, printed page shift, and health status.</li>
+        <li><strong><code>sections.json</code>:</strong> every slice of every source with an ID (<code>S001…</code>), exact title, printed page range, and word count.</li>
+        <li><strong><code>contents.txt</code>:</strong> the compact human-readable Table of Contents that fits comfortably inside a single prompt.</li>
+        <li><strong><code>blocked.json</code>:</strong> quarantined unreadable scans that need OCR or a better PDF copy.</li>
+      </ul>
+    </article>
+    <article class="bp-stage-box">
+      <div class="tag-line">Planning &amp; checkout</div>
+      <h3>One-call <code>plan.py</code> &amp; safe ordering</h3>
+      <ul>
+        <li><strong><code>plan.py</code> runs once per course:</strong> reads <code>contents.txt</code> + the syllabus and outputs <code>plan/lessons.json</code> (ordered lessons, main questions, explicit promises, and <code>reading_map</code>).</li>
+        <li><strong>ID + exact title checkout:</strong> when the Writer asks the library for an extra section in Stage 03, it must send <em>both</em> the section ID and the exact section title. If they don't match, the order is rejected — wrong pages can never sneak in silently.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="bp-sec">
+  <div class="bp-sec-head"><h2><span class="sn">03</span>All 7 courses — Shelf readiness snapshot (30/12)</h2><span class="meta">audit: all-7-shelves-readiness-agy</span></div>
+  <div class="bp-table-scroll">
+    <table class="bp-table">
+      <thead><tr>
+        <th scope="col">Course</th>
+        <th scope="col">Indexed scope</th>
+        <th scope="col">contents.txt</th>
+        <th scope="col">Exam leaks</th>
+        <th scope="col">Status</th>
+      </tr></thead>
+      <tbody>{rows_html}</tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">Snapshot baked into <code>tools/build_backstage.py</code> so GitHub Actions CI builds cleanly without local <code>~/website/machine/</code> folders.</p>
+</section>
+{stage_endnav("stage-shelf.html")}
+'''
+    return shell("Stage 02 · How the Shelf & Plan Work · Backstage", body, 1)
+
+
+def build_stage_write() -> str:
+    body = f'''
+{stage_nav("stage-write.html")}
+<section class="bp-hero">
+  <div class="bp-kicker"><span>Pipeline Stage 03 of 05 · write.py · writer.md · quote.py</span><strong>One mind, zero typed quotes</strong></div>
+  <h1>Write &amp; Quote.</h1>
+  <p class="bp-dek">Instead of 65 tiny disconnected AI calls arguing with each other, one continuous Writer session reads the real book sections, writes the full lesson in clear Portuguese, and leaves quotation markers for <code>quote.py</code> to fill verbatim from the Shelf.</p>
+</section>
+
+<section class="bp-sec">
+  <div class="bp-sec-head"><h2><span class="sn">01</span>The continuous Writer loop</h2><span class="meta">cache-safe static prefix</span></div>
+  <figure class="bp-plate">
+    {svg_stage_write()}
+    <figcaption>Static reference blocks (&lt;example&gt; + contents.txt) sit before changing per-lesson context so prompt caching stays warm across every turn.</figcaption>
+  </figure>
+</section>
+
+<section class="bp-sec">
+  <div class="bp-sec-head"><h2><span class="sn">02</span>Key safeguards in Stage 03</h2><span class="meta">quality &amp; cost discipline</span></div>
+  <div class="bp-stage-cols">
+    <article class="bp-stage-box"><div class="tag-line">Quotations</div><h3><code>quote.py</code> splices exact text</h3><p>Models are forbidden from typing direct quotations. They point to a section ID and phrase; <code>quote.py</code> pulls the exact characters from the Shelf and rejects garbled OCR spans automatically.</p></article>
+    <article class="bp-stage-box"><div class="tag-line">Voice</div><h3>≤ 7% author-report cap</h3><p>Code measures how often the lesson drifts into book-report prose ("Pereira says, Gomes says"). Today's legal rule comes first; history, debates, and exceptions follow clearly.</p></article>
+    <article class="bp-stage-box"><div class="tag-line">Efficiency</div><h3>Smart <code>&lt;diff&gt;</code> &amp; text-only fixes</h3><p>Writer fix turns run with <code>tools=""</code> and no redundant PNG attachments. Small edits pass a compact <code>&lt;diff&gt;</code> block instead of re-sending the entire lesson HTML when unchanged.</p></article>
+    <article class="bp-stage-box"><div class="tag-line">Reliability</div><h3>JSONL rollback on retries</h3><p>When a rate limit or API error interrupts a Claude call, <code>mind.py</code> rolls the session transcript back to its pre-call snapshot so failed prompts never stack up (preventing 800k-token blowups).</p></article>
+  </div>
+</section>
+{stage_endnav("stage-write.html")}
+'''
+    return shell("Stage 03 · Write & Quote · Backstage", body, 1)
+
+
+def build_stage_draw() -> str:
+    body = f'''
+{stage_nav("stage-draw.html")}
+<section class="bp-hero">
+  <div class="bp-kicker"><span>Pipeline Stage 04 of 05 · artist.md · pen.py</span><strong>Added 30/12</strong></div>
+  <h1>Draw (the Artist pass).</h1>
+  <p class="bp-dek">When the first Builder drafts came back with too few, too plain drawings, we gave drawing its own dedicated step. The Artist reads the finished lesson and builds real visual relations — aiming for <strong>one drawing every 220–600 words</strong>.</p>
+</section>
+
+<section class="bp-sec">
+  <div class="bp-sec-head"><h2><span class="sn">01</span>The three house figure formats</h2><span class="meta">artist.md · pen.py</span></div>
+  <figure class="bp-plate">
+    {svg_stage_draw()}
+    <figcaption>Every lesson pairs one connected Hero diagram with alternating side glosses and occasional wide breaks so the eye always sees the structure of the rule.</figcaption>
+  </figure>
+</section>
+
+<section class="bp-sec">
+  <div class="bp-sec-head"><h2><span class="sn">02</span>Drawing grammar &amp; defect routing</h2><span class="meta">strict separation of concerns</span></div>
+  <div class="bp-stage-cols">
+    <article class="bp-stage-box"><div class="tag-line">Craft rule</div><h3>Understandable without labels</h3><p>Every figure depicts one visual relation using real objects from the case — never text boxes joined by arrows or generic clip-art. Minimum <strong>3 shapes per label</strong>.</p></article>
+    <article class="bp-stage-box"><div class="tag-line">Color grammar</div><h3>Two meaningful colors only</h3><p>Ink carries structure. <strong>Blue (<code>DIF</code>)</strong> marks the rule, holding, or winning path. <strong>Terracotta (<code>CONC</code>)</strong> marks the stop, limit, exception, or risk. Everything else stays calm paper and ink.</p></article>
+    <article class="bp-stage-box"><div class="tag-line">Cadence</div><h3>220–600 words per figure</h3><p>Measured automatically across every live page in Backstage. Courses with fewer drawings surface yellow/red in the <a href="archive.html">Figure X-Ray</a> and course blueprint bar charts.</p></article>
+    <article class="bp-stage-box"><div class="tag-line">Routing</div><h3>Drawing fixes go to Artist</h3><p><code>_split_bad()</code> separates prose/fact issues from figure/geometry defects. Visual bugs route directly back to the Artist (<code>look-3</code>) without burning a Writer turn.</p></article>
+  </div>
+</section>
+{stage_endnav("stage-draw.html")}
+'''
+    return shell("Stage 04 · Draw · Backstage", body, 1)
+
+
+def build_stage_verify() -> str:
+    body = f'''
+{stage_nav("stage-verify.html")}
+<section class="bp-hero">
+  <div class="bp-kicker"><span>Pipeline Stage 05 of 05 · reader · shot.swift · check_all.sh</span><strong>Nothing ships unchecked</strong></div>
+  <h1>Verify &amp; Ship.</h1>
+  <p class="bp-dek">A lesson is only done after a fresh blind reader inspects rendered screenshots, real WebKit checks catch layout bugs on desktop and phone, site-wide checks verify every link and offline pack, and Benecles approves the merge.</p>
+</section>
+
+<section class="bp-sec">
+  <div class="bp-sec-head"><h2><span class="sn">01</span>The four gates before main</h2><span class="meta">zero silent regressions</span></div>
+  <figure class="bp-plate">
+    {svg_stage_verify()}
+    <figcaption>Each gate catches a different class of mistake: legal accuracy, pixel geometry, broken links/manifests, and final editorial sign-off.</figcaption>
+  </figure>
+</section>
+
+<section class="bp-sec">
+  <div class="bp-sec-head"><h2><span class="sn">02</span>What each gate inspects</h2><span class="meta">concrete checks</span></div>
+  <div class="bp-stage-cols">
+    <article class="bp-stage-box"><div class="tag-line">Gate 1 · Blind Reader</div><h3>Sees pixels + promises</h3><p>A fresh session inspects close-up figure PNGs (skipping redundant full-page captures), checks every promise from <code>plan/lessons.json</code>, verifies arithmetic and examples, and checks <code>contents.txt</code> for missed sections.</p></article>
+    <article class="bp-stage-box"><div class="tag-line">Gate 2 · WebKit Shot</div><h3>1440px &amp; 390px geometry</h3><p><code>shot.swift</code> renders real WebKit pages and flags horizontal overflow, clipped labels, overlapping text, broken SVG bounds, and unreadable tiny type on both laptop and phone widths.</p></article>
+    <article class="bp-stage-box"><div class="tag-line">Gate 3 · check_all.sh</div><h3>Whole-site integrity</h3><p>Runs <code>offline_build.py</code>, course front order &amp; reading-time clocks, anchor checks, figure floor checks, JS syntax (<code>node --check</code>), Backstage freshness, and offline download manifest verification.</p></article>
+    <article class="bp-stage-box"><div class="tag-line">Gate 4 · CI &amp; Merge</div><h3>Zero-Playwright GitHub CI</h3><p><code>.github/workflows/checks.yml</code> runs the exact same checks on every PR. <code>build_backstage.py</code> uses Python stdlib only, so GitHub Actions builds and verifies the entire Backstage in under 3 seconds.</p></article>
+  </div>
+</section>
+{stage_endnav("stage-verify.html")}
+'''
+    return shell("Stage 05 · Verify & Ship · Backstage", body, 1)
+
+
 def build_system() -> str:
     stages = [
-        ("01", "Sources & Syllabus", "Before a single sentence is written", "Course.md & Drive.md",
+        ("01", "Sources & Syllabus", "Before a single sentence is written", "Course.md & Drive.md", "stage-sources.html",
          "Every course starts with its current UFRGS plano de ensino and a source audit table: listed | on disk | missing | unreadable scan. Exam papers are strictly quarantined so writers never see exam keys.",
          ["Disk first (corpus/, materials/, 130 Skydive books), then Drive (felipe.chaves account via drive.py).",
           "Edition mismatches are recorded honestly before writing (e.g., Venosa 17ª vs. 26ª; Pereira 18ª vs. 26ª).",
           "No live writing starts while a main syllabus reading is missing without explicit approval."]),
-        ("02", "Shelf & Plan", "Clean text, printed pages, ordered promises", "shelf.py & plan.py",
-         "Every source becomes clean indexed text with section IDs, printed page numbers, and a single course contents list. One planning call turns the syllabus into ordered lessons with questions, promises, and main readings.",
-         ["Statute texts come from compiled Planalto files (CF/88, CC/2002, CDC, CPC/2015).",
-          "Every library order carries both ID and section title so wrong pages cannot be delivered silently.",
-          "plan.py is run once per course; subsequent stops resume cleanly from disk."]),
-        ("03", "Write & Quote", "One mind, own voice, zero typed quotes", "write.py · writer.md · quote.py",
+        ("02", "Shelf & Plan", "Clean text, printed pages, ordered promises", "shelf.py & plan.py", "stage-shelf.html",
+         "Every source becomes clean indexed text with section IDs, printed page numbers, and a single course contents list — at 0 AI tokens. One planning call turns the syllabus into ordered lessons with questions, promises, and main readings.",
+         ["CRC32/SHA1 deduplication drops renamed copies; exam papers get role='exam' and stay hidden.",
+          "Printed-page offset voting matches citations to the real physical book page, not the PDF index.",
+          "Every library order carries both ID and exact section title so wrong pages cannot sneak in silently."]),
+        ("03", "Write & Quote", "One mind, own voice, zero typed quotes", "write.py · writer.md · quote.py", "stage-write.html",
          "One continuous writer session reads its main reading and the course contents list, orders any extra sections it needs, and writes the full Portuguese lesson with quotation pointers instead of typed quotes.",
          ["quote.py inserts exact book text and rejects garbled OCR spans.",
           "Code measures author-report voice ('Pereira diz, Gomes diz'), capped at 7%.",
           "Today's rule comes first; history, critics, and exceptions follow clearly."]),
-        ("04", "Draw", "Dedicated Artist pass with real case objects", "artist.md · pen.py",
+        ("04", "Draw", "Dedicated Artist pass with real case objects", "artist.md · pen.py", "stage-draw.html",
          "Added 30/12 after Benecles noted fewer, plainer drawings in the first Builder drafts. A separate Artist pass sees the finished prose and draws one visual relation per hard passage — targeting 1 drawing every 220–600 words.",
          ["Hero (1084×400–460): one connected system with stage brackets and ruled strip — never side-by-side sketches.",
           "Small glosses (372 wide) alternate sides beside 2–4 paragraphs; wide figures (1084 wide) break long stretches.",
           "At least 3 shapes per label; blue (DIF) = rule/holding, terracotta (CONC) = stop/limit/exception."]),
-        ("05", "Verify & Ship", "Fresh reader, geometry, CI, human yes", "reader · shot.swift · check_all.sh",
+        ("05", "Verify & Ship", "Fresh reader, geometry, CI, human yes", "reader · shot.swift · check_all.sh", "stage-verify.html",
          "A fresh blind reader inspects rendered screenshots, promised points, examples, sums, and the library contents list. Geometry checks run at 1440px and 390px. Nothing goes live or merges without Benecles's explicit yes.",
          ["shot.swift captures real WebKit screenshots and flags horizontal overflow, tiny text, and overlaps.",
           "tools/offline_build.py + tools/check_all.sh validate fronts, anchors, JS syntax, and offline manifest.",
@@ -519,18 +1011,28 @@ def build_system() -> str:
         f'<div class="bp-panel" role="tabpanel" id="panel-{s[0]}" aria-labelledby="tab-{s[0]}"{" hidden" if i else ""}>'
         f'<p class="eyebrow" style="margin-bottom:6px;">{E(s[3])}</p>'
         f'<h3>{E(s[1])} — {E(s[2])}</h3>'
-        f'<p>{E(s[4])}</p>'
-        '<ul>' + "".join(f'<li>{E(b)}</li>' for b in s[5]) + '</ul></div>'
+        f'<p>{E(s[5])}</p>'
+        '<ul>' + "".join(f'<li>{E(b)}</li>' for b in s[6]) + '</ul>'
+        f'<div class="bp-actions" style="margin-top:14px;"><a class="bp-btn primary" href="{E(s[4])}">Open full Stage {s[0]} blueprint →</a></div></div>'
         for i, s in enumerate(stages)
+    )
+    stage_cards_html = "".join(
+        f'<a class="bp-stage-card" href="{E(href)}">'
+        f'<span class="num">STAGE {num}</span>'
+        f'<h3>{E(full)}</h3>'
+        f'<p>{E(desc)}</p>'
+        f'<span class="go">Open blueprint →</span></a>'
+        for num, href, _short, full, desc in STAGE_PAGES
     )
 
     body = f'''
 <section class="bp-hero">
   <div class="bp-kicker"><span>Backstage · System Blueprint</span><strong>30/12 Architecture</strong></div>
   <h1>How books become lessons.</h1>
-  <p class="bp-dek">The old Factory (65 calls, ~9–14M tokens per lesson, overlapping gates) is retired. This page replaces <code>workshop.html</code>, <code>line.html</code>, <code>planta.html</code>, and <code>surfaces.html</code> with one accurate blueprint of the 30/12 system.</p>
+  <p class="bp-dek">The old Factory (65 calls, ~9–14M tokens per lesson, overlapping gates) is retired. Click any of the five stages below to open its dedicated deep-dive blueprint — starting with how <a href="stage-shelf.html">the Shelf &amp; Plan</a> work at zero AI tokens.</p>
   <div class="bp-actions">
-    <a class="bp-btn primary" href="dictionary.html">Design dictionary →</a>
+    <a class="bp-btn primary" href="stage-shelf.html">How the Shelf works →</a>
+    <a class="bp-btn" href="dictionary.html">Design dictionary</a>
     <a class="bp-btn" href="index.html">← Blueprint board</a>
   </div>
 </section>
@@ -538,14 +1040,15 @@ def build_system() -> str:
 <section class="bp-sec">
   <div class="bp-sec-head">
     <h2><span class="sn">01</span>The 5-stage Builder pipeline</h2>
-    <span class="meta">select a stage to inspect</span>
+    <span class="meta">click any box or tab to inspect</span>
   </div>
   <figure class="bp-plate">
     {svg_pipeline()}
-    <figcaption>Every arrow is a real artifact on disk. Exam papers never cross into Stage 02–04. Reader + geometry findings loop back before anything ships.</figcaption>
+    <figcaption>Every box links directly to its full blueprint page. Exam papers never cross into Stage 02–04. Reader + geometry findings loop back before anything ships.</figcaption>
   </figure>
   <div class="bp-tabs" role="tablist" aria-label="Pipeline stages">{tabs_html}</div>
   {panels_html}
+  <div class="bp-stage-grid">{stage_cards_html}</div>
 </section>
 
 <section class="bp-sec">
@@ -1077,6 +1580,11 @@ def main() -> int:
     search_index = [
         {"title": "Blueprint Board", "kind": "page", "href": ""},
         {"title": "System · 30/12 Pipeline", "kind": "page", "href": "system.html"},
+        {"title": "Stage 01 · Sources & Syllabus", "kind": "stage", "href": "stage-sources.html"},
+        {"title": "Stage 02 · Shelf & Plan (how the shelf works)", "kind": "stage", "href": "stage-shelf.html"},
+        {"title": "Stage 03 · Write & Quote", "kind": "stage", "href": "stage-write.html"},
+        {"title": "Stage 04 · Draw (Artist pass)", "kind": "stage", "href": "stage-draw.html"},
+        {"title": "Stage 05 · Verify & Ship", "kind": "stage", "href": "stage-verify.html"},
         {"title": "Design Dictionary & House Rules", "kind": "page", "href": "dictionary.html"},
         {"title": "Live Figure X-Ray", "kind": "page", "href": "archive.html"},
         {"title": "Generations (1–5)", "kind": "page", "href": "generations.html"},
@@ -1166,6 +1674,11 @@ def main() -> int:
     # Core pages
     (bs / "index.html").write_text(build_index(courses_summary, all_pages), encoding="utf-8")
     (bs / "system.html").write_text(build_system(), encoding="utf-8")
+    (bs / "stage-sources.html").write_text(build_stage_sources(), encoding="utf-8")
+    (bs / "stage-shelf.html").write_text(build_stage_shelf(), encoding="utf-8")
+    (bs / "stage-write.html").write_text(build_stage_write(), encoding="utf-8")
+    (bs / "stage-draw.html").write_text(build_stage_draw(), encoding="utf-8")
+    (bs / "stage-verify.html").write_text(build_stage_verify(), encoding="utf-8")
     (bs / "dictionary.html").write_text(build_dictionary(root), encoding="utf-8")
     (bs / "archive.html").write_text(build_archive(all_figs, courses_summary), encoding="utf-8")
     (bs / "generations.html").write_text(build_generations(), encoding="utf-8")

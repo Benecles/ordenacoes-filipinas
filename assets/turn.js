@@ -27,15 +27,91 @@
   var BP = '#15386a';
   var turning = false;
 
-  // the sheet's other side: courses/<c>/<page> ↔ backstage/courses/<c>/<page>; the home ↔ the backstage's front door
-  function other() {
-    var p = path.replace(/index\.html$/, '');
+  // the sheet's other side: ordered fallback list so flipping back never lands on a 404.
+  // exact twin -> course front -> site home (or backstage home).
+  function candidates() {
     if (back) {
-      var m = p.slice(10).match(/^(?:courses\/)?((?:controle|direito|metodologia|processo|teoria)[^/]*\/.*)$/);
-      return base + (m ? 'courses/' + m[1] : '');
+      var rest = path.slice(10);
+      var cm = rest.match(/^(?:courses\/)?((?:controle|direito|metodologia|processo|teoria)[^/]*)\/(.*)$/)
+        || rest.match(/^courses\/([^/]+)\/(.*)$/);
+      if (cm) {
+        var slug = cm[1], sub = cm[2] || '';
+        if (!sub || sub === 'index.html') {
+          return [base + 'courses/' + slug + '/index.html', base + 'index.html'];
+        }
+        return [
+          base + 'courses/' + slug + '/' + sub,
+          base + 'courses/' + slug + '/index.html',
+          base + 'index.html'
+        ];
+      }
+      return [base + 'index.html'];
     }
-    var c = p.match(/^courses\/([^/]+\/)([^/]*)$/) || p.match(/^courses\/([^/]+\/)/);   // deeper sheets: the course's back
-    return base + (c ? 'backstage/courses/' + c[1] + (c[2] || '') : 'backstage/');
+    var fm = path.match(/^courses\/([^/]+)\/(.*)$/);
+    if (fm) {
+      var fslug = fm[1], fsub = fm[2] || '';
+      if (!fsub || fsub === 'index.html') {
+        return [base + 'backstage/courses/' + fslug + '/index.html', base + 'backstage/index.html'];
+      }
+      return [
+        base + 'backstage/courses/' + fslug + '/' + fsub,
+        base + 'backstage/courses/' + fslug + '/index.html',
+        base + 'backstage/index.html'
+      ];
+    }
+    return [base + 'backstage/index.html'];
+  }
+
+  var resolvedTarget = null;
+  var resolvePromise = null;
+
+  function headCheck(url) {
+    if (typeof fetch !== 'function') return Promise.resolve('offline');
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 650) : null;
+    return fetch(url, { method: 'HEAD', cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+      .then(function (res) {
+        if (timer) clearTimeout(timer);
+        if (res.ok || res.status === 405) return 'ok';
+        return 'miss';
+      })
+      .catch(function () {
+        if (timer) clearTimeout(timer);
+        return 'offline';
+      });
+  }
+
+  function applyResolvedHref(url) {
+    var nodes = document.querySelectorAll('.turn-corner, a[data-turn]');
+    for (var i = 0; i < nodes.length; i++) nodes[i].setAttribute('href', url);
+  }
+
+  function resolveTarget() {
+    if (resolvedTarget) return Promise.resolve(resolvedTarget);
+    if (resolvePromise) return resolvePromise;
+    var list = candidates();
+    if (list.length <= 1 || !/^https?:$/.test(location.protocol)) {
+      resolvedTarget = list[0];
+      resolvePromise = Promise.resolve(resolvedTarget);
+      return resolvePromise;
+    }
+    resolvePromise = (function tryAt(idx) {
+      if (idx >= list.length - 1) return Promise.resolve(list[list.length - 1]);
+      return headCheck(list[idx]).then(function (state) {
+        if (state === 'ok') return list[idx];
+        if (state === 'offline') return list[0];
+        return tryAt(idx + 1);
+      });
+    })(0).then(function (winner) {
+      resolvedTarget = winner;
+      applyResolvedHref(winner);
+      return winner;
+    });
+    return resolvePromise;
+  }
+
+  function other() {
+    return resolvedTarget || candidates()[0];
   }
 
   // the two halves of the motion, written only for the turn in progress
@@ -85,9 +161,8 @@
   // leaving for an ordinary link with an opt-in still present: no animation
   addEventListener('pageswap', function (e) { if (e.viewTransition && !turning) e.viewTransition.skipTransition(); });
 
-  function turn() {
-    if (turning) return; turning = true;
-    var to = other(), d = back ? 'up' : 'down';
+  function goTurn(to) {
+    var d = back ? 'up' : 'down';
     if (reduce) { location.href = to; return; }
     try { sessionStorage.setItem(KEY, d); } catch (e) {}
     if (crossDoc) { style('turn-vt', VT[d]); location.href = to; return; }
@@ -100,6 +175,12 @@
     } else {
       location.href = to;
     }
+  }
+
+  function turn() {
+    if (turning) return; turning = true;
+    if (resolvedTarget) { goTurn(resolvedTarget); return; }
+    resolveTarget().then(goTurn);
   }
   addEventListener('pageshow', function (e) {   // back-forward cache: come back as an untouched sheet
     if (!e.persisted) return; turning = false; root.classList.remove('turn-out');
@@ -153,7 +234,8 @@
     });
     document.body.appendChild(a);
   }
-  if (document.body) corner(); else addEventListener('DOMContentLoaded', corner);
+  if (document.body) { corner(); resolveTarget(); }
+  else addEventListener('DOMContentLoaded', function () { corner(); resolveTarget(); });
   // any link marked data-turn (the back's "↺ the front") plays the same turn
   addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-turn]');

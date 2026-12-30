@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="../assets/turn.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Stage 03 · Write &amp; Quote · Backstage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@500;600&display=swap">
+<link rel="stylesheet" href="bp.css">
+</head>
+<body>
+<main id="bp-main" class="bp-wrap">
+
+<nav class="bp-stage-nav" aria-label="Pipeline stages"><a class="bp-stage-back" href="system.html">← System overview</a><a href="stage-sources.html">01 · Sources</a><a href="stage-shelf.html">02 · Shelf &amp; Plan</a><a href="stage-write.html" aria-current="page">03 · Write &amp; Quote</a><a href="stage-draw.html">04 · Draw</a><a href="stage-verify.html">05 · Verify &amp; Ship</a></nav>
+<section class="bp-hero">
+  <div class="bp-kicker"><span>Pipeline Stage 03 of 05 · write.py · writer.md · quote.py</span><strong>One mind, zero typed quotes</strong></div>
+  <h1>Write &amp; Quote.</h1>
+  <p class="bp-dek">Instead of 65 tiny disconnected AI calls arguing with each other, one continuous Writer session reads the real book sections, writes the full lesson in clear Portuguese, and leaves quotation markers for <code>quote.py</code> to fill verbatim from the Shelf.</p>
+</section>
+
+<section class="bp-sec">
+  <div class="bp-sec-head"><h2><span class="sn">01</span>The continuous Writer loop</h2><span class="meta">cache-safe static prefix</span></div>
+  <figure class="bp-plate">
+    <svg viewBox="0 0 1080 232" role="img" aria-label="Continuous Writer session loop: read pinned prefix, order sections by ID and title, write prose with quote pointers, splice exact quotes with quote.py, and apply smart diff fixes"><title>Stage 03 — Single-mind Writer &amp; Quote loop</title><defs><marker id="bp-w-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#ffd84a"/></marker></defs><rect x="28" y="42" width="184" height="106" fill="#1a4177" stroke="#5ce1e6" stroke-width="1.8"/><text x="120" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5ce1e6">1 · READ (CACHED)</text><text x="120" y="96" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15" font-weight="700" fill="#f3f6fb">Static prefix first</text><text x="120" y="118" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#c9d6ea">&lt;example&gt; + contents.txt</text><text x="120" y="134" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#93add1">before {core}</text><rect x="242" y="42" width="176" height="106" fill="#1a4177" stroke="#f3f6fb" stroke-width="1.6"/><text x="330" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#ffd84a">2 · ORDER</text><text x="330" y="96" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15" font-weight="700" fill="#f3f6fb">Extra sections</text><text x="330" y="118" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#c9d6ea">matched by ID + title</text><text x="330" y="134" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#93add1">printed pages kept</text><rect x="448" y="42" width="184" height="106" fill="#1a4177" stroke="#f3f6fb" stroke-width="1.6"/><text x="540" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#ffd84a">3 · WRITE</text><text x="540" y="96" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15" font-weight="700" fill="#f3f6fb">One full lesson</text><text x="540" y="118" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#c9d6ea">rule first · PT-BR</text><text x="540" y="134" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#93add1">quote pointers only</text><rect x="662" y="42" width="184" height="106" fill="#0e284d" stroke="#5ce1e6" stroke-width="1.8"/><text x="754" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5ce1e6">4 · QUOTE.PY</text><text x="754" y="96" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15" font-weight="700" fill="#f3f6fb">Exact splice</text><text x="754" y="118" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#c9d6ea">0 typed quotes</text><text x="754" y="134" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#93add1">garbled OCR rejected</text><rect x="876" y="42" width="176" height="106" fill="#1a4177" stroke="#ffd84a" stroke-width="1.6"/><text x="964" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#ffd84a">5 · FIX (&lt;diff&gt;)</text><text x="964" y="96" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15" font-weight="700" fill="#f3f6fb">Surgical edits</text><text x="964" y="118" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#c9d6ea">tools="" · text only</text><text x="964" y="134" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#93add1">voice cap ≤ 7%</text><line x1="212" y1="95" x2="236" y2="95" stroke="#ffd84a" stroke-width="2" marker-end="url(#bp-w-arr)"/><line x1="418" y1="95" x2="442" y2="95" stroke="#ffd84a" stroke-width="2" marker-end="url(#bp-w-arr)"/><line x1="632" y1="95" x2="656" y2="95" stroke="#ffd84a" stroke-width="2" marker-end="url(#bp-w-arr)"/><line x1="846" y1="95" x2="870" y2="95" stroke="#ffd84a" stroke-width="2" marker-end="url(#bp-w-arr)"/><rect x="28" y="176" width="1024" height="36" fill="#0e284d" stroke="rgba(243,246,251,0.3)"/><text x="540" y="198" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#ffd84a">JSONL rollback guard in mind.py: failed API / rate-limit retries never stack duplicate prompts into the session transcript</text></svg>
+    <figcaption>Static reference blocks (&lt;example&gt; + contents.txt) sit before changing per-lesson context so prompt caching stays warm across every turn.</figcaption>
+  </figure>
+</section>
+
+<section class="bp-sec">
+  <div class="bp-sec-head"><h2><span class="sn">02</span>Key safeguards in Stage 03</h2><span class="meta">quality &amp; cost discipline</span></div>
+  <div class="bp-stage-cols">
+    <article class="bp-stage-box"><div class="tag-line">Quotations</div><h3><code>quote.py</code> splices exact text</h3><p>Models are forbidden from typing direct quotations. They point to a section ID and phrase; <code>quote.py</code> pulls the exact characters from the Shelf and rejects garbled OCR spans automatically.</p></article>
+    <article class="bp-stage-box"><div class="tag-line">Voice</div><h3>≤ 7% author-report cap</h3><p>Code measures how often the lesson drifts into book-report prose ("Pereira says, Gomes says"). Today's legal rule comes first; history, debates, and exceptions follow clearly.</p></article>
+    <article class="bp-stage-box"><div class="tag-line">Efficiency</div><h3>Smart <code>&lt;diff&gt;</code> &amp; text-only fixes</h3><p>Writer fix turns run with <code>tools=""</code> and no redundant PNG attachments. Small edits pass a compact <code>&lt;diff&gt;</code> block instead of re-sending the entire lesson HTML when unchanged.</p></article>
+    <article class="bp-stage-box"><div class="tag-line">Reliability</div><h3>JSONL rollback on retries</h3><p>When a rate limit or API error interrupts a Claude call, <code>mind.py</code> rolls the session transcript back to its pre-call snapshot so failed prompts never stack up (preventing 800k-token blowups).</p></article>
+  </div>
+</section>
+<nav class="bp-endnav" aria-label="Adjacent pipeline stages"><a href="stage-shelf.html"><span>← Stage 02</span>Shelf &amp; Plan</a><a href="system.html"><span>All 5 stages</span>System blueprint</a><a href="stage-draw.html"><span>Stage 04 →</span>Draw</a></nav>
+
+</main>
+
+<script src="../assets/offline.js" defer></script>
+<script src="bar.js"></script>
+<script src="../assets/highlight.js" defer></script>
+<script src="../assets/highlight-panel.js" defer></script>
+</body>
+</html>

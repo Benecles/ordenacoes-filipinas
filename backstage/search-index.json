@@ -10,6 +10,31 @@
   "href": "system.html"
  },
  {
+  "title": "Stage 01 · Sources & Syllabus",
+  "kind": "stage",
+  "href": "stage-sources.html"
+ },
+ {
+  "title": "Stage 02 · Shelf & Plan (how the shelf works)",
+  "kind": "stage",
+  "href": "stage-shelf.html"
+ },
+ {
+  "title": "Stage 03 · Write & Quote",
+  "kind": "stage",
+  "href": "stage-write.html"
+ },
+ {
+  "title": "Stage 04 · Draw (Artist pass)",
+  "kind": "stage",
+  "href": "stage-draw.html"
+ },
+ {
+  "title": "Stage 05 · Verify & Ship",
+  "kind": "stage",
+  "href": "stage-verify.html"
+ },
+ {
   "title": "Design Dictionary & House Rules",
   "kind": "page",
   "href": "dictionary.html"

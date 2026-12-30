@@ -12,13 +12,13 @@
   "css": "\n.vin { border: 0; box-shadow: none; margin: 0; }\n.vin-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--ink); margin: 10px 0 14px; }\n.vin-tabs button { font: 600 13.5px/1 var(--sans); color: var(--ink-2); background: none; border: 0; border-bottom: 3px solid transparent;\n  padding: 10px 16px 9px; margin-bottom: -1px; cursor: pointer; }\n.vin-tabs button:hover { color: var(--ink); }\n.vin-tabs button[aria-selected=\"true\"] { color: var(--ink); border-bottom-color: var(--dif); }\n.vin-tabs button:focus-visible { outline: 2px solid var(--dif); outline-offset: -2px; }\n.vin-stage { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 24vw, 380px); gap: clamp(24px, 2.6vw, 44px); align-items: start; }\n.vin-art > svg { display: block; width: 100%; max-width: max(700px, min(1100px, calc((100svh - 328px) * 2))); height: auto; margin-inline: auto; overflow: visible; }\n.vin-read { border-left: 1px solid var(--ink-2); padding-left: 24px; align-self: stretch; }\n.vin-svg .r-body { fill: var(--paper); stroke: var(--ink); stroke-width: 1.15; stroke-linejoin: round; }\n.vin-svg .r-sep { fill: none; stroke: var(--ink); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }\n.vin-svg .r-hatch { fill: none; stroke: var(--ink); stroke-width: .55; stroke-linecap: round; }\n.vin-svg .r-fibre { fill: none; stroke: var(--ink); stroke-width: .45; opacity: .55; }\n.vin-svg .rope.dif .r-body, .vin-svg .rope.dif .r-sep, .vin-svg .rope.dif .r-hatch, .vin-svg .rope.dif .r-fibre { stroke: var(--dif); }\n.vin-svg .r-hair { fill: none; stroke: var(--ink); stroke-width: .6; stroke-linecap: round; }\n.vin-svg .r-hair.conc { stroke: var(--conc); stroke-width: .8; }\n.vin-svg .r-hair.dif { stroke: var(--dif); }\n.vin-svg .r-whip { fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linecap: round; }\n.vin-svg .r-whip.dif { stroke: var(--dif); }\n.vin-svg .r-cap ellipse { fill: var(--paper-2); stroke: var(--ink); stroke-width: 1.1; }\n.vin-svg .r-cap circle { fill: none; stroke: var(--ink); stroke-width: .7; }\n.vin-svg .r-cap.conc ellipse, .vin-svg .r-cap.conc circle { stroke: var(--conc); }\n.vin-svg .tie-halo { fill: none; stroke: var(--paper); stroke-width: 4.8; }\n.vin-svg .tie { fill: none; stroke: var(--dif); stroke-width: 2.8; stroke-linecap: round; }\n.vin-svg .tie-light { fill: none; stroke: var(--paper); stroke-width: .6; stroke-dasharray: 4 3; }\n.vin-svg .tie-knot { fill: var(--dif); stroke: var(--paper); stroke-width: .7; }\n.vin-svg .r-hair.tie-end { stroke: var(--dif); }\n.vin-svg .thread { fill: none; stroke: var(--ink); stroke-width: 1.5; }\n.vin-svg .loop { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; }\n.vin-svg .weight .w-body, .vin-svg .weight .w-neck { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }\n.vin-svg .weight .w-hatch { fill: none; stroke: var(--ink); stroke-width: .65; }\n.vin-svg .weight .ring { fill: none; stroke: var(--ink); stroke-width: 1.8; }\n.vin-svg .weight.conc .w-body, .vin-svg .weight.conc .w-neck, .vin-svg .weight.conc .w-hatch, .vin-svg .weight.conc .ring { stroke: var(--conc); }\n.vin-svg .level { fill: none; stroke: var(--dif); stroke-width: 1; stroke-dasharray: 2 4; }\n.vin-svg .fix { fill: none; stroke: var(--dif); stroke-width: 1.4; }\n.vin-svg .fix-head, .vin-svg .pivot { fill: var(--dif); stroke: none; }\n.vin-svg .cut { fill: none; stroke: var(--conc); stroke-width: 1.2; }\n.vin-svg .fan { fill: none; stroke: var(--ink-2); stroke-width: .8; }\n.vin-svg .mark, .vin-svg .lead, .vin-svg .brace { fill: none; stroke: var(--ink-2); stroke-width: .8; }\n.vin-svg .mark { stroke-dasharray: 2 3; }\n.vin-svg .lb { font: italic 500 15.5px var(--serif); fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }\n.vin-svg .lb.conc { fill: var(--conc); }\n.vin-svg .lb.dif { fill: var(--dif); }\n.vin-svg .lb.strong { font-style: normal; font-weight: 700; }\n.vin-svg .st-hatch { stroke: var(--ink-2); stroke-width: .6; }\n.vin-svg .st-rule { fill: none; stroke: var(--ink-2); stroke-width: .8; }\n.vin-svg .st { font: 500 11.5px var(--mono); letter-spacing: .16em; fill: var(--ink-2); }\n.vin-svg .hot { cursor: pointer; outline: none; }\n.vin-svg .hot rect { fill: transparent; stroke: none; }\n.vin-svg .hot:hover .lb, .vin-svg .hot:focus-visible .lb, .vin-svg .hot.is-on .lb { text-decoration: underline; text-underline-offset: 4px; }\n.vin-svg .hot:focus-visible rect { stroke: var(--dif); stroke-width: 1.5; }\n.vin-svg g[data-g] { transition: opacity .25s; }\n.vin[data-view=\"acordo\"] .vin-art g[data-g]:not([data-g~=\"acordo\"]),\n.vin[data-view=\"partes\"] .vin-art g[data-g]:not([data-g=\"partes\"]):not([data-g=\"vinculo\"]),\n.vin[data-view=\"equilibrio\"] .vin-art g[data-g]:not([data-g=\"equilibrio\"]):not([data-g=\"vinculo\"]),\n.vin[data-view=\"fim\"] .vin-art g[data-g]:not([data-g=\"fim\"]) { opacity: .15; }\n.vin-view h2, .vin-one h2 { font: 500 clamp(21px, 1.7vw, 26px)/1.18 var(--serif); margin: 2px 0 10px; color: var(--ink); text-wrap: balance; }\n.vin-view p, .vin-one p { font: 15px/1.5 var(--serif); margin: 0 0 14px; color: var(--ink); }\n.vin-view ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }\n.vin-view li > * { display: block; position: relative; padding: 5px 0 5px 32px; border-bottom: 1px solid var(--rule);\n  font: 14px/1.3 var(--sans); color: var(--ink); text-decoration: none; }\n.vin-view li > [aria-disabled] { color: var(--ink-2); }\n.vin-view li > a:hover span { text-decoration: underline; text-underline-offset: 3px; }\n.vin-view li b { position: absolute; left: 0; font: 500 11.5px/1.6 var(--mono); color: var(--ink-2); }\n.vin-view[hidden], .vin-one[hidden] { display: none; }\n.vin-one .k { display: block; font: 500 11.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 8px; }\n.vin-phone { display: none; }\n.front-map .register .reg-does { font-family: var(--serif); }\n@media (max-width: 959px) and (orientation:portrait) {\n  .vin-tabs, .vin-stage { display: none; }\n  .vin-phone { display: block; list-style: none; margin: 0; padding: 0; }\n  .vin-phone li { border-top: 1px solid var(--ink-2); padding: 14px 0 16px; }\n  .vin-phone h2 { font: 500 22px/1.2 var(--serif); margin: 0 0 6px; }\n  .vin-phone svg { display: block; width: 100%; height: auto; margin: 0 auto 8px; overflow: hidden; }\n  .vin-phone .vin-acordo, .vin-phone .vin-partes, .vin-phone .vin-equilibrio { max-width: 420px; }\n  .vin-phone .vin-fim { max-width: 232px; }\n  .vin-phone .lb { font-size: 11px; stroke-width: 3px; }\n  .vin-phone .vin-fim .lb { font-size: 12px; }\n  .vin-phone p { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }\n  .vin-phone p > span:first-child { font: 500 11.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); margin-right: 4px; }\n  .vin-phone p > a, .vin-phone p > [aria-disabled] { font: 500 13px var(--mono); border: 1px solid var(--ink-2); min-width: 36px; min-height: 32px;\n    display: inline-flex; align-items: center; justify-content: center; color: var(--ink); text-decoration: none; }\n  .vin-phone p > [aria-disabled] { font-size: 0; border-style: dotted; color: var(--ink-2); }\n  .vin-phone p > [aria-disabled] i { font: normal 500 13px var(--mono); }\n}\n@media (prefers-reduced-motion: reduce) { .vin-svg g[data-g] { transition: none; } }\n",
   "map": true
  },
- "exam_html": "<h2>Para as provas</h2>\n<div class=\"vida-review\">\n  <a class=\"front-review\" href=\"revisao-p1.html\"><span>Revisão da P1</span><span aria-hidden=\"true\">→</span></a>\n  <a class=\"front-review\" href=\"revisao-p2.html\"><span>Revisão da P2</span><span aria-hidden=\"true\">→</span></a>\n  <a class=\"front-review\" href=\"cartoes.html\"><span>Cartões de estudo</span><span aria-hidden=\"true\">→</span></a>\n</div>\n<a class=\"front-resume vida-resume\" hidden data-contratos-resume><span></span><span aria-hidden=\"true\">→</span></a>\n<script>\n(function () {\n  try {\n    if (localStorage.getItem('ordenacoes-no-resume')) return;\n    const saved = JSON.parse(localStorage.getItem('ordenacoes-contratos-last') || 'null');\n    if (!saved || !/^(0[1-9]|1\\d|2[0-3])$/.test(saved.n)) return;\n    addEventListener('DOMContentLoaded', function () {\n      const lesson = document.querySelector('a.reg-row[href=\"aula-' + saved.n + '.html\"]');\n      const resume = document.querySelector('[data-contratos-resume]');\n      if (!lesson || !resume) return;\n      resume.href = lesson.getAttribute('href');\n      resume.firstElementChild.textContent = 'Continuar na aula ' + saved.n + ' · ' + lesson.querySelector('.reg-t').textContent;\n      resume.hidden = false;\n    });\n  } catch (_) {}\n})();\n</script>",
+ "exam_html": "<aside class=\"exam-card\" aria-labelledby=\"exam-title\"><span class=\"exam-date\">P1 · 25/09 · P2 · 27/11</span><h2 id=\"exam-title\">Para as provas</h2><p>A P1 (25/09) cobra as aulas 01 a 12: conceito, consumo, princípios, formação, terceiros, contrato preliminar, sinalagma e garantias. A P2 (27/11) cobra a exceção de inseguridade (aula 10) e as aulas 13 a 23: classificações, interpretação, revisão, cessão e extinção.</p><a href=\"revisao-p1.html\"><span>Revisão da P1</span><span aria-hidden=\"true\">→</span></a><a href=\"revisao-p2.html\"><span>Revisão da P2</span><span aria-hidden=\"true\">→</span></a><a href=\"cartoes.html\"><span>Cartões de estudo</span><span aria-hidden=\"true\">→</span></a><a class=\"front-resume vida-resume\" hidden data-contratos-resume><span></span><span aria-hidden=\"true\">→</span></a></aside>\n<script>\n(function () {\n  try {\n    if (localStorage.getItem('ordenacoes-no-resume')) return;\n    const saved = JSON.parse(localStorage.getItem('ordenacoes-contratos-last') || 'null');\n    if (!saved || !/^(0[1-9]|1\\d|2[0-3])$/.test(saved.n)) return;\n    addEventListener('DOMContentLoaded', function () {\n      const lesson = document.querySelector('a.reg-row[href=\"aula-' + saved.n + '.html\"]');\n      const resume = document.querySelector('[data-contratos-resume]');\n      if (!lesson || !resume) return;\n      resume.href = lesson.getAttribute('href');\n      resume.firstElementChild.textContent = 'Continuar na aula ' + saved.n + ' · ' + lesson.querySelector('.reg-t').textContent;\n      resume.hidden = false;\n    });\n  } catch (_) {}\n})();\n</script>",
  "review_href": "revisao-p2.html",
  "units": [
   {
    "label": "Unidade 01",
    "title": "O que é o contrato",
-   "desc": "",
+   "desc": "Define o contrato como acordo e operação econômica e separa o regime do Código Civil do Código de Defesa do Consumidor.",
    "lessons": [
     {
      "href": "aula-01.html",
@@ -47,7 +47,7 @@
   {
    "label": "Unidade 02",
    "title": "Princípios",
-   "desc": "",
+   "desc": "Mostra as forças que governam o contrato do início ao fim: liberdade, força obrigatória, relatividade, boa-fé objetiva, função social e equilíbrio.",
    "lessons": [
     {
      "href": "aula-03.html",
@@ -87,7 +87,7 @@
   {
    "label": "Unidade 03",
    "title": "Formação",
-   "desc": "",
+   "desc": "Acompanha como proposta e aceitação concluem o vínculo e quando romper tratativas avançadas gera dever de indenizar.",
    "lessons": [
     {
      "href": "aula-06.html",
@@ -116,7 +116,7 @@
   {
    "label": "Unidade 04",
    "title": "Terceiros e contrato preliminar",
-   "desc": "",
+   "desc": "Explica como um terceiro entra no contrato e como o contrato preliminar e as arras amarram o negócio antes do definitivo.",
    "lessons": [
     {
      "href": "aula-08.html",
@@ -145,7 +145,7 @@
   {
    "label": "Unidade 05",
    "title": "Classificações e garantias",
-   "desc": "",
+   "desc": "Reúne os regimes que mudam o contrato conforme sua estrutura, seu risco, sua forma e as garantias contra vícios e evicção.",
    "lessons": [
     {
      "href": "aula-10.html",
@@ -207,7 +207,7 @@
   {
    "label": "Unidade 06",
    "title": "Interpretação",
-   "desc": "",
+   "desc": "Mostra como extrair o sentido juridicamente vinculante das cláusulas e como os tribunais aplicam os arts. 112 e 113.",
    "lessons": [
     {
      "href": "aula-15.html",
@@ -236,7 +236,7 @@
   {
    "label": "Unidade 07",
    "title": "Revisão",
-   "desc": "",
+   "desc": "Examina quando desequilíbrios de origem ou fatos supervenientes autorizam corrigir ou renegociar o programa contratual.",
    "lessons": [
     {
      "href": "aula-17.html",
@@ -276,7 +276,7 @@
   {
    "label": "Unidade 08",
    "title": "Cessão e extinção",
-   "desc": "",
+   "desc": "Acompanha a substituição de uma parte e os quatro caminhos de encerramento: distrato, denúncia, resolução e impossibilidade.",
    "lessons": [
     {
      "href": "aula-20.html",
@@ -415,18 +415,30 @@
  "reg": {
   "rich": true,
   "show_duration": true,
-  "note": "Estimativa de 200 palavras por minuto, arredondada por aula. A P2 inclui a exceção de inseguridade na aula 10. Consulte a revisão para ver os temas da prova.",
+  "note": "Cada aula lista os temas que trata; a linha tracejada marca a matéria de cada prova (a P2 inclui também a exceção de inseguridade da aula 10).",
   "exams": [
    {
     "label": "P1",
     "date": "25/09",
-    "covers": []
+    "covers": [
+     "aula-01.html",
+     "aula-02.html",
+     "aula-03.html",
+     "aula-04.html",
+     "aula-05.html",
+     "aula-06.html",
+     "aula-07.html",
+     "aula-08.html",
+     "aula-09.html",
+     "aula-10.html",
+     "aula-11.html",
+     "aula-12.html"
+    ]
    },
    {
     "label": "P2",
     "date": "27/11",
     "covers": [
-     "aula-10.html",
      "aula-13.html",
      "aula-14.html",
      "aula-15.html",
@@ -434,6 +446,7 @@
      "aula-17.html",
      "aula-18.html",
      "aula-19.html",
+     "aula-20.html",
      "aula-21.html",
      "aula-22.html",
      "aula-23.html"
