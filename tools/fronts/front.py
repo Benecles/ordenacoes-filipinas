@@ -116,9 +116,15 @@ def _scripts(old: str) -> str:
     return "\n".join(selected)
 
 
-def _title(data: dict[str, Any]) -> str:
+def _title(data: dict[str, Any], slug: str) -> str:
+    duration = ""
+    if (data.get("reg") or {}).get("show_duration"):
+        lessons = [l for u in _units_for_register(data) for l in u["lessons"] if not l.get("complementary")]
+        times = [_minutes(slug, l["href"]) for l in lessons]
+        if times and all(times):
+            duration = f' · {_hm(sum(times))} de leitura'
     return (f'<header class="front-title"><div class="front-kicker">'
-            f'<span>Guia de estudo · {_esc(data.get("area"))} · {_esc(data.get("n_aulas"))} aulas · {_esc(data.get("prof"))}</span></div>'
+            f'<span>Guia de estudo · {_esc(data.get("area"))} · {_esc(data.get("n_aulas"))} aulas{duration} · {_esc(data.get("prof"))}</span></div>'
             f'<h1>{_esc(data.get("title"))}</h1><p class="front-deck">{_esc(data.get("deck"))}</p></header>')
 
 
@@ -719,8 +725,8 @@ def _register(data: dict[str, Any], slug: str) -> str:
     lede = ""
     if rich:
         n_all = len([x for u in units for x in u["lessons"] if not x.get("complementary")])
-        lede = (f'<p class="reg-lede">{n_all} aulas · {_hm(total_all)} de leitura no total. '
-                'Cada aula lista os temas que trata; a linha tracejada marca onde termina a matéria de cada prova.</p>')
+        note = data["reg"].get("note", "Cada aula lista os temas que trata; a linha tracejada marca onde termina a matéria de cada prova.")
+        lede = f'<p class="reg-lede">{n_all} aulas · {_hm(total_all)} de leitura no total. {_esc(note)}</p>'
     return ('<section class="front-lessons register' + (' is-rich' if rich else '') + '" id="aulas" aria-labelledby="front-lessons-title">'
             f'<h2 id="front-lessons-title" class="reg-title">Aulas</h2>{lede}'
             f'<ol class="reg">{"".join(out)}</ol></section>')
@@ -739,7 +745,12 @@ def _bibliografia(data: dict[str, Any]) -> str:
     if not bib:
         return ""  # no syllabus found: no section (and no ⓘ link), never a visible "not found" note
     groups = []
+    if bib.get("used"):
+        groups.append('<div class="front-bib-group"><h3>Obras usadas nas aulas</h3><ul>' +
+                      "".join(f'<li>{_esc(item)}</li>' for item in bib["used"]) + '</ul></div>')
     for key, label in (("basica", "Básica"), ("complementar", "Complementar")):
+        if bib.get("used"):
+            label = f'{label} · plano de ensino'
         entries = bib.get(key) or []
         if not entries: continue
         groups.append(f'<div class="front-bib-group"><h3>{label}</h3><ul>' + "".join(f'<li>{_bib_item(item, data)}</li>' for item in entries) + '</ul></div>')
@@ -763,8 +774,8 @@ def render(data: dict[str, Any], slug: str | None = None) -> str:
         page_head = page_head.replace("</head>", inline_drawing_css + "\n</head>")
     scene = data.get("scene")
     body_cls = ' class="front-map"' if scene or (drawing and drawing.get("map")) else ''
-    title = "" if scene else _title(data)
-    hero = (f'<div class="front-scene-hero">{_title(data)}{_scene_drawing(data, course)}</div>'
+    title = "" if scene else _title(data, course)
+    hero = (f'<div class="front-scene-hero">{_title(data, course)}{_scene_drawing(data, course)}</div>'
             if scene else _drawing(data, course))
     body = (f'{doc_open}{page_head}\n<body{body_cls}>\n{_topbar(old, data)}\n{title}\n<main class="front-main">'
             f'{hero}{_exam(data, old)}{"" if data.get("index") == "drawing" else _register(data, course)}{_bibliografia(data)}'

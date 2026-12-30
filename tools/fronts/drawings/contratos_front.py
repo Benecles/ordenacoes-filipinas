@@ -596,8 +596,21 @@ def main():
             {'href': f'aula-{n:02d}.html', 'label': f'Aula {n:02d}', 'title': TITLES[n][0], 'complementary': False,
              'desc': TITLES[n][1], 'reg': {'does': TITLES[n][2], 'ask': TITLES[n][1]}} for n in lessons]}
             for u, (title, lessons) in enumerate(UNITS, 1)],
-        'reg': {'exams': [{'label': 'P1', 'covers': []}, {'label': 'P2', 'covers': []}]},
+        'reg': {
+            'rich': True, 'show_duration': True,
+            'note': 'Estimativa de 200 palavras por minuto, arredondada por aula. A P2 inclui a exceção de inseguridade na aula 10. Consulte a revisão para ver os temas da prova.',
+            'exams': [
+                {'label': 'P1', 'date': '25/09', 'covers': []},
+                {'label': 'P2', 'date': '27/11', 'covers': [f'aula-{n:02d}.html' for n in (10, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23)]},
+            ],
+        },
     })
+    data['bibliografia']['used'] = [
+        'Sílvio de Salvo Venosa. Direito civil: Contratos, 17ª ed., 2017.',
+        'Caio Mário da Silva Pereira. Instituições de direito civil, v. III, 18ª ed., 2014.',
+        'Orlando Gomes. Contratos, 26ª ed., 2007.',
+        'As aulas também usam os slides de Giovana Benetti, artigos, julgados e legislação. As edições indicadas no plano de ensino aparecem abaixo.',
+    ]
     pages = DATA.parents[3] / 'courses' / 'teoria-geral-dos-contratos'
     stub = lambda p: 'http-equiv="refresh"' in (pages / p).read_text(encoding='utf-8')[:600]
     data['excluded_pages'] = [p for p in data['excluded_pages'] if not (p['page'].startswith('aula-') and p['page'][5:7].isdigit()
