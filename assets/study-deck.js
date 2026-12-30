@@ -46,6 +46,9 @@
     '.of-title{display:block;font:650 15px/1.3 var(--sans,system-ui,sans-serif);color:var(--ink,#1d2530)}',
     '.of-desc{display:block;margin-top:2px;font:400 13.5px/1.45 var(--serif,Georgia,serif);color:var(--ink-2,#5c6570)}',
     '.of-meta{display:block;margin-top:3px;font:500 10px/1.2 var(--mono,monospace);letter-spacing:.05em;text-transform:uppercase;color:var(--muted,#777)}',
+    '.of-sec{padding:8px 16px 5px;font:600 10px/1.2 var(--mono,monospace);letter-spacing:.09em;text-transform:uppercase;color:var(--conc,#b4432a);background:var(--paper-2,var(--paper,#f2eee3));border-bottom:1px solid var(--rule,#c9c1aa)}',
+    '.of-pct{display:inline-block;margin-left:6px;padding:1px 5px;border:1px solid var(--dif,#2b5597);color:var(--dif,#2b5597);font:600 9.5px/1.25 var(--mono,monospace);vertical-align:middle}',
+    '.of-kind.k-r{color:var(--conc,#b4432a)}.of-kind.k-n{color:var(--ink,#1d2530)}',
     '.of-foot{display:flex;justify-content:space-between;gap:12px;padding:8px 16px;border-top:1px solid var(--rule,#c9c1aa);font:500 10px/1.4 var(--mono,monospace);letter-spacing:.05em;color:var(--ink-2,#5c6570)}',
     '.of-empty{padding:24px 18px;font:400 15px/1.55 var(--serif,Georgia,serif);color:var(--ink-2,#5c6570)}',
     '.of-toc{position:fixed;right:0;top:0;height:100dvh;width:min(340px,92vw);z-index:115;background:var(--paper,#f2eee3);color:var(--ink,#1d2530);border-left:1.5px solid var(--ink,#1d2530);box-shadow:-4px 0 0 var(--grid-major,#c9c1aa);display:flex;flex-direction:column;padding:20px 18px 24px;box-sizing:border-box}',
@@ -76,8 +79,70 @@
   searchBtn.innerHTML = '<span>Buscar</span><kbd>' + modKey + 'K</kbd>';
   dock.appendChild(searchBtn);
 
+  var PROG_KEY = 'ordenacoes-prog', PROG_MAX = 300;
+  function normalizeProgPath(p) {
+    if (typeof p !== 'string' || p.length > 240) return '';
+    p = p.replace(/\/index\.html$/i, '/');
+    return /^\/courses\/[a-z0-9-]+\/[a-z0-9][a-z0-9-]*\.html$/i.test(p) ? p : '';
+  }
+  function readProgMap() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(PROG_KEY) || '{}');
+      return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+    } catch (_) { return {}; }
+  }
+  function writeProgMap(map) {
+    try {
+      var keys = Object.keys(map);
+      if (keys.length > PROG_MAX) {
+        keys.sort(function (a, b) { return (Number(map[b] && map[b].t) || 0) - (Number(map[a] && map[a].t) || 0); });
+        keys.slice(PROG_MAX).forEach(function (k) { delete map[k]; });
+      }
+      localStorage.setItem(PROG_KEY, JSON.stringify(map));
+    } catch (_) {}
+  }
+  var progPath = normalizeProgPath(location.pathname);
+  var progLastSave = 0;
+  var progTimer = null;
+  function computeScrollPct() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (h <= 20) return 100;
+    return Math.max(0, Math.min(100, Math.round((window.scrollY / h) * 100)));
+  }
+  function getPageLabel() {
+    var h1 = document.querySelector('h1');
+    var t = (h1 && h1.textContent || document.title || '').replace(/\s+/g, ' ').trim();
+    t = t.split('·')[0].trim();
+    return t.slice(0, 140) || progPath.split('/').pop();
+  }
+  function saveProgress(force) {
+    if (!progPath) return;
+    var now = Date.now();
+    if (!force && now - progLastSave < 400) {
+      if (!progTimer) progTimer = setTimeout(function () { progTimer = null; saveProgress(true); }, 420);
+      return;
+    }
+    progLastSave = now;
+    var map = readProgMap();
+    var prev = map[progPath];
+    var pct = computeScrollPct();
+    var maxPct = prev && Number.isFinite(prev.p) ? Math.max(prev.p, pct) : pct;
+    map[progPath] = {
+      p: Math.max(0, Math.min(100, Math.round(maxPct))),
+      t: now,
+      title: getPageLabel(),
+      c: curCourse
+    };
+    writeProgMap(map);
+  }
+  if (progPath) {
+    saveProgress(true);
+    window.addEventListener('scroll', function () { saveProgress(false); }, { passive: true });
+    window.addEventListener('pagehide', function () { saveProgress(true); });
+  }
+
   // 3. Reading progress + Chapter outline (Sumário) on lesson pages
-  var chapters = [].slice.call(document.querySelectorAll('section.chapter[id], main section[id]')).filter(function (ch) {
+  var chapters = document.getElementById('caderno-app') ? [] : [].slice.call(document.querySelectorAll('section.chapter[id], main section[id]')).filter(function (ch) {
     return ch.id !== 'bibliografia' && ch.id !== 'exercicio' && ch.querySelector('h2');
   });
   var tocDrawer = null, tocBtn = null, tocLinks = [];
@@ -174,7 +239,7 @@
   var tabs = [].slice.call(backdrop.querySelectorAll('.of-tab'));
   var indexData = null, courseMap = {}, filterK = 'all', selIdx = 0, visibleItems = [];
   var proseData = null, prosePromise = null, proseFailed = false;
-  var KIND_LABEL = { c: 'Curso', l: 'Aula', p: 'Trecho', h: 'Capítulo', t: 'Conceito', a: 'Artigo/Caso' };
+  var KIND_LABEL = { c: 'Curso', l: 'Aula', p: 'Trecho', h: 'Capítulo', t: 'Conceito', a: 'Artigo/Caso', r: 'Retomar', n: 'Caderno' };
 
   function loadIndex() {
     if (indexData) return Promise.resolve(indexData);
@@ -286,6 +351,27 @@
       return true;
     });
     visibleItems = scored.slice(0, 30).map(function (x) { return x[1]; });
+    var recentItems = [];
+    if (!terms.length && filterK === 'all') {
+      var pmap = readProgMap();
+      recentItems = Object.keys(pmap).map(function (k) {
+        var v = pmap[k];
+        if (!v || typeof v !== 'object') return null;
+        var norm = normalizeProgPath(k);
+        if (!norm || norm === progPath) return null;
+        return {
+          k: 'r',
+          c: v.c || (norm.split('/')[2] || ''),
+          t: String(v.title || norm.split('/').pop()),
+          d: '',
+          u: norm.replace(/^\/+/, ''),
+          pct: Math.max(0, Math.min(100, Math.round(Number(v.p) || 0))),
+          ts: Number(v.t) || 0
+        };
+      }).filter(Boolean).sort(function (a, b) { return b.ts - a.ts; }).slice(0, 4);
+      var cadernoItem = { k: 'n', c: 'caderno', t: 'Meu caderno', d: 'Capítulos guardados, trechos marcados e progresso', u: 'caderno.html' };
+      visibleItems = recentItems.concat([cadernoItem]).concat(visibleItems).slice(0, 30);
+    }
     selIdx = 0;
 
     listEl.replaceChildren();
@@ -300,7 +386,23 @@
       countEl.textContent = status || '0 resultados';
       return;
     }
+    var insertedRecentHead = false, insertedRestHead = false;
     visibleItems.forEach(function (it, idx) {
+      if (recentItems.length && it.k === 'r' && !insertedRecentHead) {
+        var rh = document.createElement('li');
+        rh.className = 'of-sec';
+        rh.setAttribute('role', 'presentation');
+        rh.textContent = 'Continuar lendo';
+        listEl.appendChild(rh);
+        insertedRecentHead = true;
+      } else if (recentItems.length && it.k !== 'r' && it.k !== 'n' && !insertedRestHead) {
+        var bh = document.createElement('li');
+        bh.className = 'of-sec';
+        bh.setAttribute('role', 'presentation');
+        bh.textContent = curCourse ? 'Nesta disciplina' : 'Disciplinas';
+        listEl.appendChild(bh);
+        insertedRestHead = true;
+      }
       var li = document.createElement('li');
       var a = document.createElement('a');
       a.href = rootUrl + it.u;
@@ -310,16 +412,25 @@
       kind.textContent = KIND_LABEL[it.k] || '';
       var body = document.createElement('span');
       var tt = document.createElement('span'); tt.className = 'of-title'; tt.textContent = it.t;
+      if (it.k === 'r' && typeof it.pct === 'number') {
+        var badge = document.createElement('span');
+        badge.className = 'of-pct';
+        badge.textContent = it.pct + '%';
+        tt.appendChild(badge);
+      }
       body.appendChild(tt);
       if (it.d) { var dd = document.createElement('span'); dd.className = 'of-desc'; dd.textContent = it.d; body.appendChild(dd); }
-      var mm = document.createElement('span'); mm.className = 'of-meta'; mm.textContent = courseMap[it.c] || it.c;
+      var mm = document.createElement('span'); mm.className = 'of-meta';
+      mm.textContent = it.k === 'n' ? 'Neste aparelho' : (courseMap[it.c] || it.c);
       body.appendChild(mm);
       a.append(kind, body);
       a.addEventListener('click', function () { closeSearch(); });
       li.appendChild(a);
       listEl.appendChild(li);
     });
-    countEl.textContent = scored.length + (scored.length === 1 ? ' resultado' : ' resultados') + (scored.length > 30 ? ' (mostrando 30)' : '');
+    countEl.textContent = terms.length
+      ? scored.length + (scored.length === 1 ? ' resultado' : ' resultados') + (scored.length > 30 ? ' (mostrando 30)' : '')
+      : (recentItems.length ? recentItems.length + ' recente(s) · ' : '') + 'digite para buscar em todas as aulas';
   }
 
   function updateSel() {
