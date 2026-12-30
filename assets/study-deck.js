@@ -470,12 +470,12 @@
   });
 
   document.addEventListener('keydown', function (e) {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       if (backdrop.hidden) openSearch(); else closeSearch();
       return;
     }
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'j' && tocDrawer) {
+    if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'j' && tocDrawer) {
       e.preventDefault();
       var open = tocDrawer.hidden;
       tocDrawer.hidden = !open;

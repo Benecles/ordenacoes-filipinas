@@ -1,6 +1,6 @@
 {
-"version":"8bc84d0f1f3c",
-"bytes":73141827,
+"version":"42d75112e7ad",
+"bytes":73141883,
 "reader":303,
 "files":[
 "assets/backstage-egg.js",
@@ -1121,7 +1121,7 @@
 "assets/reading-width.js":"361825f018",
 "assets/search-index.json":"b5754424cf",
 "assets/search-prose.json":"e839d5777a",
-"assets/study-deck.js":"679bcff14b",
+"assets/study-deck.js":"d785441d9e",
 "assets/theme-toggle.js":"4a98d3aa29",
 "assets/turn.js":"e717200dbb",
 "assets/unit08/diagram.html":"3cd73bea69",
