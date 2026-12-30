@@ -36,6 +36,11 @@
       sd.src = new URL('study-deck.js', document.currentScript.src).href;
       sd.defer = true;
       document.head.appendChild(sd);
+      // Reading width the reader can set by dragging a line beside a paragraph (desktop)
+      var rw = document.createElement('script');
+      rw.src = new URL('reading-width.js', document.currentScript.src).href;
+      rw.defer = true;
+      document.head.appendChild(rw);
     }
   } catch (_) {}
 })();
