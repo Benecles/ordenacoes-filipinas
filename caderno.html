@@ -6,11 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Meu caderno · Ordenações Filipinas</title>
+<meta name="description" content="Bancada de estudo local: progresso de leitura, capítulos guardados, trechos marcados por cor e exportação em Markdown ou JSON.">
 <link rel="stylesheet" href="assets/caderno.css">
 <script>(function(){try{if(localStorage.getItem('ordenacoes-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}})()</script>
 <script src="assets/caderno.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#caderno-app">Ir para o caderno</a>
 <nav class="topbar" aria-label="Navegação principal">
   <a href="index.html">← Ordenações Filipinas</a>
   <span>UFRGS · Direito · 2026/2</span>
@@ -18,17 +20,69 @@
 </nav>
 <main id="caderno-app" class="page">
   <header class="page-head">
-    <p class="eyebrow">CADERNO DE LEITURA · NESTE APARELHO</p>
+    <p class="eyebrow">BANCADA DE ESTUDO · NESTE APARELHO</p>
     <h1>Meu caderno</h1>
-    <p class="intro">Capítulos guardados e trechos marcados nas aulas.</p>
-    <div class="tools" aria-label="Portabilidade do caderno">
+    <p class="intro">Retome sua leitura, acompanhe seu avanço nas disciplinas e organize capítulos e trechos marcados.</p>
+    <dl class="stats-bar" aria-label="Resumo do caderno">
+      <div><dt>Trechos</dt><dd data-stat="highlights">0</dd></div>
+      <div><dt>Capítulos</dt><dd data-stat="bookmarks">0</dd></div>
+      <div><dt>Aulas abertas</dt><dd data-stat="started">0</dd></div>
+      <div><dt>Concluídas (≥85%)</dt><dd data-stat="finished">0</dd></div>
+    </dl>
+    <div class="tools" aria-label="Exportação e impressão do caderno">
+      <button type="button" class="btn-primary" data-export-md>Exportar Markdown</button>
+      <button type="button" data-print>Imprimir / PDF</button>
       <button type="button" data-export>Exportar JSON</button>
       <label class="file-button">Importar JSON<input data-import type="file" accept="application/json,.json"></label>
     </div>
     <p class="status" role="status" aria-live="polite"></p>
   </header>
-  <section class="notebook" aria-label="Marcações guardadas">
-    <p class="empty" hidden>Seu caderno ainda está em branco.</p>
+
+  <section class="panel" id="sec-resume" aria-labelledby="h-resume" hidden>
+    <div class="sec-head">
+      <h2 id="h-resume">Continuar lendo</h2>
+      <span class="sec-meta">progresso salvo neste navegador</span>
+    </div>
+    <div class="resume-grid" data-resume></div>
+  </section>
+
+  <section class="panel" id="sec-courses" aria-labelledby="h-courses">
+    <div class="sec-head">
+      <h2 id="h-courses">Disciplinas</h2>
+      <button type="button" class="link-btn" data-clear-course hidden>Mostrar todas</button>
+    </div>
+    <div class="course-grid" data-courses></div>
+  </section>
+
+  <section class="notebook" aria-labelledby="h-marks">
+    <div class="sec-head">
+      <h2 id="h-marks">Marcações guardadas</h2>
+      <span class="sec-meta" data-match-count>0 itens</span>
+    </div>
+
+    <div class="controls" role="region" aria-label="Filtrar marcações">
+      <div class="search-row">
+        <label class="visually-hidden" for="cad-search">Buscar nas marcações</label>
+        <input id="cad-search" class="search-input" type="search" placeholder="Filtrar por trecho, capítulo, aula ou disciplina…" data-search autocomplete="off">
+      </div>
+      <div class="filter-bar">
+        <div class="chip-group" role="group" aria-label="Tipo de marcação">
+          <button type="button" class="chip" data-type-filter="all" aria-pressed="true">Tudo</button>
+          <button type="button" class="chip" data-type-filter="highlight" aria-pressed="false">Trechos</button>
+          <button type="button" class="chip" data-type-filter="bookmark" aria-pressed="false">Capítulos</button>
+        </div>
+        <div class="chip-group" role="group" aria-label="Cor do marca-texto">
+          <button type="button" class="chip swatch-chip" data-color-filter="1" aria-pressed="false" title="Filtrar cor amarela"><i style="--sw:#f4d35e" aria-hidden="true"></i><span>Amarelo</span></button>
+          <button type="button" class="chip swatch-chip" data-color-filter="2" aria-pressed="false" title="Filtrar cor verde"><i style="--sw:#bcd98a" aria-hidden="true"></i><span>Verde</span></button>
+          <button type="button" class="chip swatch-chip" data-color-filter="3" aria-pressed="false" title="Filtrar cor azul"><i style="--sw:#a9c7ea" aria-hidden="true"></i><span>Azul</span></button>
+          <button type="button" class="chip swatch-chip" data-color-filter="4" aria-pressed="false" title="Filtrar cor coral"><i style="--sw:#f0b2a4" aria-hidden="true"></i><span>Coral</span></button>
+          <button type="button" class="chip swatch-chip" data-color-filter="5" aria-pressed="false" title="Filtrar cor lilás"><i style="--sw:#d3bde8" aria-hidden="true"></i><span>Lilás</span></button>
+        </div>
+      </div>
+    </div>
+
+    <p class="empty" data-empty hidden>Seu caderno ainda está em branco. Abra uma aula para guardar capítulos ou marcar trechos.</p>
+    <p class="empty" data-no-hits hidden>Nenhuma marcação corresponde aos filtros atuais.</p>
     <div class="entries"></div>
   </section>
 </main>
