@@ -37,8 +37,9 @@ def _esc(value: Any) -> str:
 def _lesson_page_exists(course: str, href: str) -> bool:
     """Only make a course-front lesson interactive once its page is present."""
     path = Path(href)
+    page = R / "courses" / course / path
     return (path.suffix == ".html" and not path.is_absolute() and ".." not in path.parts
-            and (R / "courses" / course / path).is_file())
+            and page.is_file() and 'http-equiv="refresh"' not in page.read_text(encoding="utf-8")[:600])
 
 
 def _unlink_missing_lesson_anchors(markup: str, course: str) -> str:
@@ -596,7 +597,7 @@ EXAM_TONES = ("conc", "dif", "mix")
 
 def _minutes(slug: str, href: str) -> int | None:
     page = R / "courses" / slug / href
-    return reading_minutes(page.read_text(encoding="utf-8")) if page.is_file() else None
+    return reading_minutes(page.read_text(encoding="utf-8")) if _lesson_page_exists(slug, href) else None
 
 
 def _topics(slug: str, href: str) -> list[str]:
@@ -681,7 +682,7 @@ def _register(data: dict[str, Any], slug: str) -> str:
                 k = sib.index(h)
                 ticks = ('<span class="reg-parts" aria-label="parte ' + str(k + 1) + ' de ' + str(len(sib)) + '">' +
                          "".join(f'<i{" class=on" if j == k else ""}></i>' for j in range(len(sib))) + "</span>")
-            does = (l.get("reg") or {}).get("does")
+            does = (l.get("reg") or {}).get("ask") or (l.get("reg") or {}).get("does")
             does_html = f'<span class="reg-does">{_esc(does)}</span>' if does else ""
             status_html = '<span class="reg-does">Em breve</span>'
             mins = l.get("_minutes") or _minutes(slug, h)  # _minutes: specimen only
@@ -692,7 +693,8 @@ def _register(data: dict[str, Any], slug: str) -> str:
                     does_html += ('<span class="reg-topics" aria-label="Temas da aula">'
                                   + "".join(f"<span>{_esc(x)}</span>" for x in tops) + "</span>")
             time = (f'<span class="reg-time">{_clock(mins)}<span>{mins}′</span></span>'
-                    if mins else '<span class="reg-time"></span>')
+                    if mins else (f'<span class="reg-time" data-min="{num.group(0).zfill(2)}">— min</span>'
+                                  if data.get("min_placeholder") and num else '<span class="reg-time"></span>'))
             ex = exam_of.get(h)
             attrs = f' data-tone="{EXAM_TONES[ex % 3]}"' if ex is not None else ""
             if len(sib) > 1 and h in sib:
