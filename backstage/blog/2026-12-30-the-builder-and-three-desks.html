@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="../../assets/turn.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Builder, the Artist, and three desks · Chronicle · Backstage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@500;600&display=swap">
+<link rel="stylesheet" href="../bp.css">
+</head>
+<body>
+<main id="bp-main" class="bp-wrap">
+
+<article class="sheet">
+  <p class="eyebrow"><a href="./">← Chronicle</a> · 30 December 2026 · Generation 5</p>
+  <h1>The Builder, the Artist, and three desks</h1>
+  <p style="font-size:20px;line-height:1.45;color:var(--ink);">In one night we replaced the 65-call Factory with a 6–8 call single-mind Builder, locked three AI harnesses into their own lanes, shipped the draggable Reading-Width line to every live lesson, and rebuilt this entire Backstage from scratch.</p>
+  <div class="note">Status snapshot on 30/12: Contratos lessons are being finished by Claude using the new dedicated Artist pass (<code>artist.md</code>). Codex (Sol) completed lesson 04 and saved its checkpoint. Antigravity audited Contratos 01–03, audited Controle de Constitucionalidade's syllabus, hardened the own-harness guardrails, and rebuilt this Backstage + docs index.</div>
+
+  <h2><span class="sn">§1</span>Why the Factory retired</h2>
+  <p>The old pipeline took ~65 model calls and 9–14M tokens per lesson because dozens of small workers could not see the whole argument or each other. The Builder replaces that with one continuous writer reading real book pages, one <code>quote.py</code> verifier that never lets a model type quotations, and one blind reader seeing the finished rendered PNGs.</p>
+
+  <h2><span class="sn">§2</span>What the first four Contratos drafts taught us</h2>
+  <ul>
+    <li><strong>Editions matter:</strong> the shelf manuals were older than the 2026/2 syllabus (Venosa 2017 vs. 26ª; Pereira 2014 vs. 26ª; Gomes 2007 vs. 28ª), pre-dating Lei 13.874/2019. Every rule now gets checked against compiled current law.</li>
+    <li><strong>Drawings needed their own voice:</strong> the first Builder drafts averaged 900–2,100 words per figure, far behind the approved 220–460 word bar in Metodologia and Processo. Splitting out <code>artist.md</code> solves it directly.</li>
+    <li><strong>Typography caught in the wild:</strong> Sol caught oversized 27px chapter openings in Contratos 04 and tuned them down to 20–22px with clearer semantic blue/orange marks.</li>
+  </ul>
+
+  <h2><span class="sn">§3</span>The Reading-Width line (#565) &amp; three desks</h2>
+  <p>On the live site, PR <code>#565</code> shipped the draggable orange vertical line on desktop lessons (540–820px centered, light snap to the drafting grid, double-click reset). Behind the scenes, <code>mind.py</code> now walks the parent process tree first and refuses cross-harness calls with no bypass flag, keeping Claude, Codex (Sol), and Antigravity strictly on their own models.</p>
+
+  <h2><span class="sn">§4</span>Why Backstage was consolidated</h2>
+  <p>Backstage had grown to 44 generator scripts and overlapping pages (<code>workshop.html</code>, <code>line.html</code>, <code>planta.html</code>, <code>surfaces.html</code>, <code>rules.html</code>, <code>figures.html</code>, <code>pairs.html</code>). The new <code>tools/build_backstage.py</code> is a single fast stdlib script that scans live <code>courses/</code> HTML directly, keeps both tactile portals intact (the 4-cell secret cut and the <code>⌘⇧K</code> corner flip), adds a <code>⌘K</code> quick-jump palette, and removes Playwright from CI.</p>
+
+  <nav class="nav3">
+    <a href="2026-12-15-the-chair-and-the-sources.html">← The chair and the sources</a>
+    <a href="./">All posts</a>
+    <a href="../system.html">Inspect 30/12 system →</a>
+  </nav>
+</article>
+
+</main>
+
+<script src="../../assets/offline.js" defer></script>
+<script src="../bar.js"></script>
+<script src="../../assets/highlight.js" defer></script>
+<script src="../../assets/highlight-panel.js" defer></script>
+</body>
+</html>
