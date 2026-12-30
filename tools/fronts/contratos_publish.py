@@ -208,7 +208,24 @@ def main():
         sys.exit(__doc__)
     copy_lessons(Path(args[0]).expanduser().resolve(), '--partial' in sys.argv)
     repoint_review('revisao-p1.html', '01 a 05', '01 a 13')
-    repoint_review('revisao-p2.html', '06 a 10', '10 e 14 a 23')
+    repoint_review('revisao-p2.html', '06 a 10', '10, 13 a 19 e 21 a 23')
+    p2 = COURSE / 'revisao-p2.html'
+    page = p2.read_text(encoding='utf-8')
+    notice = """<section class="rv-part" id="programa-p2">
+<h2>O que entra na segunda prova</h2>
+<p>Para a prova de 27 de novembro, a professora indicou no Moodle estes temas. Os demais assuntos desta revisão servem de apoio.</p>
+<ul>
+<li><a href="aula-10.html#inseguridade">Exceção de inseguridade</a></li>
+<li><a href="aula-13.html">Contratos consensuais, formais e reais, principais e acessórios, de execução imediata, diferida e continuada</a></li>
+<li><a href="aula-14.html">Contratos paritários e de adesão, mistos, coligados e conexos e união de contratos</a></li>
+<li><a href="aula-15.html">Interpretação</a> e <a href="aula-16.html">aplicação aos casos</a></li>
+<li><a href="aula-17.html">Revisão</a>, <a href="aula-18.html">fato superveniente</a> e <a href="aula-19.html">modificação e renegociação</a></li>
+<li><a href="aula-21.html">Extinção, distrato e resilição</a>, <a href="aula-22.html">resolução</a> e <a href="aula-23.html#morte">morte</a>. A lista inclui também revogação e rescisão.</li>
+</ul>
+</section>"""
+    if 'id="programa-p2"' not in page:
+        page = page.replace('<main class="tgc-body">', '<main class="tgc-body">' + notice, 1)
+        p2.write_text(page, encoding='utf-8')
     repoint_cards()
     repoint_articles()
     retire_old()

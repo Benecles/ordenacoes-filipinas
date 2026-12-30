@@ -25,16 +25,17 @@ SKIP_FILES = {'offline-size.json', 'offline-manifest.json', 'sw.js'}
 # Readers in modo avião do not need to download these (~240 KB).
 # Inactive Processo aliases remain as redirects on the web but are not offline content.
 OFFLINE_EXCLUDED_ROUTES = {
+    'courses/teoria-geral-dos-contratos/aula-01-consumo.html',
+    'courses/teoria-geral-dos-contratos/aula-01-elementos.html',
+    'courses/teoria-geral-dos-contratos/aula-02-estipulacao.html',
+    'courses/teoria-geral-dos-contratos/aula-03-continuidade.html',
+    'courses/teoria-geral-dos-contratos/aula-03-informacao.html',
+    'courses/teoria-geral-dos-contratos/aula-03-silencio.html',
+    'courses/teoria-geral-dos-contratos/aula-04-fundamentos.html',
+    'courses/teoria-geral-dos-contratos/aula-05-garantias.html',
+    'courses/teoria-geral-dos-contratos/aula-10-fundamentos.html',
     'courses/processo-civil-i/aula-05-casos.html',
     'courses/processo-civil-i/aula-07-preclusao.html',
-    'courses/teoria-geral-dos-contratos/aula-02-estipulacao.html',  # retired 22/11: home is Aula 04 (blueprint §3)
-    'courses/teoria-geral-dos-contratos/aula-11.html',
-    'courses/teoria-geral-dos-contratos/aula-12.html',
-    'courses/teoria-geral-dos-contratos/aula-13.html',
-    'courses/teoria-geral-dos-contratos/aula-14.html',
-    'courses/teoria-geral-dos-contratos/aula-15.html',
-    'courses/teoria-geral-dos-contratos/aula-16.html',
-    'courses/teoria-geral-dos-contratos/aula-17.html',
 }
 
 ARCHIVE_PAGES = {
