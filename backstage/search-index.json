@@ -1,0 +1,1176 @@
+[
+ {
+  "title": "Blueprint Board",
+  "kind": "page",
+  "href": ""
+ },
+ {
+  "title": "System · 30/12 Pipeline",
+  "kind": "page",
+  "href": "system.html"
+ },
+ {
+  "title": "Design Dictionary & House Rules",
+  "kind": "page",
+  "href": "dictionary.html"
+ },
+ {
+  "title": "Live Figure X-Ray",
+  "kind": "page",
+  "href": "archive.html"
+ },
+ {
+  "title": "Generations (1–5)",
+  "kind": "page",
+  "href": "generations.html"
+ },
+ {
+  "title": "Chronicle / Blog",
+  "kind": "page",
+  "href": "blog/"
+ },
+ {
+  "title": "References",
+  "kind": "page",
+  "href": "references.html"
+ },
+ {
+  "title": "Controle de Constitucionalidade",
+  "kind": "course",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/"
+ },
+ {
+  "title": "A Constituição como régua (aula-01.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-01.html"
+ },
+ {
+  "title": "Bloco de constitucionalidade e tratados (aula-04.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-04.html"
+ },
+ {
+  "title": "Como a lei nasceu, ou o que ela diz. (aula-06.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-06.html"
+ },
+ {
+  "title": "Nula desde o começo? (aula-08.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-08.html"
+ },
+ {
+  "title": "A lei ainda não existe. (aula-09.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-09.html"
+ },
+ {
+  "title": "A lei já existe. Agora quem controla? (aula-10.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-10.html"
+ },
+ {
+  "title": "Sistemas de controle e modelo misto (aula-11.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-11.html"
+ },
+ {
+  "title": "Estado de coisas inconstitucional e arrastamento (aula-13.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-13.html"
+ },
+ {
+  "title": "Salvar a lei, sem reescrevê-la. (aula-15.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-15.html"
+ },
+ {
+  "title": "O texto não muda. O sentido, sim. (aula-18.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-18.html"
+ },
+ {
+  "title": "ADI: cabimento e petição (aula-20.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-20.html"
+ },
+ {
+  "title": "ADI: legitimidade e pertinência (aula-22.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-22.html"
+ },
+ {
+  "title": "ADI: processamento, cautelar e repristinação (aula-24.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-24.html"
+ },
+ {
+  "title": "ADI: plenário virtual, modulação e eficácia (aula-27.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-27.html"
+ },
+ {
+  "title": "Quando uma lei federal precisa de resposta única? (aula-30.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-30.html"
+ },
+ {
+  "title": "A Constituição mandou. E a norma não veio. (aula-31.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-31.html"
+ },
+ {
+  "title": "Quando cabe uma ADPF? (aula-32.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-32.html"
+ },
+ {
+  "title": "Quem protege a ordem federativa? (aula-33.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-33.html"
+ },
+ {
+  "title": "Técnicas de decisão (aula-34.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-34.html"
+ },
+ {
+  "title": "Controle estadual (aula-35.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-35.html"
+ },
+ {
+  "title": "Controle difuso nos tribunais (aula-36.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-36.html"
+ },
+ {
+  "title": "ADI e ADC sem consulta, depois com fonte (revisao-adi-adc.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/revisao-adi-adc.html"
+ },
+ {
+  "title": "Direito Constitucional I",
+  "kind": "course",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/"
+ },
+ {
+  "title": "Atlas constitucional (atlas-constitucional.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/atlas-constitucional.html"
+ },
+ {
+  "title": "Origens das constituições (aula-01.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-01.html"
+ },
+ {
+  "title": "Tipos de Constituição (aula-02.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-02.html"
+ },
+ {
+  "title": "De 1930 a 1988 (aula-03-republica.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-03-republica.html"
+ },
+ {
+  "title": "Império e Primeira República (aula-03.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-03.html"
+ },
+ {
+  "title": "ADI 3.345 e o número de vereadores (aula-04-casos.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-04-casos.html"
+ },
+ {
+  "title": "Supremacia e guarda da Constituição (aula-04.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-04.html"
+ },
+ {
+  "title": "Poder constituinte e poder de reforma (aula-05.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-05.html"
+ },
+ {
+  "title": "Precatórios e a EC 30/2000 (aula-06-casos-precatorios.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-06-casos-precatorios.html"
+ },
+ {
+  "title": "Limites à reforma ADI 2.096 e 5.316-MC (aula-06-casos.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-06-casos.html"
+ },
+ {
+  "title": "Reforma e limites da Constituição (aula-06.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-06.html"
+ },
+ {
+  "title": "ADI 5.316 e aposentadoria aos 75 (aula-07-casos.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-07-casos.html"
+ },
+ {
+  "title": "Eficácia das normas constitucionais (aula-07.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-07.html"
+ },
+ {
+  "title": "Regras e princípios constitucionais (aula-08.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-08.html"
+ },
+ {
+  "title": "Proporcionalidade e restrição estatal (aula-09.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-09.html"
+ },
+ {
+  "title": "Normas no tempo e recepção (aula-10.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-10.html"
+ },
+ {
+  "title": "Constituição no espaço e tratados (aula-11.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-11.html"
+ },
+ {
+  "title": "Direitos humanos e direitos fundamentais (aula-12.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-12.html"
+ },
+ {
+  "title": "Catálogo aberto de direitos fundamentais (aula-13.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-13.html"
+ },
+ {
+  "title": "Dimensões, funções e titulares (aula-14.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-14.html"
+ },
+ {
+  "title": "ADPF 132 e ADI 4.277 união e efeito horizontal (aula-15-casos.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-15-casos.html"
+ },
+ {
+  "title": "Aplicação imediata e destinatários (aula-15.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-15.html"
+ },
+ {
+  "title": "RE 778.889 e licença à adotante (aula-16-casos.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-16-casos.html"
+ },
+ {
+  "title": "Restrições aos direitos fundamentais (aula-16.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-16.html"
+ },
+ {
+  "title": "Liberdade religiosa e objeção de consciência (aula-17.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-17.html"
+ },
+ {
+  "title": "ADPF 130 e liberdade de imprensa (aula-18-casos.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-18-casos.html"
+ },
+ {
+  "title": "Discurso de ódio e sátira eleitoral (aula-18-limites.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-18-limites.html"
+ },
+ {
+  "title": "Expressão: âmbito e censura (aula-18.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-18.html"
+ },
+ {
+  "title": "ADPF 130 e imprensa livre (aula-19-casos.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-19-casos.html"
+ },
+ {
+  "title": "Direito à informação e acesso à informação (aula-19.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-19.html"
+ },
+ {
+  "title": "Propriedade: função social e intervenção (aula-20.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-20.html"
+ },
+ {
+  "title": "ADPF 132 e licença da adotante (aula-21-casos.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-21-casos.html"
+ },
+ {
+  "title": "Liberdade sexual e a ADPF 132 (aula-21.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-21.html"
+ },
+ {
+  "title": "Retrocesso e o teto de gastos (aula-22-retrocesso.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-22-retrocesso.html"
+ },
+ {
+  "title": "Direitos sociais: exigibilidade (aula-22.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-22.html"
+ },
+ {
+  "title": "Moradia: posse e política urbana (aula-23.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-23.html"
+ },
+ {
+  "title": "Direito fundamental ao ambiente (aula-24.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-24.html"
+ },
+ {
+  "title": "Identidade cultural dos povos indígenas (aula-25.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/aula-25.html"
+ },
+ {
+  "title": "Cartões de estudo (cartoes.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/cartoes.html"
+ },
+ {
+  "title": "Revisão para a Prova (revisao-p1.html)",
+  "kind": "Direito",
+  "course": "direito-constitucional-i",
+  "href": "courses/direito-constitucional-i/revisao-p1.html"
+ },
+ {
+  "title": "Direito Latino-americano",
+  "kind": "course",
+  "course": "direito-latino-americano",
+  "href": "courses/direito-latino-americano/"
+ },
+ {
+  "title": "Constitucionalismo latino-americano (aula-01.html)",
+  "kind": "Direito",
+  "course": "direito-latino-americano",
+  "href": "courses/direito-latino-americano/aula-01.html"
+ },
+ {
+  "title": "Cortes e democratização (aula-02.html)",
+  "kind": "Direito",
+  "course": "direito-latino-americano",
+  "href": "courses/direito-latino-americano/aula-02.html"
+ },
+ {
+  "title": "Justiça de transição no Brasil (aula-03.html)",
+  "kind": "Direito",
+  "course": "direito-latino-americano",
+  "href": "courses/direito-latino-americano/aula-03.html"
+ },
+ {
+  "title": "Justiça de transição na Colômbia (aula-04.html)",
+  "kind": "Direito",
+  "course": "direito-latino-americano",
+  "href": "courses/direito-latino-americano/aula-04.html"
+ },
+ {
+  "title": "A maioria e os direitos (aula-05.html)",
+  "kind": "Direito",
+  "course": "direito-latino-americano",
+  "href": "courses/direito-latino-americano/aula-05.html"
+ },
+ {
+  "title": "Reeleição e direitos políticos (aula-06.html)",
+  "kind": "Direito",
+  "course": "direito-latino-americano",
+  "href": "courses/direito-latino-americano/aula-06.html"
+ },
+ {
+  "title": "Estado de coisas inconstitucional (aula-07.html)",
+  "kind": "Direito",
+  "course": "direito-latino-americano",
+  "href": "courses/direito-latino-americano/aula-07.html"
+ },
+ {
+  "title": "T-025 e o litígio estrutural (aula-08.html)",
+  "kind": "Direito",
+  "course": "direito-latino-americano",
+  "href": "courses/direito-latino-americano/aula-08.html"
+ },
+ {
+  "title": "Saúde e diálogo institucional (aula-09.html)",
+  "kind": "Direito",
+  "course": "direito-latino-americano",
+  "href": "courses/direito-latino-americano/aula-09.html"
+ },
+ {
+  "title": "Cartões de estudo (cartoes.html)",
+  "kind": "Direito",
+  "course": "direito-latino-americano",
+  "href": "courses/direito-latino-americano/cartoes.html"
+ },
+ {
+  "title": "Revisão para a atividade (revisao-atividade.html)",
+  "kind": "Direito",
+  "course": "direito-latino-americano",
+  "href": "courses/direito-latino-americano/revisao-atividade.html"
+ },
+ {
+  "title": "Metodologia Jurídica",
+  "kind": "course",
+  "course": "metodologia-juridica",
+  "href": "courses/metodologia-juridica/"
+ },
+ {
+  "title": "As escolas jurídicas na Idade Média (aula-01.html)",
+  "kind": "Metodologia",
+  "course": "metodologia-juridica",
+  "href": "courses/metodologia-juridica/aula-01.html"
+ },
+ {
+  "title": "A recepção do direito comum em Portugal e o Humanismo (aula-02.html)",
+  "kind": "Metodologia",
+  "course": "metodologia-juridica",
+  "href": "courses/metodologia-juridica/aula-02.html"
+ },
+ {
+  "title": "Casuísmo e sistema I: o caso (aula-03.html)",
+  "kind": "Metodologia",
+  "course": "metodologia-juridica",
+  "href": "courses/metodologia-juridica/aula-03.html"
+ },
+ {
+  "title": "A prática jurídica na América colonial (aula-04.html)",
+  "kind": "Metodologia",
+  "course": "metodologia-juridica",
+  "href": "courses/metodologia-juridica/aula-04.html"
+ },
+ {
+  "title": "A literatura normativa pragmática (aula-05.html)",
+  "kind": "Metodologia",
+  "course": "metodologia-juridica",
+  "href": "courses/metodologia-juridica/aula-05.html"
+ },
+ {
+  "title": "O jurista hispano-colonial (aula-06.html)",
+  "kind": "Metodologia",
+  "course": "metodologia-juridica",
+  "href": "courses/metodologia-juridica/aula-06.html"
+ },
+ {
+  "title": "O costume no Direito “indiano” (aula-07.html)",
+  "kind": "Metodologia",
+  "course": "metodologia-juridica",
+  "href": "courses/metodologia-juridica/aula-07.html"
+ },
+ {
+  "title": "Casuísmo e sistema II (aula-08.html)",
+  "kind": "Metodologia",
+  "course": "metodologia-juridica",
+  "href": "courses/metodologia-juridica/aula-08.html"
+ },
+ {
+  "title": "Casuísmo e sistema III (aula-09.html)",
+  "kind": "Metodologia",
+  "course": "metodologia-juridica",
+  "href": "courses/metodologia-juridica/aula-09.html"
+ },
+ {
+  "title": "Casuísmo e sistema IV (aula-10.html)",
+  "kind": "Metodologia",
+  "course": "metodologia-juridica",
+  "href": "courses/metodologia-juridica/aula-10.html"
+ },
+ {
+  "title": "A prática dos juristas oitocentistas (aula-11.html)",
+  "kind": "Metodologia",
+  "course": "metodologia-juridica",
+  "href": "courses/metodologia-juridica/aula-11.html"
+ },
+ {
+  "title": "A Lei da Boa Razão e sua recepção no Brasil (aula-12.html)",
+  "kind": "Metodologia",
+  "course": "metodologia-juridica",
+  "href": "courses/metodologia-juridica/aula-12.html"
+ },
+ {
+  "title": "Polêmica da codificação na Alemanha (aula-13.html)",
+  "kind": "Metodologia",
+  "course": "metodologia-juridica",
+  "href": "courses/metodologia-juridica/aula-13.html"
+ },
+ {
+  "title": "A educação jurídica no Brasil (s. XIX) (aula-14.html)",
+  "kind": "Metodologia",
+  "course": "metodologia-juridica",
+  "href": "courses/metodologia-juridica/aula-14.html"
+ },
+ {
+  "title": "Dogmática e tradição jurídica (aula-15.html)",
+  "kind": "Metodologia",
+  "course": "metodologia-juridica",
+  "href": "courses/metodologia-juridica/aula-15.html"
+ },
+ {
+  "title": "Palestras indicadas (exames-palestras.html)",
+  "kind": "Metodologia",
+  "course": "metodologia-juridica",
+  "href": "courses/metodologia-juridica/exames-palestras.html"
+ },
+ {
+  "title": "Revisão das provas (P1 e P2) (revisao-provas.html)",
+  "kind": "Metodologia",
+  "course": "metodologia-juridica",
+  "href": "courses/metodologia-juridica/revisao-provas.html"
+ },
+ {
+  "title": "Revisão rápida (P1 e P2) (revisao-rapida.html)",
+  "kind": "Metodologia",
+  "course": "metodologia-juridica",
+  "href": "courses/metodologia-juridica/revisao-rapida.html"
+ },
+ {
+  "title": "Processo Civil I",
+  "kind": "course",
+  "course": "processo-civil-i",
+  "href": "courses/processo-civil-i/"
+ },
+ {
+  "title": "Artigos do curso (artigos.html)",
+  "kind": "Processo",
+  "course": "processo-civil-i",
+  "href": "courses/processo-civil-i/artigos.html"
+ },
+ {
+  "title": "Pedidos, causas e controle da inicial (aula-01-pedidos.html)",
+  "kind": "Processo",
+  "course": "processo-civil-i",
+  "href": "courses/processo-civil-i/aula-01-pedidos.html"
+ },
+ {
+  "title": "Petição inicial, demanda e emenda (aula-01.html)",
+  "kind": "Processo",
+  "course": "processo-civil-i",
+  "href": "courses/processo-civil-i/aula-01.html"
+ },
+ {
+  "title": "Improcedência liminar e audiência inicial (aula-02.html)",
+  "kind": "Processo",
+  "course": "processo-civil-i",
+  "href": "courses/processo-civil-i/aula-02.html"
+ },
+ {
+  "title": "Litisconsórcio simples e unitário (aula-03-unitario.html)",
+  "kind": "Processo",
+  "course": "processo-civil-i",
+  "href": "courses/processo-civil-i/aula-03-unitario.html"
+ },
+ {
+  "title": "Partes e litisconsórcio (aula-03.html)",
+  "kind": "Processo",
+  "course": "processo-civil-i",
+  "href": "courses/processo-civil-i/aula-03.html"
+ },
+ {
+  "title": "Assistência simples e litisconsorcial (aula-04.html)",
+  "kind": "Processo",
+  "course": "processo-civil-i",
+  "href": "courses/processo-civil-i/aula-04.html"
+ },
+ {
+  "title": "Chamamento ao processo, desconsideração da personalidade jurídica e amicus curiae (aula-05.html)",
+  "kind": "Processo",
+  "course": "processo-civil-i",
+  "href": "courses/processo-civil-i/aula-05.html"
+ },
+ {
+  "title": "Citação e intimação (aula-06-citacao.html)",
+  "kind": "Processo",
+  "course": "processo-civil-i",
+  "href": "courses/processo-civil-i/aula-06-citacao.html"
+ },
+ {
+  "title": "Atos processuais, processo eletrônico e cooperação (aula-06.html)",
+  "kind": "Processo",
+  "course": "processo-civil-i",
+  "href": "courses/processo-civil-i/aula-06.html"
+ },
+ {
+  "title": "Prazos e preclusão (aula-07.html)",
+  "kind": "Processo",
+  "course": "processo-civil-i",
+  "href": "courses/processo-civil-i/aula-07.html"
+ },
+ {
+  "title": "Revelia e reconvenção (aula-08-revelia.html)",
+  "kind": "Processo",
+  "course": "processo-civil-i",
+  "href": "courses/processo-civil-i/aula-08-revelia.html"
+ },
+ {
+  "title": "Contestação (aula-08.html)",
+  "kind": "Processo",
+  "course": "processo-civil-i",
+  "href": "courses/processo-civil-i/aula-08.html"
+ },
+ {
+  "title": "Nulidades processuais (aula-09.html)",
+  "kind": "Processo",
+  "course": "processo-civil-i",
+  "href": "courses/processo-civil-i/aula-09.html"
+ },
+ {
+  "title": "Saneamento e estabilização (aula-10-estabilizacao.html)",
+  "kind": "Processo",
+  "course": "processo-civil-i",
+  "href": "courses/processo-civil-i/aula-10-estabilizacao.html"
+ },
+ {
+  "title": "Julgamento antecipado, total e parcial (aula-10.html)",
+  "kind": "Processo",
+  "course": "processo-civil-i",
+  "href": "courses/processo-civil-i/aula-10.html"
+ },
+ {
+  "title": "Decisões sem resolução do mérito (aula-11.html)",
+  "kind": "Processo",
+  "course": "processo-civil-i",
+  "href": "courses/processo-civil-i/aula-11.html"
+ },
+ {
+  "title": "Denunciação da lide (aula-12.html)",
+  "kind": "Processo",
+  "course": "processo-civil-i",
+  "href": "courses/processo-civil-i/aula-12.html"
+ },
+ {
+  "title": "O que é provar (aula-14.html)",
+  "kind": "Processo",
+  "course": "processo-civil-i",
+  "href": "courses/processo-civil-i/aula-14.html"
+ },
+ {
+  "title": "Objeto da prova e admissibilidade (aula-15.html)",
+  "kind": "Processo",
+  "course": "processo-civil-i",
+  "href": "courses/processo-civil-i/aula-15.html"
+ },
+ {
+  "title": "Valoração e modelos de constatação (aula-16.html)",
+  "kind": "Processo",
+  "course": "processo-civil-i",
+  "href": "courses/processo-civil-i/aula-16.html"
+ },
+ {
+  "title": "Ônus da prova (aula-17.html)",
+  "kind": "Processo",
+  "course": "processo-civil-i",
+  "href": "courses/processo-civil-i/aula-17.html"
+ },
+ {
+  "title": "Máximas de experiência e poderes instrutórios (aula-18.html)",
+  "kind": "Processo",
+  "course": "processo-civil-i",
+  "href": "courses/processo-civil-i/aula-18.html"
+ },
+ {
+  "title": "Depoimento, testemunha, perícia e inspeção (aula-19-audiencia.html)",
+  "kind": "Processo",
+  "course": "processo-civil-i",
+  "href": "courses/processo-civil-i/aula-19-audiencia.html"
+ },
+ {
+  "title": "Ata, documento, exibição e confissão (aula-19-documentos.html)",
+  "kind": "Processo",
+  "course": "processo-civil-i",
+  "href": "courses/processo-civil-i/aula-19-documentos.html"
+ },
+ {
+  "title": "Cartões de estudo (cartoes.html)",
+  "kind": "Processo",
+  "course": "processo-civil-i",
+  "href": "courses/processo-civil-i/cartoes.html"
+ },
+ {
+  "title": "Revisão P1 (revisao-p1.html)",
+  "kind": "Processo",
+  "course": "processo-civil-i",
+  "href": "courses/processo-civil-i/revisao-p1.html"
+ },
+ {
+  "title": "Teoria do Delito",
+  "kind": "course",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/"
+ },
+ {
+  "title": "What this edition is built from. (editorial.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/editorial.html"
+ },
+ {
+  "title": "Guia Mestre de Estudo (guia-de-estudo.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/guia-de-estudo.html"
+ },
+ {
+  "title": "Mapa do Curso (mapa-do-curso.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/mapa-do-curso.html"
+ },
+ {
+  "title": "Revisão para a P1 (revisao-p1.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/revisao-p1.html"
+ },
+ {
+  "title": "Revisão para a P2 (revisao-p2.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/revisao-p2.html"
+ },
+ {
+  "title": "Teorias da conduta (suplemento-16.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/suplemento-16.html"
+ },
+ {
+  "title": "Política criminal e método (suplemento-17.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/suplemento-17.html"
+ },
+ {
+  "title": "Tipo, dever, omissão e imprudência (suplemento-18.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/suplemento-18.html"
+ },
+ {
+  "title": "Justificação e conflito social (suplemento-19.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/suplemento-19.html"
+ },
+ {
+  "title": "Culpabilidade e desistência (suplemento-20.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/suplemento-20.html"
+ },
+ {
+  "title": "Os filtros sob carga (unidade-01-casos.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-01-casos.html"
+ },
+ {
+  "title": "Conceito analítico e arquitetura do delito (unidade-01.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-01.html"
+ },
+ {
+  "title": "Funcionalismo e política criminal (unidade-02-funcionalismo.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-02-funcionalismo.html"
+ },
+ {
+  "title": "Conduta e modelos de ação (unidade-02.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-02.html"
+ },
+ {
+  "title": "Aplicação e elementos (unidade-03-elementos.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-03-elementos.html"
+ },
+ {
+  "title": "Tipo e tipicidade objetiva (unidade-03.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-03.html"
+ },
+ {
+  "title": "Prova e casos (unidade-04-aplicacoes.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-04-aplicacoes.html"
+ },
+ {
+  "title": "Arquitetura do dolo (unidade-04-dolo.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-04-dolo.html"
+ },
+ {
+  "title": "Tipo subjetivo e dolo (unidade-04.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-04.html"
+ },
+ {
+  "title": "Fronteiras e aplicações (unidade-05-fronteiras.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-05-fronteiras.html"
+ },
+ {
+  "title": "Erro de tipo e classificação (unidade-05.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-05.html"
+ },
+ {
+  "title": "Omissão e dever (unidade-06-omissao.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-06-omissao.html"
+ },
+ {
+  "title": "Culpa e preterdolo (unidade-06.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-06.html"
+ },
+ {
+  "title": "Imputação objetiva (unidade-07-imputacao.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-07-imputacao.html"
+ },
+ {
+  "title": "Nexo causal e concausas (unidade-07.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-07.html"
+ },
+ {
+  "title": "Iter criminis, tentativa e abandono (unidade-08-original.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-08-original.html"
+ },
+ {
+  "title": "Interrupção e resposta (unidade-08-tentativa.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-08-tentativa.html"
+ },
+ {
+  "title": "Iter criminis e tentativa (unidade-08.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-08.html"
+ },
+ {
+  "title": "Casos e limites da permissão (unidade-09-casos.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-09-casos.html"
+ },
+ {
+  "title": "Antijuridicidade e normas de permissão (unidade-09.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-09.html"
+ },
+ {
+  "title": "Aplicação e excesso (unidade-10-excesso.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-10-excesso.html"
+ },
+ {
+  "title": "Causas de justificação e seus limites (unidade-10.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-10.html"
+ },
+ {
+  "title": "Culpabilidade: reprovação e consequência (unidade-11-reprovacao.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-11-reprovacao.html"
+ },
+ {
+  "title": "Culpabilidade: conceito e teorias (unidade-11.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-11.html"
+ },
+ {
+  "title": "Erro de proibição (unidade-12-erro-proibicao.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-12-erro-proibicao.html"
+ },
+ {
+  "title": "Imputabilidade e capacidade pessoal (unidade-12.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-12.html"
+ },
+ {
+  "title": "Art. 22 em aplicação (unidade-13-casos.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-13-casos.html"
+ },
+ {
+  "title": "Exigibilidade sob pressão (unidade-13.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-13.html"
+ },
+ {
+  "title": "Limites e casos de autoria (unidade-14-dominio.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-14-dominio.html"
+ },
+ {
+  "title": "Autoria, coautoria e domínio do fato (unidade-14.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-14.html"
+ },
+ {
+  "title": "Casos e prova (unidade-15-casos.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-15-casos.html"
+ },
+ {
+  "title": "Participação e seus limites (unidade-15.html)",
+  "kind": "Teoria",
+  "course": "teoria-do-delito",
+  "href": "courses/teoria-do-delito/unidade-15.html"
+ },
+ {
+  "title": "Teoria Geral dos Contratos",
+  "kind": "course",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/"
+ },
+ {
+  "title": "Artigos do curso (artigos.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/artigos.html"
+ },
+ {
+  "title": "Destinação final e empresa vulnerável (aula-01-consumo.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-01-consumo.html"
+ },
+ {
+  "title": "Elementos do contrato (aula-01-elementos.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-01-elementos.html"
+ },
+ {
+  "title": "Conceito de contrato (aula-01.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-01.html"
+ },
+ {
+  "title": "Princípios contratuais (aula-02.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-02.html"
+ },
+ {
+  "title": "A boa-fé antes da cláusula geral (aula-03-continuidade.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-03-continuidade.html"
+ },
+ {
+  "title": "Dever de informar e confiança (aula-03-informacao.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-03-informacao.html"
+ },
+ {
+  "title": "Aceitação pelo silêncio (aula-03-silencio.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-03-silencio.html"
+ },
+ {
+  "title": "Boa-fé objetiva e formação do contrato (aula-03.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-03.html"
+ },
+ {
+  "title": "A construção dos vínculos de formação (aula-04-fundamentos.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-04-fundamentos.html"
+ },
+ {
+  "title": "Incidentes da formação do contrato (aula-04.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-04.html"
+ },
+ {
+  "title": "Garantias do contrato (aula-05-garantias.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-05-garantias.html"
+ },
+ {
+  "title": "Classificação dos contratos I (aula-05.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-05.html"
+ },
+ {
+  "title": "Classificação dos contratos II (aula-06.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-06.html"
+ },
+ {
+  "title": "Interpretação dos contratos (aula-07.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-07.html"
+ },
+ {
+  "title": "Cessão da posição contratual (aula-08.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-08.html"
+ },
+ {
+  "title": "Revisão dos contratos (aula-09.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-09.html"
+ },
+ {
+  "title": "Fundamentos e riscos da extinção (aula-10-fundamentos.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-10-fundamentos.html"
+ },
+ {
+  "title": "Extinção dos contratos (aula-10.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-10.html"
+ },
+ {
+  "title": "Cartões de estudo (cartoes.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/cartoes.html"
+ },
+ {
+  "title": "Revisão para a P1 (revisao-p1.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/revisao-p1.html"
+ },
+ {
+  "title": "Revisão para a P2 (revisao-p2.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/revisao-p2.html"
+ },
+ {
+  "title": "The Builder, the Artist, and three desks (30/12)",
+  "kind": "blog",
+  "href": "blog/2026-12-30-the-builder-and-three-desks.html"
+ }
+]

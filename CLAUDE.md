@@ -1,18 +1,14 @@
-# Notes for coding agents
+# Notes for coding agents (`ordenacoes-filipinas`)
 
-> **Front wall:** read the opening section of `IMPORTANT_CONTEXT.md` in this repo ("why this site exists", chairman, 01/12/2026) before any work. It is the project's reason for being; when in doubt, it decides.
+> **Front wall:** read the opening section of `IMPORTANT_CONTEXT.md` ("why this site exists") before any work. When in doubt, it decides.
 
-For lesson work, use `kit/BRIEF.md` in the private workshop repository (`Benecles/ordenacoes-filipinas-workshop`) and Metodologia Jurídica Aula 01 as the example. Consult the current project status and open GitHub issues for overlapping work. The old Factory and House workflows are archived. Site checks below verify the build.
+- **Master docs map:** `~/website/workshop/INDEX.md` (single index across repos and harnesses).
+- **Building a course:** follow `~/website/workshop/protocols/Course.md` (syllabus & sources first, then `~/website/workshop/kit/MACHINE.md`, then `protocols/MainPages.md`). For Drive, `~/website/workshop/protocols/Drive.md`. Older workflows (`kit/BRIEF.md`, `work/coursebook/`, `FACTORY.md`, `HOUSE.md`, `CEO.md`) are retired.
+- **Own harness only:** Claude runs on `claude`, Codex on `codex` (Sol), Antigravity on `agy`. Claim a course first (`python3 ~/website/workshop/chair.py lane --as <claude|codex|agy> COURSE lessons|front|all`).
+- **Worktrees:** always work in your own git worktree from `origin/main` — never edit `~/website/site/` directly. Nothing goes live or merges without Benecles's explicit yes.
 
-- Work that happens in Claude Code **cloud** sessions is mirrored in the private workshop repository (formerly `benecles/study-lab-private`; same home-relative paths as the owner's Mac, text only). Bring its newest entries into your picture before starting new work.
-- Fixes may arrive on `claude/*` and `codex/*` branches before they reach `main`. Check open branches and PRs before publishing.
-- After adding or changing any page, run `python3 tools/offline_build.py`; after hand-editing generated pages, run `python3 tools/polish.py capture` and then `python3 tools/polish.py check`.
-
-## Checks on GitHub (CI-1, 05/10)
-
-Every PR and every push to `main` runs `.github/workflows/checks.yml`: `tools/check_all.sh`, then a check that the committed tree already equals what `tools/offline_build.py` produces (manifest lists exactly the committed files; scripts injected; nothing left for sanitize/landscape/assetver to change).
-
-- **Before merging, look at the PR's check** (`gh pr checks <n>`). Green: merge. Red: fix it on the branch first. The usual fix is to rebase on `main`, run `python3 tools/offline_build.py`, and commit.
-- It is advisory (not a required check), so a red X won't stop `gh pr merge`. Don't merge red anyway: `main` is the live site.
-- Breakscan and screenshots still need a browser and run locally, as before.
-- **Work in your own checkout** (a clone or `git worktree` per agent), never in another agent's folder. Claim the issue (assign or comment) before starting, so two agents don't build the same thing.
+## Site rebuild & CI checks
+- Rebuild Backstage blueprints: `python3 tools/build_backstage.py`
+- Update offline manifest & injected scripts: `python3 tools/offline_build.py`
+- Run full site checks (must pass before merging): `sh tools/check_all.sh`
+- Every PR and push to `main` runs `.github/workflows/checks.yml`. Always inspect `gh pr checks <n>` before merging.
