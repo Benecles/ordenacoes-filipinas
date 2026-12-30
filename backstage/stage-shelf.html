@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="../assets/turn.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Stage 02 · How the Shelf &amp; Plan Work · Backstage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@500;600&display=swap">
+<link rel="stylesheet" href="bp.css">
+</head>
+<body>
+<main id="bp-main" class="bp-wrap">
+
+<nav class="bp-stage-nav" aria-label="Pipeline stages"><a class="bp-stage-back" href="system.html">← System overview</a><a href="stage-sources.html">01 · Sources</a><a href="stage-shelf.html" aria-current="page">02 · Shelf &amp; Plan</a><a href="stage-write.html">03 · Write &amp; Quote</a><a href="stage-draw.html">04 · Draw</a><a href="stage-verify.html">05 · Verify &amp; Ship</a></nav>
+<section class="bp-hero">
+  <div class="bp-kicker"><span>Pipeline Stage 02 of 05 · shelf.py &amp; plan.py</span><strong>0 AI tokens for the whole Shelf</strong></div>
+  <h1>How the Shelf &amp; Plan work.</h1>
+  <p class="bp-dek">Instead of dumping giant 700-page PDFs into an AI chat (expensive, slow, and prone to wrong page numbers), <strong>the Shelf</strong> turns a course's entire folder of books, slides, articles, and laws into a clean, numbered library card catalog — using plain Python and <strong>zero AI tokens</strong>.</p>
+</section>
+
+<div class="bp-callout">
+  <strong>In one sentence:</strong> Think of the Shelf as a librarian who checks every PDF, throws out duplicate copies, hides old exams in a locked drawer, figures out the <em>real printed book page numbers</em>, flags blurry scans, and hands the Writer a compact Table of Contents (<code>contents.txt</code>) plus exact section numbers to request.
+</div>
+
+<section class="bp-sec">
+  <div class="bp-sec-head"><h2><span class="sn">01</span>The 4-step shelf.py assembly line</h2><span class="meta">runs deterministically in seconds</span></div>
+  <figure class="bp-plate">
+    <svg viewBox="0 0 1080 232" role="img" aria-label="Four-step shelf.py assembly line: Fingerprint and deduplicate, Exam quarantine, Printed-page offset voting, and Section splitting with health gate"><title>How shelf.py processes raw files (0 AI tokens)</title><defs><marker id="bp-sh-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#ffd84a"/></marker></defs><line x1="252" y1="104" x2="274" y2="104" stroke="#ffd84a" stroke-width="2" marker-end="url(#bp-sh-arr)"/><line x1="514" y1="104" x2="536" y2="104" stroke="#ffd84a" stroke-width="2" marker-end="url(#bp-sh-arr)"/><line x1="776" y1="104" x2="798" y2="104" stroke="#ffd84a" stroke-width="2" marker-end="url(#bp-sh-arr)"/><rect x="20" y="42" width="232" height="124" fill="#1a4177" stroke="#f3f6fb" stroke-width="1.8"/><rect x="20" y="42" width="232" height="28" fill="#0e284d" stroke="#f3f6fb" stroke-width="1.2"/><text x="136" y="60" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#f3f6fb">STEP 1</text><text x="136" y="98" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15.5" font-weight="700" fill="#f3f6fb">Fingerprint &amp; Dedup</text><text x="136" y="124" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#c9d6ea">CRC32 (PDF text) · SHA1</text><text x="136" y="144" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#93add1">drops renamed copies</text><rect x="282" y="42" width="232" height="124" fill="#1a4177" stroke="#ff6b5b" stroke-width="1.8"/><rect x="282" y="42" width="232" height="28" fill="#0e284d" stroke="#ff6b5b" stroke-width="1.2"/><text x="398" y="60" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#ff6b5b">STEP 2</text><text x="398" y="98" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15.5" font-weight="700" fill="#f3f6fb">Exam Quarantine</text><text x="398" y="124" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#c9d6ea">path &amp; name filter</text><text x="398" y="144" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#93add1">tags role=&#x27;exam&#x27;</text><rect x="544" y="42" width="232" height="124" fill="#1a4177" stroke="#ffd84a" stroke-width="1.8"/><rect x="544" y="42" width="232" height="28" fill="#0e284d" stroke="#ffd84a" stroke-width="1.2"/><text x="660" y="60" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#ffd84a">STEP 3</text><text x="660" y="98" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15.5" font-weight="700" fill="#f3f6fb">Page Offset Vote</text><text x="660" y="124" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#c9d6ea">header/footer numbers</text><text x="660" y="144" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#93add1">pdf_page - shift</text><rect x="806" y="42" width="232" height="124" fill="#1a4177" stroke="#5ce1e6" stroke-width="1.8"/><rect x="806" y="42" width="232" height="28" fill="#0e284d" stroke="#5ce1e6" stroke-width="1.2"/><text x="922" y="60" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#5ce1e6">STEP 4</text><text x="922" y="98" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15.5" font-weight="700" fill="#f3f6fb">Split &amp; Health Gate</text><text x="922" y="124" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#c9d6ea">chapters · slides · arts</text><text x="922" y="144" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#93add1">&lt;20 w/pg → blocked</text><rect x="20" y="186" width="1040" height="32" fill="#0e284d" stroke="rgba(243,246,251,0.3)"/><text x="540" y="206" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#5ce1e6">100% deterministic Python (shelf.py) · 0 AI tokens spent · runs in seconds per course · reproducible from disk</text></svg>
+    <figcaption>Every file in the course folder passes through four automated gates before it is allowed onto the Writer's desk.</figcaption>
+  </figure>
+  <div class="bp-stage-cols">
+    <article class="bp-stage-box">
+      <div class="tag-line">Step 1 · Deduplication</div>
+      <h3>Content fingerprinting (CRC32 &amp; SHA1)</h3>
+      <p>People download the same book twice under different names (<code>Venosa_final.pdf</code> and <code>Venosa(1).pdf</code>). <code>shelf.py</code> fingerprints PDFs by their extracted text (CRC32) and non-PDF files by SHA1, automatically keeping one canonical copy and dropping duplicates.</p>
+    </article>
+    <article class="bp-stage-box">
+      <div class="tag-line">Step 2 · Safety wall</div>
+      <h3>Exam quarantine</h3>
+      <p>Path and filename rules identify past exams, P1/P2 papers, gabaritos, and solved tests, tagging them <code>role: "exam"</code>. Anything tagged as an exam is excluded from <code>contents.txt</code> and cannot be ordered by writers during lesson drafting.</p>
+    </article>
+    <article class="bp-stage-box">
+      <div class="tag-line">Step 3 · Real page numbers</div>
+      <h3>Printed-page offset voting</h3>
+      <p>PDF page 42 is almost never book page 42 (because of covers, prefaces, and Roman numerals). <code>shelf.py</code> reads page headers and footers across the whole book and votes on the most common shift: <code>printed_page = pdf_page − shift</code>. That way every citation matches the physical book.</p>
+    </article>
+    <article class="bp-stage-box">
+      <div class="tag-line">Step 4 · Splitting &amp; health gate</div>
+      <h3>Catch blurry scans early</h3>
+      <p>Books split into chapters/sections, slide decks by deck, and statutes by article. If a PDF is just photos of pages or garbled OCR (fewer than <strong>20 readable words per page</strong>), it goes straight into <code>blocked.json</code> (<code>no-text</code> or <code>garbled</code>) instead of poisoning a lesson silently.</p>
+    </article>
+  </div>
+</section>
+
+<section class="bp-sec">
+  <div class="bp-sec-head"><h2><span class="sn">02</span>The 4 files on disk → 1-call Plan</h2><span class="meta">shelf/ → plan/lessons.json</span></div>
+  <figure class="bp-plate">
+    <svg viewBox="0 0 1080 264" role="img" aria-label="Shelf files on disk (sources.json, sections.json, contents.txt, blocked.json) feeding one-call plan.py into plan/lessons.json and verified library orders"><title>From shelf files on disk to lesson plan and verified orders</title><defs><marker id="bp-sf-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#ffd84a"/></marker></defs><rect x="26" y="20" width="290" height="46" fill="#1a4177" stroke="#f3f6fb" stroke-width="1.5"/><text x="42" y="40" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#ffd84a">sources.json</text><text x="42" y="56" font-family="Spectral, serif" font-size="13" fill="#c9d6ea">registry · role · fingerprint · page_shift · health</text><rect x="26" y="78" width="290" height="46" fill="#1a4177" stroke="#f3f6fb" stroke-width="1.5"/><text x="42" y="98" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#ffd84a">sections.json</text><text x="42" y="114" font-family="Spectral, serif" font-size="13" fill="#c9d6ea">IDs S001..Snnn · titles · printed page ranges</text><rect x="26" y="136" width="290" height="46" fill="#1a4177" stroke="#5ce1e6" stroke-width="1.8"/><text x="42" y="156" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#5ce1e6">contents.txt</text><text x="42" y="172" font-family="Spectral, serif" font-size="13" fill="#c9d6ea">compact Table of Contents (fits one prompt)</text><rect x="26" y="194" width="290" height="46" fill="#0e284d" stroke="#ff6b5b" stroke-width="1.5" stroke-dasharray="4 3"/><text x="42" y="214" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#ff6b5b">blocked.json</text><text x="42" y="230" font-family="Spectral, serif" font-size="13" fill="#c9d6ea">image-only scans / garbled OCR awaiting fix</text><line x1="316" y1="159" x2="412" y2="124" stroke="#5ce1e6" stroke-width="2" marker-end="url(#bp-sf-arr)"/><line x1="316" y1="43" x2="412" y2="96" stroke="#ffd84a" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#bp-sf-arr)"/><rect x="420" y="64" width="236" height="106" fill="#0e284d" stroke="#ffd84a" stroke-width="2"/><text x="538" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#ffd84a">1 AI CALL / COURSE</text><text x="538" y="116" text-anchor="middle" font-family="Archivo, sans-serif" font-size="18" font-weight="700" fill="#f3f6fb">plan.py</text><text x="538" y="138" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#c9d6ea">reads contents.txt + syllabus</text><text x="538" y="156" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#93add1">resumes cleanly from disk</text><line x1="656" y1="117" x2="736" y2="90" stroke="#ffd84a" stroke-width="2" marker-end="url(#bp-sf-arr)"/><path d="M316 101 H356 V206 H736" fill="none" stroke="#5ce1e6" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#bp-sf-arr)"/><rect x="744" y="34" width="310" height="96" fill="#1a4177" stroke="#f3f6fb" stroke-width="1.8"/><text x="762" y="58" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#ffd84a">plan/lessons.json</text><text x="762" y="80" font-family="Spectral, serif" font-size="13.5" fill="#f3f6fb">• ordered lessons &amp; main questions</text><text x="762" y="99" font-family="Spectral, serif" font-size="13.5" fill="#f3f6fb">• explicit promises per lesson</text><text x="762" y="118" font-family="Spectral, serif" font-size="13.5" fill="#f3f6fb">• reading_map (primary + support IDs)</text><rect x="744" y="150" width="310" height="86" fill="#0e284d" stroke="#5ce1e6" stroke-width="1.8"/><text x="762" y="174" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#5ce1e6">VERIFIED LIBRARY ORDER (STAGE 03)</text><text x="762" y="196" font-family="Spectral, serif" font-size="13.5" fill="#f3f6fb">Writer requests (ID + exact title).</text><text x="762" y="216" font-family="Spectral, serif" font-size="13.5" fill="#c9d6ea">Mismatch is rejected — no wrong pages!</text></svg>
+    <figcaption>After shelf.py writes four predictable JSON/text files, plan.py makes exactly ONE AI call per course to turn the syllabus + contents.txt into the complete lesson blueprint.</figcaption>
+  </figure>
+  <div class="bp-stage-cols">
+    <article class="bp-stage-box">
+      <div class="tag-line">The 4 shelf files</div>
+      <h3>What sits in <code>shelf/</code></h3>
+      <ul>
+        <li><strong><code>sources.json</code>:</strong> master list of every file, its role (<code>reading</code> vs <code>exam</code>), fingerprint, printed page shift, and health status.</li>
+        <li><strong><code>sections.json</code>:</strong> every slice of every source with an ID (<code>S001…</code>), exact title, printed page range, and word count.</li>
+        <li><strong><code>contents.txt</code>:</strong> the compact human-readable Table of Contents that fits comfortably inside a single prompt.</li>
+        <li><strong><code>blocked.json</code>:</strong> quarantined unreadable scans that need OCR or a better PDF copy.</li>
+      </ul>
+    </article>
+    <article class="bp-stage-box">
+      <div class="tag-line">Planning &amp; checkout</div>
+      <h3>One-call <code>plan.py</code> &amp; safe ordering</h3>
+      <ul>
+        <li><strong><code>plan.py</code> runs once per course:</strong> reads <code>contents.txt</code> + the syllabus and outputs <code>plan/lessons.json</code> (ordered lessons, main questions, explicit promises, and <code>reading_map</code>).</li>
+        <li><strong>ID + exact title checkout:</strong> when the Writer asks the library for an extra section in Stage 03, it must send <em>both</em> the section ID and the exact section title. If they don't match, the order is rejected — wrong pages can never sneak in silently.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="bp-sec">
+  <div class="bp-sec-head"><h2><span class="sn">03</span>All 7 courses — Shelf readiness snapshot (30/12)</h2><span class="meta">audit: all-7-shelves-readiness-agy</span></div>
+  <div class="bp-table-scroll">
+    <table class="bp-table">
+      <thead><tr>
+        <th scope="col">Course</th>
+        <th scope="col">Indexed scope</th>
+        <th scope="col">contents.txt</th>
+        <th scope="col">Exam leaks</th>
+        <th scope="col">Status</th>
+      </tr></thead>
+      <tbody><tr><td><b>Teoria Geral dos Contratos</b></td><td>Built (23 lessons)</td><td class="num">102 KB</td><td class="num ok">0 leaks</td><td class="num"><span class="bp-pill ok">Ready · Built</span></td></tr><tr><td><b>Metodologia Jurídica</b></td><td>Existing shelf</td><td class="num">44 KB</td><td class="num ok">0 leaks</td><td class="num"><span class="bp-pill ok">Shelf ready</span></td></tr><tr><td><b>Processo Civil I</b></td><td>Existing shelf</td><td class="num">229 KB</td><td class="num ok">0 leaks</td><td class="num"><span class="bp-pill ok">Shelf ready</span></td></tr><tr><td><b>Direito Constitucional I</b></td><td>25-lesson plan</td><td class="num">443 KB</td><td class="num ok">0 leaks</td><td class="num"><span class="bp-pill ok">Ready (planned)</span></td></tr><tr><td><b>Controle de Constitucionalidade</b></td><td>169 sources · 18,465 secs</td><td class="num">760 KB</td><td class="num ok">0 leaks</td><td class="num"><span class="bp-pill ok">Shelf ready</span></td></tr><tr><td><b>Direito Latino-americano</b></td><td>92 sources · 3,791 secs</td><td class="num">258 KB</td><td class="num ok">0 leaks</td><td class="num"><span class="bp-pill warn">11 no-text scans</span></td></tr><tr><td><b>Teoria do Delito</b></td><td>102 sources · 11,430 secs</td><td class="num">482 KB</td><td class="num ok">0 leaks</td><td class="num"><span class="bp-pill alert">Missing CP + 3 books</span></td></tr></tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px;">Snapshot baked into <code>tools/build_backstage.py</code> so GitHub Actions CI builds cleanly without local <code>~/website/machine/</code> folders.</p>
+</section>
+<nav class="bp-endnav" aria-label="Adjacent pipeline stages"><a href="stage-sources.html"><span>← Stage 01</span>Sources &amp; Syllabus</a><a href="system.html"><span>All 5 stages</span>System blueprint</a><a href="stage-write.html"><span>Stage 03 →</span>Write &amp; Quote</a></nav>
+
+</main>
+
+<script src="../assets/offline.js" defer></script>
+<script src="bar.js"></script>
+<script src="../assets/highlight.js" defer></script>
+<script src="../assets/highlight-panel.js" defer></script>
+</body>
+</html>

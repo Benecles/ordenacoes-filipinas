@@ -28,6 +28,7 @@
 
   const isCurrent = p => {
     if (p === '') return page === '';
+    if (p === 'system.html' && /^stage-[a-z-]+\.html$/.test(page)) return true;
     if (p.endsWith('/')) return page.startsWith(p);
     return page === p;
   };
@@ -233,6 +234,11 @@
     `<li><a href="${rel('courses/' + slug + '/')}"${slug === activeCourse ? ' aria-current="page"' : ''}>${label}</a></li>`
   ).join('');
 
+  const courseSubMatch = page.match(/^courses\/([^/]+)\/(.*)$/);
+  const fohHref = courseSubMatch
+    ? rel(`../courses/${courseSubMatch[1]}/${courseSubMatch[2] || 'index.html'}`)
+    : rel('../index.html');
+
   header.innerHTML = `
     <div class="in">
       <a class="brand" href="${rel('')}">Backstage</a>
@@ -248,7 +254,7 @@
       </nav>
       <div class="bsbar-actions">
         <button class="bsbar-cmd" type="button" id="bs-cmd-btn" aria-label="Quick jump (Command K)">Find <kbd>⌘K</kbd></button>
-        <a class="bsbar-foh" href="${rel('../index.html')}" data-turn><span class="lbl-long">Front of house </span>↺</a>
+        <a class="bsbar-foh" href="${fohHref}" data-turn><span class="lbl-long">Front of house </span>↺</a>
       </div>
     </div>`;
 

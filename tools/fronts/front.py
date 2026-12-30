@@ -674,10 +674,12 @@ def _register(data: dict[str, Any], slug: str) -> str:
 
     rich = bool((data.get("reg") or {}).get("rich"))
     out = []
+    weights = []
     total_all = 0
     for ui, unit in enumerate(units, 1):
         rows = []
         unit_min = 0
+        unit_topics = 0
         for l in unit["lessons"]:
             h = l["href"]; lab = l.get("label", "")
             num = re.search(r"\d+", lab)
@@ -695,6 +697,7 @@ def _register(data: dict[str, Any], slug: str) -> str:
             unit_min += (mins or 0) if not l.get("complementary") else 0
             if rich and _lesson_page_exists(slug, h):
                 tops = _topics(slug, h)
+                unit_topics += len(tops)
                 if tops:
                     does_html += ('<span class="reg-topics" aria-label="Temas da aula">'
                                   + "".join(f"<span>{_esc(x)}</span>" for x in tops) + "</span>")
@@ -722,14 +725,26 @@ def _register(data: dict[str, Any], slug: str) -> str:
                     f'<span class="reg-unit-time">{n_l} aulas · {_hm(unit_min)}</span></div>'
                     + (f'<p class="reg-unit-desc">{_esc(unit.get("desc"))}</p>' if unit.get("desc") else ""))  # a one-lesson unit's head would repeat its row
         out.append(f'<li class="reg-unit{"" if head else " is-solo"}">{head}<ol class="reg-rows">{"".join(rows)}</ol></li>')
+        weights.append(
+            (1.3 if head else 0.0)
+            + (0.6 if rich and unit.get("desc") else 0.0)
+            + len(unit["lessons"])
+            + (0.18 * unit_topics if rich else 0.0)
+            + (0.4 if any(l["href"] in fold_after for l in unit["lessons"]) else 0.0)
+        )
     lede = ""
     if rich:
         n_all = len([x for u in units for x in u["lessons"] if not x.get("complementary")])
         note = data["reg"].get("note", "Cada aula lista os temas que trata; a linha tracejada marca onde termina a matéria de cada prova.")
         lede = f'<p class="reg-lede">{n_all} aulas · {_hm(total_all)} de leitura no total. {_esc(note)}</p>'
+    if len(out) >= 2:
+        cut = min(range(1, len(out)), key=lambda i: abs(sum(weights[:i]) - sum(weights[i:])))
+        list_html = f'<div class="reg-cols"><ol class="reg">{"".join(out[:cut])}</ol><ol class="reg">{"".join(out[cut:])}</ol></div>'
+    else:
+        list_html = f'<ol class="reg">{"".join(out)}</ol>'
     return ('<section class="front-lessons register' + (' is-rich' if rich else '') + '" id="aulas" aria-labelledby="front-lessons-title">'
             f'<h2 id="front-lessons-title" class="reg-title">Aulas</h2>{lede}'
-            f'<ol class="reg">{"".join(out)}</ol></section>')
+            f'{list_html}</section>')
 
 
 def _bib_item(item: Any, data: dict[str, Any]) -> str:

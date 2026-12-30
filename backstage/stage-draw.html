@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="../assets/turn.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Stage 04 · Draw · Backstage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@500;600&display=swap">
+<link rel="stylesheet" href="bp.css">
+</head>
+<body>
+<main id="bp-main" class="bp-wrap">
+
+<nav class="bp-stage-nav" aria-label="Pipeline stages"><a class="bp-stage-back" href="system.html">← System overview</a><a href="stage-sources.html">01 · Sources</a><a href="stage-shelf.html">02 · Shelf &amp; Plan</a><a href="stage-write.html">03 · Write &amp; Quote</a><a href="stage-draw.html" aria-current="page">04 · Draw</a><a href="stage-verify.html">05 · Verify &amp; Ship</a></nav>
+<section class="bp-hero">
+  <div class="bp-kicker"><span>Pipeline Stage 04 of 05 · artist.md · pen.py</span><strong>Added 30/12</strong></div>
+  <h1>Draw (the Artist pass).</h1>
+  <p class="bp-dek">When the first Builder drafts came back with too few, too plain drawings, we gave drawing its own dedicated step. The Artist reads the finished lesson and builds real visual relations — aiming for <strong>one drawing every 220–600 words</strong>.</p>
+</section>
+
+<section class="bp-sec">
+  <div class="bp-sec-head"><h2><span class="sn">01</span>The three house figure formats</h2><span class="meta">artist.md · pen.py</span></div>
+  <figure class="bp-plate">
+    <svg viewBox="0 0 1080 264" role="img" aria-label="Lesson drawing rhythm: full-width connected hero diagram at top, alternating 372px side glosses alongside prose, and 1084px wide diagrams breaking long sections"><title>Stage 04 — Visual rhythm &amp; three figure formats</title><rect x="36" y="20" width="1008" height="66" fill="#1a4177" stroke="#5ce1e6" stroke-width="2"/><text x="540" y="48" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15.5" font-weight="700" fill="#f3f6fb">CONNECTED HERO · 1084 × 400–460</text><text x="540" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5ce1e6">one connected system with stage brackets + ruled strip — never disconnected clip-art boxes</text><rect x="36" y="106" width="320" height="62" fill="#0e284d" stroke="#ffd84a" stroke-width="1.6"/><text x="196" y="132" text-anchor="middle" font-family="Archivo, sans-serif" font-size="13.5" font-weight="700" fill="#ffd84a">Side Gloss · 372w (left)</text><text x="196" y="150" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#c9d6ea">sits beside 2–4 paragraphs</text><rect x="376" y="106" width="328" height="62" fill="rgba(243,246,251,0.06)" stroke="rgba(243,246,251,0.35)" stroke-dasharray="4 3"/><text x="540" y="134" text-anchor="middle" font-family="Spectral, serif" font-size="14" fill="#c9d6ea">Prose column (20px Spectral)</text><text x="540" y="152" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#93add1">blue = rule · terracotta = stop/limit</text><rect x="724" y="106" width="320" height="62" fill="#0e284d" stroke="#ff6b5b" stroke-width="1.6"/><text x="884" y="132" text-anchor="middle" font-family="Archivo, sans-serif" font-size="13.5" font-weight="700" fill="#ff6b5b">Side Gloss · 372w (right)</text><text x="884" y="150" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#c9d6ea">alternates sides · ≥3 shapes/label</text><rect x="36" y="188" width="1008" height="54" fill="#1a4177" stroke="#f3f6fb" stroke-width="1.6"/><text x="540" y="212" text-anchor="middle" font-family="Archivo, sans-serif" font-size="14.5" font-weight="700" fill="#f3f6fb">WIDE FIGURE · 1084w · breaks long stretches</text><text x="540" y="230" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#c9d6ea">target cadence: 1 drawing every 220–600 words · artist defects route to Artist (look-3), never Writer</text></svg>
+    <figcaption>Every lesson pairs one connected Hero diagram with alternating side glosses and occasional wide breaks so the eye always sees the structure of the rule.</figcaption>
+  </figure>
+</section>
+
+<section class="bp-sec">
+  <div class="bp-sec-head"><h2><span class="sn">02</span>Drawing grammar &amp; defect routing</h2><span class="meta">strict separation of concerns</span></div>
+  <div class="bp-stage-cols">
+    <article class="bp-stage-box"><div class="tag-line">Craft rule</div><h3>Understandable without labels</h3><p>Every figure depicts one visual relation using real objects from the case — never text boxes joined by arrows or generic clip-art. Minimum <strong>3 shapes per label</strong>.</p></article>
+    <article class="bp-stage-box"><div class="tag-line">Color grammar</div><h3>Two meaningful colors only</h3><p>Ink carries structure. <strong>Blue (<code>DIF</code>)</strong> marks the rule, holding, or winning path. <strong>Terracotta (<code>CONC</code>)</strong> marks the stop, limit, exception, or risk. Everything else stays calm paper and ink.</p></article>
+    <article class="bp-stage-box"><div class="tag-line">Cadence</div><h3>220–600 words per figure</h3><p>Measured automatically across every live page in Backstage. Courses with fewer drawings surface yellow/red in the <a href="archive.html">Figure X-Ray</a> and course blueprint bar charts.</p></article>
+    <article class="bp-stage-box"><div class="tag-line">Routing</div><h3>Drawing fixes go to Artist</h3><p><code>_split_bad()</code> separates prose/fact issues from figure/geometry defects. Visual bugs route directly back to the Artist (<code>look-3</code>) without burning a Writer turn.</p></article>
+  </div>
+</section>
+<nav class="bp-endnav" aria-label="Adjacent pipeline stages"><a href="stage-write.html"><span>← Stage 03</span>Write &amp; Quote</a><a href="system.html"><span>All 5 stages</span>System blueprint</a><a href="stage-verify.html"><span>Stage 05 →</span>Verify &amp; Ship</a></nav>
+
+</main>
+
+<script src="../assets/offline.js" defer></script>
+<script src="bar.js"></script>
+<script src="../assets/highlight.js" defer></script>
+<script src="../assets/highlight-panel.js" defer></script>
+</body>
+</html>

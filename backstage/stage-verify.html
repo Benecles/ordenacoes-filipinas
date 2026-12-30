@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="../assets/turn.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Stage 05 · Verify &amp; Ship · Backstage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@500;600&display=swap">
+<link rel="stylesheet" href="bp.css">
+</head>
+<body>
+<main id="bp-main" class="bp-wrap">
+
+<nav class="bp-stage-nav" aria-label="Pipeline stages"><a class="bp-stage-back" href="system.html">← System overview</a><a href="stage-sources.html">01 · Sources</a><a href="stage-shelf.html">02 · Shelf &amp; Plan</a><a href="stage-write.html">03 · Write &amp; Quote</a><a href="stage-draw.html">04 · Draw</a><a href="stage-verify.html" aria-current="page">05 · Verify &amp; Ship</a></nav>
+<section class="bp-hero">
+  <div class="bp-kicker"><span>Pipeline Stage 05 of 05 · reader · shot.swift · check_all.sh</span><strong>Nothing ships unchecked</strong></div>
+  <h1>Verify &amp; Ship.</h1>
+  <p class="bp-dek">A lesson is only done after a fresh blind reader inspects rendered screenshots, real WebKit checks catch layout bugs on desktop and phone, site-wide checks verify every link and offline pack, and Benecles approves the merge.</p>
+</section>
+
+<section class="bp-sec">
+  <div class="bp-sec-head"><h2><span class="sn">01</span>The four gates before main</h2><span class="meta">zero silent regressions</span></div>
+  <figure class="bp-plate">
+    <svg viewBox="0 0 1080 226" role="img" aria-label="Four verification gates before publishing: Blind Reader, WebKit Geometry, Site Checks, and CI plus human approval"><title>Stage 05 — Four gates before anything ships</title><defs><marker id="bp-v-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#ffd84a"/></marker></defs><line x1="252" y1="100" x2="274" y2="100" stroke="#ffd84a" stroke-width="2" marker-end="url(#bp-v-arr)"/><line x1="514" y1="100" x2="536" y2="100" stroke="#ffd84a" stroke-width="2" marker-end="url(#bp-v-arr)"/><line x1="776" y1="100" x2="798" y2="100" stroke="#ffd84a" stroke-width="2" marker-end="url(#bp-v-arr)"/><rect x="20" y="40" width="232" height="120" fill="#1a4177" stroke="#5ce1e6" stroke-width="1.8"/><rect x="20" y="40" width="232" height="26" fill="#0e284d" stroke="#5ce1e6" stroke-width="1.2"/><text x="136" y="57" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#5ce1e6">GATE 1</text><text x="136" y="94" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15.5" font-weight="700" fill="#f3f6fb">Blind Reader</text><text x="136" y="118" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="#c9d6ea">close-up PNGs + promises</text><text x="136" y="138" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="#93add1">checks accuracy &amp; flow</text><rect x="282" y="40" width="232" height="120" fill="#1a4177" stroke="#ffd84a" stroke-width="1.8"/><rect x="282" y="40" width="232" height="26" fill="#0e284d" stroke="#ffd84a" stroke-width="1.2"/><text x="398" y="57" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#ffd84a">GATE 2</text><text x="398" y="94" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15.5" font-weight="700" fill="#f3f6fb">WebKit Geometry</text><text x="398" y="118" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="#c9d6ea">shot.swift · 1440 &amp; 390</text><text x="398" y="138" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="#93add1">overflow · overlap · font</text><rect x="544" y="40" width="232" height="120" fill="#1a4177" stroke="#f3f6fb" stroke-width="1.8"/><rect x="544" y="40" width="232" height="26" fill="#0e284d" stroke="#f3f6fb" stroke-width="1.2"/><text x="660" y="57" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#f3f6fb">GATE 3</text><text x="660" y="94" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15.5" font-weight="700" fill="#f3f6fb">Site Checks</text><text x="660" y="118" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="#c9d6ea">offline_build + check_all.sh</text><text x="660" y="138" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="#93add1">fronts · clocks · JS · packs</text><rect x="806" y="40" width="232" height="120" fill="#1a4177" stroke="#3fd47e" stroke-width="1.8"/><rect x="806" y="40" width="232" height="26" fill="#0e284d" stroke="#3fd47e" stroke-width="1.2"/><text x="922" y="57" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#3fd47e">GATE 4</text><text x="922" y="94" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15.5" font-weight="700" fill="#f3f6fb">CI &amp; Human Yes</text><text x="922" y="118" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="#c9d6ea">checks.yml + Benecles</text><text x="922" y="138" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="#93add1">squash-merge to main</text><path d="M398 162 V196 H136 V166" fill="none" stroke="#ff6b5b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#bp-v-arr)"/><text x="540" y="200" font-family="IBM Plex Mono, monospace" font-size="11" fill="#ff6b5b">defects loop back to Writer (prose/facts) or Artist (look-3 drawings) until clean</text></svg>
+    <figcaption>Each gate catches a different class of mistake: legal accuracy, pixel geometry, broken links/manifests, and final editorial sign-off.</figcaption>
+  </figure>
+</section>
+
+<section class="bp-sec">
+  <div class="bp-sec-head"><h2><span class="sn">02</span>What each gate inspects</h2><span class="meta">concrete checks</span></div>
+  <div class="bp-stage-cols">
+    <article class="bp-stage-box"><div class="tag-line">Gate 1 · Blind Reader</div><h3>Sees pixels + promises</h3><p>A fresh session inspects close-up figure PNGs (skipping redundant full-page captures), checks every promise from <code>plan/lessons.json</code>, verifies arithmetic and examples, and checks <code>contents.txt</code> for missed sections.</p></article>
+    <article class="bp-stage-box"><div class="tag-line">Gate 2 · WebKit Shot</div><h3>1440px &amp; 390px geometry</h3><p><code>shot.swift</code> renders real WebKit pages and flags horizontal overflow, clipped labels, overlapping text, broken SVG bounds, and unreadable tiny type on both laptop and phone widths.</p></article>
+    <article class="bp-stage-box"><div class="tag-line">Gate 3 · check_all.sh</div><h3>Whole-site integrity</h3><p>Runs <code>offline_build.py</code>, course front order &amp; reading-time clocks, anchor checks, figure floor checks, JS syntax (<code>node --check</code>), Backstage freshness, and offline download manifest verification.</p></article>
+    <article class="bp-stage-box"><div class="tag-line">Gate 4 · CI &amp; Merge</div><h3>Zero-Playwright GitHub CI</h3><p><code>.github/workflows/checks.yml</code> runs the exact same checks on every PR. <code>build_backstage.py</code> uses Python stdlib only, so GitHub Actions builds and verifies the entire Backstage in under 3 seconds.</p></article>
+  </div>
+</section>
+<nav class="bp-endnav" aria-label="Adjacent pipeline stages"><a href="stage-draw.html"><span>← Stage 04</span>Draw</a><a href="system.html"><span>All 5 stages</span>System blueprint</a><a href="dictionary.html"><span>Next reference →</span>Design dictionary</a></nav>
+
+</main>
+
+<script src="../assets/offline.js" defer></script>
+<script src="bar.js"></script>
+<script src="../assets/highlight.js" defer></script>
+<script src="../assets/highlight-panel.js" defer></script>
+</body>
+</html>
