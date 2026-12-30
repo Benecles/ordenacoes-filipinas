@@ -60,23 +60,15 @@ jobs:
           mkdir -p _site
           rsync -a --exclude .git --exclude .github --exclude _site --exclude _ws ./ _site/
 
-      # The backstage builds itself (17/10): the generators run on a copy of the site, and only a build that finishes
-      # (figlint included) is laid over what gets published. If anything fails, the backstage as committed goes out and
-      # the reader site publishes regardless. Figure thumbnails need a local Chrome run and stay as committed.
+      # The backstage builds itself (30/12): one fast stdlib script scans live courses/ HTML directly with no Playwright.
       - name: Backstage
         id: backstage
-        if: steps.guard.outputs.on == 'yes' && hashFiles('_ws/work/backstage/build.sh') != ''
+        if: steps.guard.outputs.on == 'yes'
         continue-on-error: true
         run: |
           set -e
-          npm i --prefix "$RUNNER_TEMP/pw" --no-save --silent playwright-core@1.48.2
-          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/pw/node_modules/playwright-core" CHROME="$(command -v google-chrome)"
-          export NO_THUMBS=1 DATA="$GITHUB_WORKSPACE/_ws"
-          cp -a . "$RUNNER_TEMP/bs" && rm -rf "$RUNNER_TEMP/bs/_site" "$RUNNER_TEMP/bs/_ws"
-          LM_SITE="$RUNNER_TEMP/bs" bash _ws/work/backstage/build.sh "$RUNNER_TEMP/bs"
-          rsync -a --delete "$RUNNER_TEMP/bs/backstage/" _site/backstage/
-          rsync -a "$RUNNER_TEMP/bs/assets/backstage/" _site/assets/backstage/
-          echo "backstage rebuilt from workshop $(git -C _ws rev-parse --short HEAD)"
+          python3 tools/build_backstage.py --root _site
+          echo "backstage rebuilt with tools/build_backstage.py"
 
       - name: Backstage failed?
         if: steps.backstage.outcome == 'failure'

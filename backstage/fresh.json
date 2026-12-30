@@ -1,0 +1,33 @@
+{
+ "at": "2026-12-30T09:01:38+00:00",
+ "courses": {
+  "controle-de-constitucionalidade": {
+   "course": "2026-12-29T03:00:53-03:00",
+   "back": "2026-12-30T09:01:38+00:00"
+  },
+  "direito-constitucional-i": {
+   "course": "2026-12-29T03:00:53-03:00",
+   "back": "2026-12-30T09:01:38+00:00"
+  },
+  "direito-latino-americano": {
+   "course": "2026-12-29T03:00:53-03:00",
+   "back": "2026-12-30T09:01:38+00:00"
+  },
+  "metodologia-juridica": {
+   "course": "2026-12-29T21:27:48Z",
+   "back": "2026-12-30T09:01:38+00:00"
+  },
+  "processo-civil-i": {
+   "course": "2026-12-29T21:25:46Z",
+   "back": "2026-12-30T09:01:38+00:00"
+  },
+  "teoria-do-delito": {
+   "course": "2026-12-29T03:00:53-03:00",
+   "back": "2026-12-30T09:01:38+00:00"
+  },
+  "teoria-geral-dos-contratos": {
+   "course": "2026-12-29T03:00:53-03:00",
+   "back": "2026-12-30T09:01:38+00:00"
+  }
+ }
+}

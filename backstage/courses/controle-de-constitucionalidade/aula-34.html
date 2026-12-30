@@ -1,107 +1,61 @@
 <!doctype html>
-<html lang="en"><head>
-<script src="../../../assets/turn.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>Decidir sem apagar além do necessário · Backstage · Ordenações Filipinas</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@500&display=swap">
-<link rel="stylesheet" href="../../twin.css">
-<style>
-.head h1 { font: 750 52px/1.02 var(--display); font-stretch: 86%; margin: 30px 0 0; max-width: 20ch; text-wrap: balance; }
-.head .cr { font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.head .cr a { color: var(--ink-2); text-decoration: none; }
-.head p.facts { font: 15px/1.6 Spectral, serif; color: var(--ink-2); margin: 16px 0 0; max-width: 80ch; columns: auto; column-count: 1; }
-.tblock { display: grid; grid-template-columns: repeat(5, auto) 1fr; margin-top: 26px; border: 1.5px solid var(--ink); width: max-content; }
-.tblock > div { padding: 8px 14px; border-right: 1px solid var(--ink); font: 500 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.tblock > div:last-child { border-right: 0; } .tblock b { display: block; font: 600 15px var(--mono); color: var(--ink); letter-spacing: .02em; margin-top: 3px; text-transform: none; }
-.tblock .hatch { width: 46px; }
-.sec2 { margin-top: 54px; } .lab2 { font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
-.xray { display: block; width: 100%; height: auto; overflow: visible; }
-.xray .xr { stroke: var(--ink); stroke-width: 1.4; } .xray .xp { fill: url(#bp-h-everglades); stroke: var(--ink-2); stroke-width: .8; }
-.xray .xz { fill: none; stroke: var(--ink-2); stroke-dasharray: 2 3; } .xray .xt, .xray .xn { font: 500 9.5px var(--mono); fill: var(--ink-2); letter-spacing: .08em; }
-.xray .xf { fill: var(--paper, #0e2a4d); stroke: var(--ink); stroke-width: 1.2; } .xray .xf2 { fill: none; stroke: var(--ink); stroke-width: 1.2; }
-.xray .xs { stroke: var(--ink-2); stroke-width: .8; stroke-dasharray: 1.5 2; } .xray .xe { stroke: var(--ink); stroke-width: 1.4; }
-.xray .xq { stroke: var(--ink); stroke-width: 3; } .xray .xq.dec { stroke: var(--dif); } .xray .xq.lim { stroke: var(--conc); }
-.xray g[data-tip]:hover rect, .xray g[data-tip]:hover path { stroke-width: 2.2; }
-.spine { columns: 2; column-gap: 40px; margin: 14px 0 0; padding: 0; list-style: none; font: 14px/1.5 Spectral, serif; color: var(--ink-2); }
-.spine li { break-inside: avoid; margin: 0 0 6px; display: flex; gap: 10px; } .spine b { font: 500 11px var(--mono); color: var(--ink); min-width: 18px; padding-top: 3px; }
-.spine span.w { font: 500 10.5px var(--mono); color: var(--muted); margin-left: auto; white-space: nowrap; padding-top: 3px; }
-.figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px; }
-.figs figure { margin: 0; } .figs img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); box-shadow: 0 12px 28px -16px rgba(0,0,0,.75); }
-.figs figcaption { font: 14px/1.45 Spectral, serif; color: var(--ink-2); margin-top: 10px; } .figs figcaption b { font: 500 11px var(--mono); color: var(--ink); margin-right: 8px; }
-.figs figcaption i { color: var(--muted); }
-.from { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; } .from ul { margin: 0; padding: 0; list-style: none; font: 14px/1.5 Spectral, serif; color: var(--ink-2); }
-.from li { margin: 0 0 6px; } .from li b { font: 500 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); margin-right: 8px; }
-.from li.unused { color: var(--muted); } .from .verdict { font: 21px/1.3 Caveat, cursive; color: var(--ink); margin: 0 0 10px; transform: rotate(-.4deg); }
-.pen { font: 21px/1.3 Caveat, cursive; color: var(--ink-2); margin: 4px 0 10px; transform: rotate(-.4deg); } .pen.red { color: var(--conc); }
-.life { display: block; width: 100%; height: auto; } .life .ll { font: 500 9.5px var(--mono); letter-spacing: .08em; fill: var(--ink-2); } .life .ll.strong { fill: var(--ink); }
-.life .base { stroke: var(--ink); stroke-width: 1.4; } .life .cm { stroke: var(--ink-2); stroke-width: 1; } .life .cmh { fill: var(--ink); }
-.life .built { fill: var(--ink); } .life .today { stroke: var(--muted); stroke-dasharray: 2 3; } .life .hit { fill: transparent; } .life g[data-tip]:hover .cmh { r: 4; }
-.log { margin: 14px 0 0; padding: 0; list-style: none; font: 13.5px/1.5 Spectral, serif; color: var(--ink-2); }
-.log li { display: grid; grid-template-columns: 54px 1fr; gap: 12px; margin: 0 0 5px; } .log li span { font: 500 10.5px var(--mono); color: var(--muted); padding-top: 3px; }
-.gauges { display: flex; flex-wrap: wrap; gap: 18px 40px; } .gauge svg { width: 220px; height: 40px; display: block; } .gauge span { font: 500 11px var(--mono); color: var(--ink-2); letter-spacing: .06em; } .gauge b { color: var(--ink); }
-.gax { stroke: var(--ink-2); } .gtk { stroke: var(--muted); } .glim { stroke: var(--conc); stroke-width: 2; } .gn { fill: var(--ink); } .gn.over { fill: var(--conc); }
-.next { font: 15px/1.6 Spectral, serif; color: var(--ink); } .next b { font: 500 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-right: 12px; }
-.nav2 { display: flex; justify-content: space-between; margin-top: 70px; padding-top: 14px; border-top: 1px solid var(--rule); font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
-.nav2 a { color: var(--ink-2); text-decoration: none; } .nav2 a:hover { color: var(--ink); } .nav2 .flip { color: var(--ink); }
-@media (max-width: 760px) and (orientation:portrait) { .from { grid-template-columns: 1fr; } .spine { columns: 1; } }
-</style>
+<html lang="en">
+<head>
+<script src="../../../assets/turn.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Técnicas de decisão · Backstage · Controle de Constitucionalidade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@500;600&display=swap">
 <link rel="stylesheet" href="../../bp.css">
-</head><body>
-<main class="wrap">
-<div class="head">
-<div class="cr"><a href="../../controle-de-constitucionalidade/">Controle de Constitucionalidade</a> · aula-34</div>
-<h1>Decidir sem apagar além do necessário</h1>
-<p class="facts">3,863 words, one sitting · 6 chapters · 3 figures, 1 saying what they do · nothing quoted from a source · a quiz</p>
-<div class="tblock"><div>built on<b>4.4</b></div><div>on<b>14/12</b></div><div>by<b>Claude</b></div><div>generation<b>4 Grand Canyon</b></div><div>commits<b>27</b></div>
-<div class="hatch" style="background-image:var(--h-grand-canyon)"></div></div>
-</div>
-<section class="sec2"><div class="lab2">how it's built</div><svg viewBox="0 0 1120 104" class="xray" role="img" aria-label="The page in reading order"><rect x="468.3" y="6" width="366.7" height="8" class="xz"/><text x="651.7" y="4" class="xt" text-anchor="middle">ONE SITTING</text><line x1="10" y1="62" x2="1110" y2="62" class="xr"/><g data-tip="opening
-95 words"><rect x="10.0" y="44" width="15.4" height="18" class="xp"/><text x="12.0" y="80" class="xn">0</text></g><g data-tip="Março, duas vezes
-1,046 words"><rect x="27.4" y="44" width="189.8" height="18" class="xp"/><text x="29.4" y="80" class="xn">1</text></g><g data-tip="Quem pode constituir família?
-439 words"><rect x="219.2" y="44" width="78.5" height="18" class="xp"/><text x="221.2" y="80" class="xn">2</text></g><g data-tip="O município que já existia
-681 words"><rect x="299.7" y="44" width="122.9" height="18" class="xp"/><text x="301.7" y="80" class="xn">3</text></g><g data-tip="Quem pode exigir o cumprimento?
-837 words"><rect x="424.5" y="44" width="151.4" height="18" class="xp"/><text x="426.5" y="80" class="xn">4</text></g><g data-tip="A reclamação no Supremo
-613 words"><rect x="578.0" y="44" width="110.4" height="18" class="xp"/><text x="580.0" y="80" class="xn">5</text></g><g data-tip="Recupere sem olhar
-152 words"><rect x="690.3" y="44" width="25.9" height="18" class="xp"/><text x="692.3" y="80" class="xn">6</text></g><g data-tip="figure"><rect x="15.8" y="20" width="14" height="11" class="xf"/><path d="M25.8 20 l4 4" class="xf2"/><line x1="22.8" y1="31" x2="22.8" y2="44" class="xs"/></g><g data-tip="figure"><rect x="348.6" y="20" width="14" height="11" class="xf"/><path d="M358.6 20 l4 4" class="xf2"/><line x1="355.6" y1="31" x2="355.6" y2="44" class="xs"/></g><g data-tip="figure"><rect x="574.3" y="20" width="14" height="11" class="xf"/><path d="M584.3 20 l4 4" class="xf2"/><line x1="581.3" y1="31" x2="581.3" y2="44" class="xs"/></g><g data-tip="quiz"><rect x="685.6" y="28" width="12" height="12" class="xf"/><path d="M688.6 34 l2.5 2.5 l4.5 -5" class="xf2"/></g><line x1="718.2" y1="36" x2="718.2" y2="70" class="xe"/><text x="724.2" y="58" class="xt">3,863 words</text></svg><ol class="spine"><li><b>1</b>Março, duas vezes<span class="w">1,046 w</span></li><li><b>2</b>Quem pode constituir família?<span class="w">439 w</span></li><li><b>3</b>O município que já existia<span class="w">681 w</span></li><li><b>4</b>Quem pode exigir o cumprimento?<span class="w">837 w</span></li><li><b>5</b>A reclamação no Supremo<span class="w">613 w</span></li><li><b>6</b>Recupere sem olhar<span class="w">152 w</span></li></ol></section>
-<section class="sec2"><div class="lab2">its figures</div><div class="figs"><figure><a href="../../../courses/controle-de-constitucionalidade/aula-34.html"><img src="../../../assets/backstage/controle-de-constitucionalidade/aula-34-f1.jpg" alt="" loading="lazy"></a><figcaption><b>Fig. 1</b>alternar · o leitor aplica a ADI 319 ao carnê de junho de 1990 e identifica em qual operação março deixa de entrar</figcaption></figure><figure><a href="../../../courses/controle-de-constitucionalidade/aula-34.html"><img src="../../../assets/backstage/controle-de-constitucionalidade/aula-34-f2.jpg" alt="" loading="lazy"></a><figcaption><b>Fig. 2</b><i>not asked yet what the reader does with it</i></figcaption></figure><figure><a href="../../../courses/controle-de-constitucionalidade/aula-34.html"><img src="../../../assets/backstage/controle-de-constitucionalidade/aula-34-f3.jpg" alt="" loading="lazy"></a><figcaption><b>Fig. 3</b><i>not asked yet what the reader does with it</i></figcaption></figure></div></section>
-<section class="sec2 from"><div><div class="lab2">what it quotes</div><ul><li class="unused">Nothing quoted on the page.</li></ul></div>
-<div><div class="lab2">the course, as I read it</div><p class="verdict">Consolidated from 36 drafts into 21 substantive lessons; 9 carry the house layer and verbatim sources, 12 await the same pass.</p></div></section>
-<section class="sec2"><div class="lab2">its checks</div><div class="gauges"><div class="gauge"><svg viewBox="0 0 220 40"><line x1="10" y1="28" x2="210" y2="28" class="gax"/><line x1="10.0" y1="24" x2="10.0" y2="28" class="gtk"/><line x1="35.0" y1="24" x2="35.0" y2="28" class="gtk"/><line x1="60.0" y1="24" x2="60.0" y2="28" class="gtk"/><line x1="85.0" y1="24" x2="85.0" y2="28" class="gtk"/><line x1="110.0" y1="24" x2="110.0" y2="28" class="gtk"/><line x1="135.0" y1="24" x2="135.0" y2="28" class="gtk"/><line x1="160.0" y1="24" x2="160.0" y2="28" class="gtk"/><line x1="185.0" y1="24" x2="185.0" y2="28" class="gtk"/><line x1="210.0" y1="24" x2="210.0" y2="28" class="gtk"/><line x1="60.0" y1="12" x2="60.0" y2="32" class="glim"/><path d="M33.0 28 L30.0 10 L36.0 10 Z" class="gn"/></svg><span>negated inference <b>0.2</b> / 0.5</span></div><div class="gauge"><svg viewBox="0 0 220 40"><line x1="10" y1="28" x2="210" y2="28" class="gax"/><line x1="10.0" y1="24" x2="10.0" y2="28" class="gtk"/><line x1="35.0" y1="24" x2="35.0" y2="28" class="gtk"/><line x1="60.0" y1="24" x2="60.0" y2="28" class="gtk"/><line x1="85.0" y1="24" x2="85.0" y2="28" class="gtk"/><line x1="110.0" y1="24" x2="110.0" y2="28" class="gtk"/><line x1="135.0" y1="24" x2="135.0" y2="28" class="gtk"/><line x1="160.0" y1="24" x2="160.0" y2="28" class="gtk"/><line x1="185.0" y1="24" x2="185.0" y2="28" class="gtk"/><line x1="210.0" y1="24" x2="210.0" y2="28" class="gtk"/><line x1="60.0" y1="12" x2="60.0" y2="32" class="glim"/><path d="M10.0 28 L7.0 10 L13.0 10 Z" class="gn"/></svg><span>gap talk <b>0.0</b> / 0.1</span></div><div class="gauge"><svg viewBox="0 0 220 40"><line x1="10" y1="28" x2="210" y2="28" class="gax"/><line x1="10.0" y1="24" x2="10.0" y2="28" class="gtk"/><line x1="35.0" y1="24" x2="35.0" y2="28" class="gtk"/><line x1="60.0" y1="24" x2="60.0" y2="28" class="gtk"/><line x1="85.0" y1="24" x2="85.0" y2="28" class="gtk"/><line x1="110.0" y1="24" x2="110.0" y2="28" class="gtk"/><line x1="135.0" y1="24" x2="135.0" y2="28" class="gtk"/><line x1="160.0" y1="24" x2="160.0" y2="28" class="gtk"/><line x1="185.0" y1="24" x2="185.0" y2="28" class="gtk"/><line x1="210.0" y1="24" x2="210.0" y2="28" class="gtk"/><line x1="60.0" y1="12" x2="60.0" y2="32" class="glim"/><path d="M56.0 28 L53.0 10 L59.0 10 Z" class="gn"/></svg><span>contrast tail <b>0.5</b> / 0.5</span></div><div class="gauge"><svg viewBox="0 0 220 40"><line x1="10" y1="28" x2="210" y2="28" class="gax"/><line x1="10.0" y1="24" x2="10.0" y2="28" class="gtk"/><line x1="35.0" y1="24" x2="35.0" y2="28" class="gtk"/><line x1="60.0" y1="24" x2="60.0" y2="28" class="gtk"/><line x1="85.0" y1="24" x2="85.0" y2="28" class="gtk"/><line x1="110.0" y1="24" x2="110.0" y2="28" class="gtk"/><line x1="135.0" y1="24" x2="135.0" y2="28" class="gtk"/><line x1="160.0" y1="24" x2="160.0" y2="28" class="gtk"/><line x1="185.0" y1="24" x2="185.0" y2="28" class="gtk"/><line x1="210.0" y1="24" x2="210.0" y2="28" class="gtk"/><line x1="60.0" y1="12" x2="60.0" y2="32" class="glim"/><path d="M10.0 28 L7.0 10 L13.0 10 Z" class="gn"/></svg><span>staged reveal <b>0.0</b> / 8.0</span></div></div></section>
-<section class="sec2"><div class="lab2">its life</div><svg viewBox="0 0 1180 120" class="life" role="img" aria-label="Every commit to this lesson"><rect x="40.0" y="18" width="269.6" height="54" fill="url(#bp-h-everglades)" opacity=".35"/><text x="44.0" y="12" class="ll">1 EVERGLADES</text><rect x="320.4" y="18" width="43.1" height="54" fill="url(#bp-h-sequoia)" opacity=".35"/><text x="324.4" y="12" class="ll">2</text><rect x="374.3" y="18" width="32.4" height="54" fill="url(#bp-h-yosemite)" opacity=".35"/><text x="378.3" y="12" class="ll">3</text><rect x="417.5" y="18" width="722.5" height="54" fill="url(#bp-h-grand-canyon)" opacity=".35"/><text x="421.5" y="12" class="ll">4 GRAND CANYON</text><line x1="40" y1="72" x2="1140" y2="72" class="base"/><g data-tip="25/09
-Add opt-in modo ônibus: discreet corner button saves the whole site for offline reading"><line x1="255.7" y1="72" x2="255.7" y2="64.0" class="cm"/><circle cx="255.7" cy="64.0" r="2.2" class="cmh"/><rect x="251.7" y="60.0" width="8" height="12.0" class="hit"/></g><g data-tip="25/09
-Add marca-texto: select reading text, mark it in five colours"><line x1="255.7" y1="72" x2="255.7" y2="56.0" class="cm"/><circle cx="255.7" cy="56.0" r="2.2" class="cmh"/><rect x="251.7" y="52.0" width="8" height="20.0" class="hit"/></g><g data-tip="25/09
-Controle: publish the 36-lesson course"><line x1="255.7" y1="72" x2="255.7" y2="48.0" class="cm"/><circle cx="255.7" cy="48.0" r="2.2" class="cmh"/><rect x="251.7" y="44.0" width="8" height="28.0" class="hit"/></g><g data-tip="25/09
-Controle: remove every em dash (~530), rewritten by context"><line x1="255.7" y1="72" x2="255.7" y2="40.0" class="cm"/><circle cx="255.7" cy="40.0" r="2.2" class="cmh"/><rect x="251.7" y="36.0" width="8" height="36.0" class="hit"/></g><g data-tip="27/09
-Marca-texto snaps to whole words; highlights panel; Contratos spaced repetition; Delito night sidebar"><line x1="277.3" y1="72" x2="277.3" y2="64.0" class="cm"/><circle cx="277.3" cy="64.0" r="2.2" class="cmh"/><rect x="273.3" y="60.0" width="8" height="12.0" class="hit"/></g><g data-tip="27/09
-Course fronts lead with the drawing; Teoria do Delito in the house style; semester sheet on the home page"><line x1="277.3" y1="72" x2="277.3" y2="56.0" class="cm"/><circle cx="277.3" cy="56.0" r="2.2" class="cmh"/><rect x="273.3" y="52.0" width="8" height="20.0" class="hit"/></g><g data-tip="28/09
-Gardening pass: 3,361 prose edits across 104 pages by three reviewed gardeners (lint 106/106; ~400 visible source-talk passages removed, incl. a classmate&#x27;s name; citation format, typos, crase, curly quotes, second-person asides); Controle aula 08 Kelsen model label; polish layer (tools/polish.py) re-applies hand edits after every regeneration"><line x1="288.0" y1="72" x2="288.0" y2="64.0" class="cm"/><circle cx="288.0" cy="64.0" r="2.2" class="cmh"/><rect x="284.0" y="60.0" width="8" height="12.0" class="hit"/></g><g data-tip="29/09
-Landscape = desktop: every narrow-screen rule (CSS files and inline page styles) also requires orientation:portrait, so a sideways phone gets the desktop layout; enforced by tools/landscape.py in offline_build; checked 390x844, 667x375, 844x390 with no overflow; patch note"><line x1="298.8" y1="72" x2="298.8" y2="64.0" class="cm"/><circle cx="298.8" cy="64.0" r="2.2" class="cmh"/><rect x="294.8" y="60.0" width="8" height="12.0" class="hit"/></g><g data-tip="29/09
-Phone: tap a pinned scrolly figure to tuck it up (caption tab stays, drawing fades) and tap again to restore, all seven courses; offline_build now stamps course CSS/JS links with a content hash (tools/assetver.py) so edits reach cached phones; patch note"><line x1="298.8" y1="72" x2="298.8" y2="56.0" class="cm"/><circle cx="298.8" cy="56.0" r="2.2" class="cmh"/><rect x="294.8" y="52.0" width="8" height="20.0" class="hit"/></g><g data-tip="30/09
-Figure repair (Controle, Contratos, Latam, Processo): SVG labels now render at ≥11px on phone and desktop via course CSS + per-figure fixes across ~170 figures; 35 Controle boxes-and-lines figures redrawn in other genres; Latam and Processo pass the jank scanner clean; lesson text unchanged (check_text)"><line x1="309.6" y1="72" x2="309.6" y2="64.0" class="cm"/><circle cx="309.6" cy="64.0" r="2.2" class="cmh"/><rect x="305.6" y="60.0" width="8" height="12.0" class="hit"/></g><g data-tip="30/09
-Rename site to Ordenações Filipinas: visible name, links, storage keys, patch note"><line x1="309.6" y1="72" x2="309.6" y2="56.0" class="cm"/><circle cx="309.6" cy="56.0" r="2.2" class="cmh"/><rect x="305.6" y="52.0" width="8" height="20.0" class="hit"/></g><g data-tip="30/09
-Hero and figure line drawings finish drawing: animated dash length raised from 1200 to 3000 in all 7 course stylesheets (outlines longer than 1200 units, like Controle Aula 01&#x27;s hierarchy triangle, never drew their last edge)"><line x1="309.6" y1="72" x2="309.6" y2="48.0" class="cm"/><circle cx="309.6" cy="48.0" r="2.2" class="cmh"/><rect x="305.6" y="44.0" width="8" height="28.0" class="hit"/></g><g data-tip="01/10
-TXT-1: Controle Aula 01 rebuilt as the S5 reference bar (940 → 3.1k words); compare row labels wrap by word on phones"><line x1="320.4" y1="72" x2="320.4" y2="64.0" class="cm"/><circle cx="320.4" cy="64.0" r="2.2" class="cmh"/><rect x="316.4" y="60.0" width="8" height="12.0" class="hit"/></g><g data-tip="01/10
-FIG-1: figure kit references live in six lessons; kit figures exempt from the blanket label-size CSS"><line x1="320.4" y1="72" x2="320.4" y2="56.0" class="cm"/><circle cx="320.4" cy="56.0" r="2.2" class="cmh"/><rect x="316.4" y="52.0" width="8" height="20.0" class="hit"/></g><g data-tip="01/10
-TXT-1b: Controle 01 figures fit their frames, prose on the grid, panels on; anatomy_check in check_all"><line x1="320.4" y1="72" x2="320.4" y2="48.0" class="cm"/><circle cx="320.4" cy="48.0" r="2.2" class="cmh"/><rect x="316.4" y="44.0" width="8" height="28.0" class="hit"/></g><g data-tip="03/10
-LAY-1: prose-only stretches centred and wider in Controle"><line x1="342.0" y1="72" x2="342.0" y2="64.0" class="cm"/><circle cx="342.0" cy="64.0" r="2.2" class="cmh"/><rect x="338.0" y="60.0" width="8" height="12.0" class="hit"/></g><g data-tip="05/10
-WIDE-1: wider standalone prose on desktop (76ch at &gt;=1100px)"><line x1="363.5" y1="72" x2="363.5" y2="64.0" class="cm"/><circle cx="363.5" cy="64.0" r="2.2" class="cmh"/><rect x="359.5" y="60.0" width="8" height="12.0" class="hit"/></g><g data-tip="05/10
-WIDE-2: centred reading column on desktop for standalone text"><line x1="363.5" y1="72" x2="363.5" y2="56.0" class="cm"/><circle cx="363.5" cy="56.0" r="2.2" class="cmh"/><rect x="359.5" y="52.0" width="8" height="20.0" class="hit"/></g><g data-tip="06/10
-FRONT-C1 + WIDE-3: Controle planta on phones; standalone desktop text ~2x wide"><line x1="374.3" y1="72" x2="374.3" y2="64.0" class="cm"/><circle cx="374.3" cy="64.0" r="2.2" class="cmh"/><rect x="370.3" y="60.0" width="8" height="12.0" class="hit"/></g><g data-tip="06/10
-WIDE-4: reading column halfway (1,083 px)"><line x1="374.3" y1="72" x2="374.3" y2="56.0" class="cm"/><circle cx="374.3" cy="56.0" r="2.2" class="cmh"/><rect x="370.3" y="52.0" width="8" height="20.0" class="hit"/></g><g data-tip="07/10
-Paper scrolls with the text in portrait, pinned elsewhere"><line x1="385.1" y1="72" x2="385.1" y2="64.0" class="cm"/><circle cx="385.1" cy="64.0" r="2.2" class="cmh"/><rect x="381.1" y="60.0" width="8" height="12.0" class="hit"/></g><g data-tip="14/10
-Controle A30–A36: a drawing for every lesson"><line x1="460.6" y1="72" x2="460.6" y2="64.0" class="cm"/><circle cx="460.6" cy="64.0" r="2.2" class="cmh"/><rect x="456.6" y="60.0" width="8" height="12.0" class="hit"/></g><g data-tip="15/10
-First screen: one-line titles, marker yellow, Controle card by form, no past dates"><line x1="471.4" y1="72" x2="471.4" y2="64.0" class="cm"/><circle cx="471.4" cy="64.0" r="2.2" class="cmh"/><rect x="467.4" y="60.0" width="8" height="12.0" class="hit"/></g><g data-tip="15/10
-The turn: a folded corner and ⌘⇧K turn every page to its backstage and back"><line x1="471.4" y1="72" x2="471.4" y2="56.0" class="cm"/><circle cx="471.4" cy="56.0" r="2.2" class="cmh"/><rect x="467.4" y="52.0" width="8" height="20.0" class="hit"/></g><g data-tip="30/11
-Mobile Controle de Constitucionalidade (all 36 lessons, 80 figures): verbatim portrait redraws, touch targets, static mobile stages (36/36 strict PASS)"><line x1="967.5" y1="72" x2="967.5" y2="64.0" class="cm"/><circle cx="967.5" cy="64.0" r="2.2" class="cmh"/><rect x="963.5" y="60.0" width="8" height="12.0" class="hit"/></g><g data-tip="14/12
-Controle de Constitucionalidade: funde as aulas de ADI (Aulas 11–14 de 21) (#543)"><line x1="1118.4" y1="72" x2="1118.4" y2="64.0" class="cm"/><circle cx="1118.4" cy="64.0" r="2.2" class="cmh"/><rect x="1114.4" y="60.0" width="8" height="12.0" class="hit"/></g><g data-tip="14/12
-Controle de Constitucionalidade · do carnê escolar à súmula vinculante nas aulas 19–21 (#544)"><line x1="1118.4" y1="72" x2="1118.4" y2="56.0" class="cm"/><circle cx="1118.4" cy="56.0" r="2.2" class="cmh"/><rect x="1114.4" y="52.0" width="8" height="20.0" class="hit"/></g><g data-tip="built 14/12
-Controle de Constitucionalidade · do carnê escolar à súmula vinculante nas aulas 19–21 (#544)"><path d="M1118.4 84 l-6 10 h12 z" class="built"/><text x="1118.4" y="110" class="ll strong" text-anchor="end">BUILT</text></g><text x="255.7" y="88" class="ll" text-anchor="middle">born</text><line x1="1129.2" y1="18" x2="1129.2" y2="96" class="today"/><text x="1123.2" y="88" class="ll" text-anchor="end">today</text></svg><ol class="log"><li><span>14/12</span>Controle de Constitucionalidade · do carnê escolar à súmula vinculante nas aulas 19–21 (#544)</li><li><span>14/12</span>Controle de Constitucionalidade: funde as aulas de ADI (Aulas 11–14 de 21) (#543)</li><li><span>30/11</span>Mobile Controle de Constitucionalidade (all 36 lessons, 80 figures): verbatim portrait redraws, touch targets, static mobile stages (36/36 strict PASS</li><li><span>15/10</span>The turn: a folded corner and ⌘⇧K turn every page to its backstage and back</li><li><span>15/10</span>First screen: one-line titles, marker yellow, Controle card by form, no past dates</li><li><span>14/10</span>Controle A30–A36: a drawing for every lesson</li><li><span>07/10</span>Paper scrolls with the text in portrait, pinned elsewhere</li><li><span>06/10</span>WIDE-4: reading column halfway (1,083 px)</li></ol></section>
-<section class="sec2"><p class="next"><b>next</b>source blocks · opening bet · instrument figures · scrolly panels · house layer · prepared sources   (my note of 15/12: add casa.css + .fonte)</p></section>
-<nav class="nav2"><a href="aula-33.html">← aula-33</a><a class="flip" data-turn href="../../../courses/controle-de-constitucionalidade/aula-34.html" data-tip="turn the sheet over · ⌘⇧K">↺ the front</a><a href="aula-35.html">aula-35 →</a></nav>
+</head>
+<body>
+<main id="bp-main" class="bp-wrap">
+
+<section class="bp-hero">
+  <div class="bp-kicker"><span><a href="index.html" style="color:inherit;text-decoration:none;">Controle de Constitucionalidade</a> · aula-34.html</span><strong>Turned-over sheet</strong></div>
+  <h1>Técnicas de decisão</h1>
+  <div class="bp-actions">
+    <a class="bp-btn primary" href="../../../courses/controle-de-constitucionalidade/aula-34.html" data-turn>↺ Flip to front of house</a>
+    <button type="button" class="bp-btn" data-fig-toggle aria-pressed="false">View on blueprint</button>
+    <a class="bp-btn" href="index.html">← Course blueprint</a>
+  </div>
+</section>
+
+<section class="bp-stats">
+  <div class="bp-stat"><div class="k">Words</div><div class="v">4,343</div><div class="s">20 min read</div></div>
+  <div class="bp-stat"><div class="k">SVG figures</div><div class="v">1</div><div class="s">4,343 w/fig</div></div>
+  <div class="bp-stat"><div class="k">Blockquotes</div><div class="v">2</div><div class="s">0 table(s)</div></div>
+  <div class="bp-stat"><div class="k">House marks</div><div class="v">0 / 3</div><div class="s">blue / terracotta</div></div>
+</section>
+
+<section class="bp-sec">
+  <div class="bp-split">
+    <aside class="bp-outline" aria-label="Chapter outline">
+      <h2>Chapter outline (22)</h2>
+      <ol><li class="l2"><a href="../../../courses/controle-de-constitucionalidade/aula-34.html">O acerto de junho</a></li><li class="l2"><a href="../../../courses/controle-de-constitucionalidade/aula-34.html">Março sai de uma só conta</a></li><li class="l2"><a href="../../../courses/controle-de-constitucionalidade/aula-34.html#c1">Março, duas vezes</a></li><li class="l3"><a href="../../../courses/controle-de-constitucionalidade/aula-34.html">Uma palavra destacável</a></li><li class="l3"><a href="../../../courses/controle-de-constitucionalidade/aula-34.html">Uma aplicação que fica de fora</a></li><li class="l3"><a href="../../../courses/controle-de-constitucionalidade/aula-34.html">O que a lei nova teria de respeitar?</a></li><li class="l3"><a href="../../../courses/controle-de-constitucionalidade/aula-34.html">Quanto se pode retirar?</a></li><li class="l2"><a href="../../../courses/controle-de-constitucionalidade/aula-34.html#c2">Quem pode constituir família?</a></li><li class="l3"><a href="../../../courses/controle-de-constitucionalidade/aula-34.html">Como distinguir as técnicas?</a></li><li class="l2"><a href="../../../courses/controle-de-constitucionalidade/aula-34.html#c3">O município que já existia</a></li><li class="l3"><a href="../../../courses/controle-de-constitucionalidade/aula-34.html">Que efeitos se preservam?</a></li><li class="l3"><a href="../../../courses/controle-de-constitucionalidade/aula-34.html">Oito presentes ou oito votos?</a></li><li class="l2"><a href="../../../courses/controle-de-constitucionalidade/aula-34.html#dc-alcance">Quem pode exigir o cumprimento?</a></li><li class="l3"><a href="../../../courses/controle-de-constitucionalidade/aula-34.html">O que o juiz ainda pode decidir?</a></li><li class="l3"><a href="../../../courses/controle-de-constitucionalidade/aula-34.html">Até onde vai a razão de decidir?</a></li><li class="l2"><a href="../../../courses/controle-de-constitucionalidade/aula-34.html#dc-reclamar">A reclamação no Supremo</a></li><li class="l3"><a href="../../../courses/controle-de-constitucionalidade/aula-34.html">Deixou de aplicar a decisão</a></li><li class="l3"><a href="../../../courses/controle-de-constitucionalidade/aula-34.html">Resta uma controvérsia de fato</a></li><li class="l3"><a href="../../../courses/controle-de-constitucionalidade/aula-34.html">Aplicou a decisão além do seu alcance</a></li><li class="l3"><a href="../../../courses/controle-de-constitucionalidade/aula-34.html">Do pedido à ordem de cumprimento</a></li><li class="l3"><a href="../../../courses/controle-de-constitucionalidade/aula-34.html">É preciso recorrer primeiro?</a></li><li class="l2"><a href="../../../courses/controle-de-constitucionalidade/aula-34.html#c4">Recupere sem olhar</a></li></ol>
+    </aside>
+    <div>
+      <div class="bp-sec-head" style="margin-top:0;">
+        <h2><span class="sn">FIG</span>Blueprint figure strip</h2>
+        <span class="meta">1 drawing(s) · status: <span class="bp-pill alert">4,343 w/fig</span></span>
+      </div>
+      <div class="bp-figlist"><article class="bp-figcard"><div class="bp-fig-stage"><svg aria-hidden="true" viewBox="0 0 150 45" preserveAspectRatio="none"><path d="M3 30C32 21 61 25 144 12M12 37Q62 26 146 21"/></svg></div><div class="bp-fig-meta"><div class="top"><span>Figure 01 · instrumento · 0 0 150 45</span><span>0 text labels</span></div><div class="label">Reconstituição do cálculo previsto no art. 2º da Lei nº 8.039/1990 . A decisão sobre a lei veio em 1992.</div><div class="does">alternar · o leitor aplica a ADI 319 ao carnê de junho de 1990 e identifica em qual operação março deixa de entrar</div></div></article></div>
+    </div>
+  </div>
+</section>
+
+<nav class="bp-endnav" aria-label="Adjacent sheets">
+  <a href="aula-33.html"><span>← Previous back</span>Quem protege a ordem federativa?</a>
+  <a href="../../../courses/controle-de-constitucionalidade/aula-34.html" data-turn><span>Front of house</span>Flip this sheet (⌘⇧K)</a>
+  <a href="aula-35.html"><span>Next back →</span>Controle estadual</a>
+</nav>
+
 </main>
+
 <script src="../../../assets/offline.js" defer></script>
-<script src="../../lessons.js"></script>
 <script src="../../bar.js"></script>
 <script src="../../../assets/highlight.js" defer></script>
 <script src="../../../assets/highlight-panel.js" defer></script>
-</body></html>
+</body>
+</html>

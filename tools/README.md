@@ -1,4 +1,16 @@
-# Course builder
+# Site tools index (30/12)
+
+Active tools for `benecles.dev`:
+- `tools/build_backstage.py` — rebuilds the entire Prussian-blue Blueprint Backstage (`backstage/`) straight from live `courses/` HTML (< 3 s, stdlib only; no Playwright).
+- `tools/fronts/front.py <course>` — regenerates a course main page from `tools/fronts/data/` and `tools/fronts/drawings/`.
+- `tools/shell/shell.py` — builds/checks shared course shell pages.
+- `tools/build_search.py` — rebuilds the live site search index.
+- `tools/offline_build.py` — updates injected scripts (`turn.js`, `offline.js`, `highlight.js`), `offline-manifest.json`, and `offline-size.json`.
+- `tools/check_all.sh` — runs all CI checks (fronts, anchors, anatomy, color rules, JS syntax, offline build).
+
+---
+
+# Legacy course builder (`build_course.py`)
 
 `build_course.py` converts the selected Markdown entries in a JSON manifest
 into a static reading course. The source guide is read-only; the builder does
