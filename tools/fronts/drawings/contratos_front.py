@@ -197,27 +197,40 @@ R = 16
 JOIN = (236, AXIS)
 
 
+def lashing(x0, step, turns, ry):
+    """Thin cord wound round both threads: the back of each turn goes under them, the front over, the end knotted off."""
+    def cord(d):
+        return f'<path class="tie-halo" d="{d}"/><path class="tie" d="{d}"/><path class="tie-light" d="{d}"/>'
+    top, bot = AXIS - ry, AXIS + ry
+    back, front = [], []
+    for i in range(turns):
+        x = x0 + i * step
+        front.append(f'M{num(x)} {num(top + 1)}C{num(x + 4)} {num(top - 2)} {num(x + 8)} {num(bot - 8)} {num(x + 6)} {num(bot - 1)}')
+        if i < turns - 1:
+            back.append(f'M{num(x + 6)} {num(bot - 1)}C{num(x + 5)} {num(bot + 4)} {num(x + step - 2)} {num(top - 7)} {num(x + step)} {num(top + 1)}')
+    ex, ey = x0 + (turns - 1) * step + 6, bot - 1
+    front.append(f'M{num(ex)} {num(ey)}Q{num(ex + 1)} {num(ey + 6)} {num(ex - 3)} {num(ey + 9)}')
+    front.append(f'M{num(ex)} {num(ey)}Q{num(ex + 6)} {num(ey + 4)} {num(ex + 6)} {num(ey + 12)}')
+    knot = f'<ellipse class="tie-knot" cx="{num(ex)}" cy="{num(ey + 1)}" rx="3" ry="2.4"/>'
+    hairs = (fibres(ex - 3, ey + 9, 2.2, 4, 6, 1.1, 'tie-end', seed=21, width=1)
+             + fibres(ex + 6, ey + 12, 1.5, 4, 6, 1.1, 'tie-end', seed=22, width=1))
+    return (''.join(map(cord, back)), ''.join(map(cord, front)) + knot + hairs)
+
+
 def part_acordo():
-    a = Line([(18, 92), (52, 82), (84, 112), (108, 150), (134, 158), (164, 152), (192, 172), (214, 195), (244, AXIS + 3)])
-    b = Line([(18, 318), (48, 330), (78, 306), (100, 272), (130, 262), (158, 270), (188, 246), (212, 214), (244, AXIS - 3)])
+    a = Line([(18, 92), (52, 82), (84, 112), (108, 150), (134, 158), (164, 154), (188, 178), (204, AXIS - 5.5), (226, AXIS - 5), (244, AXIS + 3)])
+    b = Line([(18, 318), (48, 330), (78, 306), (100, 272), (130, 262), (158, 270), (184, 240), (204, AXIS + 5.5), (226, AXIS + 5), (244, AXIS - 3)])
     broken = Line([(20, 224), (50, 236), (82, 218), (112, 208), (140, 222), (162, 214)])
-    out = [rope(a, 5.2, 19, 2, shade=2), rope(b, 5.2, 19, 2, shade=2, phase=4),
+    # the preliminary contract: a lashing that already holds the two threads, before they are one
+    under, over = lashing(199, 6.4, 4, 13)
+    out = [under, rope(a, 5.2, 19, 2, shade=2), rope(b, 5.2, 19, 2, shade=2, phase=4),
            fibres(19, 92, math.pi - .1, 9, 17, 1.5, seed=3, width=4), fibres(19, 318, math.pi + .1, 9, 17, 1.5, seed=4, width=4),
            rope(broken, lambda s: 4.2 if s < broken.length - 18 else 4.2 * (.45 + (broken.length - s) / 33), 16, 2, shade=1),
            fibres(20, 224, math.pi + .3, 6, 12, 1.2, seed=5, width=3),
-           fibres(*broken.at(broken.length - 1)[0], -.3, 15, 30, 2.1, 'conc', seed=11, width=3)]
-    # the preliminary contract: a light lashing that already holds the two threads, before they are one
-    def y_at(line, x):
-        return min(line.p, key=lambda p: abs(p[0] - x))[1]
-    ties = []
-    for x in (200, 207, 214):
-        ya, yb = y_at(a, x), y_at(b, x + 2)
-        ties.append(f'M{x - 4} {num(ya - 7)}Q{x + 6} {num(ya - 10)} {x + 2} {num(ya + 4)}L{x + 3} {num(yb - 4)}'
-                    f'Q{x + 7} {num(yb + 10)} {x - 3} {num(yb + 7)}')
-    out.append(f'<path class="tie" d="{"".join(ties)}"/>')
+           fibres(*broken.at(broken.length - 1)[0], -.3, 15, 28, 2.1, 'conc', seed=11, width=3), over]
     out += [label(24, 66, 'proposta', '06', anchor='start'), label(24, 358, 'aceitação', '06', anchor='start'),
-            label(150, 112, 'contrato preliminar', '09', leader=(182, 119, 207, 180)),
-            label(166, 298, 'tratativas rompidas', '07', 'conc', 'middle', (162, 283, 170, 227))]
+            label(212, 114, 'contrato preliminar', '09', leader=(212, 122, 212, 188)),
+            label(108, 186, 'tratativas rompidas', '07', 'conc')]
     return ''.join(out)
 
 
@@ -416,7 +429,11 @@ CSS = """
 .vin-svg .r-cap ellipse { fill: var(--paper-2); stroke: var(--ink); stroke-width: 1.1; }
 .vin-svg .r-cap circle { fill: none; stroke: var(--ink); stroke-width: .7; }
 .vin-svg .r-cap.conc ellipse, .vin-svg .r-cap.conc circle { stroke: var(--conc); }
-.vin-svg .tie { fill: none; stroke: var(--dif); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.vin-svg .tie-halo { fill: none; stroke: var(--paper); stroke-width: 4.8; }
+.vin-svg .tie { fill: none; stroke: var(--dif); stroke-width: 2.8; stroke-linecap: round; }
+.vin-svg .tie-light { fill: none; stroke: var(--paper); stroke-width: .6; stroke-dasharray: 4 3; }
+.vin-svg .tie-knot { fill: var(--dif); stroke: var(--paper); stroke-width: .7; }
+.vin-svg .r-hair.tie-end { stroke: var(--dif); }
 .vin-svg .thread { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 .vin-svg .loop { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; }
 .vin-svg .weight .w-body, .vin-svg .weight .w-neck { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }
