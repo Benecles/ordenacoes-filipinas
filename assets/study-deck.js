@@ -21,7 +21,8 @@
   // 1. Scoped drafting-table CSS (strictly house tokens, light + night native)
   var style = document.createElement('style');
   style.textContent = [
-    '.of-prog{position:fixed;top:0;left:0;height:2.5px;width:0;background:var(--dif,#2b5597);z-index:95;pointer-events:none;transition:width .08s linear}',
+    '.of-prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--conc,#b4432a);z-index:95;pointer-events:none;transition:width .08s linear}',
+    '.read-progress{z-index:95}',
     '.of-dock{position:fixed;right:14px;bottom:56px;z-index:81;display:flex;flex-direction:column;align-items:flex-end;gap:7px}',
     '.of-btn{display:inline-flex;align-items:center;gap:7px;border:0;border-bottom:1px solid transparent;background:transparent;color:var(--ink-2,#4d5662);box-shadow:none;padding:3px 2px;font:500 10.5px/1 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;opacity:1;transition:color .2s,border-color .2s}.of-btn:hover,.of-btn:focus-visible{opacity:1;border-bottom-color:var(--ink-2,#4d5662);outline:none}', /* 28/11 CEO: quiet corner marks (chairman 25/09 'hidden features ... not in your face'; HOUSE T5.9 no boxes or shadows) */
     '.of-btn:hover,.of-btn:focus-visible{color:var(--dif,#2b5597)}',
@@ -148,7 +149,7 @@
   });
   var tocDrawer = null, tocBtn = null, tocLinks = [];
   if (chapters.length >= 2) {
-    if (!document.querySelector('[data-metodologia-progress]')) {
+    if (!document.querySelector('.read-progress, [data-metodologia-progress]')) {
       var prog = document.createElement('div');
       prog.className = 'of-prog';
       prog.setAttribute('aria-hidden', 'true');
