@@ -241,35 +241,6 @@
   hero.append(link);
 })();
 
-// Put the study controls in the Metodologia lesson header so they can share
-// its reading boundary on a phone. The shared deck loads asynchronously.
-(function () {
-  function mountStudyDock() {
-    var bar = document.querySelector('nav.topbar');
-    if (!bar || !/aula-\d{2}\.html$/.test(location.pathname)) return;
-
-    function moveDock() {
-      var dock = document.querySelector('body > .of-dock');
-      if (!dock) return false;
-      bar.appendChild(dock);
-      bar.classList.add('mj-has-study-dock');
-      return true;
-    }
-
-    if (moveDock()) return;
-    var observer = new MutationObserver(function () {
-      if (moveDock()) observer.disconnect();
-    });
-    observer.observe(document.body, { childList: true });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mountStudyDock, { once: true });
-  } else {
-    mountStudyDock();
-  }
-})();
-
 // Fill each reading clock once, when a touch reader scrolls it into view.
 (function () {
   if (!('IntersectionObserver' in window)

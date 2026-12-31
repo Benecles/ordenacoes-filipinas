@@ -65,6 +65,7 @@
     '.of-toc-links a{text-decoration:none;color:var(--conc,#b4432a)}.of-toc-links a:hover{text-decoration:underline}',
     '@media(max-width:760px) and (orientation:portrait){.of-dock{right:10px;bottom:max(54px,calc(12px + env(safe-area-inset-bottom,0px)));gap:10px}.of-btn{min-height:44px;min-width:44px;padding:10px 12px;font-size:11px;justify-content:center}.of-btn kbd{display:none}.of-head button,.of-tab,.of-toc header button{min-height:44px;min-width:44px;padding:8px 12px}.of-toc li a{min-height:44px;align-items:center}.of-results a{grid-template-columns:1fr;gap:3px;min-height:44px}}',
     '@media(prefers-reduced-motion:reduce){.of-prog,.of-btn{transition:none!important}}',
+    '@media(max-width:760px) and (orientation:portrait){html:has(.has-study-dock){scroll-padding-top:64px}.topbar.has-study-dock{position:sticky;top:0;z-index:82;gap:8px;padding:4px 12px;background:var(--paper,#f2eee3);border-bottom:1px solid var(--rule,#c9c1aa)}.has-study-dock>span{display:none}.has-study-dock>a{margin-inline-end:auto}.has-study-dock>.theme-toggle{min-width:44px;min-height:44px;justify-content:center}.has-study-dock .tt-label{display:none}.has-study-dock>.of-dock{position:static;flex-direction:row;gap:2px}.has-study-dock .of-btn{padding-inline:6px}}', /* 31/12: lesson pages carry Sumário/Buscar in the sticky top bar on phones (was Metodologia-only) */
     '@media print{.of-prog,.of-dock,.of-backdrop,.of-toc{display:none!important}}'
   ].join('\n');
   document.head.appendChild(style);
@@ -212,6 +213,9 @@
     }
   }
   document.body.appendChild(dock);
+  // 31/12: on lesson pages the study controls live in the top bar, so on a phone they never float over the text (shared from Metodologia)
+  var topbar = document.querySelector('nav.topbar');
+  if (topbar && tocBtn) { topbar.appendChild(dock); topbar.classList.add('has-study-dock'); }
 
   // 4. Global Cmd+K Legal Search Modal
   var backdrop = document.createElement('div');
