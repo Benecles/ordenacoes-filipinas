@@ -175,11 +175,34 @@ body{transition:background-color .35s ease,color .35s ease}
 <label><input type="checkbox" data-act="nores"> Não lembrar onde parei</label>
 <button type="button" data-act="all" class="danger">Apagar tudo: marcações e cartões também</button>
 <p class="hist-st" role="status" aria-live="polite"></p></div></details><a href="index-folio-teoria.html">Página inicial anterior</a></span></footer>
+<div class="bs-mobile-turn">
+  <a class="bs-flip-btn" href="backstage/index.html" data-turn>
+    <span class="bs-flip-mark" aria-hidden="true">
+      <svg viewBox="0 0 20 20" width="18" height="18"><rect x="1.5" y="1.5" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12.5 1.5V7.5H18.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 12H13M5 15H10" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".7"/></svg>
+    </span>
+    <span class="bs-flip-text"><b>Backstage</b><small>Virar a folha para o verso</small></span>
+    <span class="bs-flip-arrow" aria-hidden="true">↺</span>
+  </a>
+</div>
 <style>.foot-r{display:flex;gap:22px;align-items:baseline;flex-wrap:wrap}.hist{position:relative}.hist>summary{cursor:pointer;list-style:none;color:var(--muted)}.hist>summary::-webkit-details-marker{display:none}
 .hist>summary:hover,.hist[open]>summary{color:var(--conc)}.hist-card{position:absolute;right:0;bottom:calc(100% + 10px);width:min(340px,calc(100vw - 32px));padding:16px 18px;background:var(--paper);border:1.5px solid var(--ink);box-shadow:6px 6px 0 var(--grid-major);text-transform:none;letter-spacing:0;display:grid;gap:10px;z-index:20}
 .hist-card p{font:13.5px/1.45 var(--serif);color:var(--ink-2);margin:0}.hist-card button{font:600 13px var(--sans);text-align:left;padding:9px 12px;background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);cursor:pointer}
 .hist-card button:hover{background:var(--conc-wash)}.hist-card button.danger{border-color:var(--conc);color:var(--conc);font-weight:500}.hist-card label{font:13px var(--sans);color:var(--ink);display:flex;gap:8px;align-items:center;cursor:pointer}
-.hist-card input{accent-color:var(--conc)}.hist-st{font:11px var(--mono)!important;color:var(--conc)!important;min-height:1em}</style>
+.hist-card input{accent-color:var(--conc)}.hist-st{font:11px var(--mono)!important;color:var(--conc)!important;min-height:1em}
+.bs-mobile-turn{display:none}
+@media (hover:none) and (pointer:coarse),(max-width:760px){
+  .foot{padding-bottom:20px}
+  .bs-mobile-turn{display:block;max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,48px) max(118px,calc(118px + env(safe-area-inset-bottom,0px)))}
+  .bs-flip-btn{display:flex;align-items:center;gap:14px;min-block-size:52px;padding:12px 16px;text-decoration:none;color:#f3f6fb;background-color:#15386a;background-image:linear-gradient(rgba(243,246,251,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(243,246,251,.12) 1px,transparent 1px);background-size:20px 20px;border:1.5px solid var(--ink);box-shadow:5px 5px 0 var(--grid-major);transition:transform .14s ease,box-shadow .14s ease;-webkit-tap-highlight-color:transparent}
+  .bs-flip-btn:active{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--grid-major)}
+  .bs-flip-btn:focus-visible{outline:3px solid var(--conc);outline-offset:4px}
+  .bs-flip-mark{flex:none;display:grid;place-items:center;color:#ffd84a}
+  .bs-flip-text{display:flex;flex-direction:column;gap:2px;min-inline-size:0}
+  .bs-flip-text b{font:600 11.5px/1.2 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:#f3f6fb}
+  .bs-flip-text small{font:italic 14px/1.3 var(--serif);color:#c9d6ea}
+  .bs-flip-arrow{margin-inline-start:auto;flex:none;font:600 16px/1 var(--mono);color:#ffd84a}
+}
+@media print{.bs-mobile-turn{display:none!important}}</style>
 <script>(function(){var c=document.querySelector('.hist-card');if(!c)return;var st=c.querySelector('.hist-st'),nr=c.querySelector('[data-act=nores]');
 function ls(){try{return window.localStorage}catch(e){return null}}var L=ls();if(!L){c.querySelectorAll('button,input').forEach(function(b){b.disabled=true});st.textContent='Este navegador não permite guardar dados.';return}
 function keys(f){var o=[];for(var i=0;i<L.length;i++){var k=L.key(i);if(k&&f(k))o.push(k)}return o}

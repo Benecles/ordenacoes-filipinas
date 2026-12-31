@@ -212,6 +212,13 @@
   .bsbar.is-wide .bsbar-sub[popover] { position: fixed; margin: 0; }
 }
 .bsbar.is-measuring * { transition: none !important; }
+@media (pointer: coarse) {
+  .bsbar-toggle, .bsbar-cmd, .bsbar-foh {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+    justify-content: center;
+  }
+}
 @media (max-width: 640px) and (orientation:portrait) {
   .bsbar .in { padding: 8px 14px; }
   .bsbar-foh .lbl-long { display: none; }
@@ -254,7 +261,7 @@
       </nav>
       <div class="bsbar-actions">
         <button class="bsbar-cmd" type="button" id="bs-cmd-btn" aria-label="Quick jump (Command K)">Find <kbd>⌘K</kbd></button>
-        <a class="bsbar-foh" href="${fohHref}" data-turn><span class="lbl-long">Front of house </span>↺</a>
+        <a class="bsbar-foh" href="${fohHref}" data-turn aria-label="Front of house · turn page"><span class="lbl-long">Front of house </span>↺</a>
       </div>
     </div>`;
 
