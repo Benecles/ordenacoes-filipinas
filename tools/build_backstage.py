@@ -22,15 +22,15 @@ from pathlib import Path
 
 ROOT_DEFAULT = Path(__file__).resolve().parents[1]
 COURSES_META = [
-    ("controle-de-constitucionalidade", "Controle de Constitucionalidade", "DIR03027 · Prof. Marcelo Schenk Duque", "Slides + treaties · Gen 4/5"),
-    ("direito-constitucional-i", "Direito Constitucional I", "UFRGS 2026/2", "Foundational lectures & cases"),
-    ("direito-latino-americano", "Direito Latino-americano", "DIR03057 · UFRGS 2026/2", "Bilingual primary sources"),
-    ("metodologia-juridica", "Metodologia Jurídica", "UFRGS 2026/2", "House bar · 55 min median · ~8 figs/lesson"),
-    ("processo-civil-i", "Processo Civil I", "UFRGS 2026/2", "Full rebuild (#563) · 24 lessons"),
-    ("teoria-do-delito", "Teoria do Delito", "DIR01199 · UFRGS 2026/2", "15 study units + supplements"),
-    ("teoria-geral-dos-contratos", "Teoria Geral dos Contratos", "DIR02023 · Profa. Giovana Benetti", "Gen 5 Builder active (Codex/Claude)"),
+    ("teoria-geral-dos-contratos", "Teoria Geral dos Contratos", "DIR02023 · Profa. Giovana Benetti", "Full 23-lesson Gen 5 build with dedicated diagram pass & reading times", "gen5", "Gen 5 · Live"),
+    ("direito-constitucional-i", "Direito Constitucional I", "UFRGS 2026/2", "Live Legacy guide · 1 Gen 5 prototype prepared (Canotilho/J.A./Gargarella/Loewenstein OCR'd)", "legacy", "Legacy · 1 proto"),
+    ("metodologia-juridica", "Metodologia Jurídica", "UFRGS 2026/2", "Live Legacy benchmark (~8 figs/lesson) · 1 Gen 5 prototype prepared", "legacy", "Legacy · 1 proto"),
+    ("processo-civil-i", "Processo Civil I", "DIR02002 · UFRGS 2026/2", "Full Gen 1–4 rebuild (24 lessons) · Carpes reading restored · awaiting Gen 5", "legacy", "Legacy · Gen 1–4"),
+    ("controle-de-constitucionalidade", "Controle de Constitucionalidade", "DIR03027 · Prof. Marcelo Schenk Duque", "Slides + statutes + Virgílio/Barroso 7ª/Lenza ready · awaiting Gen 5", "legacy", "Legacy · Gen 1–4"),
+    ("teoria-do-delito", "Teoria do Delito", "DIR01199 · UFRGS 2026/2", "15 units + supplements · Brandão/Prado/Zaffaroni/Welzel/CP ready · awaiting Gen 5", "legacy", "Legacy · Gen 1–4"),
+    ("direito-latino-americano", "Direito Latino-americano", "DIR03057 · UFRGS 2026/2", "Bilingual sources + Gargarella + CADH (Dec. 678/92) ready · awaiting Gen 5", "legacy", "Legacy · Gen 1–4"),
 ]
-META_MAP = {s: (n, c, note) for s, n, c, note in COURSES_META}
+META_MAP = {s: (n, c, note) for s, n, c, note, _, _ in COURSES_META}
 FONTS = (
     '<link rel="preconnect" href="https://fonts.googleapis.com">'
     '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
@@ -387,16 +387,22 @@ def build_index(courses: list[dict], all_pages: list[dict]) -> str:
     densities = [p["density"] for p in all_pages if p["kind"] == "lesson" and p["density"] is not None]
     med_density = int(statistics.median(densities)) if densities else 0
 
+    gen5_count = sum(1 for c in courses if c.get("gen") == "gen5")
+    legacy_count = len(courses) - gen5_count
+    gen5_pct = round(100 * gen5_count / max(1, len(courses)))
     cards = []
     for c in courses:
+        is_g5 = c.get("gen") == "gen5"
+        pill_cls = "gen5" if is_g5 else "legacy"
+        pill_lbl = c.get("gen_label") or ("Gen 5 · Live" if is_g5 else "Legacy · Gen 1–4")
         st, st_lbl = density_status(c["median_density"], c["figs"])
         pct = min(100, max(6, round(100 * 600 / max(c["median_density"] or 1200, 300))))
         cards.append(
-            f'<article class="bp-card" data-course-card data-hay="{E((c["name"] + " " + c["slug"] + " " + c["sub"] + " " + c["note"]).lower())}">'
+            f'<article class="bp-card{" bp-card-gen5" if is_g5 else ""}" data-course-card data-hay="{E((c["name"] + " " + c["slug"] + " " + c["sub"] + " " + c["note"] + " " + pill_lbl).lower())}">'
             '<div class="bp-card-head">'
             f'<div><h3><a href="courses/{E(c["slug"])}/">{E(c["name"])}</a></h3>'
             f'<p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:4px;">{E(c["sub"])}</p></div>'
-            f'<span class="bp-pill {st}">{E(st_lbl)}</span></div>'
+            f'<span class="bp-pill {pill_cls}">{E(pill_lbl)}</span></div>'
             f'<p>{E(c["note"])}</p>'
             '<div class="bp-card-metrics">'
             f'<div><span>Pages</span><b>{c["page_count"]}</b></div>'
@@ -404,7 +410,7 @@ def build_index(courses: list[dict], all_pages: list[dict]) -> str:
             f'<div><span>SVG Figs</span><b>{c["figs"]}</b></div>'
             '</div>'
             '<div class="bp-meter-wrap">'
-            f'<div class="bp-meter-label"><span>Median density</span><span>{c["median_density"] or "—"} w/fig · target ≤600</span></div>'
+            f'<div class="bp-meter-label"><span>Density</span><span>{E(st_lbl)} · ≤600</span></div>'
             f'<div class="bp-meter {st}"><i style="inline-size:{pct}%"></i></div>'
             '</div>'
             '<div class="bp-card-foot">'
@@ -448,8 +454,15 @@ def build_index(courses: list[dict], all_pages: list[dict]) -> str:
 
 <section class="bp-sec">
   <div class="bp-sec-head">
-    <h2><span class="sn">02</span>Live course blueprints</h2>
+    <h2><span class="sn">02</span>Live course blueprints · Gen 5 vs. Legacy</h2>
     <span class="meta">scanned directly from courses/</span>
+  </div>
+  <div class="bp-callout bp-gen5-strip">
+    <div class="bp-gen5-strip-top">
+      <strong>Gen 5 migration: {gen5_count} / {len(courses)} courses live on Gen 5</strong>
+      <span class="meta">{legacy_count} Legacy (Gen 1–4) awaiting rebuild</span>
+    </div>
+    <div class="bp-meter ok" style="margin-top:10px;height:8px;"><i style="inline-size:{gen5_pct}%"></i></div>
   </div>
   <div class="bp-toolbar">
     <label class="visually-hidden" for="bp-course-filter">Filter courses</label>
@@ -774,6 +787,7 @@ def build_stage_sources() -> str:
     <article class="bp-stage-box"><div class="tag-line">Honesty rule</div><h3>Log edition mismatches upfront</h3><p>Audit <strong>both</strong> <em>Básica</em> and <em>Complementar</em> entries. When a local PDF is older than the 2026/2 syllabus (e.g., Venosa 17ª vs. 26ª, Pereira 18ª vs. 26ª, Gomes 26ª vs. 28ª), log that mismatch and verify every rule against current compiled Planalto law.</p></article>
     <article class="bp-stage-box"><div class="tag-line">Audit &amp; handoff</div><h3>Four explicit statuses + shopping list</h3><p>Every syllabus item gets one status: <strong>on disk/shelf</strong>, <strong>on Drive / Skydive</strong>, <strong>missing</strong>, or <strong>unreadable scan</strong>. Hand Benecles the missing-books shopping list before writing — never silently build from half a shelf.</p></article>
     <article class="bp-stage-box"><div class="tag-line">Hard wall</div><h3>Exam quarantine</h3><p>Past P1/P2 exams, gabaritos, and student review notes are tagged as exams and kept out of the reading pool — while double-checking false positives (like <em>Carpes</em>'s book on <em>ônus da prova</em> in Processo Civil I) so real books aren't quarantined by mistake.</p></article>
+    <article class="bp-stage-box"><div class="tag-line">0-token OCR &amp; statutes</div><h3>Apple Vision OCR, governing laws &amp; web rule</h3><p>Scanned PDFs run through <code>workshop/ocr.py</code> (native Apple Vision, auto-splits 2-page spreads, <code>pt</code>/<code>es</code>). Always fetch governing Planalto statutes (CF/88, CC, LINDB, CP, CPC, CDC, treaties) even if omitted from the syllabus. Web fetches happen only in Stage 1 from official primary sources — Stage 3 stays strictly shelf-pinned.</p></article>
   </div>
 </section>
 {stage_endnav("stage-sources.html")}
@@ -783,13 +797,13 @@ def build_stage_sources() -> str:
 
 def build_stage_shelf() -> str:
     shelf_rows = [
-        ("Teoria Geral dos Contratos", "23 built · 2/2 Básica (older eds.) · 3/12 Comp.", "102 KB", "0 leaks", "warn", "Post-mortem: 6 Comp. missing"),
-        ("Metodologia Jurídica", "15 built · 5/6 Básica · 5/5 Comp.", "44 KB", "0 leaks", "ok", "Missing Cirne Lima n.62"),
-        ("Processo Civil I", "24 built · Carpes mis-tagged exam", "229 KB", "0 leaks", "warn", "Fix Carpes quarantine"),
-        ("Direito Constitucional I", "25-lesson plan · 3/6 Básica readable", "443 KB", "0 leaks", "warn", "Canotilho/J.A. scans blocked"),
-        ("Controle de Constitucionalidade", "169 sources · 18,465 secs · 7/8 Básica", "760 KB", "0 leaks", "warn", "Trim TOC · 5 Comp. missing"),
-        ("Direito Latino-americano", "92 sources · 3,791 secs", "258 KB", "0 leaks", "warn", "11 no-text scans"),
-        ("Teoria do Delito", "102 sources · 11,430 secs", "482 KB", "0 leaks", "alert", "Missing CP + 3 Básica"),
+        ("Teoria Geral dos Contratos", "Gen 5 live · 117 sources · Rodrigo da Guia + Caio 22ª + Gomes 27ª + Nery 11ª", "9,739 secs", "0 leaks", "ok", "1 surgical (S127)"),
+        ("Metodologia Jurídica", "Legacy live · 1 Gen 5 proto · 5/6 Básica", "44 KB", "0 leaks", "ok", "Cirne Lima n.62 n/a"),
+        ("Processo Civil I", "Legacy live · 92 sources · Carpes restored", "7,718 secs", "0 leaks", "ok", "Ready for Gen 5"),
+        ("Direito Constitucional I", "Legacy live · 46 sources · Canotilho/J.A./Neves/Gargarella/Loewenstein OCR'd", "8,881 secs", "0 leaks", "ok", "Ready for Gen 5"),
+        ("Controle de Constitucionalidade", "Legacy live · 172 sources · Barroso 7ª + Virgílio + Lenza + CF/88", "20,588 secs", "0 leaks", "ok", "Ready for Gen 5"),
+        ("Direito Latino-americano", "Legacy live · 93 sources · Gargarella + CADH (Dec. 678/92)", "3,810 secs", "0 leaks", "ok", "Ready for Gen 5"),
+        ("Teoria do Delito", "Legacy live · 110 sources · Brandão/Prado/Zaffaroni/Welzel/CP", "14,903 secs", "0 leaks", "ok", "Ready for Gen 5"),
     ]
     rows_html = "".join(
         f'<tr><td><b>{E(name)}</b></td><td>{E(stats)}</td><td class="num">{E(toc)}</td>'
@@ -799,9 +813,9 @@ def build_stage_shelf() -> str:
     body = f'''
 {stage_nav("stage-shelf.html")}
 <section class="bp-hero">
-  <div class="bp-kicker"><span>Pipeline Stage 02 of 05 · shelf.py &amp; plan.py</span><strong>0 AI tokens for the whole Shelf</strong></div>
+  <div class="bp-kicker"><span>Pipeline Stage 02 of 05 · shelf.py, plan.py &amp; course.py diff</span><strong>0 AI tokens for the whole Shelf</strong></div>
   <h1>How the Shelf &amp; Plan work.</h1>
-  <p class="bp-dek">Instead of dumping giant 700-page PDFs into an AI chat (expensive, slow, and prone to wrong page numbers), <strong>the Shelf</strong> turns a course's entire folder of books, slides, articles, and laws into a clean, numbered library card catalog — using plain Python and <strong>zero AI tokens</strong>.</p>
+  <p class="bp-dek">Instead of dumping giant 700-page PDFs into an AI chat (expensive, slow, and prone to wrong page numbers), <strong>the Shelf</strong> turns a course's entire folder of books, slides, articles, and laws into a clean, numbered library card catalog — using plain Python and <strong>zero AI tokens</strong>. Newer editions automatically become primary (while pure statutes stay primary over commentaries), and <code>course.py diff</code> flags newly arrived sources against already-built lessons for surgical updates.</p>
 </section>
 
 <div class="bp-callout">
@@ -1597,7 +1611,7 @@ def main() -> int:
         {"title": "References", "kind": "page", "href": "references.html"},
     ]
 
-    for slug, name, sub, note in COURSES_META:
+    for slug, name, sub, note, gen, gen_label in COURSES_META:
         cdir = courses_dir / slug
         if not cdir.is_dir():
             continue
@@ -1612,6 +1626,8 @@ def main() -> int:
             "name": name,
             "sub": sub,
             "note": note,
+            "gen": gen,
+            "gen_label": gen_label,
             "page_count": len(real_pages),
             "lesson_count": sum(1 for p in real_pages if p["kind"] == "lesson"),
             "words": sum(p["words"] for p in real_pages),

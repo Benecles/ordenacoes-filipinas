@@ -60,142 +60,172 @@
   "href": "references.html"
  },
  {
-  "title": "Controle de Constitucionalidade",
+  "title": "Teoria Geral dos Contratos",
   "kind": "course",
-  "course": "controle-de-constitucionalidade",
-  "href": "courses/controle-de-constitucionalidade/"
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/"
  },
  {
-  "title": "A Constituição como régua (aula-01.html)",
-  "kind": "Controle",
-  "course": "controle-de-constitucionalidade",
-  "href": "courses/controle-de-constitucionalidade/aula-01.html"
+  "title": "Artigos do curso (artigos.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/artigos.html"
  },
  {
-  "title": "Bloco de constitucionalidade e tratados (aula-04.html)",
-  "kind": "Controle",
-  "course": "controle-de-constitucionalidade",
-  "href": "courses/controle-de-constitucionalidade/aula-04.html"
+  "title": "O que é contrato (aula-01.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-01.html"
  },
  {
-  "title": "Como a lei nasceu, ou o que ela diz. (aula-06.html)",
-  "kind": "Controle",
-  "course": "controle-de-constitucionalidade",
-  "href": "courses/controle-de-constitucionalidade/aula-06.html"
+  "title": "O contrato de consumo (aula-02.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-02.html"
  },
  {
-  "title": "Nula desde o começo? (aula-08.html)",
-  "kind": "Controle",
-  "course": "controle-de-constitucionalidade",
-  "href": "courses/controle-de-constitucionalidade/aula-08.html"
+  "title": "Liberdade contratual e terceiro ofensor (aula-03.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-03.html"
  },
  {
-  "title": "A lei ainda não existe. (aula-09.html)",
-  "kind": "Controle",
-  "course": "controle-de-constitucionalidade",
-  "href": "courses/controle-de-constitucionalidade/aula-09.html"
+  "title": "Boa-fé objetiva (aula-04.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-04.html"
  },
  {
-  "title": "A lei já existe. Agora quem controla? (aula-10.html)",
-  "kind": "Controle",
-  "course": "controle-de-constitucionalidade",
-  "href": "courses/controle-de-constitucionalidade/aula-10.html"
+  "title": "Função social e equilíbrio do contrato (aula-05.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-05.html"
  },
  {
-  "title": "Sistemas de controle e modelo misto (aula-11.html)",
-  "kind": "Controle",
-  "course": "controle-de-constitucionalidade",
-  "href": "courses/controle-de-constitucionalidade/aula-11.html"
+  "title": "Proposta, aceitação, tempo e lugar (aula-06.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-06.html"
  },
  {
-  "title": "Estado de coisas inconstitucional e arrastamento (aula-13.html)",
-  "kind": "Controle",
-  "course": "controle-de-constitucionalidade",
-  "href": "courses/controle-de-constitucionalidade/aula-13.html"
+  "title": "Responsabilidade pré-contratual (aula-07.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-07.html"
  },
  {
-  "title": "Salvar a lei, sem reescrevê-la. (aula-15.html)",
-  "kind": "Controle",
-  "course": "controle-de-constitucionalidade",
-  "href": "courses/controle-de-constitucionalidade/aula-15.html"
+  "title": "O terceiro diante do contrato (aula-08.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-08.html"
  },
  {
-  "title": "O texto não muda. O sentido, sim. (aula-18.html)",
-  "kind": "Controle",
-  "course": "controle-de-constitucionalidade",
-  "href": "courses/controle-de-constitucionalidade/aula-18.html"
+  "title": "Contrato preliminar e arras (aula-09.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-09.html"
  },
  {
-  "title": "ADI: cabimento e petição (aula-20.html)",
-  "kind": "Controle",
-  "course": "controle-de-constitucionalidade",
-  "href": "courses/controle-de-constitucionalidade/aula-20.html"
+  "title": "Exceção de contrato não cumprido (aula-10.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-10.html"
  },
  {
-  "title": "ADI: legitimidade e pertinência (aula-22.html)",
-  "kind": "Controle",
-  "course": "controle-de-constitucionalidade",
-  "href": "courses/controle-de-constitucionalidade/aula-22.html"
+  "title": "Quem carrega o risco do contrato (aula-11.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-11.html"
  },
  {
-  "title": "ADI: processamento, cautelar e repristinação (aula-24.html)",
-  "kind": "Controle",
-  "course": "controle-de-constitucionalidade",
-  "href": "courses/controle-de-constitucionalidade/aula-24.html"
+  "title": "Vícios redibitórios e evicção (aula-12.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-12.html"
  },
  {
-  "title": "ADI: plenário virtual, modulação e eficácia (aula-27.html)",
-  "kind": "Controle",
-  "course": "controle-de-constitucionalidade",
-  "href": "courses/controle-de-constitucionalidade/aula-27.html"
+  "title": "Outras classificações e o que elas decidem (aula-13.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-13.html"
  },
  {
-  "title": "Quando uma lei federal precisa de resposta única? (aula-30.html)",
-  "kind": "Controle",
-  "course": "controle-de-constitucionalidade",
-  "href": "courses/controle-de-constitucionalidade/aula-30.html"
+  "title": "Contratos de adesão, mistos e coligados (aula-14.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-14.html"
  },
  {
-  "title": "A Constituição mandou. E a norma não veio. (aula-31.html)",
-  "kind": "Controle",
-  "course": "controle-de-constitucionalidade",
-  "href": "courses/controle-de-constitucionalidade/aula-31.html"
+  "title": "Interpretação dos contratos (aula-15.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-15.html"
  },
  {
-  "title": "Quando cabe uma ADPF? (aula-32.html)",
-  "kind": "Controle",
-  "course": "controle-de-constitucionalidade",
-  "href": "courses/controle-de-constitucionalidade/aula-32.html"
+  "title": "Interpretação em ação (aula-16.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-16.html"
  },
  {
-  "title": "Quem protege a ordem federativa? (aula-33.html)",
-  "kind": "Controle",
-  "course": "controle-de-constitucionalidade",
-  "href": "courses/controle-de-constitucionalidade/aula-33.html"
+  "title": "Revisar o contrato desde a formação (aula-17.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-17.html"
  },
  {
-  "title": "Técnicas de decisão (aula-34.html)",
-  "kind": "Controle",
-  "course": "controle-de-constitucionalidade",
-  "href": "courses/controle-de-constitucionalidade/aula-34.html"
+  "title": "Revisão por fato superveniente (aula-18.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-18.html"
  },
  {
-  "title": "Controle estadual (aula-35.html)",
-  "kind": "Controle",
-  "course": "controle-de-constitucionalidade",
-  "href": "courses/controle-de-constitucionalidade/aula-35.html"
+  "title": "Revisão na prática: a crise e o contrato (aula-19.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-19.html"
  },
  {
-  "title": "Controle difuso nos tribunais (aula-36.html)",
-  "kind": "Controle",
-  "course": "controle-de-constitucionalidade",
-  "href": "courses/controle-de-constitucionalidade/aula-36.html"
+  "title": "Cessão de posição contratual (aula-20.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-20.html"
  },
  {
-  "title": "ADI e ADC sem consulta, depois com fonte (revisao-adi-adc.html)",
-  "kind": "Controle",
-  "course": "controle-de-constitucionalidade",
-  "href": "courses/controle-de-constitucionalidade/revisao-adi-adc.html"
+  "title": "Distrato, denúncia e o fim do contrato (aula-21.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-21.html"
+ },
+ {
+  "title": "Resolução por inadimplemento (aula-22.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-22.html"
+ },
+ {
+  "title": "Quando o contrato acaba sem culpa (aula-23.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/aula-23.html"
+ },
+ {
+  "title": "Cartões de estudo (cartoes.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/cartoes.html"
+ },
+ {
+  "title": "Revisão para a P1 (revisao-p1.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/revisao-p1.html"
+ },
+ {
+  "title": "Revisão para a P2 (revisao-p2.html)",
+  "kind": "Teoria",
+  "course": "teoria-geral-dos-contratos",
+  "href": "courses/teoria-geral-dos-contratos/revisao-p2.html"
  },
  {
   "title": "Direito Constitucional I",
@@ -442,78 +472,6 @@
   "kind": "Direito",
   "course": "direito-constitucional-i",
   "href": "courses/direito-constitucional-i/revisao-p1.html"
- },
- {
-  "title": "Direito Latino-americano",
-  "kind": "course",
-  "course": "direito-latino-americano",
-  "href": "courses/direito-latino-americano/"
- },
- {
-  "title": "Constitucionalismo latino-americano (aula-01.html)",
-  "kind": "Direito",
-  "course": "direito-latino-americano",
-  "href": "courses/direito-latino-americano/aula-01.html"
- },
- {
-  "title": "Cortes e democratização (aula-02.html)",
-  "kind": "Direito",
-  "course": "direito-latino-americano",
-  "href": "courses/direito-latino-americano/aula-02.html"
- },
- {
-  "title": "Justiça de transição no Brasil (aula-03.html)",
-  "kind": "Direito",
-  "course": "direito-latino-americano",
-  "href": "courses/direito-latino-americano/aula-03.html"
- },
- {
-  "title": "Justiça de transição na Colômbia (aula-04.html)",
-  "kind": "Direito",
-  "course": "direito-latino-americano",
-  "href": "courses/direito-latino-americano/aula-04.html"
- },
- {
-  "title": "A maioria e os direitos (aula-05.html)",
-  "kind": "Direito",
-  "course": "direito-latino-americano",
-  "href": "courses/direito-latino-americano/aula-05.html"
- },
- {
-  "title": "Reeleição e direitos políticos (aula-06.html)",
-  "kind": "Direito",
-  "course": "direito-latino-americano",
-  "href": "courses/direito-latino-americano/aula-06.html"
- },
- {
-  "title": "Estado de coisas inconstitucional (aula-07.html)",
-  "kind": "Direito",
-  "course": "direito-latino-americano",
-  "href": "courses/direito-latino-americano/aula-07.html"
- },
- {
-  "title": "T-025 e o litígio estrutural (aula-08.html)",
-  "kind": "Direito",
-  "course": "direito-latino-americano",
-  "href": "courses/direito-latino-americano/aula-08.html"
- },
- {
-  "title": "Saúde e diálogo institucional (aula-09.html)",
-  "kind": "Direito",
-  "course": "direito-latino-americano",
-  "href": "courses/direito-latino-americano/aula-09.html"
- },
- {
-  "title": "Cartões de estudo (cartoes.html)",
-  "kind": "Direito",
-  "course": "direito-latino-americano",
-  "href": "courses/direito-latino-americano/cartoes.html"
- },
- {
-  "title": "Revisão para a atividade (revisao-atividade.html)",
-  "kind": "Direito",
-  "course": "direito-latino-americano",
-  "href": "courses/direito-latino-americano/revisao-atividade.html"
  },
  {
   "title": "Metodologia Jurídica",
@@ -798,6 +756,144 @@
   "href": "courses/processo-civil-i/revisao-p1.html"
  },
  {
+  "title": "Controle de Constitucionalidade",
+  "kind": "course",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/"
+ },
+ {
+  "title": "A Constituição como régua (aula-01.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-01.html"
+ },
+ {
+  "title": "Bloco de constitucionalidade e tratados (aula-04.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-04.html"
+ },
+ {
+  "title": "Como a lei nasceu, ou o que ela diz. (aula-06.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-06.html"
+ },
+ {
+  "title": "Nula desde o começo? (aula-08.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-08.html"
+ },
+ {
+  "title": "A lei ainda não existe. (aula-09.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-09.html"
+ },
+ {
+  "title": "A lei já existe. Agora quem controla? (aula-10.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-10.html"
+ },
+ {
+  "title": "Sistemas de controle e modelo misto (aula-11.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-11.html"
+ },
+ {
+  "title": "Estado de coisas inconstitucional e arrastamento (aula-13.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-13.html"
+ },
+ {
+  "title": "Salvar a lei, sem reescrevê-la. (aula-15.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-15.html"
+ },
+ {
+  "title": "O texto não muda. O sentido, sim. (aula-18.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-18.html"
+ },
+ {
+  "title": "ADI: cabimento e petição (aula-20.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-20.html"
+ },
+ {
+  "title": "ADI: legitimidade e pertinência (aula-22.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-22.html"
+ },
+ {
+  "title": "ADI: processamento, cautelar e repristinação (aula-24.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-24.html"
+ },
+ {
+  "title": "ADI: plenário virtual, modulação e eficácia (aula-27.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-27.html"
+ },
+ {
+  "title": "Quando uma lei federal precisa de resposta única? (aula-30.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-30.html"
+ },
+ {
+  "title": "A Constituição mandou. E a norma não veio. (aula-31.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-31.html"
+ },
+ {
+  "title": "Quando cabe uma ADPF? (aula-32.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-32.html"
+ },
+ {
+  "title": "Quem protege a ordem federativa? (aula-33.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-33.html"
+ },
+ {
+  "title": "Técnicas de decisão (aula-34.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-34.html"
+ },
+ {
+  "title": "Controle estadual (aula-35.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-35.html"
+ },
+ {
+  "title": "Controle difuso nos tribunais (aula-36.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/aula-36.html"
+ },
+ {
+  "title": "ADI e ADC sem consulta, depois com fonte (revisao-adi-adc.html)",
+  "kind": "Controle",
+  "course": "controle-de-constitucionalidade",
+  "href": "courses/controle-de-constitucionalidade/revisao-adi-adc.html"
+ },
+ {
   "title": "Teoria do Delito",
   "kind": "course",
   "course": "teoria-do-delito",
@@ -1056,172 +1152,76 @@
   "href": "courses/teoria-do-delito/unidade-15.html"
  },
  {
-  "title": "Teoria Geral dos Contratos",
+  "title": "Direito Latino-americano",
   "kind": "course",
-  "course": "teoria-geral-dos-contratos",
-  "href": "courses/teoria-geral-dos-contratos/"
+  "course": "direito-latino-americano",
+  "href": "courses/direito-latino-americano/"
  },
  {
-  "title": "Artigos do curso (artigos.html)",
-  "kind": "Teoria",
-  "course": "teoria-geral-dos-contratos",
-  "href": "courses/teoria-geral-dos-contratos/artigos.html"
+  "title": "Constitucionalismo latino-americano (aula-01.html)",
+  "kind": "Direito",
+  "course": "direito-latino-americano",
+  "href": "courses/direito-latino-americano/aula-01.html"
  },
  {
-  "title": "O que é contrato (aula-01.html)",
-  "kind": "Teoria",
-  "course": "teoria-geral-dos-contratos",
-  "href": "courses/teoria-geral-dos-contratos/aula-01.html"
+  "title": "Cortes e democratização (aula-02.html)",
+  "kind": "Direito",
+  "course": "direito-latino-americano",
+  "href": "courses/direito-latino-americano/aula-02.html"
  },
  {
-  "title": "O contrato de consumo (aula-02.html)",
-  "kind": "Teoria",
-  "course": "teoria-geral-dos-contratos",
-  "href": "courses/teoria-geral-dos-contratos/aula-02.html"
+  "title": "Justiça de transição no Brasil (aula-03.html)",
+  "kind": "Direito",
+  "course": "direito-latino-americano",
+  "href": "courses/direito-latino-americano/aula-03.html"
  },
  {
-  "title": "Liberdade contratual e terceiro ofensor (aula-03.html)",
-  "kind": "Teoria",
-  "course": "teoria-geral-dos-contratos",
-  "href": "courses/teoria-geral-dos-contratos/aula-03.html"
+  "title": "Justiça de transição na Colômbia (aula-04.html)",
+  "kind": "Direito",
+  "course": "direito-latino-americano",
+  "href": "courses/direito-latino-americano/aula-04.html"
  },
  {
-  "title": "Boa-fé objetiva (aula-04.html)",
-  "kind": "Teoria",
-  "course": "teoria-geral-dos-contratos",
-  "href": "courses/teoria-geral-dos-contratos/aula-04.html"
+  "title": "A maioria e os direitos (aula-05.html)",
+  "kind": "Direito",
+  "course": "direito-latino-americano",
+  "href": "courses/direito-latino-americano/aula-05.html"
  },
  {
-  "title": "Função social e equilíbrio do contrato (aula-05.html)",
-  "kind": "Teoria",
-  "course": "teoria-geral-dos-contratos",
-  "href": "courses/teoria-geral-dos-contratos/aula-05.html"
+  "title": "Reeleição e direitos políticos (aula-06.html)",
+  "kind": "Direito",
+  "course": "direito-latino-americano",
+  "href": "courses/direito-latino-americano/aula-06.html"
  },
  {
-  "title": "Proposta, aceitação, tempo e lugar (aula-06.html)",
-  "kind": "Teoria",
-  "course": "teoria-geral-dos-contratos",
-  "href": "courses/teoria-geral-dos-contratos/aula-06.html"
+  "title": "Estado de coisas inconstitucional (aula-07.html)",
+  "kind": "Direito",
+  "course": "direito-latino-americano",
+  "href": "courses/direito-latino-americano/aula-07.html"
  },
  {
-  "title": "Responsabilidade pré-contratual (aula-07.html)",
-  "kind": "Teoria",
-  "course": "teoria-geral-dos-contratos",
-  "href": "courses/teoria-geral-dos-contratos/aula-07.html"
+  "title": "T-025 e o litígio estrutural (aula-08.html)",
+  "kind": "Direito",
+  "course": "direito-latino-americano",
+  "href": "courses/direito-latino-americano/aula-08.html"
  },
  {
-  "title": "O terceiro diante do contrato (aula-08.html)",
-  "kind": "Teoria",
-  "course": "teoria-geral-dos-contratos",
-  "href": "courses/teoria-geral-dos-contratos/aula-08.html"
- },
- {
-  "title": "Contrato preliminar e arras (aula-09.html)",
-  "kind": "Teoria",
-  "course": "teoria-geral-dos-contratos",
-  "href": "courses/teoria-geral-dos-contratos/aula-09.html"
- },
- {
-  "title": "Exceção de contrato não cumprido (aula-10.html)",
-  "kind": "Teoria",
-  "course": "teoria-geral-dos-contratos",
-  "href": "courses/teoria-geral-dos-contratos/aula-10.html"
- },
- {
-  "title": "Quem carrega o risco do contrato (aula-11.html)",
-  "kind": "Teoria",
-  "course": "teoria-geral-dos-contratos",
-  "href": "courses/teoria-geral-dos-contratos/aula-11.html"
- },
- {
-  "title": "Vícios redibitórios e evicção (aula-12.html)",
-  "kind": "Teoria",
-  "course": "teoria-geral-dos-contratos",
-  "href": "courses/teoria-geral-dos-contratos/aula-12.html"
- },
- {
-  "title": "Outras classificações e o que elas decidem (aula-13.html)",
-  "kind": "Teoria",
-  "course": "teoria-geral-dos-contratos",
-  "href": "courses/teoria-geral-dos-contratos/aula-13.html"
- },
- {
-  "title": "Contratos de adesão, mistos e coligados (aula-14.html)",
-  "kind": "Teoria",
-  "course": "teoria-geral-dos-contratos",
-  "href": "courses/teoria-geral-dos-contratos/aula-14.html"
- },
- {
-  "title": "Interpretação dos contratos (aula-15.html)",
-  "kind": "Teoria",
-  "course": "teoria-geral-dos-contratos",
-  "href": "courses/teoria-geral-dos-contratos/aula-15.html"
- },
- {
-  "title": "Interpretação em ação (aula-16.html)",
-  "kind": "Teoria",
-  "course": "teoria-geral-dos-contratos",
-  "href": "courses/teoria-geral-dos-contratos/aula-16.html"
- },
- {
-  "title": "Revisar o contrato desde a formação (aula-17.html)",
-  "kind": "Teoria",
-  "course": "teoria-geral-dos-contratos",
-  "href": "courses/teoria-geral-dos-contratos/aula-17.html"
- },
- {
-  "title": "Revisão por fato superveniente (aula-18.html)",
-  "kind": "Teoria",
-  "course": "teoria-geral-dos-contratos",
-  "href": "courses/teoria-geral-dos-contratos/aula-18.html"
- },
- {
-  "title": "Revisão na prática: a crise e o contrato (aula-19.html)",
-  "kind": "Teoria",
-  "course": "teoria-geral-dos-contratos",
-  "href": "courses/teoria-geral-dos-contratos/aula-19.html"
- },
- {
-  "title": "Cessão de posição contratual (aula-20.html)",
-  "kind": "Teoria",
-  "course": "teoria-geral-dos-contratos",
-  "href": "courses/teoria-geral-dos-contratos/aula-20.html"
- },
- {
-  "title": "Distrato, denúncia e o fim do contrato (aula-21.html)",
-  "kind": "Teoria",
-  "course": "teoria-geral-dos-contratos",
-  "href": "courses/teoria-geral-dos-contratos/aula-21.html"
- },
- {
-  "title": "Resolução por inadimplemento (aula-22.html)",
-  "kind": "Teoria",
-  "course": "teoria-geral-dos-contratos",
-  "href": "courses/teoria-geral-dos-contratos/aula-22.html"
- },
- {
-  "title": "Quando o contrato acaba sem culpa (aula-23.html)",
-  "kind": "Teoria",
-  "course": "teoria-geral-dos-contratos",
-  "href": "courses/teoria-geral-dos-contratos/aula-23.html"
+  "title": "Saúde e diálogo institucional (aula-09.html)",
+  "kind": "Direito",
+  "course": "direito-latino-americano",
+  "href": "courses/direito-latino-americano/aula-09.html"
  },
  {
   "title": "Cartões de estudo (cartoes.html)",
-  "kind": "Teoria",
-  "course": "teoria-geral-dos-contratos",
-  "href": "courses/teoria-geral-dos-contratos/cartoes.html"
+  "kind": "Direito",
+  "course": "direito-latino-americano",
+  "href": "courses/direito-latino-americano/cartoes.html"
  },
  {
-  "title": "Revisão para a P1 (revisao-p1.html)",
-  "kind": "Teoria",
-  "course": "teoria-geral-dos-contratos",
-  "href": "courses/teoria-geral-dos-contratos/revisao-p1.html"
- },
- {
-  "title": "Revisão para a P2 (revisao-p2.html)",
-  "kind": "Teoria",
-  "course": "teoria-geral-dos-contratos",
-  "href": "courses/teoria-geral-dos-contratos/revisao-p2.html"
+  "title": "Revisão para a atividade (revisao-atividade.html)",
+  "kind": "Direito",
+  "course": "direito-latino-americano",
+  "href": "courses/direito-latino-americano/revisao-atividade.html"
  },
  {
   "title": "The Builder, the Artist, and three desks (30/12)",
