@@ -23,7 +23,7 @@
     document.head.append(tablesCss, tablesJs);
   }
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var crossDoc = 'PageRevealEvent' in window;
+  var crossDoc = 'onpagereveal' in window || 'PageRevealEvent' in window;
   var BP = '#15386a';
   var turning = false;
 
@@ -116,19 +116,21 @@
 
   // the two halves of the motion, written only for the turn in progress
   var VT = {
-    down: '@view-transition{navigation:auto}' +
+    down: '@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}' +
+      '::view-transition{background:' + BP + '}' +
       '::view-transition-group(root){animation:none}' +
       '::view-transition-old(root){z-index:2;transform-origin:50% 0;animation:turn-off .74s cubic-bezier(.55,0,.8,.3) both;' +
         'box-shadow:0 0 0 1px rgba(0,0,0,.12),0 -14px 34px rgba(0,0,0,.3)}' +
       '::view-transition-new(root){z-index:1;animation:turn-lights .74s ease-out both}' +
-      '@keyframes turn-off{to{transform:translateY(104vh) rotate(1.1deg)}}' +
+      '@keyframes turn-off{to{transform:translateY(104vh) rotate(1.1deg);transform:translateY(104dvh) rotate(1.1deg)}}' +
       '@keyframes turn-lights{from{filter:brightness(.72)}}',
-    up: '@view-transition{navigation:auto}' +
+    up: '@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}' +
+      '::view-transition{background:' + BP + '}' +
       '::view-transition-group(root){animation:none}' +
       '::view-transition-old(root){z-index:1;animation:turn-dim .78s ease-in both}' +
       '::view-transition-new(root){z-index:2;transform-origin:50% 100%;animation:turn-on .78s cubic-bezier(.2,.9,.25,1.04) both;' +
         'box-shadow:0 0 0 1px rgba(0,0,0,.12),0 16px 34px rgba(0,0,0,.32)}' +
-      '@keyframes turn-on{from{transform:translateY(-104vh) rotate(-.9deg)}}' +
+      '@keyframes turn-on{from{transform:translateY(-104vh) rotate(-.9deg);transform:translateY(-104dvh) rotate(-.9deg)}}' +
       '@keyframes turn-dim{to{filter:brightness(.72)}}'
   };
   function style(id, css) {
@@ -147,7 +149,7 @@
         t.finished.then(function () { s.remove(); }, function () { s.remove(); });
       }, { once: true });
     } else if (dir === 'up' && !reduce) {   // no cross-document transitions: the page still comes in from above
-      style('turn-in', 'html.turn-in{background:' + BP + '!important}html.turn-in body{transform:translateY(-104vh)}');
+      style('turn-in', 'html.turn-in{background:' + BP + '!important}html.turn-in body{transform:translateY(-104vh);transform:translateY(-104dvh)}');
       root.classList.add('turn-in');
       addEventListener('DOMContentLoaded', function () {
         requestAnimationFrame(function () { requestAnimationFrame(function () {
@@ -167,9 +169,11 @@
     try { sessionStorage.setItem(KEY, d); } catch (e) {}
     if (crossDoc) { style('turn-vt', VT[d]); location.href = to; return; }
     if (d === 'down') {   // no cross-document transitions: this page slides off alone, then the back loads
-      style('turn-out', 'html.turn-out{background:' + BP + '!important;overflow:hidden}' +
-        'html.turn-out body{background:var(--paper,#f2eee3);transition:transform .7s cubic-bezier(.55,0,.8,.3);' +
-        'transform:translateY(104vh) rotate(1.1deg);transform-origin:50% 0;box-shadow:0 -14px 34px rgba(0,0,0,.3)}');
+      var sy = window.scrollY || 0;
+      style('turn-out', 'html.turn-out{background:' + BP + '!important;overflow-x:clip}' +
+        'html.turn-out body{background:var(--paper,#f2eee3);will-change:transform;transition:transform .7s cubic-bezier(.55,0,.8,.3);' +
+        'transform:translateY(104vh) rotate(1.1deg);transform:translateY(104dvh) rotate(1.1deg);transform-origin:50% ' + sy + 'px;box-shadow:0 -14px 34px rgba(0,0,0,.3)}');
+      void document.body.offsetWidth;
       root.classList.add('turn-out');
       setTimeout(function () { location.href = to; }, 680);
     } else {
@@ -214,6 +218,8 @@
       '.turn-corner .flap{filter:drop-shadow(-1.5px -1.5px 2px rgba(0,0,0,.28))}' +
       '.turn-corner .crease{stroke:rgba(255,255,255,.35);stroke-width:1;vector-effect:non-scaling-stroke}' +
       '.turn-corner .ln{stroke-width:1;vector-effect:non-scaling-stroke}' +
+      '@media (hover:none) and (pointer:coarse){.turn-corner.quiet{display:none}}' +
+      '@media (pointer:coarse){.turn-corner{width:44px;height:44px;right:env(safe-area-inset-right,0px);bottom:env(safe-area-inset-bottom,0px)}}' +
       '@media print{.turn-corner{display:none}}');
     var a = document.createElement('a');
     a.className = back ? 'turn-corner' : 'turn-corner quiet'; a.href = other();
