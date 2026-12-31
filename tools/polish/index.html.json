@@ -50,5 +50,13 @@
 {
 "before": "</div>\n    <div class=\"stamp\"><span>Aulas<b>22</b></span><span>Revisão<b>P1",
 "after": "</div>\n    <div class=\"stamp\"><span>Aulas<b>24</b></span><span>Revisão<b>P1"
+},
+{
+"before": "</div>\n    <div class=\"stamp\"><span>Aulas<b>36</b></span><span>Programa<b>I",
+"after": "</div>\n    <div class=\"stamp\"><span>Aulas<b>21</b></span><span>Programa<b>I"
+},
+{
+"before": "</div>\n    <div class=\"stamp\"><span>Aulas<b>17</b></span><span>Revisões<b>P1",
+"after": "</div>\n    <div class=\"stamp\"><span>Aulas<b>23</b></span><span>Revisões<b>P1"
 }
 ]
