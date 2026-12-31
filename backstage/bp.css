@@ -230,6 +230,11 @@ code {
   white-space: nowrap;
 }
 .bp-pill.ok { border-color: rgba(92, 225, 230, .65); color: var(--gen-builder); }
+.bp-pill.gen5 { border-color: var(--gen-builder); background: rgba(92, 225, 230, .14); color: var(--gen-builder); font-weight: 600; }
+.bp-pill.legacy { border-color: rgba(201, 214, 234, .32); background: rgba(201, 214, 234, .06); color: var(--ink-soft, #b4c2d8); }
+.bp-card-gen5 { border-color: rgba(92, 225, 230, .68); }
+.bp-gen5-strip { margin: 0 0 14px; }
+.bp-gen5-strip-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; }
 .bp-pill.warn { border-color: rgba(255, 216, 74, .65); color: var(--dif); }
 .bp-pill.alert { border-color: rgba(255, 107, 91, .78); color: var(--conc); }
 
