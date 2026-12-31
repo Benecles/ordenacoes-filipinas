@@ -1,144 +1,481 @@
-"""Processo Civil I front: the claim's threads from petição to sentença. Run: python3 -m tools.fronts.drawings.processo_front"""
-from tools.fronts.drawings.diagrama import Diagram, KEY
+#!/usr/bin/env python3
+"""Processo Civil I-a front: Cecília's case drawn inside the bounded 900×450 front-map stage.
 
-INK, BLUE, RED, SOFT = "var(--ink)", "var(--dif)", "var(--conc)", "var(--ink-2)"
-g = Diagram("processo-civil-i", p2_from=15)
-PED, REC, CAU, PRO, PAR = 200, 224, 266, 330, 402
+Matches the proportions, tabs, reading panel, hatched phase strip, and mobile vignette rhythm
+of Teoria Geral dos Contratos and Metodologia Jurídica — keeping the full procedural mechanism
+(Petição inicial → Contestação → Saneamento → Sentença) airy and free of numbered-dot clutter.
 
-# phases
-for a, b, t in ((20, 640, "postular"), (646, 694, ""), (700, 1010, "instruir"), (1040, 1165, "decidir")):
-    if t: g.bracket(a, b, 20, t)
-    else: g.line(f"M{a} 26V20H{b}V26", SOFT, 1.2)
-g.text(670, 14, "organizar", 12.5, "mono", SOFT, "middle", halo=True)
+    python3 tools/fronts/drawings/processo_front.py
+"""
+from __future__ import annotations
 
-# early endings: two lanes into the sentença
-g.line("M75 146V72Q75 60 87 60H1040", RED, 2, "sem"); g.arrow(1040, 60, "r", RED, 2, "sem")
-g.line("M175 146V112Q175 100 187 100H1040", BLUE, 2, "cedo"); g.arrow(1040, 100, "r", BLUE, 2, "cedo")
-g.line("M440 146V106A6 6 0 0 1 440 94V72Q440 60 452 60", RED, 2, "sem")
-g.line(f"M572 {PED}Q590 {PED} 590 182V112Q590 100 602 100", BLUE, 2, "cedo")
-g.text(245, 52, "termina sem resolver o pedido · art. 485", 13, "serif", RED, italic=True, halo=True)
-g.text(245, 92, "resolve o pedido antes das provas", 13, "serif", BLUE, italic=True, halo=True)
-g.text(83, 128, "indeferida", 13, "serif", RED, italic=True, halo=True)
+import html
+import json
+import subprocess
+import sys
+from pathlib import Path
 
-# threads
-for y, col, w, k in ((PED, BLUE, 3, "pedido"), (CAU, INK, 2.4, "causa")):
-    g.line(g.wave(200, 300, y, 4.5, 25), col, w, k); g.line(g.wave(300, 385, y, 2.4, 28), col, w, k)
-    g.line(g.wave(560, 650, y, 2.4, 30), col, w, k)
-g.line(f"M650 {PED}H1040", BLUE, 3, "pedido")
-g.line(f"M560 {REC}H1040", BLUE, 1.8, "pedido reconv")
-g.line(f"M650 {CAU}H925", INK, 2.4, "causa prova")
-g.line(f"M200 {PRO}H385M560 {PRO}H940V{CAU+23}", INK, 1.8, "prova")
-for o in (-4, 4):
-    g.line(f"M200 {PAR+o}H385M560 {PAR+o}H960Q972 {PAR+o} 978 {PAR}", INK, 1.8, "partes")
-g.line(f"M978 {PAR}H1040", INK, 3, "partes")
+HERE = Path(__file__).resolve()
+ROOT = HERE.parents[3]
+DATA = ROOT / "tools/fronts/data/processo-civil-i.json"
 
-# third parties join the parties' thread from below
-g.line(f"M232 468H262Q292 468 312 {PAR+4}", INK, 1.6, "partes", "5 4"); g.arrow(312, PAR + 7, "u", INK, 1.6, "partes")
-g.line(f"M410 440V492", INK, 1.6, "partes", "5 4")
-g.line(f"M556 466H596Q632 466 634 {PAR+4}M566 494H586Q600 494 600 480V466", INK, 1.6, "partes", "5 4"); g.arrow(634, PAR + 7, "u", INK, 1.6, "partes")
 
-# proof: facts in dispute meet the evidence; doubt falls to the ônus
-g.line(f"M963 {CAU}H1040", INK, 2.4, "causa prova")
-g.line(f"M951 {CAU+12}Q962 304 990 304H1040", RED, 2, "prova onus", "5 4"); g.arrow(1040, 304, "r", RED, 2, "prova onus")
-g.line(f"M885 354V{PRO}", INK, 1.6, "prova", "5 4")
-g.raw(f'<path class="fio f-prova f-causa" d="M940 {CAU-23}L963 {CAU}L940 {CAU+23}L917 {CAU}Z" fill="var(--paper)" stroke="{INK}" stroke-width="1.8"/>')
-g.text(972, CAU - 8, "provado", 12.5, "serif", INK, italic=True, halo=True)
+def esc(v: object) -> str:
+    return html.escape(str(v), quote=True)
 
-# gates
-for x in (300, 650): g.line(f"M{x} 186V416", RED, 3)
-for x, t in ((250, "muda sozinha"), (342, "só se a ré aceita")): g.text(x, 370, t, 11.5, "serif", RED, "middle", italic=True, halo=True)
-g.text(657, 370, "estabiliza", 11.5, "serif", RED, italic=True, halo=True)
 
-# documents
-g.box(20, 146, 180, 294, BLUE, 2); g.box(385, 146, 175, 294); g.box(1040, 40, 128, 400)
-for y in (PED + 32, 298, 366): g.line(f"M30 {y}H190", "var(--grid-major)", 1)
-for y in (CAU - 21, 298, 366): g.line(f"M395 {y}H550", "var(--grid-major)", 1)
-rows = [(PED, "pedido", "a máquina e o aluguel"), (CAU, "causa de pedir", "a máquina retida"), (PRO, "provas", "recibos, mensagens")]
-for y, t, s in rows[1:]: g.text(34, y + 1, t, 16); g.text(34, y + 17, s, 12.5, color=SOFT, italic=True)
-g.text(63, PED + 20, "a máquina e o aluguel", 12.5, color=SOFT, italic=True)
-g.text(63, PAR + 21, "Cecília", 12.5, color=SOFT, italic=True)
-for y, t, s in ((CAU, "fatos", "ela autorizou a peça"), (PRO, "provas", "caderno, telefone"), (PAR, "partes", "Oficina Horizonte")):
-    g.text(402, y + 1, t, 16); g.text(402, y + 17, s, 12.5, color=SOFT, italic=True)
-g.text(402, PED + 4, "nega o pedido", 16)
-for y, t, s, c in ((60, "sem mérito", "", RED), (100, "com mérito", "", BLUE), (PED, "dispositivo", "responde a cada pedido", BLUE), (CAU, "fundamentos", "", INK), (304, "regra do ônus", "", RED)):
-    g.text(1052, y + 5, t, 15.5, color=c)
-g.text(1052, 162, "Sentença", 18, weight=600); g.text(1052, REC + 4, "cada pedido", 12.5, color=SOFT, italic=True)
-g.text(1052, PAR + 5, "autora e ré", 15.5)
-for y, c in ((PED, BLUE), (CAU, INK), (PRO, INK), (PAR, INK)): g.port(200, y, True, c); g.port(385, y, False, c); g.port(560, y, False, c)
-g.port(560, REC, True, BLUE)
-for y, c in ((PED, BLUE), (REC, BLUE), (CAU, INK), (PAR, INK)): g.port(1040, y, True, c)
+def load_lessons() -> dict[int, tuple[str, str, str]]:
+    """Map lesson number (1..24) -> (href, title, desc) from processo-civil-i.json."""
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    out: dict[int, tuple[str, str, str]] = {}
+    for unit in data["units"]:
+        for lesson in unit["lessons"]:
+            num_str = "".join(ch for ch in lesson["label"] if ch.isdigit())
+            n = int(num_str)
+            out[n] = (lesson["href"], lesson["title"], lesson.get("desc", ""))
+    return out
 
-# the record underneath: acts, terms, nullity
-g.box(20, 540, 1148, 24, fill="var(--paper-2)", sw=1.4)
-g.line("".join(f"M{x} 541V563" for x in range(24, 1168, 6)), "var(--grid-major)", 1)
-for x, t in ((20, "PETIÇÃO"), (300, "CITAÇÃO"), (385, "CONTESTAÇÃO"), (650, "SANEAMENTO"), (765, "PROVAS"), (1040, "SENTENÇA")):
-    w = len(t) * 7.6 + 20
-    g.line(f"M{x} 564V519H{x+w:.0f}L{x+w-7:.0f} 528L{x+w:.0f} 537H{x}", INK, 1.3); g.text(x + 7, 532.5, t, 12, "mono", INK)
-g.line("M300 570V576H385V570", INK, 1.4)
-g.line("M770 568Q770 596 735 596H697Q662 596 662 572", RED, 2, "nul", "5 4"); g.arrow(662, 570, "u", RED, 2, "nul")
 
-# lessons
-g.aula(1, 45, 168, "Petição inicial", size=18, weight=600)
-g.aula(2, 45, PED, "pedido", fio="pedido causa sem", size=16)
-g.aula(3, 175, 124, "liminar", fio="cedo")
-g.aula(4, 45, PAR, "partes", fio="partes", size=16)
-g.aula(5, 978, PAR, "uma sorte só?", "b", "partes", size=14)
-g.aula(6, 220, 468, "assistência", "b", "partes")
-g.aula(7, 410, 466, "denunciação da lide", fio="partes")
-g.aula(8, 410, 494, "chamamento, amicus", fio="partes")
-g.aula(9, 45, 590, "atos e cooperação")
-g.aula(10, 300, 172, "citação", fio="partes")
-g.aula(11, 342, 590, "prazos e preclusão")
-g.aula(12, 410, 168, "Contestação", size=18, weight=600)
-g.aula(13, 410, REC, "reconvenção", fio="reconv", size=16)
-g.aula(14, 790, 594, "nulidade: o ato se refaz", fio="nul")
-g.aula(15, 440, 124, "preliminar", fio="sem")
-g.aula(16, 590, 140, "julgar já", fio="cedo")
-g.aula(17, 650, 172, "saneamento", fio="pedido causa")
-g.aula(18, 748, 366, "o que é provar", fio="prova")
-g.aula(19, 692, CAU, "fato controvertido", fio="causa", dy=-9)
-g.aula(20, 940, CAU, "", fio="prova causa")
-g.text(918, CAU - 12, "basta?", 14, "serif", INK, "end", halo=True)
-g.aula(21, 988, 304, "na dúvida", "b", fio="onus", size=14)
-g.aula(22, 885, 366, "máximas e poderes", fio="prova")
-g.aula(23, 716, PRO, "documentos", fio="prova", dy=-8)
-g.aula(24, 836, PRO, "audiência", fio="prova", dy=-8)
-desk = g.svg(1180, 616, "Diagrama do processo. Da petição inicial saem quatro linhas: pedido, causa de pedir, provas e partes. Elas passam pela contestação e pelo saneamento e chegam à sentença. Duas rotas saem antes: a que termina sem resolver o pedido e a que o resolve sem provas. Os números são as 24 aulas.")
+def wave(x0: float, x1: float, y: float, amp: float, period: float) -> str:
+    """Gentle horizontal sine path for mutable claims before stabilization."""
+    n = max(2, round((x1 - x0) / period))
+    step = (x1 - x0) / n / 2
+    seg = "".join(f"q{step / 2:.1f} {-amp if i % 2 == 0 else amp:.1f} {step:.1f} 0" for i in range(2 * n))
+    return f"M{x0:.1f} {y:.1f}{seg}"
 
-# phone: the same threads run downwards; early endings leave to the right
-X = {"pedido": 24, "causa": 52, "prova": 80, "partes": 108}; COL = {"pedido": BLUE}
-rows = [("h", "Petição inicial"), (1, "pedido", "petição inicial"), (2, "causa", "pedidos e causas", "s"), (3, "pedido", "improcedência liminar", "c"),
-        ("h", "Quem entra"), (4, "partes", "partes e litisconsórcio"), (5, "partes", "uma sorte só?"), (6, "partes", "assistência"), (7, "partes", "denunciação da lide"), (8, "partes", "chamamento, amicus"),
-        ("h", "Citação"), (9, "partes", "atos e cooperação"), (10, "partes", "citação e intimação"), (11, "partes", "prazos e preclusão"),
-        ("h", "Contestação"), (12, "causa", "contestação"), (13, "pedido", "revelia e reconvenção"), (14, "partes", "nulidades"), (15, "pedido", "sem mérito", "s"), (16, "pedido", "julgar já", "c"),
-        ("h", "Saneamento"), (17, "causa", "saneamento"),
-        ("h", "Provas"), (18, "prova", "o que é provar"), (19, "causa", "fato controvertido"), (20, "prova", "quanto basta?"), (21, "prova", "ônus: na dúvida"), (22, "prova", "máximas e poderes"), (23, "prova", "documentos"), (24, "prova", "audiência e perícia"),
-        ("h", "Sentença")]
-y, pos = 0, []
-for r in rows: y += 46 if r[0] == "h" else 40; pos.append(y)
-end = pos[-1]
-s_ys = [p for p, r in zip(pos, rows) if len(r) > 3 and r[3] == "s"]; c_ys = [p for p, r in zip(pos, rows) if len(r) > 3 and r[3] == "c"]
-san = pos[[r[1] for r in rows].index("Saneamento")]
-for k, x in X.items():
-    c = COL.get(k, INK)
-    if k in ("pedido", "causa"):
-        n = round((san - 46) / 28); p = (san - 46) / n / 2
-        g.line(f"M{x} 46" + "".join(f"q{7 if i % 2 else -7} {p/2:.2f} 0 {p:.2f}" for i in range(2 * n)) + f"V{end}", c, 2.6)
-    else: g.line(f"M{x} 46V{end}", c, 1.8)
-for ys, x, c in ((s_ys, 346, RED), (c_ys, 328, BLUE)):
-    g.line(f"M{x} {ys[0]+10}V{end-14}", c, 2); g.arrow(x, end - 13, "d", c, 2)
-for p, r in zip(pos, rows):
-    if r[0] == "h":
-        g.box(10, p - 14, 342 if r[1] == "Sentença" else 300, 28, BLUE if p == pos[0] else INK, 1.6); g.text(22, p + 5.5, r[1], 16, weight=600)
-        if r[1] == "Saneamento": g.text(302, p + 5, "nada mais muda", 12.5, "serif", RED, "end", italic=True)
-        if p == pos[0]: g.text(302, p + 5, "pedido · causa · provas · partes", 11.5, "serif", SOFT, "end", italic=True)
-        continue
-    n, k, t = r[:3]
-    if len(r) > 3:
-        x, c = (346, RED) if r[3] == "s" else (328, BLUE)
-        g.line(f"M{134+len(t)*7.7+8:.0f} {p}H{x-10}Q{x} {p} {x} {p+10}", c, 1.6)
-    g.aula(n, X[k], p, "", hit=(6, p - 20, 312, 40))
-    g.out[-1] = g.out[-1].replace("</a>", f'<text class="lb halo" x="134" y="{p+5}" style="font-family:var(--serif);font-size:16px">{t}</text></a>')
-phone = g.svg(360, end + 44, "O mesmo diagrama de cima para baixo: quatro linhas descem da petição à sentença e duas rotas terminam antes.")
-phone = phone.replace("</svg>", f'<text x="346" y="{end+34}" text-anchor="end" style="font-family:var(--serif);font-size:12.5px;font-style:italic;fill:{SOFT}">vermelho: sem mérito · azul: julgado antes das provas</text></svg>')
-g.save(desk, phone, "Cada linha é uma parte da causa de Cecília contra a oficina. Siga uma delas da petição até a sentença, ou veja por onde o processo pode acabar antes.", KEY("P1 · aulas 01 a 14", "P2 · aulas 15 a 24"))
+
+def hot_label(n: int, x: float, y: float, text: str, cls: str = "", anchor: str = "middle",
+              leader: tuple[float, float, float, float] | None = None, size: float | None = None) -> str:
+    c = f"lb {cls}".strip()
+    a = f' text-anchor="{anchor}"' if anchor != "start" else ""
+    fs = f' style="font-size:{size:.1f}px"' if size else ""
+    w = max(36, len(text) * (size or 14) * 0.56 + 10)
+    rx = x if anchor == "start" else (x - w if anchor == "end" else x - w / 2)
+    ld = (f'<path class="lead" d="M{leader[0]:.1f} {leader[1]:.1f}L{leader[2]:.1f} {leader[3]:.1f}"/>'
+          if leader else "")
+    return (f'<g class="hot" data-n="{n:02d}" role="link" tabindex="0" aria-label="Aula {n:02d}: {esc(text)}">'
+            f'{ld}<rect x="{rx:.1f}" y="{y - 16:.1f}" width="{w:.1f}" height="24"/>'
+            f'<text x="{x:.1f}" y="{y:.1f}" class="{c}"{a}{fs}>{esc(text)}</text></g>')
+
+
+def txt(x: float, y: float, s: str, cls: str = "", anchor: str = "start") -> str:
+    c = f' class="{cls}"' if cls else ""
+    a = f' text-anchor="{anchor}"' if anchor != "start" else ""
+    return f'<text x="{x:.1f}" y="{y:.1f}"{c}{a}>{esc(s)}</text>'
+
+
+def port(x: float, y: float, filled: bool, tone: str = "ink") -> str:
+    stroke = {"dif": "var(--dif)", "conc": "var(--conc)"}.get(tone, "var(--ink)")
+    fill = stroke if filled else "var(--paper)"
+    return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.4" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>'
+
+
+def arrow_head(x: float, y: float, direction: str, tone: str = "ink") -> str:
+    stroke = {"dif": "var(--dif)", "conc": "var(--conc)"}.get(tone, "var(--ink)")
+    d = {
+        "r": f"M{x - 6:.1f} {y - 4.2:.1f}L{x:.1f} {y:.1f}L{x - 6:.1f} {y + 4.2:.1f}",
+        "u": f"M{x - 4.2:.1f} {y + 6:.1f}L{x:.1f} {y:.1f}L{x + 4.2:.1f} {y + 6:.1f}",
+        "d": f"M{x - 4.2:.1f} {y - 6:.1f}L{x:.1f} {y:.1f}L{x + 4.2:.1f} {y - 6:.1f}",
+    }[direction]
+    return f'<path d="{d}" fill="none" stroke="{stroke}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
+
+
+# ── key coordinates on the 900×450 sheet ────────────────────────────────────
+PI_X, PI_W = 18, 140      # Petição inicial: 18..158
+CT_X, CT_W = 306, 136     # Contestação:     306..442
+ST_X, ST_W = 774, 108     # Sentença:        774..882
+CIT_X, SAN_X = 232, 518   # terracotta gates
+DM_X, DM_Y, DM_R = 684, 246, 19  # proof diamond ("basta?")
+
+PED, REC, CAU, PRO, PAR = 186, 210, 246, 294, 338
+Y_SEM, Y_CEDO = 58, 92
+
+
+def part_early_exits() -> str:
+    """Two clean exit lanes running across the top into Sentença."""
+    out = [
+        # sem mérito (terracotta)
+        f'<path class="fio f-conc" d="M62 128V{Y_SEM + 10}Q62 {Y_SEM} 72 {Y_SEM}H{ST_X}"/>',
+        arrow_head(ST_X, Y_SEM, "r", "conc"),
+        f'<path class="fio f-conc" d="M352 128V{Y_CEDO + 8}A8 8 0 0 1 352 {Y_CEDO - 8}V{Y_SEM + 10}Q352 {Y_SEM} 362 {Y_SEM}"/>',
+        # com mérito antes das provas (blue)
+        f'<path class="fio f-dif" d="M128 128V{Y_CEDO + 10}Q128 {Y_CEDO} 138 {Y_CEDO}H{ST_X}"/>',
+        arrow_head(ST_X, Y_CEDO, "r", "dif"),
+        f'<path class="fio f-dif" d="M466 {PED}Q480 {PED} 480 {PED - 14}V{Y_CEDO + 10}Q480 {Y_CEDO} 490 {Y_CEDO}"/>',
+        # lane captions
+        txt(206, Y_SEM - 7, "termina sem resolver o pedido · art. 485", "note conc", "start"),
+        txt(206, Y_CEDO - 7, "resolve antes das provas", "note dif", "start"),
+        hot_label(2, 62, 118, "indeferida", "conc sm", anchor="middle"),
+        hot_label(3, 128, 118, "liminar", "dif sm", anchor="middle"),
+        hot_label(15, 352, 118, "preliminar", "conc sm", anchor="middle"),
+        hot_label(16, 480, 146, "julgar já", "dif sm", anchor="middle"),
+    ]
+    return "".join(out)
+
+
+def part_documents() -> str:
+    """Three crisp drafting-sheet document frames."""
+    def doc(x: float, y: float, w: float, h: float, tone: str = "ink") -> str:
+        c = " doc-dif" if tone == "dif" else ""
+        return f'<rect class="doc{c}" x="{x}" y="{y}" width="{w}" height="{h}" rx="1"/>'
+
+    def div(x: float, w: float, y: float) -> str:
+        return f'<path class="doc-div" d="M{x + 10} {y}H{x + w - 10}"/>'
+
+    pi = [
+        doc(PI_X, 128, PI_W, 232, "dif"),
+        hot_label(1, PI_X + 12, 152, "Petição inicial", "strong", anchor="start", size=15),
+        div(PI_X, PI_W, 224), div(PI_X, PI_W, 272), div(PI_X, PI_W, 316),
+        txt(PI_X + 12, PED + 2, "pedido", "row-t dif"),
+        txt(PI_X + 12, PED + 16, "máquina e aluguel", "row-s"),
+        txt(PI_X + 12, CAU + 2, "causa de pedir", "row-t"),
+        txt(PI_X + 12, CAU + 16, "máquina retida", "row-s"),
+        txt(PI_X + 12, PRO + 2, "provas", "row-t"),
+        txt(PI_X + 12, PRO + 15, "recibos, mensagens", "row-s"),
+        txt(PI_X + 12, PAR + 2, "partes", "row-t"),
+        txt(PI_X + 12, PAR + 15, "Cecília", "row-s"),
+    ]
+    ct = [
+        doc(CT_X, 128, CT_W, 232),
+        hot_label(12, CT_X + 12, 152, "Contestação", "strong", anchor="start", size=15),
+        div(CT_X, CT_W, 224), div(CT_X, CT_W, 272), div(CT_X, CT_W, 316),
+        txt(CT_X + 12, PED + 2, "nega o pedido", "row-t"),
+        hot_label(13, CT_X + 12, REC + 5, "reconvenção", "dif sm", anchor="start"),
+        txt(CT_X + 12, CAU + 2, "fatos", "row-t"),
+        txt(CT_X + 12, CAU + 16, "autorizou a peça", "row-s"),
+        txt(CT_X + 12, PRO + 2, "provas", "row-t"),
+        txt(CT_X + 12, PRO + 15, "caderno, telefone", "row-s"),
+        txt(CT_X + 12, PAR + 2, "partes", "row-t"),
+        txt(CT_X + 12, PAR + 15, "Oficina Horizonte", "row-s"),
+    ]
+    st = [
+        doc(ST_X, 40, ST_W, 320),
+        txt(ST_X + 12, Y_SEM + 4, "sem mérito", "row-t conc"),
+        txt(ST_X + 12, Y_CEDO + 4, "com mérito", "row-t dif"),
+        div(ST_X, ST_W, 114),
+        txt(ST_X + 12, 146, "Sentença", "doc-h"),
+        div(ST_X, ST_W, 162),
+        txt(ST_X + 12, PED + 3, "dispositivo", "row-t dif"),
+        txt(ST_X + 12, REC + 2, "cada pedido", "row-s"),
+        txt(ST_X + 12, CAU + 4, "fundamentos", "row-t"),
+        txt(ST_X + 12, PRO + 4, "regra do ônus", "row-t conc"),
+        txt(ST_X + 12, PAR + 4, "autora e ré", "row-t"),
+    ]
+    ports = [
+        port(PI_X + PI_W, PED, True, "dif"), port(PI_X + PI_W, CAU, True),
+        port(PI_X + PI_W, PRO, True), port(PI_X + PI_W, PAR, True),
+        port(CT_X, PED, False, "dif"), port(CT_X, CAU, False),
+        port(CT_X, PRO, False), port(CT_X, PAR, False),
+        port(CT_X + CT_W, PED, False, "dif"), port(CT_X + CT_W, REC, True, "dif"),
+        port(CT_X + CT_W, CAU, False), port(CT_X + CT_W, PRO, False), port(CT_X + CT_W, PAR, False),
+        port(ST_X, PED, True, "dif"), port(ST_X, REC, True, "dif"),
+        port(ST_X, CAU, True), port(ST_X, PAR, True),
+    ]
+    return "".join(pi + ct + st + ports)
+
+
+def part_threads_postular() -> str:
+    """Mutable threads between Petição, Citação, Contestação, and Saneamento."""
+    out = [
+        f'<path class="fio f-dif-thick" d="{wave(158, CIT_X, PED, 4.0, 24)}"/>',
+        f'<path class="fio f-dif-thick" d="{wave(CIT_X, CT_X, PED, 2.2, 24)}"/>',
+        f'<path class="fio f-dif-thick" d="{wave(442, SAN_X, PED, 2.0, 25)}"/>',
+        f'<path class="fio f-ink-mid" d="{wave(158, CIT_X, CAU, 3.6, 24)}"/>',
+        f'<path class="fio f-ink-mid" d="{wave(CIT_X, CT_X, CAU, 2.0, 24)}"/>',
+        f'<path class="fio f-ink-mid" d="{wave(442, SAN_X, CAU, 1.9, 25)}"/>',
+        f'<path class="fio f-ink" d="M158 {PRO}H{CT_X}"/>',
+        # double parties line + third-party joinder arrows
+        f'<path class="fio f-ink" d="M158 {PAR - 3}H{CT_X}M158 {PAR + 3}H{CT_X}"/>',
+        f'<path class="fio f-ink-dash" d="M180 374H212Q232 374 244 {PAR + 5}"/>',
+        arrow_head(244, PAR + 5, "u"),
+        f'<path class="fio f-ink-dash" d="M402 374H446Q468 374 480 {PAR + 5}"/>',
+        arrow_head(480, PAR + 5, "u"),
+        hot_label(4, 194, PAR - 12, "partes", "sm", anchor="middle"),
+        hot_label(6, 178, 392, "assistência", "sm", anchor="middle"),
+        hot_label(7, 434, 392, "denunciação · chamamento", "sm", anchor="middle"),
+        hot_label(9, 88, 392, "atos · prazos", "sm", anchor="middle"),
+        hot_label(14, 312, 392, "nulidade", "conc sm", anchor="middle"),
+    ]
+    return "".join(out)
+
+
+def part_gates() -> str:
+    """Two terracotta stabilization gates: citação and saneamento."""
+    return "".join([
+        f'<path class="gate" d="M{CIT_X} 168V352"/>',
+        f'<path class="gate" d="M{SAN_X} 168V352"/>',
+        hot_label(10, CIT_X, 160, "citação", "conc sm", anchor="middle"),
+        hot_label(17, SAN_X, 160, "saneamento", "conc sm", anchor="middle"),
+        txt(195, 224, "muda sozinha", "micro conc", "middle"),
+        txt(270, 224, "só se aceita", "micro conc", "middle"),
+        txt(526, 316, "estabiliza", "micro conc", "start"),
+    ])
+
+
+def part_instruir() -> str:
+    """Stabilized threads crossing into the proof diamond (basta?) and ônus fallback."""
+    out = [
+        f'<path class="fio f-dif-thick" d="M{SAN_X} {PED}H{ST_X}"/>',
+        f'<path class="fio f-dif" d="M442 {REC}H{ST_X}"/>',
+        f'<path class="fio f-ink-mid" d="M{SAN_X} {CAU}H{DM_X - DM_R}"/>',
+        f'<path class="fio f-ink-mid" d="M{DM_X + DM_R} {CAU}H{ST_X}"/>',
+        f'<path class="fio f-ink" d="M442 {PRO}H{DM_X}V{DM_Y + DM_R}"/>',
+        # diamond
+        f'<path class="diamond" d="M{DM_X} {DM_Y - DM_R}L{DM_X + DM_R} {DM_Y}L{DM_X} {DM_Y + DM_R}L{DM_X - DM_R} {DM_Y}Z"/>',
+        # ônus fallback
+        f'<path class="fio f-conc-dash" d="M{DM_X + 12} {DM_Y + 12}Q726 {PRO} {ST_X} {PRO}"/>',
+        arrow_head(ST_X, PRO, "r", "conc"),
+        # parties converging into single outcome (unitário)
+        f'<path class="fio f-ink" d="M442 {PAR - 3}H704Q714 {PAR - 3} 722 {PAR}M442 {PAR + 3}H704Q714 {PAR + 3} 722 {PAR}"/>',
+        f'<path class="fio f-ink-thick" d="M722 {PAR}H{ST_X}"/>',
+        # clean italic labels
+        hot_label(19, 594, CAU - 10, "fato controvertido", "sm", anchor="middle"),
+        hot_label(20, DM_X, DM_Y - DM_R - 8, "basta?", "strong sm", anchor="middle"),
+        txt(740, CAU - 9, "provado", "micro", "middle"),
+        hot_label(21, 738, PRO + 19, "na dúvida", "conc sm", anchor="middle"),
+        hot_label(23, 578, PRO - 10, "documentos", "sm", anchor="middle"),
+        hot_label(24, 650, PRO - 10, "audiência", "sm", anchor="middle"),
+        hot_label(18, 608, PAR - 14, "o que é provar", "sm", anchor="middle"),
+        hot_label(5, 722, PAR + 20, "uma sorte só?", "sm", anchor="middle"),
+    ]
+    return "".join(out)
+
+
+def phase_strip() -> str:
+    """Hatched phase bar matching Contratos's exact visual rhythm at y=414."""
+    y = 414
+    hatch = "".join(f"M{x} {y + 8}l8 -8" for x in range(18, 876, 7))
+    ticks = "".join(f"M{x} {y - 5}v22" for x in (18, 496, 586, 770, 882))
+    return (
+        f'<g class="strip"><path class="st-hatch" d="{hatch}"/>'
+        f'<path class="st-rule" d="M18 {y}H882M18 {y + 8}H882{ticks}"/>'
+        + txt(257, y + 26, "POSTULAR", "st", "middle")
+        + txt(541, y + 26, "ORGANIZAR", "st-sm", "middle")
+        + txt(678, y + 26, "INSTRUIR", "st", "middle")
+        + txt(826, y + 26, "DECIDIR", "st", "middle")
+        + "</g>"
+    )
+
+
+def desktop_svg() -> str:
+    g = lambda name, body: f'<g data-g="{name}">{body}</g>'
+    return (
+        '<svg class="proc-svg" viewBox="0 0 900 450" role="group" '
+        'aria-label="Diagrama do processo civil. Da petição inicial saem pedido, causa de pedir, provas e partes; '
+        'elas atravessam a citação, a contestação e o saneamento, passam pelo teste da prova e chegam à sentença. '
+        'Duas rotas saem antes: sem mérito (art. 485) e com mérito antes das provas.">'
+        + g("postular organizar decidir", part_early_exits())
+        + g("postular", part_threads_postular())
+        + g("postular organizar instruir decidir", part_gates())
+        + g("instruir decidir", part_instruir())
+        + g("postular organizar instruir decidir", part_documents())
+        + phase_strip()
+        + "</svg>"
+    )
+
+
+def vignette(name: str, box: str) -> str:
+    parts = {
+        "postular": part_threads_postular() + part_gates() + part_documents(),
+        "organizar": part_early_exits() + part_gates() + part_documents(),
+        "instruir": part_instruir() + part_gates() + part_documents(),
+        "decidir": part_early_exits() + part_instruir() + part_documents(),
+    }[name]
+    return f'<svg class="proc-svg proc-{name}" viewBox="{box}" aria-hidden="true">{parts}</svg>'
+
+
+VIEWS = (
+    ("tudo", "O processo inteiro", "Como uma queixa vira sentença?",
+     "Quatro fios saem da petição inicial de Cecília — pedido, causa de pedir, provas e partes. "
+     "Eles podem mudar no início, travam na estabilização e chegam à sentença (ou saem antes por uma das duas rotas de cima).",
+     (1, 12, 17, 20)),
+    ("postular", "Postular", "Quem pede, quem responde e quem entra",
+     "Na fase postulatória as partes definem o caso, comunicam os atos e abrem espaço para terceiros ingressarem antes do saneamento.",
+     (1, 2, 3, 4, 6, 10, 12, 13)),
+    ("organizar", "Organizar", "Quando o processo para ou se estabiliza",
+     "Nulidades se refazem; defeitos graves encerram sem mérito (art. 485); se não há fato a provar, julga-se já. Fora disso, o saneamento fixa a disputa.",
+     (14, 15, 16, 17)),
+    ("instruir", "Instruir", "Provar o que ficou controvertido",
+     "Só o fato contestado vai para prova. Documentos, testemunhas e perícias alimentam o teste: basta para provar? Na dúvida, decide a regra do ônus.",
+     (18, 19, 20, 21, 22, 23, 24)),
+    ("decidir", "Decidir", "As portas de entrada na sentença",
+     "A sentença pode encerrar sem mérito, resolver antes das provas, julgar o mérito pelo provado ou aplicar o ônus — sempre fixando quem é atingido.",
+     (5, 15, 16, 20, 21)),
+)
+
+PHONE = (
+    ("postular", "Postular", "10 116 446 290", (1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13)),
+    ("organizar", "Organizar", "220 42 320 330", (14, 15, 16, 17)),
+    ("instruir", "Instruir", "506 146 286 226", (18, 19, 20, 21, 22, 23, 24)),
+    ("decidir", "Decidir", "660 34 232 340", (5, 15, 16, 20, 21)),
+)
+
+CSS = """
+.proc { border: 0; box-shadow: none; margin: 0; }
+.proc-tabs { display: flex; flex-wrap: wrap; gap: 2px; border-bottom: 1px solid var(--ink); margin: 10px 0 14px; }
+.proc-tabs button { font: 600 13.5px/1 var(--sans); color: var(--ink-2); background: none; border: 0; border-bottom: 3px solid transparent;
+  padding: 10px 16px 9px; margin-bottom: -1px; cursor: pointer; }
+.proc-tabs button:hover { color: var(--ink); }
+.proc-tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--dif); }
+.proc-tabs button:focus-visible { outline: 2px solid var(--dif); outline-offset: -2px; }
+.proc-stage { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 24vw, 380px); gap: clamp(24px, 2.6vw, 44px); align-items: start; }
+.proc-art > svg { display: block; width: 100%; max-width: max(700px, min(1100px, calc((100svh - 328px) * 2))); height: auto; margin-inline: auto; overflow: visible; }
+.proc-read { border-left: 1px solid var(--ink-2); padding-left: 24px; align-self: stretch; }
+.proc-svg .doc { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
+.proc-svg .doc.doc-dif { stroke: var(--dif); stroke-width: 1.7; }
+.proc-svg .doc-div { fill: none; stroke: var(--grid-major); stroke-width: .9; }
+.proc-svg .doc-h { font: 600 15.5px var(--serif); fill: var(--ink); }
+.proc-svg .row-t { font: 500 12.5px var(--serif); fill: var(--ink); }
+.proc-svg .row-t.dif { fill: var(--dif); }
+.proc-svg .row-t.conc { fill: var(--conc); }
+.proc-svg .row-s { font: italic 400 10.5px var(--serif); fill: var(--ink-2); }
+.proc-svg .fio { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.proc-svg .f-dif-thick { stroke: var(--dif); stroke-width: 2.3; }
+.proc-svg .f-dif { stroke: var(--dif); stroke-width: 1.5; }
+.proc-svg .f-ink-thick { stroke: var(--ink); stroke-width: 2.3; }
+.proc-svg .f-ink-mid { stroke: var(--ink); stroke-width: 1.8; }
+.proc-svg .f-ink { stroke: var(--ink); stroke-width: 1.3; }
+.proc-svg .f-ink-dash { stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.proc-svg .f-conc { stroke: var(--conc); stroke-width: 1.7; }
+.proc-svg .f-conc-dash { stroke: var(--conc); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.proc-svg .gate { fill: none; stroke: var(--conc); stroke-width: 2.2; stroke-linecap: round; }
+.proc-svg .diamond { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+.proc-svg .note { font: italic 400 12px var(--serif); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+.proc-svg .note.conc { fill: var(--conc); }
+.proc-svg .note.dif { fill: var(--dif); }
+.proc-svg .micro { font: italic 400 10px var(--serif); fill: var(--ink-2); paint-order: stroke; stroke: var(--paper); stroke-width: 3.5px; stroke-linejoin: round; }
+.proc-svg .micro.conc { fill: var(--conc); }
+.proc-svg .lb { font: italic 500 14.5px var(--serif); fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+.proc-svg .lb.sm { font-size: 12px; }
+.proc-svg .lb.conc { fill: var(--conc); }
+.proc-svg .lb.dif { fill: var(--dif); }
+.proc-svg .lb.strong { font-style: normal; font-weight: 700; }
+.proc-svg .lead { fill: none; stroke: var(--ink-2); stroke-width: .8; }
+.proc-svg .st-hatch { stroke: var(--ink-2); stroke-width: .6; }
+.proc-svg .st-rule { fill: none; stroke: var(--ink-2); stroke-width: .8; }
+.proc-svg .st { font: 500 11px var(--mono); letter-spacing: .16em; fill: var(--ink-2); }
+.proc-svg .st-sm { font: 500 9.5px var(--mono); letter-spacing: .11em; fill: var(--ink-2); }
+.proc-svg .hot { cursor: pointer; outline: none; }
+.proc-svg .hot rect { fill: transparent; stroke: none; }
+.proc-svg .hot:hover .lb, .proc-svg .hot:focus-visible .lb, .proc-svg .hot.is-on .lb { text-decoration: underline; text-underline-offset: 4px; }
+.proc-svg .hot:focus-visible rect { stroke: var(--dif); stroke-width: 1.4; }
+.proc-svg g[data-g] { transition: opacity .22s ease; }
+.proc[data-view="postular"] .proc-art g[data-g]:not([data-g~="postular"]),
+.proc[data-view="organizar"] .proc-art g[data-g]:not([data-g~="organizar"]),
+.proc[data-view="instruir"] .proc-art g[data-g]:not([data-g~="instruir"]),
+.proc[data-view="decidir"] .proc-art g[data-g]:not([data-g~="decidir"]) { opacity: .15; }
+.proc-view h2, .proc-one h2 { font: 500 clamp(21px, 1.7vw, 26px)/1.18 var(--serif); margin: 2px 0 10px; color: var(--ink); text-wrap: balance; }
+.proc-view p, .proc-one p { font: 15px/1.5 var(--serif); margin: 0 0 14px; color: var(--ink); }
+.proc-view ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.proc-view li > a { display: block; position: relative; padding: 5px 0 5px 32px; border-bottom: 1px solid var(--rule);
+  font: 14px/1.3 var(--sans); color: var(--ink); text-decoration: none; }
+.proc-view li > a:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.proc-view li b { position: absolute; left: 0; font: 500 11.5px/1.6 var(--mono); color: var(--ink-2); }
+.proc-view[hidden], .proc-one[hidden] { display: none; }
+.proc-one .k { display: block; font: 500 11.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 8px; }
+.proc-phone { display: none; }
+.front-map .register .reg-does { font-family: var(--serif); }
+@media (max-width: 959px) and (orientation: portrait) {
+  .proc { max-width: 100%; overflow: hidden; }
+  .proc-tabs, .proc-stage { display: none; }
+  .proc-phone { display: block; list-style: none; margin: 0; padding: 0; max-width: 100%; }
+  .proc-phone li { border-top: 1px solid var(--ink-2); padding: 14px 0 16px; overflow: hidden; }
+  .proc-phone h2 { font: 500 22px/1.2 var(--serif); margin: 0 0 6px; }
+  .proc-phone svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto 8px; overflow: hidden; }
+  .proc-phone p { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }
+  .proc-phone p > span:first-child { font: 500 11.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); margin-right: 4px; }
+  .proc-phone p > a { font: 500 13px var(--mono); border: 1px solid var(--ink-2); min-width: 36px; min-height: 32px;
+    display: inline-flex; align-items: center; justify-content: center; color: var(--ink); text-decoration: none; }
+  .proc-phone p > a i { font-style: normal; }
+}
+@media (prefers-reduced-motion: reduce) { .proc-svg g[data-g] { transition: none; } }
+"""
+
+SCRIPT = """<script>(() => {
+  const root = document.currentScript.parentElement;
+  const tabs = [...root.querySelectorAll('[role="tab"]')];
+  const views = [...root.querySelectorAll('.proc-view')];
+  const one = root.querySelector('.proc-one');
+  const info = JSON.parse(root.dataset.lessons);
+  const hots = [...root.querySelectorAll('.proc-art .hot')];
+  function pick(id, focus) {
+    root.dataset.view = id;
+    one.hidden = true;
+    hots.forEach(h => h.classList.remove('is-on'));
+    tabs.forEach(b => { const on = b.dataset.pick === id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+    views.forEach(v => { v.hidden = v.dataset.view !== id; });
+  }
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => pick(b.dataset.pick));
+    b.addEventListener('keydown', e => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length].dataset.pick, true); }
+    });
+  });
+  function show(hot) {
+    const n = hot.dataset.n, item = info[n];
+    if (!item) return;
+    const [_href, title, desc] = item;
+    one.querySelector('.k').textContent = 'Aula ' + n;
+    one.querySelector('h2').textContent = title;
+    one.querySelector('p').textContent = desc;
+    views.forEach(v => { v.hidden = true; });
+    one.hidden = false;
+    hots.forEach(h => h.classList.toggle('is-on', h.dataset.n === n));
+  }
+  const open = hot => { const item = info[hot.dataset.n]; if (item) location.href = item[0]; };
+  hots.forEach(hot => {
+    hot.addEventListener('pointerenter', () => show(hot));
+    hot.addEventListener('focus', () => show(hot));
+    hot.addEventListener('click', () => open(hot));
+    hot.addEventListener('keydown', e => { if (e.key === 'Enter') open(hot); });
+  });
+  root.querySelector('.proc-stage').addEventListener('pointerleave', () => pick(root.dataset.view));
+  root.addEventListener('keydown', e => { if (e.key === 'Escape') pick(root.dataset.view); });
+})();</script>"""
+
+
+def drawing_html(lessons: dict[int, tuple[str, str, str]]) -> str:
+    info = {f"{n:02d}": [href, title, desc] for n, (href, title, desc) in lessons.items()}
+    tabs = "".join(
+        f'<button type="button" role="tab" data-pick="{vid}" aria-selected="{str(vid == "tudo").lower()}" '
+        f'tabindex="{0 if vid == "tudo" else -1}">{esc(name)}</button>'
+        for vid, name, *_ in VIEWS
+    )
+    views = ""
+    for vid, _name, head, text, nums in VIEWS:
+        rows = "".join(
+            f'<li><a href="{esc(lessons[n][0])}"><b>{n:02d}</b><span>{esc(lessons[n][1])}</span></a></li>'
+            for n in nums
+        )
+        views += (
+            f'<div class="proc-view" data-view="{vid}"{"" if vid == "tudo" else " hidden"}>'
+            f"<h2>{esc(head)}</h2><p>{esc(text)}</p><ol>{rows}</ol></div>"
+        )
+    phone = ""
+    for name, head, box, nums in PHONE:
+        links = "".join(
+            f'<a href="{esc(lessons[n][0])}" aria-label="Aula {n:02d}: {esc(lessons[n][1])}"><i>{n:02d}</i></a>'
+            for n in nums
+        )
+        phone += f"<li><h2>{esc(head)}</h2>{vignette(name, box)}<p><span>Aulas</span>{links}</p></li>"
+    return (
+        f'<div class="proc" data-view="tudo" data-lessons="{esc(json.dumps(info, ensure_ascii=False))}">'
+        f'<div class="proc-tabs" role="tablist" aria-label="Partes do processo">{tabs}</div>'
+        f'<div class="proc-stage"><div class="proc-art">{desktop_svg()}</div>'
+        f'<div class="proc-read" aria-live="polite">{views}<div class="proc-one" hidden><span class="k"></span><h2></h2><p></p></div></div></div>'
+        f'<ol class="proc-phone">{phone}</ol>{SCRIPT}</div>'
+    )
+
+
+def main() -> None:
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    lessons = load_lessons()
+    data["drawing"] = {"html": drawing_html(lessons), "css": CSS, "map": True}
+    DATA.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    subprocess.run([sys.executable, str(ROOT / "tools/fronts/front.py"), "processo-civil-i"], check=True)
+    print("OK: processo-civil-i front rebuilt with bounded 900x450 stage")
+
+
+if __name__ == "__main__":
+    main()
