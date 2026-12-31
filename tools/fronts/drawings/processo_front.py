@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -281,6 +282,7 @@ def vignette(name: str, box: str) -> str:
         "instruir": part_instruir() + part_gates() + part_documents(),
         "decidir": part_early_exits() + part_instruir() + part_documents(),
     }[name]
+    parts = re.sub(r' role="link" tabindex="0" aria-label="[^"]*"', "", parts)
     return f'<svg class="proc-svg proc-{name}" viewBox="{box}" aria-hidden="true">{parts}</svg>'
 
 
@@ -382,6 +384,7 @@ CSS = """
   .proc-phone li { border-top: 1px solid var(--ink-2); padding: 14px 0 16px; overflow: hidden; }
   .proc-phone h2 { font: 500 22px/1.2 var(--serif); margin: 0 0 6px; }
   .proc-phone svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto 8px; overflow: hidden; }
+  .proc-phone .hot { cursor: default; pointer-events: none; }
   .proc-phone p { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }
   .proc-phone p > span:first-child { font: 500 11.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); margin-right: 4px; }
   .proc-phone p > a { font: 500 13px var(--mono); border: 1px solid var(--ink-2); min-width: 36px; min-height: 32px;
