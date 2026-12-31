@@ -1,6 +1,6 @@
 {
-"version":"75a68ca50fa5",
-"bytes":73537382,
+"version":"1d4f798a5745",
+"bytes":73537867,
 "reader":303,
 "files":[
 "assets/backstage-egg.js",
@@ -1116,7 +1116,7 @@
 "assets/mobile-tables.js":"57c7c79745",
 "assets/motion.css":"5380b2e83f",
 "assets/motion.js":"81dbcb664c",
-"assets/offline.js":"9e3eb20ce5",
+"assets/offline.js":"ef7a4d89f5",
 "assets/plate.css":"b064b71b4f",
 "assets/reading-width.js":"361825f018",
 "assets/search-index.json":"b5754424cf",

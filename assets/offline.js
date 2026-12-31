@@ -32,6 +32,8 @@
     '@media (prefers-reduced-motion:reduce){.cu-pop .idle,.cu-ring circle{transition:none}}' +
     '.cu-pop small{display:block;color:var(--muted,#7a7566);font:11px/1.4 Menlo,monospace;margin-top:6px}' +
     '@media (max-width:760px) and (orientation:portrait){.cu-plane{width:44px;height:44px;bottom:max(10px,env(safe-area-inset-bottom,0px))}.cu-plane svg.cu-ring{width:44px;height:44px}.cu-pop button{min-height:44px;min-width:44px}}' +
+    // 31/12: on phones the plane rides in the lesson top bar with Sumário and Buscar, so it never sits on the text
+    '@media (max-width:760px) and (orientation:portrait){.cu-plane.in-bar{position:relative;left:auto;bottom:auto;flex:none}.cu-pop.in-bar{top:60px;bottom:auto;left:auto;right:10px}}' +
     '@media print{.cu-plane,.cu-pop{display:none!important}}';
   document.head.appendChild(css);
 
@@ -45,6 +47,8 @@
   var pop = document.createElement('div');
   pop.className = 'cu-pop'; pop.hidden = true; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Modo avião');
   document.body.appendChild(btn); document.body.appendChild(pop);
+  var bar = document.querySelector('nav.topbar');
+  if (bar) { bar.insertBefore(btn, bar.querySelector('.theme-toggle')); btn.classList.add('in-bar'); pop.classList.add('in-bar'); }
 
   // while saving, calm lines rotate instead of a file count; the bar still measures
   var IDLE = [
