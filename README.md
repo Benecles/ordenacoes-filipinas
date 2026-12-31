@@ -1,6 +1,6 @@
 # Ordenações Filipinas
 
-A print-craft, offline-capable study collection for UFRGS Law School — built as a warm paper drafting sheet, with hand-coded diagrams, verified verbatim quotations, and a hidden Blueprint Backstage explaining how it all works.
+An editorial, drafting-sheet study collection for UFRGS Law School — offline-capable, built with hand-coded diagrams, verified verbatim quotations, and a hidden Blueprint Backstage explaining how it all works.
 
 Live: [benecles.dev](https://benecles.dev/)
 
