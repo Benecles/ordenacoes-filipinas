@@ -1,6 +1,6 @@
 {
-"version":"2b95c9a2e61e",
-"bytes":73894397,
+"version":"a829b579a1b5",
+"bytes":73894382,
 "reader":303,
 "files":[
 "assets/backstage-egg.js",
@@ -1121,7 +1121,7 @@
 "assets/reading-width.js":"361825f018",
 "assets/search-index.json":"b5754424cf",
 "assets/search-prose.json":"e839d5777a",
-"assets/study-deck.js":"1a85414885",
+"assets/study-deck.js":"e8b9d0c23d",
 "assets/theme-toggle.js":"4a98d3aa29",
 "assets/turn.js":"e717200dbb",
 "assets/unit08/diagram.html":"3cd73bea69",
@@ -1254,7 +1254,7 @@
 "courses/metodologia-juridica/exames-palestras.html":"6afd4cb42d",
 "courses/metodologia-juridica/index.html":"79b9951b76",
 "courses/metodologia-juridica/":"79b9951b76",
-"courses/metodologia-juridica/revisao-provas.html":"2245783a1d",
+"courses/metodologia-juridica/revisao-provas.html":"c7b8f6d282",
 "courses/metodologia-juridica/revisao-rapida.html":"a9a93f9ab6",
 "courses/processo-civil-i/artigos.html":"73bdc45b1e",
 "courses/processo-civil-i/assets/aula-03.css":"3f18961bea",
