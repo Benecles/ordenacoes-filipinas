@@ -23,12 +23,12 @@ from pathlib import Path
 ROOT_DEFAULT = Path(__file__).resolve().parents[1]
 COURSES_META = [
     ("teoria-geral-dos-contratos", "Teoria Geral dos Contratos", "DIR02023 · Profa. Giovana Benetti", "Full 23-lesson Gen 5 build with dedicated diagram pass & reading times", "gen5", "Gen 5 · Live"),
-    ("direito-constitucional-i", "Direito Constitucional I", "UFRGS 2026/2", "Live Legacy guide · 1 Gen 5 prototype prepared (Canotilho/J.A./Gargarella/Loewenstein OCR'd)", "legacy", "Legacy · 1 proto"),
+    ("direito-constitucional-i", "Direito Constitucional I", "UFRGS 2026/2", "Live Legacy guide · 25/25 Gen 5 lessons written locally (redraws & law update in review)", "legacy", "Legacy · 1 proto"),
     ("metodologia-juridica", "Metodologia Jurídica", "UFRGS 2026/2", "Live Legacy benchmark (~8 figs/lesson) · 1 Gen 5 prototype prepared", "legacy", "Legacy · 1 proto"),
-    ("processo-civil-i", "Processo Civil I", "DIR02002 · UFRGS 2026/2", "Full Gen 1–4 rebuild (24 lessons) · Carpes reading restored · awaiting Gen 5", "legacy", "Legacy · Gen 1–4"),
+    ("processo-civil-i", "Processo Civil I", "DIR02002 · UFRGS 2026/2", "Full Gen 1–4 rebuild (24 lessons) · canal-with-locks front (#581) · awaiting Gen 5", "legacy", "Legacy · Gen 1–4"),
     ("controle-de-constitucionalidade", "Controle de Constitucionalidade", "DIR03027 · Prof. Marcelo Schenk Duque", "Slides + statutes + Virgílio/Barroso 7ª/Lenza ready · awaiting Gen 5", "legacy", "Legacy · Gen 1–4"),
     ("teoria-do-delito", "Teoria do Delito", "DIR01199 · UFRGS 2026/2", "15 units + supplements · Brandão/Prado/Zaffaroni/Welzel/CP ready · awaiting Gen 5", "legacy", "Legacy · Gen 1–4"),
-    ("direito-latino-americano", "Direito Latino-americano", "DIR03057 · UFRGS 2026/2", "Bilingual sources + Gargarella + CADH (Dec. 678/92) ready · awaiting Gen 5", "legacy", "Legacy · Gen 1–4"),
+    ("direito-latino-americano", "Direito Latino-americano", "DIR03057 · UFRGS 2026/2", "82 readable sources + Gargarella OCR + CADH · claimed by AGY for Gen 5", "legacy", "Legacy · Gen 1–4"),
 ]
 META_MAP = {s: (n, c, note) for s, n, c, note, _, _ in COURSES_META}
 FONTS = (
