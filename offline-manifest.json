@@ -1,6 +1,6 @@
 {
-"version":"ab8cdf26e332",
-"bytes":92331668,
+"version":"0d94bba465ef",
+"bytes":92327976,
 "reader":297,
 "files":[
 "assets/backstage-egg.js",
@@ -1378,8 +1378,8 @@
 "courses/teoria-geral-dos-contratos/aula-22.html":"86b0cfd26c",
 "courses/teoria-geral-dos-contratos/aula-23.html":"ae397668bf",
 "courses/teoria-geral-dos-contratos/cartoes.html":"78774e6f53",
-"courses/teoria-geral-dos-contratos/index.html":"3c17e2ab14",
-"courses/teoria-geral-dos-contratos/":"3c17e2ab14",
+"courses/teoria-geral-dos-contratos/index.html":"b48d52a1e4",
+"courses/teoria-geral-dos-contratos/":"b48d52a1e4",
 "courses/teoria-geral-dos-contratos/revisao-p1.html":"c87d439802",
 "courses/teoria-geral-dos-contratos/revisao-p2.html":"7b785d3f8d",
 "favicon.ico":"7494d5eb65",
