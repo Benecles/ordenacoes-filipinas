@@ -12,6 +12,7 @@ import html
 import json
 import math
 import random
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -353,6 +354,8 @@ def vignette(name, box):
             'partes': back + part_vinculo() + over,
             'equilibrio': part_vinculo() + part_equilibrio(),
             'fim': part_fim()}[name]
+    # Mobile lesson links sit below the decorative drawing.
+    body = re.sub(r'<g class="hot" [^>]+>', '<g>', body)
     return f'<svg class="vin-svg vin-{name}" viewBox="{box}" aria-hidden="true">{body}</svg>'
 
 
