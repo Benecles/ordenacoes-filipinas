@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT_DEFAULT = Path(__file__).resolve().parents[1]
 COURSES_META = [
     ("teoria-geral-dos-contratos", "Teoria Geral dos Contratos", "DIR02023 · Profa. Giovana Benetti", "Full 23-lesson Gen 5 build with dedicated diagram pass & reading times", "gen5", "Gen 5 · Live"),
-    ("direito-constitucional-i", "Direito Constitucional I", "UFRGS 2026/2", "Live Legacy guide · 25/25 Gen 5 lessons written locally (redraws & law update in review)", "legacy", "Legacy · 1 proto"),
+    ("direito-constitucional-i", "Direito Constitucional I", "UFRGS 2026/2", "25-lesson Gen 5 build with new diagrams and the living-tree front", "gen5", "Gen 5 · Live"),
     ("metodologia-juridica", "Metodologia Jurídica", "UFRGS 2026/2", "Live Legacy benchmark (~8 figs/lesson) · 1 Gen 5 prototype prepared", "legacy", "Legacy · 1 proto"),
     ("processo-civil-i", "Processo Civil I", "DIR02002 · UFRGS 2026/2", "Full Gen 1–4 rebuild (24 lessons) · canal-with-locks front (#581) · awaiting Gen 5", "legacy", "Legacy · Gen 1–4"),
     ("controle-de-constitucionalidade", "Controle de Constitucionalidade", "DIR03027 · Prof. Marcelo Schenk Duque", "Slides + statutes + Virgílio/Barroso 7ª/Lenza ready · awaiting Gen 5", "legacy", "Legacy · Gen 1–4"),
@@ -800,7 +800,7 @@ def build_stage_shelf() -> str:
         ("Teoria Geral dos Contratos", "Gen 5 live · 117 sources · Rodrigo da Guia + Caio 22ª + Gomes 27ª + Nery 11ª", "9,739 secs", "0 leaks", "ok", "1 surgical (S127)"),
         ("Metodologia Jurídica", "Legacy live · 1 Gen 5 proto · 5/6 Básica", "44 KB", "0 leaks", "ok", "Cirne Lima n.62 n/a"),
         ("Processo Civil I", "Legacy live · 92 sources · Carpes restored", "7,718 secs", "0 leaks", "ok", "Ready for Gen 5"),
-        ("Direito Constitucional I", "Legacy live · 46 sources · Canotilho/J.A./Neves/Gargarella/Loewenstein OCR'd", "8,881 secs", "0 leaks", "ok", "Ready for Gen 5"),
+        ("Direito Constitucional I", "Gen 5 live · 46 sources · Canotilho/J.A./Neves/Gargarella/Loewenstein OCR'd", "8,881 secs", "0 leaks", "ok", "Live"),
         ("Controle de Constitucionalidade", "Legacy live · 172 sources · Barroso 7ª + Virgílio + Lenza + CF/88", "20,588 secs", "0 leaks", "ok", "Ready for Gen 5"),
         ("Direito Latino-americano", "Legacy live · 93 sources · Gargarella + CADH (Dec. 678/92)", "3,810 secs", "0 leaks", "ok", "Ready for Gen 5"),
         ("Teoria do Delito", "Legacy live · 110 sources · Brandão/Prado/Zaffaroni/Welzel/CP", "14,903 secs", "0 leaks", "ok", "Ready for Gen 5"),
