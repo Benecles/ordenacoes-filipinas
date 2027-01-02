@@ -2,7 +2,7 @@
 """Switch Constitucional I to its 25 rebuilt lessons and the tree front. Safe to run again.
 
 Lessons are recopied on every run (rerun when a redrawn lesson is finished). The review sheet,
-cards and atlas are re-pointed once; a MARK keeps later runs from touching them.
+cards, atlas and the kept case pages are rebuilt from BASE on every run.
 """
 import json
 import pathlib
@@ -18,30 +18,31 @@ DATA = ROOT / 'tools/fronts/data' / f'{SLUG}.json'
 MACHINE = ROOT.parent / 'wt-machine-site/courses' / SLUG
 SOL = ROOT.parent / 'wt-constitucional-sol/courses' / SLUG
 FROM_SOL = {1, 2, 3, 4, 5, 17, 18}
-MARK = '<!-- repontado: consti gen5 -->'
+BASE = '9da04f9e01b2774b8cbb065527836619131d99ac'  # main before the switch: old pages are re-read from here on every run
 PROF = 'Profa. Vivian Caminha'
 OLD_PROF = 'Profa. Roberta Camineiro Baggio'
 
 # retired companion page -> lesson that now teaches its topic
-RETIRED = {
-    'aula-03-republica': 8, 'aula-04-casos': 10, 'aula-06-casos': 12, 'aula-06-casos-precatorios': 12,
-    'aula-07-casos': 12, 'aula-15-casos': 22, 'aula-16-casos': 22, 'aula-18-casos': 21,
-    'aula-18-limites': 21, 'aula-19-casos': 21, 'aula-21-casos': 22, 'aula-22-retrocesso': 23,
-}
+# Old STF case pages that no new lesson replaces: they stay as real pages.
+KEPT = {'aula-04-casos': 'ADI 3.345', 'aula-06-casos': 'ADI 2.096 e ADI 5.316',
+        'aula-06-casos-precatorios': 'ADIs 2.356 e 2.362', 'aula-16-casos': 'RE 778.889'}
+# Old page -> where it redirects (a lesson number or a kept page)
+RETIRED = {'aula-07-casos': 'aula-06-casos', 'aula-21-casos': 'aula-16-casos',
+           'aula-03-republica': 8, 'aula-15-casos': 22, 'aula-18-casos': 21, 'aula-18-limites': 21, 'aula-19-casos': 21, 'aula-22-retrocesso': 23}
 
 # Review sheet: one target per "Reler" link, in page order (None: nothing teaches it, link removed)
 REVIEW = [
     '06#filadelfia', '06#disputa', '07#compromisso-congresso', '04#acordo', '05#direitos', '04#soberania',
     '03#ontologia', '03', '09#forca-normativa', '09#folha-de-papel',
     '01#fundacao', '04#acordo', '04#fontes', '03#forma', '03#ontologia', '08#imperio', '08#oscilacoes',
-    '10#marbury-e-kelsen', '10#marbury-e-kelsen', '10#arquitetura-atual', '10#arquitetura-atual', None,
+    '10#marbury-e-kelsen', '10#marbury-e-kelsen', '10#arquitetura-atual', '10#arquitetura-atual', 'aula-04-casos.html',
 ]
 
 # Atlas: one target per lesson link, in page order
 ATLAS = [
     '04#acordo', '06#filadelfia', '05#direitos', '08#imperio', '08#imperio', '08#republica-federativa',
     '08#oscilacoes', '08#oscilacoes', '08#oscilacoes', '08#oscilacoes', '08#oscilacoes',
-    '10#marbury-e-kelsen', '10#marbury-e-kelsen', None,
+    '10#marbury-e-kelsen', '10#marbury-e-kelsen', 'aula-04-casos.html',
 ]
 
 # Flashcards: card number (order of the old deck) -> target. Missing numbers have no lesson.
@@ -55,6 +56,14 @@ def cards(spec):
         for n in range(int(first), int(last or first) + 1):
             CARDS[n] = target
 
+
+# cards about the judgments of the kept pages
+for spec, page in (((24, 29), 'aula-04-casos'), ((202, 202), 'aula-04-casos'), ((42, 45), 'aula-06-casos'),
+                   ((54, 59), 'aula-06-casos'), ((205, 205), 'aula-06-casos'), ((207, 207), 'aula-06-casos'),
+                   ((46, 47), 'aula-06-casos-precatorios'), ((120, 125), 'aula-16-casos'),
+                   ((172, 173), 'aula-16-casos'), ((218, 218), 'aula-16-casos'), ((226, 226), 'aula-16-casos')):
+    for n in range(spec[0], spec[1] + 1):
+        CARDS[n] = page + '.html'
 
 cards('''
 0:01#governo-limitado 1:01#coroa 2:04#acordo 3:04#comuns 4:01#fundacao 5:01
@@ -95,7 +104,15 @@ def lesson_title(n):
     return re.search(r'<title>(.*?) · Aula', (C / f'aula-{n:02d}.html').read_text(encoding='utf-8')).group(1)
 
 
+def original(name):
+    return subprocess.run(['git', 'show', f'{BASE}:courses/{SLUG}/{name}.html'], cwd=ROOT,
+                          check=True, capture_output=True, text=True).stdout
+
+
 def href(target):
+    if target.endswith('.html'):
+        assert (C / target).exists(), f'{target} missing'
+        return target
     n, _, anchor = target.partition('#')
     page = f'aula-{n}.html'
     if anchor:
@@ -117,17 +134,22 @@ def copy_lessons():
 
 def retire_old():
     for stem, n in RETIRED.items():
-        to = f'aula-{n:02d}.html'
+        to = f'aula-{n:02d}.html' if isinstance(n, int) else f'{n}.html'
+        name = f'Aula {n:02d}' if isinstance(n, int) else f'Caso · {KEPT[n]}'
         (C / f'{stem}.html').write_text(
             '<!doctype html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n<meta name="robots" content="noindex">\n'
             f'<meta http-equiv="refresh" content="0; url={to}">\n<link rel="canonical" href="{to}">\n'
-            f'<title>Aula {n:02d} · redirecionamento</title>\n</head>\n<body>\n'
-            f'<p><a href="{to}">Ir para a aula canônica →</a></p>\n</body>\n</html>\n', encoding='utf-8')
+            f'<title>{name} · redirecionamento</title>\n</head>\n<body>\n'
+            f'<p><a href="{to}">Ir para a página atual →</a></p>\n</body>\n</html>\n', encoding='utf-8')
     shutil.rmtree(ROOT / 'tools/shell/src/courses' / SLUG, ignore_errors=True)  # old sources would overwrite
     data = json.loads(DATA.read_text(encoding='utf-8'))
     stubs = [f'{s}.html' for s in RETIRED]
-    data['excluded_pages'] = [e for e in data['excluded_pages'] if e['page'] not in stubs] + [
-        {'page': f'{s}.html', 'reason': f'Redirecionamento: o tema mora na Aula {n:02d}.'} for s, n in RETIRED.items()]
+    kept = [f'{k}.html' for k in KEPT]
+    data['excluded_pages'] = [e for e in data['excluded_pages'] if e['page'] not in stubs + kept] + [
+        {'page': f'{s}.html', 'reason': 'Redirecionamento: o tema mora '
+         + (f'na Aula {n:02d}.' if isinstance(n, int) else f'em {n}.html.')} for s, n in RETIRED.items()] + [
+        {'page': f'{k}.html', 'reason': f'Página de caso do STF ({v}): entra pela revisão e pelos cartões.'}
+        for k, v in KEPT.items()]
     data['prof'] = PROF
     DATA.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     off = ROOT / 'tools/offline_build.py'
@@ -160,40 +182,83 @@ def one_by_one(text, pattern, targets, change):
     return text
 
 
+def kept_pages():
+    title = {n: lesson_title(n) for n in (10, 11, 12, 13, 22, 23)}
+
+    def lesson_nav(n, back):
+        if back:
+            return f'<a href="aula-{n}.html"><span>← Aula {n}</span>{title[n]}</a>'
+        return f'<a href="aula-{n}.html" style="text-align:right"><span>Aula {n} →</span>{title[n]}</a>'
+
+    def case_nav(page, label, back):
+        return (f'<a href="{page}.html"><span>← Caso do STF</span>{label}</a>' if back else
+                f'<a href="{page}.html" style="text-align:right"><span>Caso do STF →</span>{label}</a>')
+
+    first, second = 'Limites à reforma: ADI 2.096 e ADI 5.316-MC', 'ADIs 2.356 e 2.362: parcelamento de precatórios'
+    nav = {'aula-04-casos': lesson_nav(10, True) + lesson_nav(11, False),
+           'aula-06-casos': lesson_nav(12, True) + case_nav('aula-06-casos-precatorios', second, False),
+           'aula-06-casos-precatorios': case_nav('aula-06-casos', first, True) + lesson_nav(13, False),
+           'aula-16-casos': lesson_nav(22, True) + lesson_nav(23, False)}
+    changes = {
+        'aula-04-casos': [
+            ('<span>Aula 04 · casos · Semanas 8–9</span>', '<span>Caso do STF · ADI 3.345</span>'),
+            ('Aula <b>Semanas 8–9 · caso ADI 3.345</b>', 'Caso <b>ADI 3.345</b>'),
+            ('Antes <b>Supremacia e controle</b> · Depois <b>Poder constituinte</b>',
+             f'Antes <b>{title[10]}</b> · Depois <b>{title[11]}</b>')],
+        'aula-06-casos': [
+            ('<span>Aula 06 · casos · Semanas 10–11</span>', '<span>Casos do STF · limites da reforma</span>'),
+            ('Aula · Semanas 10–11 · Casos: limites da reforma · 1/2', 'Casos: limites da reforma · 1/2'),
+            ('Antes · Reforma da Constituição e seus limites', f'Antes · {title[12]}')],
+        'aula-06-casos-precatorios': [
+            ('<span>Aula 06 · II · Semanas 10–11</span>', '<span>Casos do STF · limites da reforma</span>'),
+            ('· Semanas 10–11 · leitura', '· leitura'),
+            ('depois: eficácia e aplicabilidade', f'depois: {title[13]}')],
+        'aula-16-casos': [
+            ('<span>Aula 16 · casos · Semana 14</span>', '<span>Caso do STF · RE 778.889</span>'),
+            ('(Aula 16, “Teoria externa” e “limites dos limites”; Sarlet, 3.9.2.)',
+             f'(<a href="{href("18#restricoes")}">Aula 18</a>, restrições e limites dos limites; Sarlet, 3.9.2.)')],
+    }
+    for stem in KEPT:
+        text = original(stem)
+        for old, new in changes[stem]:
+            assert text.count(old) == 1, f'{stem}: {old}'
+            text = text.replace(old, new)
+        text, count = re.subn(r'(<nav class="endnav"[^>]*>).*?</nav>', lambda m: m.group(1) + nav[stem] + '</nav>', text, flags=re.S)
+        assert count == 1, stem
+        (C / f'{stem}.html').write_text(text, encoding='utf-8')
+
+
 def repoint_review():
     path = C / 'revisao-p1.html'
-    text = path.read_text(encoding='utf-8')
-    if MARK in text:
-        return
+    text = original('revisao-p1')
 
     def change(m, target):
+        if target.endswith('.html'):
+            return f'{m.group(1)}href="{href(target)}">{m.group(2)}</a>'
         label = re.sub(r'^Reler: Aula \d\d(?: \([^)]*\))? · ', '', m.group(2))
         return f'{m.group(1)}href="{href(target)}">Reler: Aula {target[:2]} · {label}</a>'
 
     text = one_by_one(text, r'(<a (?:class="reler-i" )?)href="aula[^"]*">(Reler:[^<]*)</a>', REVIEW, change)
     text = text.replace('<p class="reler"></p>', '').replace('Aulas 01 a 04', 'Aulas 01 a 10')
-    path.write_text(text.replace('</body>', MARK + '\n</body>'), encoding='utf-8')
+    path.write_text(text, encoding='utf-8')
 
 
 def repoint_atlas():
     path = C / 'atlas-constitucional.html'
-    text = path.read_text(encoding='utf-8')
-    if MARK in text:
-        return
+    text = original('atlas-constitucional')
 
     def change(m, target):
-        return f'<a href="{href(target)}">Aula {target[:2]} · {m.group(1)}</a>'
+        label = m.group(1) if target.endswith('.html') else f'Aula {target[:2]} · {m.group(1)}'
+        return f'<a href="{href(target)}">{label}</a>'
 
     text = one_by_one(text, r'<a href="aula-[^"]*">Aula \d\d · (.*?)</a>', ATLAS, change)
     text = text.replace('Direito Constitucional I · Aulas 01 a 05', 'Direito Constitucional I · Aulas 04 a 10')
-    path.write_text(text.replace('</body>', MARK + '\n</body>'), encoding='utf-8')
+    path.write_text(text, encoding='utf-8')
 
 
 def repoint_cards():
     path = C / 'cartoes.html'
-    text = path.read_text(encoding='utf-8')
-    if MARK in text:
-        return
+    text = original('cartoes')
     start = text.index('var ALL=') + len('var ALL=')
     deck, end = json.JSONDecoder().raw_decode(text, start)
     assert len(deck) == 231, 'deck changed: check the CARDS numbers'
@@ -201,24 +266,27 @@ def repoint_cards():
     for i, card in enumerate(deck):
         card['o'] = card['a']  # saved progress is keyed by the old number
         target = CARDS.get(i)
-        if target:
+        if target and target.endswith('.html'):
+            name = KEPT[target[:-5]]
+            card.update(a='caso ' + target[:-5], t=f'Caso do STF: {name}', href=href(target))
+        elif target:
             n = int(target[:2])
             card.update(a=f'{n:02d}', t=titles[n], href=href(target))
         else:
-            card.update(a='extra', t='Sem aula correspondente', href='')
+            card.update(a='extra', t='Extra', href='')
     deck.sort(key=lambda c: c['a'])  # stable; "extra" goes last
     text = text[:start] + json.dumps(deck, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + text[end:]
     for old, new in (
         ("hash(c.a+'|'+c.q)", "hash(c.o+'|'+c.q)"),
-        ("o.textContent='Aula '+c.a+' · '+c.t", "o.textContent=c.href?'Aula '+c.a+' · '+c.t:c.t"),
+        ("o.textContent='Aula '+c.a+' · '+c.t", "o.textContent=/^\\d/.test(c.a)?'Aula '+c.a+' · '+c.t:c.t"),
         ("var link=document.createElement('a');link.href=cur.href;link.textContent='Aula '+cur.a;"
          "$('where').replaceChildren(link,document.createTextNode(' · '+cur.t))",
-         "if(cur.href){var link=document.createElement('a');link.href=cur.href;link.textContent='Aula '+cur.a;"
-         "$('where').replaceChildren(link,document.createTextNode(' · '+cur.t))}else $('where').textContent=cur.t"),
+         "if(cur.href){var link=document.createElement('a');link.href=cur.href;var n=/^\\d/.test(cur.a);link.textContent=n?'Aula '+cur.a:cur.t;"
+         "$('where').replaceChildren(link,document.createTextNode(n?' · '+cur.t:''))}else $('where').textContent=cur.t"),
     ):
         assert old in text, old
         text = text.replace(old, new)
-    path.write_text(text.replace('</body>', MARK + '\n</body>'), encoding='utf-8')
+    path.write_text(text, encoding='utf-8')
 
 
 def backstage():
@@ -235,6 +303,7 @@ def main():
     copy_lessons()
     professor()
     retire_old()
+    kept_pages()
     repoint_review()
     repoint_atlas()
     repoint_cards()

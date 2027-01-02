@@ -7,7 +7,7 @@
  "title": "Direito Constitucional I",
  "deck": "De onde vem a Constituição, o que nela não se corta e o que dela se pode exigir?",
  "deck_flag": false,
- "exam_html": "<h2>Para as provas</h2>\n<div class=\"vida-review\">\n  <a class=\"front-review\" href=\"revisao-p1.html\"><span>Revisão da P1</span><span aria-hidden=\"true\">→</span></a>\n  <a class=\"front-review\" href=\"cartoes.html\"><span>Cartões de estudo</span><span aria-hidden=\"true\">→</span></a>\n  <a class=\"front-review\" href=\"atlas-constitucional.html\"><span>Atlas constitucional</span><span aria-hidden=\"true\">→</span></a>\n</div>",
+ "exam_html": "<h2>Para as provas</h2>\n<div class=\"vida-review\">\n  <a class=\"front-review\" href=\"revisao-p1.html\"><span>Revisão da P1</span><span aria-hidden=\"true\">→</span></a>\n  <a class=\"front-review\" href=\"cartoes.html\"><span>Cartões de estudo</span><span aria-hidden=\"true\">→</span></a>\n  <a class=\"front-review\" href=\"atlas-constitucional.html\"><span>Atlas constitucional</span><span aria-hidden=\"true\">→</span></a>\n</div>\n<h3>Casos do STF</h3>\n<div class=\"vida-review\">\n  <a class=\"front-review\" href=\"aula-04-casos.html\"><span>ADI 3.345</span><span aria-hidden=\"true\">→</span></a>\n  <a class=\"front-review\" href=\"aula-06-casos.html\"><span>ADI 2.096 e ADI 5.316</span><span aria-hidden=\"true\">→</span></a>\n  <a class=\"front-review\" href=\"aula-06-casos-precatorios.html\"><span>ADIs 2.356 e 2.362</span><span aria-hidden=\"true\">→</span></a>\n  <a class=\"front-review\" href=\"aula-16-casos.html\"><span>RE 778.889</span><span aria-hidden=\"true\">→</span></a>\n</div>",
  "review_href": "revisao-p1.html",
  "units": [
   {
@@ -356,31 +356,19 @@
    "reason": "Atlas interativo de documentos e decisões. Recurso complementar às aulas."
   },
   {
+   "page": "aula-07-casos.html",
+   "reason": "Redirecionamento: o tema mora em aula-06-casos.html."
+  },
+  {
+   "page": "aula-21-casos.html",
+   "reason": "Redirecionamento: o tema mora em aula-16-casos.html."
+  },
+  {
    "page": "aula-03-republica.html",
    "reason": "Redirecionamento: o tema mora na Aula 08."
   },
   {
-   "page": "aula-04-casos.html",
-   "reason": "Redirecionamento: o tema mora na Aula 10."
-  },
-  {
-   "page": "aula-06-casos.html",
-   "reason": "Redirecionamento: o tema mora na Aula 12."
-  },
-  {
-   "page": "aula-06-casos-precatorios.html",
-   "reason": "Redirecionamento: o tema mora na Aula 12."
-  },
-  {
-   "page": "aula-07-casos.html",
-   "reason": "Redirecionamento: o tema mora na Aula 12."
-  },
-  {
    "page": "aula-15-casos.html",
-   "reason": "Redirecionamento: o tema mora na Aula 22."
-  },
-  {
-   "page": "aula-16-casos.html",
    "reason": "Redirecionamento: o tema mora na Aula 22."
   },
   {
@@ -396,12 +384,24 @@
    "reason": "Redirecionamento: o tema mora na Aula 21."
   },
   {
-   "page": "aula-21-casos.html",
-   "reason": "Redirecionamento: o tema mora na Aula 22."
-  },
-  {
    "page": "aula-22-retrocesso.html",
    "reason": "Redirecionamento: o tema mora na Aula 23."
+  },
+  {
+   "page": "aula-04-casos.html",
+   "reason": "Página de caso do STF (ADI 3.345): entra pela revisão e pelos cartões."
+  },
+  {
+   "page": "aula-06-casos.html",
+   "reason": "Página de caso do STF (ADI 2.096 e ADI 5.316): entra pela revisão e pelos cartões."
+  },
+  {
+   "page": "aula-06-casos-precatorios.html",
+   "reason": "Página de caso do STF (ADIs 2.356 e 2.362): entra pela revisão e pelos cartões."
+  },
+  {
+   "page": "aula-16-casos.html",
+   "reason": "Página de caso do STF (RE 778.889): entra pela revisão e pelos cartões."
   }
  ],
  "lessons": [],

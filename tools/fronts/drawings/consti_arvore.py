@@ -296,6 +296,13 @@ EXAM = """<h2>Para as provas</h2>
   <a class="front-review" href="revisao-p1.html"><span>Revisão da P1</span><span aria-hidden="true">→</span></a>
   <a class="front-review" href="cartoes.html"><span>Cartões de estudo</span><span aria-hidden="true">→</span></a>
   <a class="front-review" href="atlas-constitucional.html"><span>Atlas constitucional</span><span aria-hidden="true">→</span></a>
+</div>
+<h3>Casos do STF</h3>
+<div class="vida-review">
+  <a class="front-review" href="aula-04-casos.html"><span>ADI 3.345</span><span aria-hidden="true">→</span></a>
+  <a class="front-review" href="aula-06-casos.html"><span>ADI 2.096 e ADI 5.316</span><span aria-hidden="true">→</span></a>
+  <a class="front-review" href="aula-06-casos-precatorios.html"><span>ADIs 2.356 e 2.362</span><span aria-hidden="true">→</span></a>
+  <a class="front-review" href="aula-16-casos.html"><span>RE 778.889</span><span aria-hidden="true">→</span></a>
 </div>"""
 
 

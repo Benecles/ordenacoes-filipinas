@@ -25,17 +25,13 @@ SKIP_FILES = {'offline-size.json', 'offline-manifest.json', 'sw.js'}
 # Readers in modo avião do not need to download these (~240 KB).
 # Inactive Processo aliases remain as redirects on the web but are not offline content.
 OFFLINE_EXCLUDED_ROUTES = {
-    'courses/direito-constitucional-i/aula-03-republica.html',  # redirect stub
-    'courses/direito-constitucional-i/aula-04-casos.html',  # redirect stub
-    'courses/direito-constitucional-i/aula-06-casos.html',  # redirect stub
-    'courses/direito-constitucional-i/aula-06-casos-precatorios.html',  # redirect stub
     'courses/direito-constitucional-i/aula-07-casos.html',  # redirect stub
+    'courses/direito-constitucional-i/aula-21-casos.html',  # redirect stub
+    'courses/direito-constitucional-i/aula-03-republica.html',  # redirect stub
     'courses/direito-constitucional-i/aula-15-casos.html',  # redirect stub
-    'courses/direito-constitucional-i/aula-16-casos.html',  # redirect stub
     'courses/direito-constitucional-i/aula-18-casos.html',  # redirect stub
     'courses/direito-constitucional-i/aula-18-limites.html',  # redirect stub
     'courses/direito-constitucional-i/aula-19-casos.html',  # redirect stub
-    'courses/direito-constitucional-i/aula-21-casos.html',  # redirect stub
     'courses/direito-constitucional-i/aula-22-retrocesso.html',  # redirect stub
     'courses/teoria-geral-dos-contratos/aula-01-consumo.html',
     'courses/teoria-geral-dos-contratos/aula-01-elementos.html',
