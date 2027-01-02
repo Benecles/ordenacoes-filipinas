@@ -7,6 +7,7 @@ from __future__ import annotations
 import json
 import math
 import random
+import re
 
 from contratos_front import CSS as ROPE_CSS, SCRIPT, Line, cap, esc, num, path, t  # noqa: F401
 
@@ -162,7 +163,7 @@ def rope_css():
     """The rope page's layout without its own dimming rules, which name the rope's parts."""
     a = ROPE_CSS.index('.vin[data-view="acordo"]')
     b = ROPE_CSS.index('.vin-view h2')
-    return ROPE_CSS[:a] + ROPE_CSS[b:]
+    return ROPE_CSS[:a] + ROPE_CSS[b:] + '.vin-phone .hot { cursor: default; pointer-events: none; }\n'
 
 
 def dim(views):
@@ -191,7 +192,12 @@ def page(titles, views, phone, svg, vignette, tablabel='Partes do desenho', href
     small = ''
     for name, head, box, lessons in phone:
         links = ''.join(f'<a href="{hrefs[n]}" aria-label="Aula {n:02d}: {esc(titles[n][0])}"><i>{n:02d}</i></a>' for n in lessons)
-        small += f'<li><h2>{esc(head)}</h2>{vignette(name, box)}<p><span>Aulas</span>{links}</p></li>'
+        vig = re.sub(
+            r'<g class="hot"[^>]*>',
+            lambda m: re.sub(r'\s+(?:role="link"|tabindex="0"|aria-label="[^"]*")', '', m.group(0)),
+            vignette(name, box),
+        )
+        small += f'<li><h2>{esc(head)}</h2>{vig}<p><span>Aulas</span>{links}</p></li>'
     return (f'<div class="vin" data-view="{first}" data-lessons="{esc(json.dumps(info, ensure_ascii=False))}">'
             f'<div class="vin-tabs" role="tablist" aria-label="{tablabel}">{tabs}</div>'
             f'<div class="vin-stage"><div class="vin-art">{svg}</div>'

@@ -127,3 +127,23 @@
   mark();
   (mq.addEventListener ? mq.addEventListener('change', mark) : mq.addListener(mark));
 })();
+
+// Reading progress hairline on lesson and review pages.
+(function () {
+  if (!/(?:aula-\d\d|revisao-[a-z-]+)\.html$/.test(location.pathname)) return;
+  if (document.querySelector('.read-progress')) return;
+  var bar = document.createElement('div');
+  bar.className = 'read-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  var raf = 0;
+  function upd() {
+    raf = 0;
+    var h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = 'scaleX(' + (h > 0 ? Math.max(0, Math.min(1, scrollY / h)) : 0) + ')';
+  }
+  function queue() { if (!raf) raf = requestAnimationFrame(upd); }
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  upd();
+})();
