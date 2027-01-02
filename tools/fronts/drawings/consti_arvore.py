@@ -309,7 +309,7 @@ def main():
             {'href': f'aula-{n:02d}.html', 'label': f'Aula {n:02d}', 'title': TITLES[n][0], 'complementary': False,
              'desc': TITLES[n][1], 'reg': {'does': TITLES[n][2], 'ask': TITLES[n][1]}} for n in lessons]}
             for u, (title, lessons) in enumerate(UNITS, 1)],
-        'reg': {'rich': True, 'show_duration': True, 'note': 'Estimativa de 200 palavras por minuto, arredondada por aula.', 'exams': []},
+        'reg': {'rich': True, 'show_duration': True, 'note': 'Estimativa de 200 palavras por minuto, arredondada por aula.', 'exams': [{'label': 'Prova', 'date': '05/10', 'covers': [f'aula-{n:02d}.html' for n in range(1, 11)]}]},
     })
     DATA.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     subprocess.run([sys.executable, str(ROOT / 'tools/fronts/front.py'), 'direito-constitucional-i'], check=True, cwd=ROOT)
